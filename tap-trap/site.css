@@ -1,0 +1,30 @@
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:#2a1260;background:#f6f2ff;line-height:1.7}
+a{color:#743ae8;font-weight:600}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 50% -20%,#9a6df5,#743ae8 45%,#2a1170);color:#fff;text-align:center;padding:42px 20px 64px}
+.hero::before{content:'';position:absolute;inset:-40%;background:repeating-conic-gradient(rgba(255,255,255,.06) 0 8deg,transparent 8deg 22deg);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.hero>*{position:relative}
+.logo{font-family:Anton,Impact,sans-serif;font-size:clamp(46px,12vw,80px);line-height:1;letter-spacing:1px;margin:0;text-shadow:0 5px 0 rgba(0,0,0,.25)}
+.logo b{color:#ff4d6d;font-weight:400}
+.hero h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(28px,6vw,42px);letter-spacing:.5px;margin:14px 0 4px}
+.hero p{margin:0;opacity:.9;font-weight:600}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+nav a{color:#fff;text-decoration:none;font-size:13px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25)}
+nav a.on{background:#fff;color:#743ae8}
+main{max-width:800px;margin:-34px auto 32px;background:#fff;border-radius:24px;padding:30px 26px;box-shadow:0 14px 44px rgba(116,58,232,.16);position:relative}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;color:#743ae8;font-size:24px;letter-spacing:.4px;margin:30px 0 6px}
+h2:first-child{margin-top:0}
+ul{padding-left:20px}li{margin:5px 0}
+.box{background:#f1eaff;border-left:5px solid #743ae8;border-radius:12px;padding:14px 18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.card{display:block;text-decoration:none;color:#2a1260;background:#f6f2ff;border:1.5px solid #e2d7ff;border-radius:18px;padding:16px}
+.card b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;color:#743ae8;letter-spacing:.3px}
+.card span{font-size:14px;font-weight:500}
+.btn{display:inline-block;text-decoration:none;color:#fff;background:linear-gradient(180deg,#9a6df5,#743ae8);padding:12px 22px;border-radius:14px;font-weight:700;box-shadow:0 5px 0 #4a1fae}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #ece4ff;vertical-align:top}
+th{color:#743ae8}
+footer{text-align:center;color:#7a6aa8;font-size:13px;padding:0 20px 40px}
+footer a{color:#7a6aa8}
