@@ -185,188 +185,401 @@ const STUDIO = (() => {
     return SNAP;
   }
 
-  /* ================= VIDEO STYLES (all real game content) ================= */
-  const STYLES = {
-    fail99: {
-      name: '99% Fail', icon: '😱', desc: 'Wins a few traps, then fails the last one on a bomb. Cliffhanger ending.',
-      hooks: ['99% FAIL THIS LEVEL 😱', 'ONLY 1% PASS LEVEL {L}', 'THIS LEVEL BROKE ME 💀', 'I WAS SO CLOSE… 😭', 'LEVEL {L} IS EVIL 😈'],
-      cta: ['Would YOU pass?', 'Can you do better?', 'Your turn. 👇'], music: 'mus_play1'
-    },
-    quiz: {
-      name: 'IQ Trap Test', icon: '🧠', desc: 'Pauses on each trap with a 3-2-1 timer so viewers answer, then reveals it.',
-      hooks: ['IQ TRAP TEST 🧠', 'PAUSE & ANSWER ⏸️', 'ONLY GENIUSES GET ALL 4', 'BRAIN TEST: 3 SECONDS EACH ⏱️'],
-      cta: ['How many did you get? 👇', 'Comment your score!', 'Tag a smart friend 🧠'], music: 'mus_play2'
-    },
-    handsoff: {
-      name: 'Hands Off', icon: '✋', desc: 'The board begs you to tap. Viewers dare themselves not to. One GOTCHA at the end.',
-      hooks: ["DON'T TOUCH YOUR SCREEN ✋", 'IMPOSSIBLE NOT TO TAP 😈', 'CAN YOU RESIST? 👀', 'DO NOT TAP. SERIOUSLY.'],
-      cta: ['Did you tap? Be honest 👀', 'Comment if you resisted ✋'], music: 'mus_boss'
-    },
-    impossible: {
-      name: 'Impossible 100', icon: '🔥', desc: 'One heart, rising floors, nonstop traps. Ends on the floor that breaks the run.',
-      hooks: ['IMPOSSIBLE 100 🔥', 'NOBODY REACHES FLOOR 100', '100 TRAPS. 1 HEART. 💀', 'HOW FAR CAN YOU GO?'],
-      cta: ['Can YOU reach 100?', 'Beat floor {F}! 👇'], music: 'mus_boss'
-    },
-    speedrun: {
-      name: 'Speedrun', icon: '⚡', desc: 'A clean, fast, satisfying level clear with the real 3-star result screen.',
-      hooks: ['SATISFYING SPEEDRUN ⚡', 'LEVEL {L} · NO MISTAKES', 'PERFECT RUN 🔥', 'ODDLY SATISFYING TAPS'],
-      cta: ['Beat my run! ⏱️', 'Can you go faster?'], music: 'mus_play1'
-    }
-  };
-  const LENGTHS = { short: 15, standard: 25, long: 40 };
 
+  /* ================= PLAN ================= */
+  const LENGTHS = { short: 15, standard: 25, long: 40 };
+  let OCTX = null; const octx = () => OCTX || (OCTX = new OfflineAudioContext(1, 1, 44100));
+  async function resolveMusic(o, st) {
+    let v = o.music || 'auto'; if (v === 'auto') v = st.music;
+    if (v === 'none') return { type: 'none', bpm: 120, name: 'No music' };
+    if (v === 'upload' && o.song) return { type: 'song', song: o.song, bpm: o.song.bpm, name: o.song.name };
+    if (MUSIC.GAME[v]) { const s = await MUSIC.gameSong(v, octx()); return { type: 'song', song: s, bpm: s.bpm, name: MUSIC.GAME[v].name }; }
+    const tr = MUSIC.byId(v) || MUSIC.byId(st.music); return { type: 'builtin', id: tr.id, bpm: tr.bpm, name: tr.name };
+  }
   function planFor(o) {
-    const R = mulberry(o.seed), pick = a => a[Math.floor(R() * a.length)], st = STYLES[o.style];
-    const L = o.level || (o.style === 'speedrun' ? 6 + Math.floor(R() * 60) : 20 + Math.floor(R() * 160));
-    const len = LENGTHS[o.length] || 25;
-    const p = { style: o.style, seed: o.seed, L, target: len, outro: o.outro === false ? 0 : 3.4, music: st.music, mvol: o.mvol == null ? .5 : o.mvol };
-    p.hook = (o.hook && o.hook.trim()) || pick(st.hooks).replace('{L}', L);
-    p.cta = pick(st.cta);
-    const rounds = Math.max(3, Math.round((len - p.outro - 2) / (o.style === 'quiz' ? 5.4 : o.style === 'speedrun' ? 1.6 : 2.4)));
-    if (o.style === 'fail99') { p.failAt = Math.max(2, Math.min(rounds - 1, 3 + Math.floor(R() * 3))); p.react = [.55, 1.0]; p.speed = 1; }
-    if (o.style === 'quiz') { p.quiz = true; p.quizN = Math.max(2, Math.min(6, Math.round((len - p.outro - 2) / 5.4))); p.react = [.35, .6]; p.speed = 1; }
-    if (o.style === 'handsoff') { p.rounds = Math.max(3, Math.min(6, Math.round((len - p.outro - 2) / 3.6))); p.failAt = p.rounds - 1; p.react = [1.2, 1.6]; p.speed = 1; }
-    if (o.style === 'impossible') { p.failAt = Math.max(3, Math.min(rounds, rounds - 1)); p.react = [.4, .7]; p.speed = 1.12; p.floor0 = 1 + Math.floor(R() * 20); }
-    if (o.style === 'speedrun') { p.react = [.26, .4]; p.speed = 1.35; }
-    p.rounds = p.rounds || (o.style === 'quiz' ? p.quizN : rounds);
-    /* the fail lands near the end, whatever the pace of the rounds */
-    if (p.failAt) p.failTime = Math.max(3.2, len - p.outro - (o.style === 'handsoff' ? 3.4 : 2.3));
+    const st = CAT.S[o.style], R = mulberry(o.seed), pick = a => a[Math.floor(R() * a.length)];
+    const len = LENGTHS[o.length] || 25, outroL = o.outro === false ? 0 : 3.4;
+    let L = o.level || (st.L ? Math.round(st.L[0] + R() * (st.L[1] - st.L[0])) : st.mode === 'boss' ? (2 + Math.floor(R() * 40)) * 10 : 1);
+    if (st.mode === 'boss') L = Math.max(10, Math.ceil(L / 10) * 10);
+    else if (st.mode === 'level' && !o.level && L % 10 === 0) L += 3;
+    const p = { style: o.style, st, seed: o.seed, L, target: len, outro: outroL, contentEnd: len - outroL, speed: st.speed || 1, react: st.react || [.4, .7],
+      mvol: (o.mvol == null ? .6 : o.mvol) * (st.mvol || 1), punches: o.punches !== false && st.punch !== 'chill', trig: new Set(o.triggers || []), part: +o.part || 0, sync: o.sync !== false };
+    if (st.quiz) { p.quiz = st.quiz; p.quizN = st.quizN || clamp(Math.round((p.contentEnd - 1.5) / (st.quiz + 2.3)), 2, 7); }
+    p.hook = ((o.hook && o.hook.trim()) || pick(st.hooks)).replace('{L}', L).replace('{Q}', p.quizN || 4);
+    p.cta = pick(st.cta); p.pov = st.povs ? p.hook : null; p.label = st.label || '';
+    if (st.twists) {
+      const tw = st.twists.slice().sort(() => R() - .5); p.twists = tw.slice(0, 2);
+      const TH = { flip: 'UPSIDE DOWN CHALLENGE 🙃', mirror: 'THE SCREEN IS MIRRORED 😵', lights: 'LIGHTS OFF MODE 🔦', shrink: 'THE SCREEN KEEPS SHRINKING 😵', searchlight: 'PLAYING IN THE DARK 🔦' };
+      if (!(o.hook && o.hook.trim())) p.hook = TH[p.twists[0]] || p.hook;
+    }
+    if (st.fail === 'end' || st.fail === 'gotcha') p.failTime = Math.max(3.4, p.contentEnd - (st.mode === 'ho' ? 4.2 : 3.3));
+    if (st.segs) p.segT = p.contentEnd * .45;
     return p;
   }
-  /* game config for the plan, always from the real game's own config builders */
-  function cfgFor(p) {
-    const SOL = JSON.stringify(E.solvable);
-    if (p.style === 'speedrun') return g(`(() => { const c = levelCfg(${p.L}); const ok = ${SOL}; const pool = c.pool.filter(x => ok.includes(x) && x !== 'handsoff'); c.pool = pool.length >= 3 ? pool : ok.slice(0, 20); if (!c.pool.includes(c.first)) c.first = c.pool[0]; if (c.featured && !c.pool.includes(c.featured)) c.featured = null; c.hearts = 3; c.mechs = []; c.mech = null; return c; })()`);
-    if (p.style === 'handsoff') return g(`modeCfg('endless', { pool: ['handsoff'], first: 'handsoff', hearts: 3, dOff: 3, trapP: .3, title: 'HANDS OFF', bombs: 0, noBombs: true })`);
-    if (p.style === 'impossible') return g(`(() => { const ok = ${SOL}; return { mode: 'impossible', title: 'IMPOSSIBLE 100', hearts: 1, goal: { type: 'clear', value: 100 }, pool: ok, mechs: ['impossible'], bossEvery: 10, speed: 1.05, ramp: .03, revive: false, noRevive: true, dOff: 1, scene: 'w3', feverEvery: 10, target: 100, conts: 0, noHeartBoost: true }; })()`);
-    if (p.style === 'quiz') return g(`(() => { const ok = ${SOL}; const think = ok.filter(x => !ACTION.has(x) && x !== 'handsoff'); return modeCfg('endless', { pool: think.length > 8 ? think : ok, hearts: 9, dOff: 2, trapP: .35, bombs: 0, noBombs: true }); })()`);
-    return g(`(() => { const c = levelCfg(${p.L}); const ok = ${SOL}; const pool = c.pool.filter(x => ok.includes(x) && x !== 'handsoff'); c.pool = pool.length >= 3 ? pool : ok.slice(0, 20); if (!c.pool.includes(c.first)) c.first = c.pool[0]; if (c.featured && !c.pool.includes(c.featured)) c.featured = null; c.hearts = 3; c.mechs = []; c.mech = null; return c; })()`);
+  /* game config, always built with the real game's own config builders */
+  function poolFor(name, allowHO, think) {
+    const ok = E.solvable.filter(x => allowHO || x !== 'handsoff'), act = new Set(g('[...ACTION]'));
+    let ids;
+    if (!name) ids = ok;
+    else if (name === 'THINK') ids = ok.filter(x => !act.has(x));
+    else if (name === 'ACTION') ids = ok.filter(x => act.has(x));
+    else if (name === 'HARD') ids = ok.filter(x => [...CAT.POOLS.LOGIC, ...CAT.POOLS.EYE, 'fractions', 'percent', 'estimate', 'mathsigns', 'magicsq', 'sudoku', 'roman', 'clockmath', 'math'].includes(x));
+    else ids = ok.filter(x => (CAT.POOLS[name] || []).includes(x));
+    if (think) { const th = ids.filter(x => !act.has(x)); if (th.length >= 3) ids = th; }
+    if (ids.length < 3) ids = Array.from(new Set(ids.concat(ok.filter(x => !act.has(x)))));
+    return ids;
+  }
+  function cfgFor(p, seg, si) {
+    const st = p.st, mode = seg ? 'level' : st.mode, L = seg ? seg.L : p.L;
+    let c;
+    if (mode === 'ho') c = g(`modeCfg('endless', { pool: ['handsoff'], first: 'handsoff', hearts: 3, dOff: 3, trapP: .3, title: 'HANDS OFF', bombs: 0, noBombs: true })`);
+    else if (mode === 'imp') c = { mode: 'impossible', title: 'IMPOSSIBLE 100', hearts: 1, goal: { type: 'clear', value: 100 }, pool: poolFor(null), mechs: ['impossible'], bossEvery: 10, speed: 1.05, ramp: .03, revive: false, noRevive: true, dOff: 1, scene: 'w3', feverEvery: 10, target: 100, conts: 0, noHeartBoost: true };
+    else if (mode === 'endless') c = g('(o => modeCfg("endless", o))')({ pool: poolFor(st.pool, false, !!st.quiz), hearts: 3, dOff: st.dOff || 2, trapP: .35, bombs: 0, noBombs: !!st.quiz });
+    else {
+      c = g(`levelCfg(${L})`);
+      const pool = c.pool.filter(x => poolFor(null).includes(x));
+      c.pool = pool.length >= 3 ? pool : poolFor(null).slice(0, 24);
+      if (!c.pool.includes(c.first)) c.first = c.pool[0];
+      if (c.featured && !c.pool.includes(c.featured)) c.featured = null;
+      c.hearts = 3; c.mech = null; c.mechs = p.twists ? p.twists.slice() : [];
+      if (st.bombs) c.bombs = st.bombs;
+    }
+    c.seed = (p.seed + (si || 0) * 7919) >>> 0;
+    return c;
   }
 
-  /* ================= THE RUN (director + player + picture + compositor) ================= */
+  /* ================= THE RUN (director + player + beat sync + picture + compositor) ================= */
   async function run(p, o) {
-    const W = E.W, ST = W.STU, R = mulberry(p.seed * 7 + 3);
-    ST.seed(p.seed); ST.sounds.length = 0;
-    g(`(() => { try { SHEETS.slice().forEach(s => s.close()); } catch (e) { } try { if (S) { S.ended = true; } } catch (e) { } go('home'); })()`);
-    for (let i = 0; i < 20; i++) ST.step(1 / 30);
-    const cfg = cfgFor(p); cfg.seed = p.seed;
-    if (p.style === 'impossible') { cfg.title = 'IMPOSSIBLE 100'; }
-    W.__STU_END = null;
-    g('(cfg => startRun(cfg, r => { window.__STU_END = r; try { onRunEnd(r); } catch (e) { } }))')(cfg);
-    /* pre-roll: skip the "Get ready" wait so the video opens on real action */
-    for (let k = 0; k < 120; k++) { const S0 = g('S'); if (S0 && (S0.phase === 'intro' || S0.phase === 'play')) break; ST.step(1 / 30); }
-    ST.sounds.length = 0;
-    const out = o.canvas, x = out.getContext('2d');
-    const total = p.target; let N = Math.round(total * FPS);
-    const D = { t: 0, frozenUntil: 0, frame: null, last: null, cur: null, taps: [], finger: { x: OW / 2, y: OH * .62, vis: 0, tx: 0, ty: 0, t0: 0, from: null, press: 0 }, caps: [], failT: -1, endT: -1, outroT: total - p.outro, cam: { z: 1.22, cx: OW / 2, cy: OH * .5 }, shake: 0, flash: 0, quiz: null, qn: 0, gotchaT: -1, events: { fails: [] }, soundsV: [], soundIdx: 0, gtEnd: 0 };
-    const stageRect = () => { try { const r = W.document.getElementById('stage').getBoundingClientRect(); return { x: (r.left + r.width / 2) * K, y: (r.top + r.height / 2) * K, w: r.width * K, h: r.height * K }; } catch (e) { return { x: OW / 2, y: OH / 2, w: OW, h: OW }; } };
+    const W = E.W, ST = W.STU, st = p.st, R = mulberry(p.seed * 7 + 3), pick = a => a[Math.floor(R() * a.length)];
+    const B = 60 / p.bpm, BAR = B * 4;
+    const snap = (t, div = 1) => { const s = B / div; return Math.ceil((t - .004) / s) * s; };
+    const snapBar = t => snap(t, .25);
     const S_ = () => { try { return g('S'); } catch (e) { return null; } };
-    let roundsSeen = 0, ended = false;
-    D.caps.push({ t0: 0, t1: 2.6, text: p.hook, kind: 'hook' });
+    const startSeg = si => {
+      g(`(() => { try { SHEETS.slice().forEach(s => s.close()); } catch (e) { } try { if (S) S.ended = true; } catch (e) { } go('home'); })()`);
+      for (let i = 0; i < 12; i++) ST.step(1 / 30);
+      const cfg = cfgFor(p, p.st.segs ? p.st.segs[si] : null, si);
+      W.__STU_END = null;
+      g('(cfg => startRun(cfg, r => { window.__STU_END = r; try { onRunEnd(r); } catch (e) { } }))')(cfg);
+      for (let k = 0; k < 120; k++) { const S0 = S_(); if (S0 && (S0.phase === 'intro' || S0.phase === 'play')) break; ST.step(1 / 30); }
+    };
+    ST.seed(p.seed); ST.sounds.length = 0;
+    startSeg(0);
+    const out = o.canvas, x = out.getContext('2d');
+    let N = Math.round(p.target * FPS);
+    const D = { t: 0, frozenUntil: 0, frame: null, last: null, cur: null, taps: [], finger: { x: OW / 2, y: OH * .62, vis: 0, tx: 0, ty: 0, t0: 0, from: null, press: -9 }, caps: [],
+      endT: -1, outroT: p.contentEnd, cam: { z: 1.22, cx: OW / 2, cy: OH * .5 }, shake: 0, flash: 0, wflash: 0, quiz: null, qn: 0, soundsV: [], soundIdx: ST.sounds.length,
+      fails: [], cuts: [], pops: [], drop: null, si: 0, won: 0, hearts: null, lastPunch: -9, roundStart: 0, react: [], runT: 0, failPlanned: 0, segFails: 0, lastFailRound: -9, hold: null };
+    const S0 = S_(); D.hearts = S0 ? S0.hearts : 3; D.won = S0 ? S0.won : 0;
+    const cap = c => { D.caps.push(c); if (c.kind !== 'hook' && c.kind !== 'versus') D.pops.push(c.t0); };
+    cap({ t0: 0, t1: 2.6, text: p.hook, kind: 'hook' });
+    const dropPlan = snapBar(p.contentEnd * .55), teaseT = snapBar(p.contentEnd * .3), segT = p.segT ? snapBar(p.segT) : 0;
+    if (p.trig.has('tease') && st.label !== 'WAIT FOR IT… 👀') cap({ t0: teaseT, t1: teaseT + 1.9, text: 'WATCH TILL THE END 👀', kind: 'sticker' });
+    let roundsSeen = 0;
     for (let i = 0; i < N; i++) {
       if (o.abort && o.abort()) throw new Error('Stopped');
       const t = i / FPS; D.t = t;
+      if (p.outro && D.endT < 0 && D.failPlanned && !D.fails.length && !D.ext && t >= D.outroT - .05) { D.ext = 1; D.outroT = Math.min(D.failPlanned + 1.6, p.contentEnd + 2.2); N = Math.round((D.outroT + p.outro) * FPS); }
       const inOutro = p.outro && t >= D.outroT;
       const frozen = t < D.frozenUntil || inOutro;
+      const sg = st.segs ? st.segs[D.si] : null, speed = (sg && sg.speed) || p.speed, react = (sg && sg.react) || p.react, failMode = sg ? sg.fail : st.fail;
       if (!frozen) {
-        ST.step(p.speed / FPS);
-        /* sound events → video time */
-        while (D.soundIdx < ST.sounds.length) { const e = ST.sounds[D.soundIdx++]; D.soundsV.push({ t: t + Math.max(0, (e.t - ST.GT / 1000)) / p.speed, n: e.n, v: e.v, r: e.r }); }
+        ST.step(speed / FPS); D.runT += speed / FPS;
+        while (D.soundIdx < ST.sounds.length) { const e = ST.sounds[D.soundIdx++]; D.soundsV.push({ t: t + Math.max(0, (e.t - ST.GT / 1000)) / speed, n: e.n, v: e.v, r: e.r }); }
       }
-      /* ---- director ---- */
       const S = S_();
-      if (!inOutro && S && !S.ended && S.phase === 'play' && S.ctx && S.ctx !== D.cur) {
-        D.cur = S.ctx; roundsSeen++;
-        const rec = S.ctx.__rec, isFail = p.failAt && !D.failPlanned && t >= p.failTime && (p.style !== 'handsoff' || S.mg === 'handsoff');
-        if (isFail) D.failPlanned = 1;
-        const ch = { start: t, rec, n: roundsSeen };
+      /* ---- events read from the real game: wins, lost hearts, run end ---- */
+      if (S && !inOutro) {
+        if (S.won > D.won) {
+          D.won = S.won; D.react.push(Math.max(.12, (D.firstTap != null ? D.firstTap : t) - D.roundStart));
+          if (p.punches && !p.quiz && t - D.lastPunch > 2.6 && t > 3 && R() < .7 && !(D.failPlanned && D.failPlanned > t)) { const t0 = p.sync ? snap(t + .05, 2) : t + .1; cap({ t0, t1: t0 + 1.15, text: st.punch === 'win' ? pick(CAT.P.win) : st.punch === 'rage' ? pick(CAT.P.win) : pick(CAT.P.win), kind: 'punch' }); D.lastPunch = t0; }
+          if (st.dock === 'streak' && S.streak && S.streak % 5 === 0 && S.streak !== D.lastStreakCap) { D.lastStreakCap = S.streak; cap({ t0: t + .1, t1: t + 1.4, text: `x${S.streak} STREAK 🔥`, kind: 'punch' }); D.lastPunch = t; }
+        }
+        if (S.hearts < D.hearts) {
+          D.fails.push(t); D.segFails++; D.shake = st.calm ? .2 : .5; D.flash = 1;
+          cap({ t0: t + .1, t1: t + 1.5, text: st.mode === 'ho' ? 'GOTCHA! 😈' : st.punch === 'rage' || failMode === 'rage' ? pick(CAT.P.rage) : pick(CAT.P.fail), kind: 'stamp' });
+          if (D.drop == null) D.drop = t;
+          if (failMode === 'end' || failMode === 'gotcha') { if (D.endT < 0) D.endT = t + (st.mode === 'imp' ? 1.4 : 1.3); }
+          if (p.outro && D.endT > D.outroT) { D.outroT = Math.min(p.sync ? snap(D.endT) : D.endT, p.contentEnd + 2.4); N = Math.round((D.outroT + p.outro) * FPS); }
+        }
+        D.hearts = S.hearts;
+        if (W.__STU_END && D.endT < 0) D.endT = t + (failMode === 'rage' ? 2.2 : 2.6);
+      }
+      /* ---- segment switch: Level 1 → Level 999, Noob → Pro ---- */
+      if (st.segs && D.si === 0 && t >= segT && !inOutro && !D.taps.some(tp => !tp.done && tp.at < t + .2)) {
+        D.si = 1; D.cur = null; D.cuts.push(t); D.wflash = 1; D.frozenUntil = t + 1.35; D.taps = []; D.finger.vis = 0; D.quiz = null;
+        if (D.drop == null || D.drop < t) D.drop = t;
+        cap({ t0: t, t1: t + 1.35, text: st.segs[1].label, kind: 'versus', sub: st.segs[0].label });
+        startSeg(1); const S1 = S_(); D.hearts = S1 ? S1.hearts : 3; D.won = S1 ? S1.won : 0; D.soundIdx = ST.sounds.length; D.segFails = 0;
+      }
+      /* ---- director: plan the player's move for each new trap ---- */
+      if (!inOutro && !frozen && S && !S.ended && S.phase === 'play' && S.ctx && S.ctx !== D.cur) {
+        D.cur = S.ctx; roundsSeen++; D.roundStart = t; D.firstTap = null;
+        const rec = S.ctx.__rec, lastSeg = !st.segs || D.si === st.segs.length - 1;
+        let isFail = false;
+        if ((failMode === 'end' && lastSeg) && !D.failPlanned && t >= p.failTime) isFail = true;
+        if (failMode === 'gotcha' && !D.failPlanned && t >= p.failTime && S.mg === 'handsoff') isFail = true;
+        if (failMode === 'rage' && roundsSeen - D.lastFailRound >= 2 && roundsSeen >= 2 && t < p.contentEnd - 1.6 && (!sg || D.segFails < 2) && S.hearts > 0) isFail = true;
+        if (isFail) D.lastFailRound = roundsSeen;
         let sol = null; try { sol = rec ? ST.solve(rec) : null; } catch (e) { sol = null; }
-        const react = p.react[0] + R() * (p.react[1] - p.react[0]);
-        let at = t + react;
-        if (p.quiz) { D.qn++; D.quiz = { t0: t + .35, t1: t + .35 + 3.2, n: D.qn, of: p.quizN }; D.frozenUntil = D.quiz.t1; at = D.quiz.t1 + .35; for (let q = 0; q < 3; q++) D.soundsV.push({ t: D.quiz.t0 + q * 3.2 / 3, n: q < 2 ? 'tick' : 'tick2', v: .9, r: 1 }); D.soundsV.push({ t: D.quiz.t0, n: 'pause_in', v: .7, r: 1 }); }
-        if (p.style === 'impossible') D.caps.push({ t0: t, t1: t + 1.4, text: `FLOOR ${p.floor0 + roundsSeen - 1}`, kind: 'floor' });
+        let at = t + react[0] + R() * (react[1] - react[0]);
+        if (st.last) at = t + Math.max(.35, (S.mgDur || 2) * .84 - (S.mgT || 0)) / speed;
+        if (p.quiz && !isFail) {
+          D.qn++; const q0 = p.sync ? snap(t + .3) : t + .3, q1 = p.sync ? snap(q0 + p.quiz) : q0 + p.quiz;
+          D.quiz = { t0: q0, t1: q1, n: D.qn, of: p.quizN }; D.frozenUntil = q1; at = q1 + (p.sync ? B / 2 : .3); D.cuts.push(q1);
+          for (let q = 0; q < 3; q++) D.soundsV.push({ t: q0 + q * (q1 - q0) / 3, n: q < 2 ? 'tick' : 'tick2', v: .9, r: 1 });
+          D.soundsV.push({ t: q0, n: 'pause_in', v: .7, r: 1 });
+          if (p.punches && D.qn > 1) cap({ t0: q1 + 1.0, t1: q1 + 2.1, text: pick(CAT.P.quiz), kind: 'punch' });
+          if (p.trig.has('stat') && D.qn === p.quizN) cap({ t0: q0 + .1, t1: q1, text: 'ONLY 3% GET THIS ONE ⚠️', kind: 'warn' });
+        } else if (p.sync && !st.last) {
+          at = isFail ? (snapBar(at) - at < 1.0 ? snapBar(at) : snap(at)) : snap(at, 2);
+        }
         if (isFail) {
-          if (p.style === 'handsoff') {
+          D.failPlanned = at;
+          if (st.punch === 'tense' || failMode === 'end') cap({ t0: Math.max(t, at - 1.0), t1: at - .05, text: st.mode === 'ho' ? 'DON’T… 😬' : pick(CAT.P.tense), kind: 'punch' });
+          if (p.trig.has('stat') && failMode !== 'rage') cap({ t0: Math.max(t, at - 1.9), t1: Math.max(t + .6, at - 1.05), text: '97% FAIL HERE ⚠️', kind: 'warn' });
+          if (st.mode === 'ho') {
             const el = W.document.querySelector('#stage .ho-next, #stage .ho-btn, #stage .ho-gem, #stage .ho-shake, #stage .lure, #stage .ho-fuse');
-            D.taps.push({ at: t + 1.0 + R() * .4, el: el || S.ctx.el, gotcha: true });
+            D.taps.push({ at, el: el || S.ctx.el });
           } else {
             const bomb = W.document.querySelector('#stage .bombopt, #stage .bomblayer > *');
-            if (bomb) D.taps.push({ at, el: bomb, fail: true });
-            else { const fm = rec ? ST.failMove(rec) : null; if (fm) D.taps.push({ at, a: fm, fail: true }); }
+            if (bomb) D.taps.push({ at, el: bomb });
+            else { const fm = rec ? ST.failMove(rec) : null; if (fm) D.taps.push({ at, a: fm }); else D.taps.push({ at, el: S.ctx.el }); }
           }
-        } else if (sol && sol.tw) { /* hands off: keep hands away */ }
-        else if (sol && sol.length) { let tt = at; for (const a of sol) { D.taps.push({ at: tt, a }); tt += a.sw ? .5 : .32 + R() * .12; } }
-        else if (rec && !(sol && sol.tw)) { D.taps.push({ at, win: true }); }
-        if (p.style === 'fail99' && isFail) D.caps.push({ t0: at - .9, t1: at + .1, text: 'LAST ONE…', kind: 'tag' });
+        } else if (sol && sol.tw) { /* hands off: the right move is no move */ }
+        else if (sol && sol.length) { let tt = at; for (const a of sol) { D.taps.push({ at: tt, a }); tt = p.sync ? snap(tt + (a.sw ? .42 : .2), 2) : tt + (a.sw ? .5 : .32 + R() * .12); } }
+        else if (rec) D.taps.push({ at, win: true });
+      }
+      /* ---- the drop, the big beat moment for clean styles ---- */
+      if (D.drop == null && !st.segs && failMode !== 'end' && failMode !== 'gotcha' && t >= dropPlan) {
+        D.drop = dropPlan; D.wflash = .55; if (p.punches) cap({ t0: t, t1: t + 1.2, text: st.dock === 'streak' ? 'FEVER MODE 🔥' : pick(['UNSTOPPABLE 🔥', 'NEXT LEVEL ⚡', 'ON FIRE 🔥']), kind: 'punch' }); D.lastPunch = t;
+        if (p.trig.has('stat') && !p.quiz && failMode !== 'rage') cap({ t0: t - 1.4, t1: t - .1, text: 'ONLY 1% GET THIS FAR ⚠️', kind: 'warn' });
       }
       /* ---- the player's hand ---- */
       for (const tp of D.taps) {
         if (tp.done) continue;
-        const lead = .3;
-        if (t >= tp.at - lead && !tp.aimed) {
+        const lead = Math.min(.3, Math.max(.12, tp.at - t));
+        if (t >= tp.at - .3 && !tp.aimed) {
           tp.aimed = 1;
           let el = tp.el, sw = null;
           if (tp.a) { if (tp.a.sw) sw = tp.a.sw; else el = S && S.ctx ? ST.byPath(S.ctx.el, tp.a.p) : null; }
-          if (sw) { const s = stageRect(); tp.sw = sw; tp.fx0 = s.x; tp.fy0 = s.y + (sw === 'up' ? s.h * .22 : sw === 'down' ? -s.h * .22 : 0); tp.fx1 = s.x + (sw === 'left' ? -s.w * .35 : sw === 'right' ? s.w * .35 : 0); tp.fy1 = s.y + (sw === 'up' ? -s.h * .3 : sw === 'down' ? s.h * .3 : 0); if (sw === 'left' || sw === 'right') tp.fx0 = s.x - (tp.fx1 - s.x) * .5; D.finger.from = { x: D.finger.x, y: D.finger.y }; D.finger.tx = tp.fx0; D.finger.ty = tp.fy0; }
-          else if (el) { const r = el.getBoundingClientRect(); tp.el = el; D.finger.from = { x: D.finger.x, y: D.finger.y }; D.finger.tx = (r.left + r.width / 2) * K; D.finger.ty = (r.top + r.height * .55) * K; }
-          else { const s = stageRect(); D.finger.from = { x: D.finger.x, y: D.finger.y }; D.finger.tx = s.x; D.finger.ty = s.y; }
-          D.finger.t0 = t; D.finger.dur = lead; D.finger.vis = 1;
+          const sr = (() => { try { const r = W.document.getElementById('stage').getBoundingClientRect(); return { x: (r.left + r.width / 2) * K, y: (r.top + r.height / 2) * K, w: r.width * K, h: r.height * K }; } catch (e) { return { x: OW / 2, y: OH / 2, w: OW, h: OW }; } })();
+          D.finger.from = { x: D.finger.x, y: D.finger.y }; D.finger.t0 = t; D.finger.dur = lead; D.finger.vis = 1;
+          if (sw) { tp.sw = sw; tp.fx0 = sr.x + (sw === 'left' ? sr.w * .2 : sw === 'right' ? -sr.w * .2 : 0); tp.fy0 = sr.y + (sw === 'up' ? sr.h * .22 : sw === 'down' ? -sr.h * .22 : 0); tp.fx1 = sr.x + (sw === 'left' ? -sr.w * .3 : sw === 'right' ? sr.w * .3 : 0); tp.fy1 = sr.y + (sw === 'up' ? -sr.h * .3 : sw === 'down' ? sr.h * .3 : 0); D.finger.tx = tp.fx0; D.finger.ty = tp.fy0; }
+          else if (el && el.getBoundingClientRect) { const r = el.getBoundingClientRect(); tp.el = el; D.finger.tx = (r.left + r.width / 2) * K; D.finger.ty = (r.top + r.height * .55) * K; }
+          else { D.finger.tx = sr.x; D.finger.ty = sr.y; }
         }
         if (t >= tp.at && !tp.done) {
-          tp.done = 1;
+          tp.done = 1; D.lastTap = t; if (D.firstTap == null) D.firstTap = t;
           const S2 = S_();
           if (tp.sw) { D.finger.swipe = { t0: t, x0: tp.fx0, y0: tp.fy0, x1: tp.fx1, y1: tp.fy1 }; try { S2 && S2.ctx && S2.ctx.onSwipe && S2.ctx.onSwipe(tp.sw); } catch (e) { } }
           else if (tp.win) { try { S2 && S2.ctx && S2.ctx.win(); } catch (e) { } D.finger.press = t; }
           else if (tp.el) { const r = tp.el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; try { tp.el.dispatchEvent(new W.PointerEvent('pointerdown', { bubbles: true, cancelable: true, clientX: cx, clientY: cy, pointerId: 1, pointerType: 'touch', isPrimary: true })); W.document.dispatchEvent(new W.PointerEvent('pointerup', { bubbles: true, clientX: cx, clientY: cy, pointerId: 1, pointerType: 'touch' })); } catch (e) { } D.finger.press = t; }
-          if (tp.fail || tp.gotcha) { D.failT = t; D.events.fails.push(t); D.shake = .45; D.flash = 1; D.caps.push({ t0: t + .15, t1: t + 1.6, text: tp.gotcha ? 'GOTCHA! 😈' : pick2(R, ['NOOO! 💥', 'BOOM 💀', 'SO CLOSE 😭']), kind: 'stamp' }); }
         }
       }
       D.taps = D.taps.filter(tp => !tp.done || t - tp.at < 2);
-      if (D.failT > 0 && D.endT < 0) D.endT = D.failT + (p.style === 'impossible' ? 1.3 : 1.2);
-      if (p.style === 'speedrun' && D.endT < 0 && W.__STU_END) D.endT = t + 2.6;
-      if (D.endT > 0 && p.outro && t >= D.endT && D.outroT > t) { D.outroT = t; N = Math.min(N, Math.round((t + p.outro) * FPS)); }
-      if (D.endT > 0 && !p.outro && t >= D.endT + .6) N = Math.min(N, i + 1);
-      if (!p.outro && D.endT > 0 && t >= D.endT) { /* no outro: hold */ }
-      if (p.outro && D.outroT <= t && !D.outroCut) { D.outroCut = t; D.caps.push({ t0: t - 1.5, t1: t, text: p.cta, kind: 'cta' }); }
-
+      /* ---- ending: outro lands on the beat ---- */
+      if (D.endT > 0 && p.outro && t >= D.endT && D.outroT > t) { D.outroT = p.sync ? snap(t) : t; N = Math.min(N, Math.round((D.outroT + p.outro) * FPS)); }
+      if (D.endT > 0 && !p.outro && t >= D.endT + .4) N = Math.min(N, i + 1);
       /* ---- picture ---- */
-      if (!frozen || !D.frame) { D.frame = await snapshot(); if (!D.last) D.last = document.createElement('canvas'), D.last.width = OW, D.last.height = OH; D.last.getContext('2d').drawImage(D.frame, 0, 0); }
-      composite(x, D, p, t);
+      if (!frozen || !D.frame) { D.frame = await snapshot(); if (!D.last) { D.last = document.createElement('canvas'); D.last.width = OW; D.last.height = OH; } D.last.getContext('2d').drawImage(D.frame, 0, 0); }
+      composite(x, D, p, t, N, S);
       if (o.onFrame) { const r = o.onFrame(i, N, t); if (r && r.then) await r; }
     }
-    return { soundsV: D.soundsV, fails: D.events.fails, total: N / FPS, outroT: D.outroT };
+    const total = N / FPS;
+    if (o.debug) window.__stuDbg = { failPlanned: D.failPlanned, fails: D.fails, outroT: D.outroT, endT: D.endT, ext: D.ext, failTime: p.failTime, contentEnd: p.contentEnd, caps: D.caps.map(c => [c.kind, c.text, +c.t0.toFixed(2)]) };
+    return { soundsV: D.soundsV, fails: D.fails.filter(f => f < D.outroT), total, outroT: p.outro ? Math.min(D.outroT, total) : total + 1, drop: D.drop != null ? D.drop : dropPlan, cuts: D.cuts, pops: D.pops.filter(v => v < total) };
   }
-  const pick2 = (R, a) => a[Math.floor(R() * a.length)];
 
   /* ================= COMPOSITOR ================= */
   const ICON = new Image(); ICON.src = 'icon.png';
+  const GPLAY = new Image(); GPLAY.src = 'gplay.png';
   function rrect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
   function fitText(x, s, font, size, maxW) { let z = size; x.font = font.replace('{z}', z); while (x.measureText(s).width > maxW && z > 24) { z -= 4; x.font = font.replace('{z}', z); } return z; }
   function wrap(x, s, maxW) { const w = s.split(' '), L = []; let cur = ''; for (const k of w) { const t = cur ? cur + ' ' + k : k; if (x.measureText(t).width > maxW && cur) { L.push(cur); cur = k; } else cur = t; } if (cur) L.push(cur); return L; }
-  function caption(x, c, t) {
-    const a = clamp((t - c.t0) / .28, 0, 1), b = clamp((c.t1 - t) / .22, 0, 1), k = Math.min(back(a), b); if (k <= 0) return;
-    x.save();
-    if (c.kind === 'hook' || c.kind === 'cta') {
+  function caption(x, c, t, p) {
+    const a = clamp((t - c.t0) / .26, 0, 1), b = clamp((c.t1 - t) / .2, 0, 1), k = Math.min(back(a), b); if (k <= 0) return;
+    x.save(); x.textAlign = 'center'; x.textBaseline = 'middle';
+    if (c.kind === 'hook') {
       x.font = `400 120px ${AN}`; const lines = wrap(x, c.text, 900).slice(0, 3); const z = Math.min(120, ...lines.map(l => fitText(x, l, `400 {z}px ${AN}`, 120, 900)));
-      x.font = `400 ${z}px ${AN}`; const lh = z * 1.08, h = lines.length * lh + 70, y0 = c.kind === 'hook' ? 270 : 300;
-      x.translate(OW / 2, y0 + h / 2); x.scale(.6 + .4 * k, .6 + .4 * k); x.rotate(-.025); x.globalAlpha = Math.min(1, k * 1.4);
+      x.font = `400 ${z}px ${AN}`; const lh = z * 1.08, h = lines.length * lh + 70;
+      x.translate(OW / 2, 270 + h / 2); x.scale(.6 + .4 * k, .6 + .4 * k); x.rotate(-.025); x.globalAlpha = Math.min(1, k * 1.4);
       const wMax = Math.max(...lines.map(l => x.measureText(l).width)) + 110;
       x.fillStyle = 'rgba(29,10,82,.35)'; rrect(x, -wMax / 2 + 10, -h / 2 + 16, wMax, h, 34); x.fill();
       const gr = x.createLinearGradient(-wMax / 2, -h / 2, wMax / 2, h / 2); gr.addColorStop(0, P1); gr.addColorStop(1, P2); x.fillStyle = gr; rrect(x, -wMax / 2, -h / 2, wMax, h, 34); x.fill();
-      x.lineWidth = 8; x.strokeStyle = '#fff'; x.stroke();
-      x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.lineWidth = 8; x.strokeStyle = '#fff'; x.stroke(); x.fillStyle = '#fff';
       lines.forEach((l, i) => { x.shadowColor = 'rgba(29,10,82,.5)'; x.shadowOffsetY = 6; x.fillText(l, 0, -h / 2 + 35 + lh * (i + .5)); });
     } else if (c.kind === 'stamp') {
-      x.font = `400 150px ${AN}`; const z = fitText(x, c.text, `400 {z}px ${AN}`, 150, 920);
+      x.font = `400 150px ${AN}`; const z = fitText(x, c.text, `400 {z}px ${AN}`, 150, 940);
       x.translate(OW / 2, OH * .43); x.rotate(-.08); x.scale(1.6 - .6 * back(a), 1.6 - .6 * back(a)); x.globalAlpha = b;
-      x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 22; x.strokeStyle = '#fff'; x.lineJoin = 'round'; x.strokeText(c.text, 0, 0); x.fillStyle = RED; x.fillText(c.text, 0, 0);
-    } else if (c.kind === 'tag' || c.kind === 'floor') {
-      x.font = `400 62px ${AN}`; const w = x.measureText(c.text).width + 80, y = c.kind === 'floor' ? 210 : 1650;
-      x.translate(OW / 2, y); x.scale(k, k);
-      x.fillStyle = c.kind === 'floor' ? RED : '#fff'; rrect(x, -w / 2, -48, w, 96, 48); x.fill();
-      x.fillStyle = c.kind === 'floor' ? '#fff' : P1; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(c.text, 0, 4);
+      x.lineWidth = 22; x.strokeStyle = '#fff'; x.lineJoin = 'round'; x.strokeText(c.text, 0, 0); x.fillStyle = RED; x.fillText(c.text, 0, 0);
+    } else if (c.kind === 'punch' || c.kind === 'sticker') {
+      /* punch lines: white sticker, violet text; triggers: violet sticker, white text with a wiggle */
+      x.font = `400 76px ${AN}`; const z = fitText(x, c.text, `400 {z}px ${AN}`, 76, 860), w = x.measureText(c.text).width + 76, h = z * 1.35;
+      const rot = (c.kind === 'sticker' ? Math.sin(t * 9) * .035 : 0) + (((c.t0 * 7) % 2) > 1 ? -.045 : .045);
+      x.translate(OW / 2, 1572); x.rotate(rot); x.scale(k, k);
+      x.shadowColor = 'rgba(29,10,82,.4)'; x.shadowBlur = 24; x.shadowOffsetY = 10;
+      x.fillStyle = c.kind === 'sticker' ? P1 : '#fff'; rrect(x, -w / 2, -h / 2, w, h, h / 2); x.fill(); x.shadowColor = 'transparent';
+      x.lineWidth = 6; x.strokeStyle = c.kind === 'sticker' ? '#fff' : P1; x.stroke();
+      x.fillStyle = c.kind === 'sticker' ? '#fff' : P1; x.fillText(c.text, 0, 4);
+    } else if (c.kind === 'warn') {
+      x.font = `400 66px ${AN}`; const z = fitText(x, c.text, `400 {z}px ${AN}`, 66, 880), h = z * 1.5;
+      x.globalAlpha = Math.min(1, k * 1.3); x.translate(0, 1572);
+      const blink = .82 + .18 * Math.sin(t * 18);
+      x.fillStyle = `rgba(255,59,92,${.94 * blink})`; x.fillRect(0, -h / 2, OW, h);
+      x.fillStyle = 'rgba(255,255,255,.18)'; for (let s = -2; s < 22; s++) { x.beginPath(); const sx = s * 60 + (t * 120) % 60; x.moveTo(sx, -h / 2); x.lineTo(sx + 26, -h / 2); x.lineTo(sx - 4, h / 2); x.lineTo(sx - 30, h / 2); x.closePath(); x.fill(); }
+      x.fillStyle = '#fff'; x.fillText(c.text, OW / 2, 4);
+    } else if (c.kind === 'versus') {
+      const kk = back((t - c.t0) / .35), out2 = clamp((c.t1 - t) / .25, 0, 1);
+      x.globalAlpha = out2; x.fillStyle = 'rgba(29,10,82,.6)'; x.fillRect(0, 0, OW, OH);
+      x.translate(OW / 2, OH * .45); x.scale(kk, kk);
+      x.font = `600 44px ${OUT}`; x.fillStyle = '#e4d6ff'; x.fillText(`AFTER ${c.sub}`, 0, -265);
+      x.font = `400 64px ${AN}`; x.fillStyle = '#fff'; x.fillText('NOW…', 0, -190);
+      x.font = `400 190px ${AN}`; const z = fitText(x, c.text, `400 {z}px ${AN}`, 190, 920), w = x.measureText(c.text).width + 120;
+      const gr = x.createLinearGradient(-w / 2, 0, w / 2, 0); gr.addColorStop(0, P1); gr.addColorStop(1, P2); x.fillStyle = gr; rrect(x, -w / 2, -z * .62, w, z * 1.3, 40); x.fill(); x.lineWidth = 10; x.strokeStyle = '#fff'; x.stroke();
+      x.fillStyle = '#fff'; x.fillText(c.text, 0, 10);
     }
     x.restore();
+  }
+  function quizUI(x, D, t) {
+    const Q = D.quiz; if (!Q || t < Q.t0 - .1 || t > Q.t1 + .7) return;
+    const dur = Q.t1 - Q.t0, k = back((t - Q.t0) / .35), out = clamp((Q.t1 + .7 - t) / .3, 0, 1), left = Math.max(0, Q.t1 - t), n = Math.max(1, Math.ceil(left / (dur / 3))), live = left > 0;
+    x.save(); x.globalAlpha = out;
+    const y = OH - 330 * Math.min(1, k) + 20;
+    const gr = x.createLinearGradient(0, y, 0, OH); gr.addColorStop(0, P1); gr.addColorStop(1, '#4a1bb8'); x.fillStyle = gr;
+    rrect(x, 30, y, OW - 60, 330, 46); x.fill(); x.lineWidth = 7; x.strokeStyle = 'rgba(255,255,255,.9)'; x.stroke();
+    x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = '#e4d6ff'; x.font = `800 36px ${OUT}`; x.fillText(`QUESTION ${Q.n} OF ${Q.of}`, 90, y + 78);
+    x.fillStyle = '#fff'; x.font = `400 ${live ? 96 : 104}px ${AN}`; x.fillText(live ? 'PAUSE & ANSWER!' : 'ANSWER…', 86, y + 170);
+    x.fillStyle = '#d4c2ff'; x.font = `600 34px ${OUT}`; x.fillText(live ? 'Say it before the timer ends' : 'Did you get it right?', 90, y + 250);
+    const cx = OW - 175, cy = y + 160, R0 = 108;
+    x.fillStyle = '#fff'; x.beginPath(); x.arc(cx, cy, R0, 0, Math.PI * 2); x.fill();
+    x.strokeStyle = '#e7defa'; x.lineWidth = 16; x.beginPath(); x.arc(cx, cy, R0 - 20, 0, Math.PI * 2); x.stroke();
+    x.strokeStyle = P1; x.lineCap = 'round'; x.beginPath(); x.arc(cx, cy, R0 - 20, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (left / dur)); x.stroke();
+    const ph = (left % (dur / 3)) / (dur / 3), pulse = live ? 1 + .14 * Math.max(0, (ph - .75) * 4) : 1;
+    x.save(); x.translate(cx, cy + 6); x.scale(pulse, pulse); x.fillStyle = P1; x.font = `400 112px ${AN}`; x.textAlign = 'center'; x.fillText(live ? String(n) : '✓', 0, 0); x.restore();
+    x.restore();
+  }
+  /* info dock: one clean violet panel over the booster bar, different data per style */
+  function dock(x, D, p, t, S, beat) {
+    const st = p.st, kind = st.dock; if (!kind || (D.quiz && t > D.quiz.t0 - .1 && t < D.quiz.t1 + .7)) return;
+    const a = ease((t - 2.4) / .4); if (a <= 0) return;
+    let lab = '', big = '', right = '', rlab = '', hot = false;
+    const lv = st.segs ? st.segs[D.si].label : `LEVEL ${p.L}`;
+    const hearts = S ? S.hearts : 0, score = S ? S.score : 0;
+    if (kind === 'level') { lab = 'NOW PLAYING'; big = lv; right = '❤'.repeat(clamp(hearts, 0, 3)) || '💀'; rlab = 'LIVES'; }
+    else if (kind === 'floor') { lab = 'IMPOSSIBLE 100'; big = `FLOOR ${S ? S.won + 1 : 1}`; right = hearts > 0 ? '❤' : '💀'; rlab = '1 LIFE'; }
+    else if (kind === 'timer') { const s = D.runT; lab = 'RUN TIME'; big = `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}.${String(Math.floor((s % 1) * 100)).padStart(2, '0')}`; right = `${S ? Math.min(10, S.won) : 0}/10`; rlab = 'ROUNDS'; }
+    else if (kind === 'reaction') { const r = D.react.slice(-1)[0]; lab = 'REACTION TIME'; big = r ? `${r.toFixed(2)}s` : '—'; const av = D.react.length ? D.react.reduce((u, v) => u + v, 0) / D.react.length : 0; right = av ? av.toFixed(2) : '—'; rlab = 'AVERAGE'; }
+    else if (kind === 'streak') { lab = 'COMBO'; big = `x${S ? S.streak : 0}`; right = String(S ? S.won : 0); rlab = 'CLEARED'; hot = S && S.streak >= 5; }
+    else if (kind === 'countdown') { const left = Math.max(0, 10 - (S ? S.won : 0)); lab = 'TRAPS LEFT'; big = left ? String(left) : 'DONE ✓'; right = String(score); rlab = 'SCORE'; }
+    else if (kind === 'hearts') { lab = 'LIVES LEFT'; big = hearts > 0 ? '❤ '.repeat(hearts).trim() : 'GAME OVER 💀'; right = lv.replace('LEVEL ', ''); rlab = 'LEVEL'; hot = hearts <= 1; }
+    else if (kind === 'left') { const l = S && S.phase === 'play' ? Math.max(0, (S.mgDur || 0) - (S.mgT || 0)) : 0; lab = 'TIME LEFT'; big = `${l.toFixed(1)}s`; hot = l > 0 && l < 1; right = lv.replace('LEVEL ', ''); rlab = 'LEVEL'; }
+    else if (kind === 'seg') { lab = D.si ? 'NOW' : 'FIRST'; big = lv; right = String(score); rlab = 'SCORE'; }
+    else if (kind === 'pov') { lab = 'POV'; big = p.pov.replace(/^POV:\s*/, ''); right = '❤'.repeat(clamp(hearts, 0, 3)) || '💀'; rlab = 'LIVES'; }
+    else { lab = p.st.name.toUpperCase(); big = p.label || lv; right = String(score); rlab = 'SCORE'; }
+    x.save(); x.globalAlpha = a;
+    const y = 1668 + (1 - a) * 80, h = 212, sc = 1 + beat * .6;
+    x.translate(OW / 2, y + h / 2); x.scale(sc, sc); x.translate(-OW / 2, -(y + h / 2));
+    x.shadowColor = 'rgba(29,10,82,.45)'; x.shadowBlur = 30; x.shadowOffsetY = 12;
+    const gr = x.createLinearGradient(40, y, OW - 40, y + h); gr.addColorStop(0, hot ? '#ff3b5c' : P1); gr.addColorStop(1, hot ? '#c81e45' : '#5525c4'); x.fillStyle = gr; rrect(x, 40, y, OW - 80, h, 46); x.fill(); x.shadowColor = 'transparent';
+    x.lineWidth = 6; x.strokeStyle = 'rgba(255,255,255,.9)'; x.stroke();
+    if (p.trig.has('part') && p.part) { x.font = `400 40px ${AN}`; const pw = x.measureText(`PART ${p.part}`).width + 44; x.fillStyle = '#fff'; rrect(x, 80, y - 30, pw, 60, 30); x.fill(); x.fillStyle = P1; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(`PART ${p.part}`, 80 + pw / 2, y + 2); }
+    x.textAlign = 'left'; x.textBaseline = 'middle';
+    x.fillStyle = '#e4d6ff'; x.font = `800 32px ${OUT}`; x.fillText(lab, 96, y + 64);
+    x.fillStyle = '#fff'; const maxW = right ? 640 : 860; let z = fitText(x, big, `400 {z}px ${AN}`, kind === 'pov' ? 68 : 96, maxW); x.font = `400 ${z}px ${AN}`; x.fillText(big, 92, y + 140);
+    if (right) {
+      const cx = OW - 190; x.fillStyle = 'rgba(255,255,255,.16)'; rrect(x, cx - 120, y + 34, 240, h - 68, 30); x.fill();
+      x.textAlign = 'center'; x.fillStyle = '#fff'; fitText(x, right, `400 {z}px ${AN}`, 70, 210); x.fillText(right, cx, y + 98);
+      x.fillStyle = '#e4d6ff'; x.font = `800 26px ${OUT}`; x.fillText(rlab, cx, y + 152);
+    }
+    x.restore();
+  }
+  function rings(x, t) {
+    let els = []; try { els = [...E.W.document.querySelectorAll('#stage .bombopt, #stage .bomblayer > *')]; } catch (e) { }
+    for (const el of els) {
+      const r = el.getBoundingClientRect(); if (!r.width) continue;
+      const cx = (r.left + r.width / 2) * K, cy = (r.top + r.height / 2) * K, rad = Math.max(r.width, r.height) * K * .62, pu = (t * 2.2) % 1;
+      x.save(); x.strokeStyle = RED; x.lineWidth = 9; x.globalAlpha = .9; x.beginPath(); x.arc(cx, cy, rad, 0, Math.PI * 2); x.stroke();
+      x.globalAlpha = 1 - pu; x.lineWidth = 6; x.beginPath(); x.arc(cx, cy, rad * (1 + pu * .45), 0, Math.PI * 2); x.stroke();
+      x.globalAlpha = 1; x.font = `400 34px ${AN}`; x.textAlign = 'center'; x.fillStyle = '#fff'; x.strokeStyle = RED; x.lineWidth = 8; x.lineJoin = 'round'; x.strokeText('NO!', cx, cy - rad - 22); x.fillStyle = RED; x.fillText('NO!', cx, cy - rad - 22);
+      x.restore();
+    }
+  }
+  function outro(x, D, p, t) {
+    const T = t - D.outroT, k = ease(T / .5);
+    x.save(); x.filter = 'blur(26px) saturate(1.2)'; x.drawImage(D.last, -40, -40, OW + 80, OH + 80); x.restore();
+    const gr = x.createLinearGradient(0, 0, 0, OH); gr.addColorStop(0, 'rgba(116,58,232,.84)'); gr.addColorStop(1, 'rgba(29,10,82,.95)'); x.globalAlpha = k; x.fillStyle = gr; x.fillRect(0, 0, OW, OH); x.globalAlpha = 1;
+    x.save(); x.translate(OW / 2, 640); x.rotate(T * .25); x.globalAlpha = .12 * k; x.fillStyle = '#fff'; for (let i = 0; i < 14; i++) { x.rotate(Math.PI * 2 / 14); x.beginPath(); x.moveTo(0, 0); x.lineTo(-70, -1500); x.lineTo(70, -1500); x.closePath(); x.fill(); } x.restore();
+    const ik = back((T - .1) / .55), sz = 360 * ik;
+    if (ICON.complete && sz > 0) { x.save(); x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 50; x.shadowOffsetY = 20; rrect(x, OW / 2 - sz / 2, 640 - sz / 2, sz, sz, sz * .22); x.clip(); x.drawImage(ICON, OW / 2 - sz / 2, 640 - sz / 2, sz, sz); x.restore(); }
+    const tk = ease((T - .35) / .4);
+    x.save(); x.globalAlpha = tk; x.translate(0, (1 - tk) * 40); x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = `400 170px ${AN}`; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowOffsetY = 10; x.fillText('TAP TRAP', OW / 2, 940);
+    x.shadowOffsetY = 0; x.font = `600 46px ${OUT}`; x.fillStyle = '#e8dcff'; x.fillText('Tap the gems. Dodge the bombs.', OW / 2, 1040);
+    fitText(x, p.cta, `400 {z}px ${AN}`, 80, 960); x.fillStyle = '#fff'; x.fillText(p.cta, OW / 2, 1165);
+    x.restore();
+    /* official Google Play badge */
+    const bk = back((T - .7) / .5), pulse = 1 + Math.sin(T * 6) * .025;
+    if (bk > 0 && GPLAY.complete) { const bw = 760, bh = bw * GPLAY.height / GPLAY.width; x.save(); x.translate(OW / 2, 1400); x.scale(bk * pulse, bk * pulse); x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 40; x.shadowOffsetY = 18; x.drawImage(GPLAY, -bw / 2, -bh / 2, bw, bh); x.restore(); }
+    const sk = ease((T - 1.1) / .4); x.save(); x.globalAlpha = sk; x.textAlign = 'center'; x.textBaseline = 'middle';
+    let yy = 1620;
+    if (p.trig.has('bait')) { x.font = `400 58px ${AN}`; const s = '💬 COMMENT YOUR SCORE 👇', w = x.measureText(s).width + 70; x.fillStyle = '#fff'; rrect(x, OW / 2 - w / 2, yy - 46, w, 92, 46); x.fill(); x.fillStyle = P1; x.fillText(s, OW / 2, yy + 4); yy += 110; }
+    if (p.trig.has('part') && p.part) { x.font = `400 52px ${AN}`; x.fillStyle = '#fff'; x.fillText(`FOLLOW FOR PART ${p.part + 1} ➜`, OW / 2, yy); yy += 80; }
+    x.font = `600 36px ${OUT}`; x.fillStyle = '#d9c8ff'; x.fillText('Search “Tap Trap” on Google Play', OW / 2, Math.max(yy, 1640) + 10);
+    x.restore();
+  }
+  function composite(x, D, p, t, N, S) {
+    x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = INK; x.fillRect(0, 0, OW, OH);
+    if (p.outro && t >= D.outroT) { outro(x, D, p, t); if (p.trig.has('bar')) progress(x, t, N); return; }
+    const B = 60 / p.bpm, ph = (t % B) / B, barLine = Math.round(t / B) % 4 === 0;
+    const beat = p.sync && p.musicOn && !p.st.calm ? Math.exp(-ph * 7) * (barLine && ph < .5 ? 1 : .45) * .02 : 0;
+    const st = (() => { try { const r = E.W.document.getElementById('stage').getBoundingClientRect(); return { x: (r.left + r.width / 2) * K, y: (r.top + r.height / 2) * K }; } catch (e) { return { x: OW / 2, y: OH / 2 }; } })();
+    const intro = clamp(1 - t / 1.4, 0, 1), qz = D.quiz && t > D.quiz.t0 && t < D.quiz.t1 + .3 ? 1 : 0;
+    const calmZ = p.st.calm ? .03 * Math.sin(t * .4) : 0;
+    const zt = 1 + .2 * easeIO(intro) + .05 * qz + calmZ; D.cam.z += (zt - D.cam.z) * .25;
+    const fx = OW / 2 + (st.x - OW / 2) * clamp((D.cam.z - 1) / .2, 0, 1), fy = OH / 2 + (st.y - OH / 2) * clamp((D.cam.z - 1) / .2, 0, 1);
+    D.cam.cx += (fx - D.cam.cx) * .25; D.cam.cy += (fy - D.cam.cy) * .25;
+    let sx = 0, sy = 0; if (D.shake > 0) { sx = (Math.random() - .5) * 46 * D.shake; sy = (Math.random() - .5) * 46 * D.shake; D.shake = Math.max(0, D.shake - 1 / FPS / .5); }
+    const z = D.cam.z * (1 + beat);
+    x.save(); x.translate(OW / 2 + sx, OH / 2 + sy); x.scale(z, z); x.translate(-D.cam.cx, -D.cam.cy);
+    x.drawImage(D.frame, 0, 0, OW, OH); x.restore();
+    if (D.flash > 0) { x.fillStyle = `rgba(255,59,92,${D.flash * .35})`; x.fillRect(0, 0, OW, OH); D.flash = Math.max(0, D.flash - 1 / FPS / .35); }
+    if (D.wflash > 0) { x.fillStyle = `rgba(255,255,255,${D.wflash * .8})`; x.fillRect(0, 0, OW, OH); D.wflash = Math.max(0, D.wflash - 1 / FPS / .3); }
+    if (beat > .012) { x.save(); x.strokeStyle = `rgba(154,109,245,${beat * 22})`; x.lineWidth = 22; x.strokeRect(11, 11, OW - 22, OH - 22); x.restore(); }
+    if (p.st.rings && !D.fails.length && t > 1) rings(x, t);
+    dock(x, D, p, t, S, beat);
+    quizUI(x, D, t);
+    finger(x, D, t);
+    for (const c of D.caps) if (t >= c.t0 - .05 && t <= c.t1 + .05) caption(x, c, t, p);
+    if (p.trig.has('bar')) progress(x, t, N);
+  }
+  function progress(x, t, N) {
+    const k = clamp(t / (N / FPS), 0, 1);
+    x.save(); x.fillStyle = 'rgba(255,255,255,.28)'; x.fillRect(0, 0, OW, 16);
+    const gr = x.createLinearGradient(0, 0, OW, 0); gr.addColorStop(0, P2); gr.addColorStop(1, '#fff'); x.fillStyle = gr; x.fillRect(0, 0, OW * k, 16);
+    x.fillStyle = '#fff'; x.beginPath(); x.arc(OW * k, 8, 14, 0, Math.PI * 2); x.fill(); x.restore();
+  }
+
+  /* ================= SOUND: beat-synced music + game sounds + studio hits ================= */
+  const BUF = {};
+  async function loadBuf(ac, n) { if (BUF[n] !== undefined) return BUF[n]; try { const a = await (await fetch('game/audio/' + n + '.ogg')).arrayBuffer(); BUF[n] = await ac.decodeAudioData(a); } catch (e) { BUF[n] = null; } return BUF[n]; }
+  async function mixAudio(p, res, mus) {
+    const SR = 48000, total = res.total, ac = new OfflineAudioContext(2, Math.ceil(SR * total), SR);
+    const comp = ac.createDynamicsCompressor(); comp.threshold.value = -12; comp.ratio.value = 4; comp.attack.value = .004; comp.release.value = .2;
+    const master = ac.createGain(); master.gain.value = .92; comp.connect(master).connect(ac.destination);
+    const sfx = ac.createGain(); sfx.gain.value = .95; sfx.connect(comp);
+    const play = (b, t, v = 1, r = 1, bus = sfx) => { if (!b || t >= total) return; const s = ac.createBufferSource(); s.buffer = b; s.playbackRate.value = r; const gn = ac.createGain(); gn.gain.value = v; s.connect(gn).connect(bus); s.start(Math.max(0, t)); };
+    for (const n of new Set(res.soundsV.map(e => e.n).concat(['go']))) await loadBuf(ac, n);
+    if (mus.type !== 'none' && p.mvol > 0) {
+      const bar = 240 / mus.bpm, MT = { total, bpm: mus.bpm, drop: res.drop, fails: res.fails, outro: Math.min(res.outroT, total), introEnd: Math.min(Math.max(bar, res.drop - bar * 2), bar * 2) };
+      const mb = mus.type === 'builtin' ? await MUSIC.renderTrack(mus.id, MT) : await MUSIC.renderSong(mus.song, MT);
+      const m = ac.createGain(); m.gain.value = p.mvol; m.connect(comp); play(mb, 0, 1, 1, m);
+    }
+    const fx = await MUSIC.renderSfx({ total, cuts: res.cuts, logo: null, pops: res.pops, stamps: res.fails, ding: p.outro && res.outroT < total ? res.outroT + .6 : null });
+    play(fx, 0, .75);
+    for (const e of res.soundsV) play(BUF[e.n], e.t, e.v * .95, e.r);
+    play(BUF.go, .05, .7);
+    return await ac.startRendering();
   }
   function finger(x, D, t) {
     const F = D.finger; if (!F.vis) return;
@@ -378,90 +591,6 @@ const STUDIO = (() => {
     if (pt >= 0 && pt < .45) { const k = pt / .45; x.save(); x.globalAlpha = 1 - k; x.strokeStyle = '#fff'; x.lineWidth = 10 * (1 - k) + 2; x.beginPath(); x.arc(fx, fy, 40 + 90 * ease(k), 0, Math.PI * 2); x.stroke(); x.restore(); }
     x.save(); x.translate(fx + 10, fy + 18); x.scale(pressed ? .88 : 1, pressed ? .88 : 1);
     x.font = '150px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'top'; x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 20; x.shadowOffsetY = 10; x.fillText('👆', 0, -18); x.restore();
-  }
-  function quizUI(x, D, t) {
-    const Q = D.quiz; if (!Q || t < Q.t0 - .1 || t > Q.t1 + .6) return;
-    const k = back((t - Q.t0) / .35), out = clamp((Q.t1 + .6 - t) / .3, 0, 1), left = Math.max(0, Q.t1 - t), n = Math.max(1, Math.ceil(left / (3.2 / 3))), live = left > 0;
-    x.save(); x.globalAlpha = out;
-    /* bottom panel over the booster bar: question number, prompt, countdown ring */
-    const y = OH - 330 * Math.min(1, k) + 20;
-    const gr = x.createLinearGradient(0, y, 0, OH); gr.addColorStop(0, P1); gr.addColorStop(1, '#4a1bb8'); x.fillStyle = gr;
-    rrect(x, 30, y, OW - 60, 330, 46); x.fill(); x.lineWidth = 7; x.strokeStyle = 'rgba(255,255,255,.9)'; x.stroke();
-    x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = '#e4d6ff'; x.font = `800 36px ${OUT}`; x.fillText(`QUESTION ${Q.n} OF ${Q.of}`, 90, y + 78);
-    x.fillStyle = '#fff'; x.font = `400 ${live ? 96 : 104}px ${AN}`; x.fillText(live ? 'PAUSE & ANSWER!' : 'ANSWER…', 86, y + 170);
-    x.fillStyle = '#d4c2ff'; x.font = `600 34px ${OUT}`; x.fillText(live ? 'Say it before the timer ends' : 'Did you get it right?', 90, y + 250);
-    const cx = OW - 175, cy = y + 160, R0 = 108;
-    x.fillStyle = '#fff'; x.beginPath(); x.arc(cx, cy, R0, 0, Math.PI * 2); x.fill();
-    x.strokeStyle = '#e7defa'; x.lineWidth = 16; x.beginPath(); x.arc(cx, cy, R0 - 20, 0, Math.PI * 2); x.stroke();
-    x.strokeStyle = P1; x.lineCap = 'round'; x.beginPath(); x.arc(cx, cy, R0 - 20, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (left / 3.2)); x.stroke();
-    const pulse = live ? 1 + .12 * Math.max(0, 1 - ((left % (3.2 / 3)) / (3.2 / 3)) * 4) : 1;
-    x.save(); x.translate(cx, cy + 6); x.scale(pulse, pulse); x.fillStyle = P1; x.font = `400 112px ${AN}`; x.textAlign = 'center'; x.fillText(live ? String(n) : '✓', 0, 0); x.restore();
-    x.restore();
-  }
-  function outro(x, D, p, t) {
-    const T = t - D.outroT, k = ease(T / .5);
-    x.save(); x.filter = 'blur(26px) saturate(1.2)'; x.drawImage(D.last, -40, -40, OW + 80, OH + 80); x.restore();
-    const gr = x.createLinearGradient(0, 0, 0, OH); gr.addColorStop(0, 'rgba(116,58,232,.82)'); gr.addColorStop(1, 'rgba(29,10,82,.94)'); x.globalAlpha = k; x.fillStyle = gr; x.fillRect(0, 0, OW, OH); x.globalAlpha = 1;
-    /* light rays */
-    x.save(); x.translate(OW / 2, 700); x.rotate(T * .25); x.globalAlpha = .12 * k; x.fillStyle = '#fff'; for (let i = 0; i < 14; i++) { x.rotate(Math.PI * 2 / 14); x.beginPath(); x.moveTo(0, 0); x.lineTo(-70, -1500); x.lineTo(70, -1500); x.closePath(); x.fill(); } x.restore();
-    const ik = back((T - .1) / .55), sz = 380 * ik;
-    if (ICON.complete && sz > 0) { x.save(); x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 50; x.shadowOffsetY = 20; rrect(x, OW / 2 - sz / 2, 700 - sz / 2, sz, sz, sz * .22); x.clip(); x.drawImage(ICON, OW / 2 - sz / 2, 700 - sz / 2, sz, sz); x.restore(); }
-    const tk = ease((T - .35) / .4);
-    x.save(); x.globalAlpha = tk; x.translate(0, (1 - tk) * 40); x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.font = `400 170px ${AN}`; x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowOffsetY = 10; x.fillText('TAP TRAP', OW / 2, 1010);
-    x.shadowOffsetY = 0; x.font = `600 46px ${OUT}`; x.fillStyle = '#e8dcff'; x.fillText('Tap the gems. Dodge the bombs.', OW / 2, 1110);
-    x.font = `400 76px ${AN}`; fitText(x, p.cta, `400 {z}px ${AN}`, 76, 960); x.fillStyle = '#fff'; x.fillText(p.cta.replace('{F}', ''), OW / 2, 1240);
-    x.restore();
-    const bk = back((T - .7) / .5), pulse = 1 + Math.sin(T * 7) * .03;
-    if (bk > 0) {
-      x.save(); x.translate(OW / 2, 1470); x.scale(bk * pulse, bk * pulse);
-      const w = 820, h = 190; x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 40; x.shadowOffsetY = 18; x.fillStyle = '#fff'; rrect(x, -w / 2, -h / 2, w, h, 95); x.fill(); x.shadowColor = 'transparent';
-      x.fillStyle = P1; x.beginPath(); x.moveTo(-w / 2 + 95, -42); x.lineTo(-w / 2 + 95, 42); x.lineTo(-w / 2 + 165, 0); x.closePath(); x.fill();
-      x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = INK; x.font = `600 40px ${OUT}`; x.fillText('FREE ON', -w / 2 + 205, -36); x.font = `400 82px ${AN}`; x.fillStyle = P1; x.fillText('GOOGLE PLAY', -w / 2 + 200, 30);
-      x.restore();
-    }
-    const sk = ease((T - 1.1) / .4); x.globalAlpha = sk; x.textAlign = 'center'; x.font = `600 38px ${OUT}`; x.fillStyle = '#d9c8ff'; x.fillText('Search “Tap Trap” on Google Play', OW / 2, 1660); x.globalAlpha = 1;
-  }
-  function composite(x, D, p, t) {
-    x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = INK; x.fillRect(0, 0, OW, OH);
-    if (p.outro && t >= D.outroT) { outro(x, D, p, t); return; }
-    /* camera: opens tight on the board, settles to the full phone; small shake on a fail */
-    const st = (() => { try { const r = E.W.document.getElementById('stage').getBoundingClientRect(); return { x: (r.left + r.width / 2) * K, y: (r.top + r.height / 2) * K }; } catch (e) { return { x: OW / 2, y: OH / 2 }; } })();
-    const intro = clamp(1 - t / 1.4, 0, 1), qz = D.quiz && t > D.quiz.t0 && t < D.quiz.t1 + .3 ? 1 : 0;
-    const zt = 1 + .2 * easeIO(intro) + .05 * qz; D.cam.z += (zt - D.cam.z) * .25;
-    const fx = OW / 2 + (st.x - OW / 2) * (D.cam.z - 1) / .2, fy = OH / 2 + (st.y - OH / 2) * (D.cam.z - 1) / .2;
-    D.cam.cx += (fx - D.cam.cx) * .25; D.cam.cy += (fy - D.cam.cy) * .25;
-    let sx = 0, sy = 0; if (D.shake > 0) { sx = (Math.random() - .5) * 46 * D.shake; sy = (Math.random() - .5) * 46 * D.shake; D.shake = Math.max(0, D.shake - 1 / FPS / .5); }
-    const z = D.cam.z;
-    x.save(); x.translate(OW / 2 + sx, OH / 2 + sy); x.scale(z, z); x.translate(-D.cam.cx, -D.cam.cy);
-    x.drawImage(D.frame, 0, 0, OW, OH); x.restore();
-    if (D.flash > 0) { x.fillStyle = `rgba(255,59,92,${D.flash * .35})`; x.fillRect(0, 0, OW, OH); D.flash = Math.max(0, D.flash - 1 / FPS / .35); }
-    quizUI(x, D, t);
-    finger(x, D, t);
-    for (const c of D.caps) if (t >= c.t0 - .05 && t <= c.t1 + .05) caption(x, c, t);
-  }
-
-  /* ================= SOUND ================= */
-  const BUF = {};
-  async function loadBuf(ac, n) { if (BUF[n]) return BUF[n]; try { const a = await (await fetch('game/audio/' + n + '.ogg')).arrayBuffer(); BUF[n] = await ac.decodeAudioData(a); } catch (e) { BUF[n] = null; } return BUF[n]; }
-  async function mixAudio(p, res) {
-    const SR = 48000, total = res.total, ac = new OfflineAudioContext(2, Math.ceil(SR * total), SR);
-    const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.attack.value = .004; comp.release.value = .2;
-    const master = ac.createGain(); master.gain.value = .95; comp.connect(master).connect(ac.destination);
-    const sfx = ac.createGain(); sfx.gain.value = .95; sfx.connect(comp);
-    const play = (b, t, v = 1, r = 1, bus = sfx) => { if (!b || t >= total) return; const s = ac.createBufferSource(); s.buffer = b; s.playbackRate.value = r; const gn = ac.createGain(); gn.gain.value = v; s.connect(gn).connect(bus); s.start(Math.max(0, t)); };
-    const names = new Set(res.soundsV.map(e => e.n).concat([p.music, 'mus_result', 'go', 'fanfare', 'coins', 'ui_move', 'boom', 'tick', 'tick2', 'pause_in']));
-    for (const n of names) await loadBuf(ac, n);
-    /* the game's own music, softly under everything, handing over to the result theme at the outro */
-    if (p.mvol > 0) {
-      const m = ac.createGain(), end = p.outro ? res.outroT : total; m.gain.setValueAtTime(0, 0); m.gain.linearRampToValueAtTime(p.mvol, .5); m.gain.setValueAtTime(p.mvol, Math.max(.6, end - .3)); m.gain.linearRampToValueAtTime(0, end + .2); m.connect(comp);
-      const mb = BUF[p.music]; if (mb) { const s = ac.createBufferSource(); s.buffer = mb; s.loop = true; s.connect(m); s.start(0, (p.seed % 7) * 3.3 % Math.max(1, mb.duration - 1)); }
-      if (p.outro && BUF.mus_result) { const m2 = ac.createGain(); m2.gain.setValueAtTime(0, 0); m2.gain.setValueAtTime(0, res.outroT); m2.gain.linearRampToValueAtTime(p.mvol * 1.1, res.outroT + .4); m2.connect(comp); const s = ac.createBufferSource(); s.buffer = BUF.mus_result; s.connect(m2); s.start(res.outroT); }
-    }
-    for (const e of res.soundsV) play(BUF[e.n], e.t, e.v * .95, e.r);
-    play(BUF.go, .05, .7);
-    if (p.outro) { play(BUF.fanfare, res.outroT + .15, .8); play(BUF.coins, res.outroT + .75, .6); }
-    return await ac.startRendering();
   }
   function wav(buf) {
     const N = buf.length, L = buf.getChannelData(0), R = buf.numberOfChannels > 1 ? buf.getChannelData(1) : L, pcm = new Int16Array(N * 2);
@@ -481,9 +610,13 @@ const STUDIO = (() => {
     return FF;
   }
   const canHD = () => !!(window.VideoEncoder && window.VideoFrame);
+
   async function render(opts, o = {}) {
     if (!canHD()) throw new Error('This browser cannot make HD video. Please use Chrome or Edge on a laptop.');
-    const p = planFor(opts), cv = document.createElement('canvas'); cv.width = OW; cv.height = OH;
+    const p = planFor(opts);
+    o.onProgress && o.onProgress(.01, 'Tuning the music');
+    const mus = await resolveMusic(opts, p.st); p.bpm = mus.bpm; p.musicOn = mus.type !== 'none' && p.mvol > 0; p.musicName = mus.name;
+    const cv = document.createElement('canvas'); cv.width = OW; cv.height = OH;
     const chunks = []; let err = null;
     const enc = new VideoEncoder({ output: c => { const b = new Uint8Array(c.byteLength); c.copyTo(b); chunks.push(b); }, error: e => { err = e; } });
     let cfg = null;
@@ -508,29 +641,30 @@ const STUDIO = (() => {
       await enc.flush();
     } finally { try { enc.close(); } catch (e) { } }
     if (err) throw err;
-    o.onProgress && o.onProgress(.84, 'Mixing the game sounds');
-    const ab = await mixAudio(p, res), wv = new Uint8Array(await wav(ab).arrayBuffer());
-    o.onProgress && o.onProgress(.9, 'Joining HD video + sound');
+    o.onProgress && o.onProgress(.84, 'Cutting the music to the beat');
+    const ab = await mixAudio(p, res, mus), wv = new Uint8Array(await wav(ab).arrayBuffer());
+    o.onProgress && o.onProgress(.92, 'Joining HD video + sound');
     const n = chunks.reduce((a, b) => a + b.length, 0), h264 = new Uint8Array(n); let q = 0; for (const c of chunks) { h264.set(c, q); q += c.length; }
     const ff = await ffmpeg();
     await ff.writeFile('v.h264', h264); await ff.writeFile('a.wav', wv);
     await ff.exec(['-r', String(FPS), '-i', 'v.h264', '-i', 'a.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', 'out.mp4']);
     const data = await ff.readFile('out.mp4'); for (const f of ['v.h264', 'a.wav', 'out.mp4']) { try { await ff.deleteFile(f); } catch (e) { } }
     o.onProgress && o.onProgress(1, 'Done');
+    p.total = res.total;
     return { blob: new Blob([data.buffer], { type: 'video/mp4' }), thumb: thumbnail(p, thumb), plan: p, captions: captionsFor(p) };
   }
   function thumbnail(p, frame) {
     const c = document.createElement('canvas'); c.width = OW; c.height = OH; const x = c.getContext('2d');
     if (frame) x.drawImage(frame, 0, 0); else { x.fillStyle = P1; x.fillRect(0, 0, OW, OH); }
-    const gr = x.createLinearGradient(0, 0, 0, OH); gr.addColorStop(0, 'rgba(29,10,82,.15)'); gr.addColorStop(1, 'rgba(29,10,82,.75)'); x.fillStyle = gr; x.fillRect(0, 0, OW, OH);
-    if (ICON.complete) { x.save(); rrect(x, OW / 2 - 130, 1560, 260, 260, 58); x.clip(); x.drawImage(ICON, OW / 2 - 130, 1560, 260, 260); x.restore(); }
+    const gr = x.createLinearGradient(0, 0, 0, OH); gr.addColorStop(0, 'rgba(29,10,82,.1)'); gr.addColorStop(1, 'rgba(29,10,82,.78)'); x.fillStyle = gr; x.fillRect(0, 0, OW, OH);
+    if (GPLAY.complete) { const bw = 640, bh = bw * GPLAY.height / GPLAY.width; x.drawImage(GPLAY, OW / 2 - bw / 2, 1680, bw, bh); }
     return c;
   }
   function captionsFor(p) {
-    const tags = { fail99: '#hardgame #rage #fail', quiz: '#iqtest #braintest #puzzle', handsoff: '#challenge #dontlaugh #trytonot', impossible: '#impossible #hardestgame #challenge', speedrun: '#satisfying #speedrun #oddlysatisfying' }[p.style];
+    const tags = { fail: '#hardgame #fail #rage', brain: '#iqtest #braintest #puzzle', reflex: '#reflex #speedrun #challenge', story: '#relatable #funny #gamer', chill: '#satisfying #asmr #oddlysatisfying' }[p.st.g];
     const plain = p.hook.replace(/[^\x20-\x7E]/g, '').trim();
-    return `TITLE\n${plain} #shorts\n\nDESCRIPTION\n${p.hook}\n${p.cta}\n\nTap Trap: tap the gems, dodge the bombs, survive 120 tricky traps, weekly events and IMPOSSIBLE 100.\nFree on Google Play: ${PLAY_URL}\n\nHASHTAGS\n#TapTrap #shorts #mobilegame #reflex #brain ${tags} #games #gaming\n`;
+    return `TITLE\n${plain}${p.part ? ` (Part ${p.part})` : ''} #shorts\n\nDESCRIPTION\n${p.hook}\n${p.cta}\n\nTap Trap: tap the gems, dodge the bombs, survive 120 tricky traps, weekly events and IMPOSSIBLE 100.\nFree on Google Play: ${PLAY_URL}\n\nHASHTAGS\n#TapTrap #shorts #mobilegame #brain ${tags} #games #gaming\n`;
   }
 
-  return { boot, render, planFor, STYLES, LENGTHS, canHD, E, FPS };
+  return { boot, render, planFor, LENGTHS, canHD, E, FPS };
 })();
