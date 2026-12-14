@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Elevator Speech Studio · Vibhuti Patel</title>
+<link rel="stylesheet" href="../assets/f.css"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#8E1240">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Classic Curves">
+<link rel="apple-touch-icon" href="../icons/apple-180.png"><link rel="icon" href="../icons/fav-32.png">
+<style>
+:root{--ink:#3A0A18;--ink2:#7A5A62;--line:#F0DCD8;--cr:#C2185B;--wine:#4A0A1C;--iv:#FFF9F4;--g:linear-gradient(120deg,#EE7A12,#D9301F 45%,#C2185B);--g2:linear-gradient(140deg,#C2185B,#8E1240 55%,#4A0A1C)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:AR,'Noto Sans Gujarati',system-ui,sans-serif;color:var(--ink);background:var(--iv);min-height:100vh;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.top{position:sticky;top:0;z-index:20;background:var(--g2);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 12px;box-shadow:0 10px 30px -18px rgba(74,10,28,.8)}
+.tr{display:flex;align-items:center;gap:10px;max-width:1100px;margin:0 auto}
+.home{width:38px;height:38px;flex:none;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font:400 28px/1 AR;color:#fff;text-decoration:none;padding-bottom:3px}
+.tt{flex:1;min-width:0}.tt b{display:block;font:400 18px/1 AB;letter-spacing:.02em}.tt small{font:600 italic 13px PF;color:#FFC9B0}
+.wk{font:800 10px AR;letter-spacing:.14em;background:rgba(255,255,255,.16);padding:8px 12px;border-radius:16px;white-space:nowrap}
+.wrap{max-width:1100px;margin:0 auto;padding:16px 14px calc(30px + env(safe-area-inset-bottom));display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+.pan{background:#fff;border-radius:22px;box-shadow:0 26px 50px -34px rgba(74,10,28,.45),0 0 0 1px rgba(194,24,91,.1);padding:18px}
+.pan+.pan{margin-top:14px}
+.lab{font:800 11px AR;letter-spacing:.22em;color:var(--cr);display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.lab::before{content:'';width:8px;height:8px;transform:rotate(45deg);background:var(--g)}.lab .r{margin-left:auto;color:var(--ink2);letter-spacing:.1em}
+.seg{display:flex;background:#FBEDEA;border-radius:28px;padding:4px;gap:4px}
+.seg button{flex:1;border-radius:24px;padding:11px 4px;font:800 11px AR;letter-spacing:.1em;color:var(--ink2)}
+.seg button.on{background:var(--g2);color:#fff;box-shadow:0 8px 16px -10px rgba(74,10,28,.8)}
+.seg .gu{font:800 14px 'Noto Sans Gujarati';letter-spacing:0}
+.big button{padding:14px 4px;font-size:13px}.big button b{display:block;font:400 22px/1 AB;letter-spacing:.02em}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cat{display:flex;align-items:center;gap:9px;padding:7px;border-radius:14px;border:1.5px solid var(--line);background:#fff;text-align:left;font:700 12.5px/1.2 AR}
+.cat img{width:40px;height:40px;border-radius:20px 20px 7px 7px;object-fit:cover;flex:none}
+.cat.on{border-color:var(--cr);background:#FFF1EC;box-shadow:0 0 0 2px rgba(194,24,91,.15)}
+.cat .tw{display:inline-block;margin-top:3px;font:800 8.5px AR;letter-spacing:.14em;color:#fff;background:var(--g);padding:3px 7px;border-radius:9px}
+.grp{grid-column:1/-1;font:800 10px AR;letter-spacing:.2em;color:var(--ink2);margin:4px 2px 0}
+.sh{position:relative;overflow:hidden;border-radius:22px;background:var(--g2);color:#fff;padding:18px 18px 16px;box-shadow:0 26px 50px -30px rgba(74,10,28,.8)}
+.sh::after{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,176,.35),transparent 70%)}
+.sh .k{font:800 10px AR;letter-spacing:.24em;color:#FFC9B0}.sh h2{font:400 24px/1.05 AB;margin:6px 0 10px;letter-spacing:.01em}
+.meta{display:flex;gap:8px;flex-wrap:wrap}.meta span{font:800 10px AR;letter-spacing:.12em;background:rgba(255,255,255,.16);padding:7px 10px;border-radius:12px}
+.meta span.ok{background:#fff;color:var(--wine)}
+.speech{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.part{border-radius:16px;background:#FFF9F6;border:1.5px solid var(--line);padding:10px 14px 12px;position:relative}
+.part .pl{font:800 9.5px AR;letter-spacing:.2em;color:var(--cr);display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.part .pl i{width:22px;height:22px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:400 11px AB;font-style:normal}
+.part [contenteditable]{font:500 18px/1.6 AR,'Noto Sans Gujarati';outline:none;border-radius:8px;padding:2px 4px;margin:0 -4px}
+.part [contenteditable]:focus{background:#fff;box-shadow:0 0 0 2px rgba(194,24,91,.25)}
+.part.edited::after{content:'EDITED';position:absolute;right:10px;top:10px;font:800 8.5px AR;letter-spacing:.14em;color:#fff;background:#8E1240;padding:3px 7px;border-radius:8px}
+.plain .part{background:transparent;border:0;padding:0}.plain .pl{display:none}.plain .part [contenteditable]{font-size:19px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btn{border:0;border-radius:28px;padding:15px 12px;font:800 12px AR;letter-spacing:.12em;color:#fff;background:var(--g);box-shadow:0 14px 26px -14px rgba(194,24,91,.8);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.wine{background:var(--g2)}.btn.w{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px rgba(194,24,91,.3)}
+.btn.full{grid-column:1/-1}
+.tg{display:flex;align-items:center;justify-content:space-between;font:700 13px AR;margin-top:12px;color:var(--ink2)}
+.sw{width:44px;height:25px;border-radius:13px;background:#E8D5D2;position:relative;transition:.2s}.sw::after{content:'';position:absolute;left:3px;top:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}.sw.on{background:var(--cr)}.sw.on::after{left:22px}
+.rec{display:none;margin-top:14px;background:#FFF6F2;border-radius:18px;padding:14px}
+.rec.on{display:block}.rec .rr{display:flex;align-items:center;gap:12px}
+.rec .dot{width:14px;height:14px;border-radius:50%;background:#D9301F;animation:bl 1s infinite}@keyframes bl{50%{opacity:.2}}
+.rec b{font:400 26px/1 AB;font-variant-numeric:tabular-nums}.rec small{font:700 12px AR;color:var(--ink2);flex:1}
+.rec audio{width:100%;margin-top:10px}
+.verdict{margin-top:8px;font:700 13px AR}
+.hooks{display:flex;flex-direction:column;gap:8px}
+.hk{display:flex;align-items:center;gap:10px;background:#FFF9F6;border-radius:14px;padding:10px 12px;font:600 14px/1.4 AR,'Noto Sans Gujarati'}
+.hk span{flex:1}.hk button{font:800 10px AR;letter-spacing:.12em;color:var(--cr);padding:6px 8px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(194,24,91,.25)}
+.tips li{font:600 13.5px/1.5 AR,'Noto Sans Gujarati';color:var(--ink2);margin:0 0 6px 18px}
+.cred{text-align:center;font:700 10px AR;letter-spacing:.3em;color:var(--ink2);padding:22px 0 0}.cred b{color:var(--cr)}
+/* teleprompter */
+.tp{position:fixed;inset:0;z-index:80;background:radial-gradient(120% 80% at 50% 0%,#4A0A1C,#14020a);color:#FFF3EC;display:none;flex-direction:column}
+.tp.on{display:flex}
+.tph{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(180deg,rgba(20,2,10,.95),rgba(20,2,10,0));position:relative;z-index:3}
+.tph button{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);font:800 13px AR;color:#fff}
+.tph .tm{flex:1;text-align:center;font:400 30px/1 AB;font-variant-numeric:tabular-nums}.tph .tm small{display:block;font:800 9px AR;letter-spacing:.2em;color:#FFC9B0;margin-top:4px}
+.tpv{flex:1;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 72%,transparent 100%)}
+.tpt{position:absolute;left:0;right:0;padding:0 7vw;font:600 var(--tpf,40px)/1.5 AR,'Noto Sans Gujarati';will-change:transform;text-align:left}
+.tpt.mir{transform:scaleX(-1)}
+.tpt p{margin-bottom:.7em}.tpt em{font-style:normal;color:#FFC9B0}
+.tpline{position:absolute;left:0;right:0;top:34%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,201,176,.5),transparent);z-index:2;pointer-events:none}
+.tpb{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(20,2,10,.95),rgba(20,2,10,0));position:relative;z-index:3}
+.tpb button{height:48px;min-width:48px;padding:0 14px;border-radius:24px;background:rgba(255,255,255,.12);font:800 12px AR;letter-spacing:.08em;color:#fff}
+.tpb .play{background:var(--g);min-width:120px;font-size:13px}
+.tpb .on{background:#fff;color:var(--wine)}
+.cd{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font:400 160px/1 AB;color:#fff;z-index:4;background:rgba(20,2,10,.6)}
+.cd.on{display:flex}
+.prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.1)}.prog i{display:block;height:100%;width:0;background:var(--g)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--wine);color:#fff;font:700 14px AR;padding:12px 20px;border-radius:30px;opacity:0;transition:.3s;z-index:99;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.wrap{display:flex;flex-direction:column}.wrap .pan{width:100%;min-width:0}.cats{max-width:100%}.wrap>div{display:contents}#pCats{order:1}#pMain{order:2}.tt small{display:none}.wk{font-size:9px;padding:7px 9px;max-width:46vw;overflow:hidden;text-overflow:ellipsis}#pHooks{order:3}#pTips{order:4}.pan+.pan{margin-top:0}.cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.cat{flex:0 0 150px;scroll-snap-align:start}.grp{display:none}.part [contenteditable]{font-size:17px}.tpt{--tpf:34px}}
+</style></head><body>
+<header class="top"><div class="tr"><a class="home" href="../" aria-label="Home">‹</a><div class="tt"><b>ELEVATOR SPEECH</b><small>30 / 60 sec · LVB weekly round</small></div><span class="wk" id="wk"></span></div></header>
+<div class="wrap">
+ <div>
+  <div class="pan" id="pCats"><div class="lab">CATEGORY<span class="r" id="cn"></span></div><div class="cats" id="cats"></div></div>
+  <div class="pan" id="pHooks"><div class="lab">MEMORY HOOKS · END LINE</div><div class="hooks" id="hooks"></div></div>
+  <div class="pan" id="pTips"><div class="lab">5 GOLDEN RULES</div><ol class="tips" id="tips"></ol></div>
+ </div>
+ <div>
+  <div class="pan" id="pMain">
+   <div class="seg" id="lang"><button data-v="hi" class="on">HINGLISH</button><button data-v="en">ENGLISH</button><button data-v="gu" class="gu">ગુજરાતી</button></div>
+   <div class="seg big" id="len" style="margin-top:10px"><button data-v="30" class="on"><b>30</b>SECONDS</button><button data-v="60"><b>60</b>SECONDS</button></div>
+   <div class="sh" style="margin-top:14px"><div class="k" id="kk"></div><h2 id="ttl"></h2><div class="meta"><span id="est"></span><span id="wc"></span><span id="fm">HOOK → INTRO → OFFER → ASK → MEMORY HOOK</span></div></div>
+   <div class="speech" id="sp"></div>
+   <div class="tg">Structure labels dikhayein<button class="sw on" id="stS"></button></div>
+   <div class="acts"><button class="btn wine full" id="tpGo">▶ TELEPROMPTER</button><button class="btn" id="recGo">🎙 PRACTICE &amp; RECORD</button><button class="btn w" id="cp">COPY TEXT</button><button class="btn w" id="wa">WHATSAPP</button><button class="btn w" id="rs">RESET EDITS</button></div>
+   <div class="rec" id="rec"><div class="rr"><span class="dot" id="rdot"></span><b id="rt">0:00</b><small id="rs2">Recording… bolna shuru kijiye</small><button class="btn" id="rStop" style="padding:10px 16px">■ STOP</button></div><audio id="ra" controls hidden></audio><div class="verdict" id="rv"></div></div>
+   <div class="cred">DESIGNED &amp; DEVELOPED BY <b>SANX</b></div>
+  </div>
+ </div>
+</div>
+<div class="tp" id="tp"><div class="tph"><button id="tpX">✕</button><div class="tm"><span id="tpT">0:00</span><small id="tpG">TARGET 0:30</small></div><button id="tpM" title="Mirror">⇋</button></div>
+ <div class="tpv" id="tpv"><div class="tpline"></div><div class="tpt" id="tpt"></div><div class="cd" id="cd">3</div></div>
+ <div class="tpb"><button id="fsM">A−</button><button id="spM">SLOW</button><button class="play" id="tpP">▶ START</button><button id="spP">FAST</button><button id="fsP">A+</button></div><div class="prog"><i id="tpPr"></i></div></div>
+<div id="toast"></div>
+<script>
+/* Ask Studio content — Vibhuti Patel · The Classic Curves × Graphikians Academy */
+const CATS=[
+{id:'bridal',name:'Bridal Couture',img:'w04_bride_groom',
+ head:['Is shaadi season ki **dulhan** se milwaiye','Jinke ghar **shaadi** hai, unse milwaiye','Ek dulhan ka **dream look**, hum banayenge','Dulhan bhi. **Dulha bhi.** Ek theme.'],
+ gen:['Jinke ghar is season shaadi hai','Engagement ho chuke couples','Wedding planners & decorators','Bridal makeup artists','Jewellers & saree showrooms'],
+ spec:['Navsari ke top wedding planner','Bridal makeup studio owner','Wedding photographer','Jeweller / bridal jewellery showroom','Banquet / farmhouse owner'],
+ trig:'Jab koi bole — "beti ki shaadi ki date fix ho gayi" ya "lehenga abhi tak final nahi hua"…',
+ say:'Is wedding season mujhe aisi families se milwaiye jinke ghar shaadi hai. Dulhan ka lehenga, reception gown aur dulhe ki sherwani — hum couple ka coordinated look banate hain, unki body aur skin tone ke hisaab se.',
+ guj:'આ લગ્નની સીઝનમાં મને એવા પરિવારો સાથે મળાવો જેમના ઘરે લગ્ન છે. દુલ્હનનો લહેંગો, રિસેપ્શન ગાઉન અને વરરાજાની શેરવાની — અમે કપલનો મેચિંગ લુક ડિઝાઇન કરીએ છીએ.',
+ wa:'Namaste {name} ji 🙏\nMain aapko Vibhuti Patel se milwana chahta/chahti hoon — The Classic Curves, Navsari. Bridal & Wedding Family Specialist.\nDulhan ka lehenga, reception look aur dulhe ki sherwani — sab ek coordinated theme mein.\n📞 98259 79135'},
+{id:'family',name:'Wedding Family Theme',img:'w03_wedding_family',
+ head:['Poori family. **Ek theme.**','Shaadi mein poori family ka **royal look**','Bride side + groom side, **ek jaisi shaan**','Family photo mein **sab alag dikhen**'],
+ gen:['Jinke ghar shaadi hai — poori family','Bride ki maa aur bhabhiyan','Groom side ke parivaar','Wedding & event planners','Wedding photographers'],
+ spec:['Shaadi wala parivaar (bride side)','Shaadi wala parivaar (groom side)','Event planner jo theme weddings karte hain','Pre-wedding shoot photographer','Samaj ke mahila mandal head'],
+ trig:'Jab koi bole — "shaadi mein sab alag-alag colour pehenge, photo achhi nahi aati"…',
+ say:'Hamari expertise hai wedding family theme. Dulhan se le kar dada-dadi tak, poori family ke outfits ek colour palette mein — bride side aur groom side dono ke liye. Album dekh ke sab poochenge, kisne banaya.',
+ guj:'અમારી ખાસિયત છે વેડિંગ ફેમિલી થીમ. દુલ્હનથી લઈને દાદા-દાદી સુધી, આખા પરિવારના કપડાં એક જ કલર પેલેટમાં — કન્યા પક્ષ અને વર પક્ષ બંને માટે.',
+ wa:'Namaste {name} ji 🙏\nAapke ghar shaadi hai toh ek baar Vibhuti Patel se baat kijiye — poori family ka outfit ek theme mein design karti hain (bride side + groom side).\nThe Classic Curves, Navsari · 📞 98259 79135'},
+{id:'functions',name:'Haldi · Mehendi · Sangeet · Reception',img:'w07_sangeet_look',
+ head:['Har function. **Naya look.**','Haldi se reception tak, **har din alag**','Sangeet ki raat, **sabse alag** aap','Ek shaadi, **paanch look**'],
+ gen:['Shaadi wali families','Sangeet choreographers','Mehendi artists','Event & decor planners','DJ & sangeet night organisers'],
+ spec:['Sangeet choreographer','Mehendi artist','Haldi / mehendi decor planner','Wedding DJ','Banquet manager'],
+ trig:'Jab koi bole — "haldi aur mehendi ke liye kya pehnein, samajh nahi aa raha"…',
+ say:'Shaadi ek din ki nahi hoti — haldi, mehendi, sangeet, shaadi aur reception. Har function ke liye alag design, ek hi theme mein. Mujhe sangeet choreographers aur mehendi artists se milwaiye.',
+ guj:'લગ્ન એક દિવસનું નથી — પીઠી, મહેંદી, સંગીત, લગ્ન અને રિસેપ્શન. દરેક ફંક્શન માટે અલગ ડિઝાઇન, એક જ થીમમાં.',
+ wa:'Namaste {name} ji 🙏\nHaldi, mehendi, sangeet aur reception — har function ka alag designer look. Vibhuti Patel (The Classic Curves, Navsari) se ek baar zaroor milein.\n📞 98259 79135'},
+{id:'festival',name:'Festival Looks',img:'w11_navratri',
+ head:['Tyohar aapka. **Look hamara.**','Navratri mein **sabse alag** chaniya choli','Diwali par **poori family** ek theme mein','Har tyohar, **naya designer look**'],
+ gen:['Garba groups & clubs','Societies jahan Navratri hoti hai','Families jo Diwali par photoshoot karti hain','Ladies kitty groups','Corporate Diwali events'],
+ spec:['Garba class owner','Society Navratri committee','Kitty group admin','Corporate HR (Diwali event)','Festival event organiser'],
+ trig:'Jab koi bole — "is baar garba mein kuch alag pehnna hai"…',
+ say:'Navratri ki chaniya choli ho ya Diwali ka family look — hum har tyohar ke liye designer outfit banate hain. Garba groups aur society committees se milwaiye.',
+ guj:'નવરાત્રીની ચણિયા ચોળી હોય કે દિવાળીનો ફેમિલી લુક — અમે દરેક તહેવાર માટે ડિઝાઇનર કપડાં બનાવીએ છીએ.',
+ wa:'Namaste {name} ji 🙏\nTyohar ke liye designer chaniya choli ya family look chahiye toh Vibhuti Patel (The Classic Curves) se baat kijiye.\n📞 98259 79135'},
+{id:'twinning',name:'Twinning Looks',img:'w09_mom_daughter',
+ head:['Matching outfits. **Lifetime memories.**','Maa-beti ka **twinning look**','Mom · Daughter · Dad, **ek design**','Family photo ka **sabse pyaara look**'],
+ gen:['Moms with daughters','Young families','Couples planning photoshoots','Kids photographers','Baby & kids boutiques'],
+ spec:['Kids / family photographer','Mom bloggers & influencers','Play school owner','Kids boutique owner','Ladies club head'],
+ trig:'Jab koi bole — "beti aur main ek jaisa pehnna chahte hain"…',
+ say:'Maa-beti, maa-beti-papa, siblings ya couples — ek jaisa design, har size mein. Family photos ke liye sabse pyaara look. Mujhe young families aur kids photographers se milwaiye.',
+ guj:'મા-દીકરી, મમ્મી-દીકરી-પપ્પા, ભાઈ-બહેન કે કપલ — એક જેવી ડિઝાઇન, દરેક સાઇઝમાં.',
+ wa:'Namaste {name} ji 🙏\nMaa-beti ya poori family ka twinning look chahiye? Vibhuti Patel (The Classic Curves, Navsari) ek jaisa design har size mein banati hain.\n📞 98259 79135'},
+{id:'special',name:'Birthday & Anniversary',img:'w13_birthday',
+ head:['Har khaas din. **Khaas look.**','Bachche ka birthday, **princess look**','Saalgirah par **phir se dulhan** jaisa look','Engagement se godh bharai tak, **har din khaas**'],
+ gen:['Parents planning kids birthday','Couples with anniversary coming','Birthday & party planners','Cake & decor studios','Pre-wedding shoot couples'],
+ spec:['Birthday party planner','Cake studio owner','Balloon & decor artist','Banquet / party hall owner','Couple photographer'],
+ trig:'Jab koi bole — "bachche ka birthday aa raha hai" ya "25th anniversary hai"…',
+ say:'Birthday, anniversary, engagement, godh bharai, pre-wedding shoot — har khaas din ke liye khaas designer look. Party planners aur cake studios se milwaiye.',
+ guj:'જન્મદિવસ, લગ્નની વર્ષગાંઠ, સગાઈ, ખોળો ભરવાનો પ્રસંગ — દરેક ખાસ દિવસ માટે ખાસ ડિઝાઇનર લુક.',
+ wa:'Namaste {name} ji 🙏\nBirthday, anniversary ya engagement ke liye designer outfit chahiye toh Vibhuti Patel (The Classic Curves, Navsari) se milein.\n📞 98259 79135'},
+{id:'surprise',name:'Surprise Gift Outfit',img:'w15_surprise_box',
+ head:['Surprise **her.**','Gift mein do **designer outfit**','Wife ko surprise, **size ki chinta nahi**','Is anniversary, **ek yaadgaar gift**'],
+ gen:['Husbands planning a surprise','Boyfriends before Valentine\'s Day','Parents gifting daughters','Corporate gifting heads','Gift shop owners'],
+ spec:['Gift studio owner','Corporate gifting manager','Florist','Event surprise planner','Jeweller (gift buyers)'],
+ trig:'Jab koi bole — "wife ke liye kuch alag gift chahiye"…',
+ say:'Wife, girlfriend, beti ya maa ke liye designer outfit — sundar gift box mein. Size ki chinta nahi, unke purane outfit se naap le lete hain. Surprise poora secret rehta hai.',
+ guj:'પત્ની, દીકરી કે માતા માટે ડિઝાઇનર કપડાં — સુંદર ગિફ્ટ બોક્સમાં. સાઇઝની ચિંતા નહીં, તેમના જૂના કપડાંથી માપ લઈ લઈએ છીએ.',
+ wa:'Namaste {name} ji 🙏\nWife ya beti ko designer outfit gift karna hai? Vibhuti Patel (The Classic Curves) gift box mein deliver karti hain — size purane outfit se.\n📞 98259 79135'},
+{id:'redesign',name:'Re-Design Studio',img:'rd_after',
+ head:['Purani saree. **Naya avatar.**','Pasand aaye **tabhi payment**','Maa ki saree se **beti ka lehenga**','Almari ke kapdon ko **nayi zindagi**'],
+ gen:['Women with old silk sarees','Families with mother\'s wedding saree','Eco-conscious shoppers','Saree showrooms (old saree buyers)','Ladies groups & kitty clubs'],
+ spec:['Saree showroom owner','Ladies kitty group admin','Mahila mandal head','Dry-clean / laundry owner','Boutique owner'],
+ trig:'Jab koi bole — "mummy ki shaadi ki saree pade-pade kharab ho rahi hai"…',
+ say:'Purani saree, kurti ya dress se naya garment — aur pasand aaye tabhi payment. Maa ki shaadi ki saree se beti ka lehenga. Mujhe saree showrooms aur ladies groups se milwaiye.',
+ guj:'જૂની સાડી, કુર્તી કે ડ્રેસમાંથી નવું ગાર્મેન્ટ — અને ગમે તો જ પેમેન્ટ. મમ્મીના લગ્નની સાડીમાંથી દીકરીનો લહેંગો.',
+ wa:'Namaste {name} ji 🙏\nPurani saree se naya lehenga ya dress — pasand aaye tabhi payment. Vibhuti Patel ka Re-Design Studio (The Classic Curves, Navsari).\n📞 98259 79135'},
+{id:'course',name:'Fashion Designing Full Course',img:'c_fashion',
+ head:['Shauk ko **career** banaiye','Fashion seekho, **apna boutique** kholo','12th ke baad **creative career**','Design ka shauk? **Admission open**'],
+ gen:['12th pass students who love design','Parents looking for career courses','Schools & colleges (career fairs)','Career counsellors','Tailoring & boutique owners'],
+ spec:['School principal (career fair)','College placement head','Career counsellor','Coaching class owner','Boutique owner (staff training)'],
+ trig:'Jab koi bole — "beti ko drawing aur kapdon ka bahut shauk hai"…',
+ say:'Graphikians Academy mein Fashion Designing full course — illustration, pattern making, draping, stitching, CAD aur boutique business tak. Mujhe schools, colleges aur career counsellors se milwaiye.',
+ guj:'ગ્રાફિકિયન્સ એકેડેમીમાં ફેશન ડિઝાઇનિંગનો ફુલ કોર્સ — ડ્રોઇંગથી લઈને પોતાનું બુટિક શરૂ કરવા સુધી.',
+ wa:'Namaste {name} ji 🙏\nFashion Designing full course — Graphikians Academy, Navsari (Vibhuti Patel). Admission open, call for details.\n📞 98259 79135'},
+{id:'college',name:'Short Course · College Girls',img:'w17_college_girls',
+ head:['Apne outfits **khud design** karo','Style bhi. **Side income bhi.**','College girls ke liye **fashion course**','Weekend mein seekho **fashion design**'],
+ gen:['College girls (18–22)','Girls hostels & PGs','College cultural committees','Parents of college girls','Coaching classes'],
+ spec:['College principal','Girls hostel owner','Cultural committee head','Coaching class owner','Youth influencer'],
+ trig:'Jab koi bole — "college ke saath kuch extra seekhna hai"…',
+ say:'College girls ke liye short-term fashion course — apne outfits khud design karo, aur chaho toh side income bhi. Mujhe colleges aur girls hostels se milwaiye.',
+ guj:'કોલેજની છોકરીઓ માટે શોર્ટ ટર્મ ફેશન કોર્સ — પોતાના કપડાં જાતે ડિઝાઇન કરો, અને સાઇડ ઇન્કમ પણ.',
+ wa:'Namaste {name} ji 🙏\nCollege girls ke liye short-term fashion course — Graphikians Academy, Navsari. Call for details.\n📞 98259 79135'},
+{id:'housewives',name:'Short Course · Housewives',img:'w18_housewives',
+ head:['Ghar baithe **hunar**','Apna chhota **boutique** shuru karo','Housewives ke liye **fashion course**','Shauk se **kamai** tak'],
+ gen:['Housewives with free afternoons','Ladies kitty groups','Mahila mandals','Society women\'s clubs','Women entrepreneurs groups'],
+ spec:['Mahila mandal head','Kitty group admin','Society women\'s committee','Women entrepreneur group admin','Local influencer (homemakers)'],
+ trig:'Jab koi bole — "ghar ka kaam ho jaata hai, dopahar mein kuch karna hai"…',
+ say:'Housewives ke liye short course — ghar baithe hunar, aur apna chhota boutique shuru karne tak. Mujhe mahila mandals aur kitty groups se milwaiye.',
+ guj:'ગૃહિણીઓ માટે શોર્ટ કોર્સ — ઘરે બેઠા હુન્નર શીખો, અને પોતાનું નાનું બુટિક શરૂ કરો.',
+ wa:'Namaste {name} ji 🙏\nHousewives ke liye fashion short course — ghar baithe hunar, apna boutique. Graphikians Academy, Navsari.\n📞 98259 79135'},
+{id:'men',name:'Short Course · Men',img:'w19_men_course',
+ head:['Kurta se **sherwani** tak','Menswear design, **naya career**','Tailoring ko banao **designer business**','Men ke liye **fashion course**'],
+ gen:['Young men interested in design','Tailors who want to upgrade','Menswear shop owners','Textile & cloth merchants','Family business sons (garments)'],
+ spec:['Menswear showroom owner','Tailoring shop owner','Cloth merchant','Textile market association','Youth group head'],
+ trig:'Jab koi bole — "tailoring toh aati hai, designer kaam karna hai"…',
+ say:'Men ke liye short course — kurta, bandhgala aur sherwani design. Tailors aur menswear shops ke liye naya level. Mujhe cloth merchants aur tailoring shops se milwaiye.',
+ guj:'પુરુષો માટે શોર્ટ કોર્સ — કુર્તા, બંધગળા અને શેરવાની ડિઝાઇન. દરજી અને મેન્સવેર દુકાનો માટે નવું લેવલ.',
+ wa:'Namaste {name} ji 🙏\nMenswear design short course (kurta, bandhgala, sherwani) — Graphikians Academy, Navsari. Call for details.\n📞 98259 79135'},
+{id:'kids',name:'Kids Fashion Class · 5–10 yrs',img:'w20_kids_class',
+ head:['Chhote haath, **bade design**','Bachchon ki **creativity** ko pankh','Kids fashion class, **5–10 saal**','Vacation mein **mazedaar** fashion class'],
+ gen:['Parents of kids 5–10','Play schools & primary schools','Hobby class centres','Society kids clubs','Summer camp organisers'],
+ spec:['Primary school principal','Play school owner','Hobby centre owner','Summer camp organiser','Kids event planner'],
+ trig:'Jab koi bole — "vacation mein bachche ko kahan bhejein"…',
+ say:'Kids 5 se 10 saal ke liye fashion class — drawing, colours aur creativity, mazedaar tareeke se. Mujhe schools, play schools aur summer camp organisers se milwaiye.',
+ guj:'૫ થી ૧૦ વર્ષના બાળકો માટે ફેશન ક્લાસ — ડ્રોઇંગ, કલર અને ક્રિએટિવિટી, મજાની રીતે.',
+ wa:'Namaste {name} ji 🙏\nBachchon (5–10 saal) ke liye fun fashion class — Graphikians Academy, Navsari. Call for details.\n📞 98259 79135'}
+];
+/* Elevator speeches — parts: h=hook, s=story (60s only), o=offer, m=more (60s only), a=ask */
+const EV_COMMON={
+ intro:{hi:'Main hoon Vibhuti Patel — The Classic Curves aur Graphikians Academy, Navsari.',en:'I\'m Vibhuti Patel — The Classic Curves and Graphikians Academy, Navsari.',gu:'હું વિભૂતિ પટેલ — The Classic Curves અને ગ્રાફિકિયન્સ એકેડમી, નવસારી.'},
+ why:{hi:'Main designer bhi hoon aur teacher bhi — isliye har design ke peeche poori samajh aur poori mehnat hoti hai.',en:'I\'m both a designer and a teacher — so every design comes with real understanding and real care.',gu:'હું ડિઝાઇનર પણ છું અને ટીચર પણ — એટલે દરેક ડિઝાઇન પાછળ પૂરી સમજ અને પૂરી મહેનત હોય છે.'},
+ tagP:{hi:'Yaad rakhiye — Vibhuti Patel: aapki shaadi, hamari zimmedaari.',en:'Remember — Vibhuti Patel: your wedding, our responsibility.',gu:'યાદ રાખજો — વિભૂતિ પટેલ: તમારાં લગ્ન, અમારી જવાબદારી.'},
+ tagC:{hi:'Yaad rakhiye — Vibhuti Patel: shauk ko career banaiye.',en:'Remember — Vibhuti Patel: turn your passion into a career.',gu:'યાદ રાખજો — વિભૂતિ પટેલ: શોખને કરિયર બનાવો.'}
+};
+const EV={
+bridal:{
+ hi:{h:'Dulhan zindagi mein ek hi baar banti hai — toh uska look bhi ek hi jaisa hona chahiye: sabse alag.',s:"Aksar dulhan teen-chaar showroom ghoom leti hai, phir bhi kuch dil ko nahi chhoota. Hamare paas woh apna look pehle sketch par dekhti hai — aur wahi pal sabse khaas hota hai.",o:'Hum dulhan ka lehenga, reception gown aur dulhe ki sherwani — ek coordinated theme mein design karte hain, uski body aur skin tone ke hisaab se.',m:'Trial se final fitting tak personal care — aur sab kuch shaadi se pehle ready.',a:'Is hafte mujhe un families se milwaiye jinke ghar Jan–Feb mein shaadi hai.'},
+ en:{h:'A bride happens only once in a lifetime — so her look should be one of a kind.',s:"Often a bride visits three or four showrooms and still nothing feels right. With us, she first sees her own look on a sketch — and that moment is pure magic.",o:'We design the bride\'s lehenga, the reception gown and the groom\'s sherwani in one coordinated theme — made for her body and skin tone.',m:'Personal care from trial to final fitting, and everything ready well before the wedding.',a:'This week, please introduce me to families with a wedding in January or February.'},
+ gu:{h:'દુલ્હન જિંદગીમાં એક જ વાર બને છે — તો તેનો લુક પણ એકદમ અલગ હોવો જોઈએ.',s:"ઘણી વાર દુલ્હન ત્રણ-ચાર શોરૂમ ફરી લે છે, છતાં કંઈ દિલને સ્પર્શતું નથી. અમારી પાસે તે પોતાનો લુક પહેલાં સ્કેચ પર જુએ છે — અને એ જ પળ સૌથી ખાસ હોય છે.",o:'અમે દુલ્હનનો લહેંગો, રિસેપ્શન ગાઉન અને વરરાજાની શેરવાની — એક જ થીમમાં, તેના શરીર અને સ્કિન ટોન મુજબ ડિઝાઇન કરીએ છીએ.',m:'ટ્રાયલથી ફાઇનલ ફિટિંગ સુધી પર્સનલ કેર — અને બધું લગ્ન પહેલાં તૈયાર.',a:'આ અઠવાડિયે મને એવા પરિવારો સાથે મળાવો જેમના ઘરે જાન્યુઆરી–ફેબ્રુઆરીમાં લગ્ન છે.'}},
+family:{
+ hi:{h:'Shaadi ki photo mein agar har koi alag colour mein ho — toh photo achhi nahi lagti.',s:"Sochiye — album khulta hai aur har photo mein poori family ek hi rang, ek hi shaan mein dikhti hai. Saalon baad bhi log poochte hain, \"ye kisne banaya?\"",o:'Hum poori wedding family ke outfits ek colour palette mein design karte hain — bride side aur groom side, dono ke liye.',m:'Har umar, har size — bachchon se le kar dada-dadi tak, sab comfortable aur sab royal.',a:'Is hafte mujhe un families se milwaiye jinke ghar shaadi hai — poori family ka look hum sambhal lenge.'},
+ en:{h:'When everyone at a wedding wears a different colour, the photos just don\'t come together.',s:"Imagine the album opening and the whole family in one colour story, in every single photo. Years later, people still ask, \"who designed this?\"",o:'We design the whole wedding family\'s outfits in one colour palette — for both the bride\'s and the groom\'s side.',m:'Every age, every size — from kids to grandparents, everyone comfortable and everyone royal.',a:'This week, please introduce me to families with a wedding at home — we\'ll take care of the whole family\'s look.'},
+ gu:{h:'લગ્નના ફોટામાં દરેક જણ અલગ રંગમાં હોય — તો ફોટો સારો લાગતો નથી.',s:"વિચારો — આલ્બમ ખૂલે અને દરેક ફોટામાં આખો પરિવાર એક જ રંગ, એક જ શાનમાં દેખાય. વર્ષો પછી પણ લોકો પૂછે, \"આ કોણે બનાવ્યું?\"",o:'અમે આખા વેડિંગ પરિવારના કપડાં એક જ કલર પેલેટમાં ડિઝાઇન કરીએ છીએ — કન્યા પક્ષ અને વર પક્ષ, બંને માટે.',m:'દરેક ઉંમર, દરેક સાઇઝ — બાળકોથી દાદા-દાદી સુધી, સૌ આરામદાયક અને સૌ રૉયલ.',a:'આ અઠવાડિયે મને એવા પરિવારો સાથે મળાવો જેમના ઘરે લગ્ન છે — આખા પરિવારનો લુક અમે સંભાળી લઈશું.'}},
+functions:{
+ hi:{h:'Shaadi ek din ki nahi hoti — haldi, mehendi, sangeet, shaadi, reception… paanch din, paanch look.',s:"Har dulhan chahti hai — sangeet mein dance bhi kare aur sundar bhi dikhe. Isliye hum har function ka outfit uske mood ke hisaab se banate hain.",o:'Hum har function ke liye alag design banate hain — lekin sab ek hi theme mein, taaki poori shaadi ek kahani lage.',m:'Haldi ke liye light, sangeet ke liye dance-friendly, reception ke liye grand.',a:'Mujhe event planners, choreographers aur mehendi artists se milwaiye.'},
+ en:{h:'A wedding isn\'t one day — haldi, mehendi, sangeet, wedding, reception… five days, five looks.',s:"Every bride wants to dance at the sangeet and still look stunning. That's why we design each function's outfit for its mood.",o:'We design a different look for every function — all in one theme, so the whole wedding feels like one story.',m:'Light for haldi, dance-friendly for sangeet, grand for the reception.',a:'Please introduce me to event planners, choreographers and mehendi artists.'},
+ gu:{h:'લગ્ન એક દિવસના નથી હોતા — હલદી, મહેંદી, સંગીત, લગ્ન, રિસેપ્શન… પાંચ દિવસ, પાંચ લુક.',s:"દરેક દુલ્હન ઇચ્છે છે — સંગીતમાં ડાન્સ પણ કરે અને સુંદર પણ દેખાય. એટલે અમે દરેક પ્રસંગનો આઉટફિટ તેના મૂડ મુજબ બનાવીએ છીએ.",o:'અમે દરેક પ્રસંગ માટે અલગ ડિઝાઇન બનાવીએ છીએ — પણ બધું એક જ થીમમાં, જેથી આખાં લગ્ન એક વાર્તા જેવાં લાગે.',m:'હલદી માટે હળવું, સંગીત માટે ડાન્સ-ફ્રેન્ડલી, રિસેપ્શન માટે ગ્રાન્ડ.',a:'મને ઇવેન્ટ પ્લાનર, કોરિયોગ્રાફર અને મહેંદી આર્ટિસ્ટ સાથે મળાવો.'}},
+festival:{
+ hi:{h:'Har saal garba mein wahi chaniya choli? Is baar kuch naya.',s:"Sochiye — poora garba group ek matching look mein ground par utre. Sabki nazar wahin rukti hai.",o:'Hum Navratri, Diwali aur har tyohar ke liye designer outfits banate hain — garba groups ke liye matching sets aur family ke liye festive theme.',m:'Time par delivery — tyohar ke din koi tension nahi.',a:'Mujhe garba groups, societies aur ladies clubs se milwaiye.'},
+ en:{h:'Same chaniya choli every year at garba? This time, something new.',s:"Imagine a whole garba group stepping onto the ground in one matching look. Every eye stops right there.",o:'We design outfits for Navratri, Diwali and every festival — matching sets for garba groups and festive themes for families.',m:'On-time delivery — zero tension on the festival day.',a:'Please introduce me to garba groups, housing societies and ladies clubs.'},
+ gu:{h:'દર વર્ષે ગરબામાં એ જ ચણિયાચોળી? આ વખતે કંઈક નવું.',s:"વિચારો — આખું ગરબા ગ્રુપ એક મેચિંગ લુકમાં ગ્રાઉન્ડ પર ઉતરે. સૌની નજર ત્યાં જ અટકી જાય.",o:'અમે નવરાત્રિ, દિવાળી અને દરેક તહેવાર માટે ડિઝાઇનર આઉટફિટ બનાવીએ છીએ — ગરબા ગ્રુપ માટે મેચિંગ સેટ અને પરિવાર માટે ફેસ્ટિવ થીમ.',m:'સમયસર ડિલિવરી — તહેવારના દિવસે કોઈ ટેન્શન નહીં.',a:'મને ગરબા ગ્રુપ, સોસાયટી અને લેડીઝ ક્લબ સાથે મળાવો.'}},
+twinning:{
+ hi:{h:'Beti jab kehti hai "mummy jaisa chahiye" — usse pyaari baat kya ho sakti hai?',s:"Maa aur beti ki ek jaisi dress wali photo — woh photo saalon tak ghar ki deewar par rehti hai.",o:'Hum mother-daughter, family aur couple twinning outfits banate hain — ek jaisa design, har size mein.',m:'Family photoshoot, birthday ya shaadi — har mauke ke liye.',a:'Mujhe young families, kids photographers aur play schools se milwaiye.'},
+ en:{h:'When a daughter says "I want what mummy wears" — what could be sweeter?',s:"A photo of mother and daughter in matching outfits — that's the photo that stays on the wall for years.",o:'We make mother-daughter, family and couple twinning outfits — the same design in every size.',m:'For family photoshoots, birthdays or weddings — every occasion.',a:'Please introduce me to young families, kids photographers and play schools.'},
+ gu:{h:'દીકરી જ્યારે કહે "મમ્મી જેવું જોઈએ" — એનાથી વહાલી વાત શું હોય?',s:"મા અને દીકરીનો એક જેવા ડ્રેસ વાળો ફોટો — એ ફોટો વર્ષો સુધી ઘરની દીવાલ પર રહે છે.",o:'અમે મા-દીકરી, ફેમિલી અને કપલ ટ્વિનિંગ આઉટફિટ બનાવીએ છીએ — એક જેવી ડિઝાઇન, દરેક સાઇઝમાં.',m:'ફેમિલી ફોટોશૂટ, બર્થડે કે લગ્ન — દરેક પ્રસંગ માટે.',a:'મને યુવા પરિવારો, કિડ્સ ફોટોગ્રાફર અને પ્લે સ્કૂલ સાથે મળાવો.'}},
+special:{
+ hi:{h:'Saal mein kuch din aise hote hain jo hamesha yaad rehte hain — unka look bhi yaadgaar hona chahiye.',s:"Sochiye — 25vi anniversary par wife ko phir se dulhan jaisa mehsoos ho. Bas yahi hum design karte hain.",o:'Birthday, anniversary, engagement, godh bharai ya pre-wedding shoot — hum har khaas din ke liye theme-based designer look banate hain.',m:'Party theme ke hisaab se poori family ka look bhi.',a:'Mujhe party planners, cake aur decor studios, aur pre-wedding photographers se milwaiye.'},
+ en:{h:'Some days of the year stay with us forever — their look should be unforgettable too.',s:"Imagine a wife feeling like a bride again on her 25th anniversary. That feeling is exactly what we design.",o:'Birthdays, anniversaries, engagements, baby showers or pre-wedding shoots — we design a theme-based look for every special day.',m:'Even the whole family\'s look, matched to the party theme.',a:'Please introduce me to party planners, cake and decor studios, and pre-wedding photographers.'},
+ gu:{h:'વર્ષમાં અમુક દિવસ એવા હોય છે જે હંમેશા યાદ રહે — તેમનો લુક પણ યાદગાર હોવો જોઈએ.',s:"વિચારો — 25મી એનિવર્સરીએ પત્નીને ફરી દુલ્હન જેવું લાગે. બસ એ જ અહેસાસ અમે ડિઝાઇન કરીએ છીએ.",o:'બર્થડે, એનિવર્સરી, સગાઈ, સીમંત કે પ્રી-વેડિંગ શૂટ — અમે દરેક ખાસ દિવસ માટે થીમ-બેસ્ડ ડિઝાઇનર લુક બનાવીએ છીએ.',m:'પાર્ટી થીમ મુજબ આખા પરિવારનો લુક પણ.',a:'મને પાર્ટી પ્લાનર, કેક અને ડેકોર સ્ટુડિયો, અને પ્રી-વેડિંગ ફોટોગ્રાફર સાથે મળાવો.'}},
+surprise:{
+ hi:{h:'Phool murjha jaate hain, chocolate khatam ho jaati hai — lekin ek designer outfit hamesha yaad rehta hai.',s:"Sochiye — gift box khulta hai, andar unke naap ka designer outfit hai, aur unhe pata bhi nahi tha. Woh smile anmol hoti hai.",o:'Hum surprise designer outfits banate hain — wife, girlfriend, beti ya maa ke liye — sundar gift box mein.',m:'Size ki chinta nahi — purane outfit se naap, aur surprise poora secret.',a:'Mujhe un logon se milwaiye jo kisi khaas ko surprise dena chahte hain — aur gift shops se bhi.'},
+ en:{h:'Flowers fade, chocolates run out — but a designer outfit is remembered forever.',s:"Imagine the gift box opening, a designer outfit in her exact size inside — and she never knew. That smile is priceless.",o:'We create surprise designer outfits — for a wife, girlfriend, daughter or mother — delivered in a beautiful gift box.',m:'No size worry — we measure from an old outfit, and the surprise stays secret.',a:'Please introduce me to anyone planning a surprise for someone special — and to gift shops.'},
+ gu:{h:'ફૂલ કરમાઈ જાય, ચૉકલેટ ખતમ થઈ જાય — પણ ડિઝાઇનર આઉટફિટ હંમેશા યાદ રહે.',s:"વિચારો — ગિફ્ટ બૉક્સ ખૂલે, અંદર તેમના માપનો ડિઝાઇનર આઉટફિટ હોય, અને તેમને ખબર પણ ન હોય. એ સ્મિત અમૂલ્ય હોય છે.",o:'અમે સરપ્રાઇઝ ડિઝાઇનર આઉટફિટ બનાવીએ છીએ — પત્ની, ગર્લફ્રેન્ડ, દીકરી કે મા માટે — સુંદર ગિફ્ટ બૉક્સમાં.',m:'સાઇઝની ચિંતા નહીં — જૂના કપડાંથી માપ, અને સરપ્રાઇઝ પૂરું સિક્રેટ.',a:'મને એવા લોકો સાથે મળાવો જે કોઈ ખાસને સરપ્રાઇઝ આપવા માંગે છે — અને ગિફ્ટ શૉપ્સ સાથે પણ.'}},
+redesign:{
+ hi:{h:'Har ghar ki almari mein ek purani saree hoti hai — jo pehni nahi jaati, par phenki bhi nahi jaati.',s:"Sochiye — maa ki shaadi ki saree, beti ke engagement ka lehenga ban jaaye. Yaadein wahi, look naya.",o:'Hum purani saree, kurti ya dress ko redesign karke naya lehenga, kurti ya gown banate hain.',m:'Aur bharosa itna ki — pasand aaye tabhi payment.',a:'Mujhe ladies groups, kitty clubs aur saree showrooms se milwaiye.'},
+ en:{h:'Every home has an old saree in the cupboard — too precious to throw, never worn again.',s:"Imagine a mother's wedding saree becoming her daughter's engagement lehenga. Same memories, a new look.",o:'We redesign old sarees, kurtis and dresses into new lehengas, kurtis and gowns.',m:'And we\'re so confident — you pay only if you love it.',a:'Please introduce me to ladies groups, kitty clubs and saree showrooms.'},
+ gu:{h:'દરેક ઘરના કબાટમાં એક જૂની સાડી હોય છે — જે પહેરાતી નથી, પણ ફેંકાતી પણ નથી.',s:"વિચારો — માના લગ્નની સાડી, દીકરીની સગાઈનો લહેંગો બની જાય. યાદો એ જ, લુક નવો.",o:'અમે જૂની સાડી, કુર્તી કે ડ્રેસને રી-ડિઝાઇન કરીને નવો લહેંગો, કુર્તી કે ગાઉન બનાવીએ છીએ.',m:'અને ભરોસો એટલો કે — પસંદ આવે તો જ પેમેન્ટ.',a:'મને લેડીઝ ગ્રુપ, કિટી ક્લબ અને સાડી શોરૂમ સાથે મળાવો.'}},
+course:{
+ hi:{h:'Kya aapke ghar mein koi hai jo har waqt drawing karti rehti hai, ya kapdon ke design dekhti rehti hai?',s:"Kitni ladkiyon mein talent hota hai, par sahi training na milne se sapna sapna hi reh jaata hai. Hum us sapne ko plan banate hain.",o:'Graphikians Academy mein hum Fashion Designing ka full course sikhate hain — sketch se stitching tak, poora practical.',m:'Apna portfolio, aur apna boutique shuru karne tak guidance.',a:'Mujhe 12th ke creative students, unke parents aur career counsellors se milwaiye.'},
+ en:{h:'Is there someone in your home who is always drawing, or always noticing clothes and designs?',s:"So many girls have talent, but without the right training the dream stays a dream. We turn that dream into a plan.",o:'At Graphikians Academy we teach a full Fashion Designing course — from sketch to stitching, fully practical.',m:'Her own portfolio, and guidance until she starts her own boutique.',a:'Please introduce me to creative students after 12th, their parents and career counsellors.'},
+ gu:{h:'તમારા ઘરમાં કોઈ છે જે હંમેશા ડ્રોઇંગ કરતું રહે છે, કે કપડાંની ડિઝાઇન જોતું રહે છે?',s:"કેટલી છોકરીઓમાં ટેલેન્ટ હોય છે, પણ સાચી ટ્રેનિંગ ન મળે તો સપનું સપનું જ રહી જાય છે. અમે એ સપનાને પ્લાન બનાવીએ છીએ.",o:'ગ્રાફિકિયન્સ એકેડમીમાં અમે ફેશન ડિઝાઇનિંગનો ફુલ કોર્સ શીખવીએ છીએ — સ્કેચથી સ્ટિચિંગ સુધી, આખું પ્રેક્ટિકલ.',m:'પોતાનો પોર્ટફોલિયો, અને પોતાનું બુટિક શરૂ કરવા સુધી માર્ગદર્શન.',a:'મને 12મા પછીના ક્રિએટિવ સ્ટુડન્ટ્સ, તેમના માતા-પિતા અને કરિયર કાઉન્સેલર સાથે મળાવો.'}},
+college:{
+ hi:{h:'College ki ladkiyan Instagram par fashion dekhti hain — hum unhe fashion banana sikhate hain.',s:"Sochiye — fest mein friends poochhe \"kahan se liya?\" aur jawab ho \"khud design kiya!\"",o:'College girls ke liye short fashion course — apne outfits khud design karna, aur chaho toh side income bhi.',m:'College ke saath-saath, weekend batches mein.',a:'Mujhe college girls, girls hostels aur college committees se milwaiye.'},
+ en:{h:'College girls watch fashion on Instagram — we teach them to create it.',s:"Imagine friends at the fest asking \"where's it from?\" — and the answer is \"I designed it myself!\"",o:'A short fashion course for college girls — design your own outfits, and earn a side income if you like.',m:'Alongside college, in weekend batches.',a:'Please introduce me to college girls, girls\' hostels and college committees.'},
+ gu:{h:'કૉલેજની છોકરીઓ Instagram પર ફેશન જુએ છે — અમે તેમને ફેશન બનાવતાં શીખવીએ છીએ.',s:"વિચારો — ફેસ્ટમાં ફ્રેન્ડ્સ પૂછે \"ક્યાંથી લીધું?\" અને જવાબ હોય \"જાતે ડિઝાઇન કર્યું!\"",o:'કૉલેજ ગર્લ્સ માટે શોર્ટ ફેશન કોર્સ — પોતાના આઉટફિટ જાતે ડિઝાઇન કરો, અને ઇચ્છો તો સાઇડ ઇન્કમ પણ.',m:'કૉલેજની સાથે-સાથે, વીકએન્ડ બેચમાં.',a:'મને કૉલેજ ગર્લ્સ, ગર્લ્સ હૉસ્ટેલ અને કૉલેજ કમિટી સાથે મળાવો.'}},
+housewives:{
+ hi:{h:'Ghar sambhalte-sambhalte kitni mahilaon ke apne sapne peeche reh jaate hain?',s:"Seekhne ki koi umar nahi hoti. Ek chhota sa hunar, aur ghar se hi apni pehchaan aur apni kamai.",o:'Housewives ke liye short fashion course — ghar ke kaam ke saath seekhiye, aur ghar se apna chhota boutique shuru kijiye.',m:'Afternoon batches, aaram se, apni speed mein.',a:'Mujhe kitty groups, mahila mandals aur society women\'s clubs se milwaiye.'},
+ en:{h:'How many women put their own dreams aside while taking care of the home?',s:"There's no age to learn. One small skill — and her own identity and income, right from home.",o:'A short fashion course for homemakers — learn alongside home duties and start a small boutique from home.',m:'Afternoon batches, relaxed, at your own pace.',a:'Please introduce me to kitty groups, women\'s associations and society women\'s clubs.'},
+ gu:{h:'ઘર સંભાળતાં-સંભાળતાં કેટલી મહિલાઓનાં પોતાનાં સપનાં પાછળ રહી જાય છે?',s:"શીખવાની કોઈ ઉંમર નથી હોતી. એક નાનો હુનર, અને ઘરેથી જ પોતાની ઓળખ અને પોતાની કમાણી.",o:'ગૃહિણીઓ માટે શોર્ટ ફેશન કોર્સ — ઘરકામની સાથે શીખો, અને ઘરેથી પોતાનું નાનું બુટિક શરૂ કરો.',m:'બપોરની બેચ, આરામથી, પોતાની સ્પીડમાં.',a:'મને કિટી ગ્રુપ, મહિલા મંડળ અને સોસાયટી વિમેન્સ ક્લબ સાથે મળાવો.'}},
+men:{
+ hi:{h:'Wedding season mein sherwani aur kurte ki demand sabse zyada hoti hai — lekin designer bahut kam.',s:"Jo tailor design samajh leta hai, uske orders bhi badhte hain aur rate bhi. Groom collection aaj sabse badi demand hai.",o:'Men ke liye short course — kurta, bandhgala aur sherwani design. Tailors aur menswear shops ke liye business badhane wala hunar.',m:'Naye trends, modern fits aur groom styling.',a:'Mujhe tailors, menswear shop owners aur garment business families se milwaiye.'},
+ en:{h:'In wedding season, demand for sherwanis and kurtas is at its peak — but designers are few.',s:"A tailor who understands design gets more orders and better rates. Groom collections are in the biggest demand today.",o:'A short course for men — kurta, bandhgala and sherwani design. A skill that grows business for tailors and menswear shops.',m:'New trends, modern fits and groom styling.',a:'Please introduce me to tailors, menswear shop owners and garment business families.'},
+ gu:{h:'લગ્નસીઝનમાં શેરવાની અને કુર્તાની માંગ સૌથી વધુ હોય છે — પણ ડિઝાઇનર બહુ ઓછા.',s:"જે દરજી ડિઝાઇન સમજી લે છે, તેના ઓર્ડર પણ વધે છે અને ભાવ પણ. ગ્રૂમ કલેક્શનની આજે સૌથી મોટી માંગ છે.",o:'પુરુષો માટે શોર્ટ કોર્સ — કુર્તા, બંધગળા અને શેરવાની ડિઝાઇન. દરજી અને મેન્સવેર દુકાનો માટે બિઝનેસ વધારતો હુનર.',m:'નવા ટ્રેન્ડ, મૉડર્ન ફિટ અને ગ્રૂમ સ્ટાઇલિંગ.',a:'મને દરજી, મેન્સવેર શૉપ માલિકો અને ગાર્મેન્ટ બિઝનેસ પરિવારો સાથે મળાવો.'}},
+kids:{
+ hi:{h:'Aaj ke bachche din bhar phone mein rehte hain — kyun na unke haath mein colours de dein?',s:"Jab bachcha apni doll ke liye khud dress design karta hai, toh uski aankhon mein jo chamak hoti hai — wahi asli learning hai.",o:'5 se 10 saal ke bachchon ke liye fashion class — drawing, colours aur creativity, mazedaar tareeke se.',m:'Screen time kam, confidence zyada.',a:'Mujhe parents, play schools aur hobby class centres se milwaiye.'},
+ en:{h:'Today\'s kids spend the whole day on phones — why not put colours in their hands instead?',s:"When a child designs a dress for her own doll, the spark in her eyes — that's real learning.",o:'A fashion class for kids aged 5 to 10 — drawing, colours and creativity, the fun way.',m:'Less screen time, more confidence.',a:'Please introduce me to parents, play schools and hobby class centres.'},
+ gu:{h:'આજનાં બાળકો આખો દિવસ ફોનમાં રહે છે — તો કેમ ન તેમના હાથમાં રંગ આપીએ?',s:"જ્યારે બાળક પોતાની ઢીંગલી માટે જાતે ડ્રેસ ડિઝાઇન કરે, ત્યારે તેની આંખમાં જે ચમક હોય — એ જ સાચું શીખવું છે.",o:'5 થી 10 વર્ષનાં બાળકો માટે ફેશન ક્લાસ — ડ્રોઇંગ, રંગો અને ક્રિએટિવિટી, મજેદાર રીતે.',m:'સ્ક્રીન ટાઇમ ઓછો, કૉન્ફિડન્સ વધુ.',a:'મને માતા-પિતા, પ્લે સ્કૂલ અને હૉબી ક્લાસ સેન્ટર સાથે મળાવો.'}}
+};
+
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const COURSES=['course','college','housewives','men','kids'];
+const GUN={bridal:'બ્રાઇડલ',family:'વેડિંગ ફેમિલી',functions:'દરેક પ્રસંગ',festival:'તહેવાર',twinning:'ટ્વિનિંગ',special:'ખાસ દિવસ',surprise:'સરપ્રાઇઝ ગિફ્ટ',redesign:'રી-ડિઝાઇન',course:'ફુલ કોર્સ',college:'કૉલેજ ગર્લ્સ',housewives:'ગૃહિણીઓ',men:'પુરુષો',kids:'બાળકો 5–10'};
+const LBL={h:'HOOK',i:'INTRO',s:'STORY',o:'OFFER',m:'DETAIL',w:'WHY ME',a:'ASK',t:'MEMORY HOOK'};
+const RATE={hi:2.45,en:2.45,gu:1.95};
+const KEY='vibhu_elevator_v1';let SV={};try{SV=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+/* same weekly rotation as Ask Studio */
+function weekIdx(){const d=new Date();const dn=(d.getDay()+6)%7;const m=new Date(d);m.setDate(d.getDate()-dn);return Math.floor(m.getTime()/6048e5)}
+const autoCat=()=>((weekIdx()%CATS.length)+CATS.length)%CATS.length;
+let S={cat:autoCat(),lang:SV._lang||'hi',len:SV._len||'30',labels:SV._lab!==false};
+const C=()=>CATS[S.cat];const isC=()=>COURSES.includes(C().id);
+function order(){return S.len==='30'?['h','i','o','a','t']:['h','i','s','o','m','w','a','t']}
+function base(k){const p=EV[C().id][S.lang],c=EV_COMMON;return k==='i'?c.intro[S.lang]:k==='w'?c.why[S.lang]:k==='t'?(isC()?c.tagC:c.tagP)[S.lang]:p[k]}
+const ek=k=>`${C().id}_${S.lang}_${k}`;
+const part=k=>SV[ek(k)]!=null?SV[ek(k)]:base(k);
+const fullText=()=>order().map(part).join(' ');
+const words=t=>t.trim().split(/\s+/).filter(Boolean).length;
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function catName(c){return S.lang==='gu'?GUN[c.id]:c.name}
+function buildCats(){const a=autoCat();let h='<div class="grp">FASHION PROJECTS</div>';CATS.forEach((c,i)=>{if(c.id==='course')h+='<div class="grp">COURSES</div>';h+=`<button class="cat${i===S.cat?' on':''}" data-i="${i}"><img src="../assets/img/${c.img}.jpg" alt=""><span>${esc(catName(c))}${i===a?'<br><span class="tw">THIS WEEK</span>':''}</span></button>`});
+ $('#cats').innerHTML=h;$$('.cat').forEach(b=>b.onclick=()=>{S.cat=+b.dataset.i;render()});$('#cn').textContent=`${S.cat+1} / ${CATS.length}`}
+function stats(){const t=fullText();const w=words(t);const sec=w/RATE[S.lang];const tgt=+S.len;
+ $('#est').textContent=`≈ ${fmt(sec)} BOLNE MEIN`;$('#est').className=Math.abs(sec-tgt)<=tgt*.2||sec<tgt?'ok':'';$('#wc').textContent=`${w} WORDS`}
+function render(){
+ SV._lang=S.lang;SV._len=S.len;SV._lab=S.labels;save();
+ $$('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.lang));$$('#len button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.len));$('#stS').classList.toggle('on',S.labels);
+ buildCats();
+ $('#wk').textContent='THIS WEEK · '+CATS[autoCat()].name.split('·')[0].trim().toUpperCase();
+ $('#kk').textContent=`${S.len}-SECOND ELEVATOR SPEECH · ${S.lang==='gu'?'GUJARATI':S.lang==='en'?'ENGLISH':'HINGLISH'}`;
+ $('#ttl').textContent=catName(C()).toUpperCase();
+ $('#fm').textContent=S.len==='30'?'HOOK → INTRO → OFFER → ASK → MEMORY HOOK':'HOOK → INTRO → STORY → OFFER → WHY ME → ASK → MEMORY HOOK';
+ $('#sp').className='speech'+(S.labels?'':' plain');
+ $('#sp').innerHTML=order().map((k,n)=>`<div class="part${SV[ek(k)]!=null?' edited':''}" data-k="${k}"><div class="pl"><i>${n+1}</i>${LBL[k]}</div><div contenteditable="true" spellcheck="false">${esc(part(k))}</div></div>`).join('');
+ $$('#sp .part').forEach(p=>{const ed=p.querySelector('[contenteditable]');ed.addEventListener('input',()=>{const k=p.dataset.k;const v=ed.innerText.replace(/\s+/g,' ').trim();if(v===base(k))delete SV[ek(k)];else SV[ek(k)]=v;p.classList.toggle('edited',SV[ek(k)]!=null);save();stats()})});
+ stats();hooks();tips()}
+function hooks(){const L=S.lang,c=EV_COMMON;const H={hi:['Aapki shaadi, hamari zimmedaari.','Shauk ko career banaiye.','Ek parivaar, ek theme — The Classic Curves.','Dulhan ka sapna, designer ka hunar.','Purani saree, naya avatar.','Shaadi ka look? Vibhuti Patel ko yaad kijiye.'],en:['Your wedding, our responsibility.','Turn your passion into a career.','One family, one theme — The Classic Curves.','A bride\'s dream, a designer\'s craft.','Old saree, new avatar.','Wedding look? Think Vibhuti Patel.'],gu:['તમારાં લગ્ન, અમારી જવાબદારી.','શોખને કરિયર બનાવો.','એક પરિવાર, એક થીમ — The Classic Curves.','દુલ્હનનું સપનું, ડિઝાઇનરનો હુનર.','જૂની સાડી, નવો અવતાર.','લગ્નનો લુક? વિભૂતિ પટેલને યાદ કરો.']}[L];
+ $('#hooks').innerHTML=H.map(h=>`<div class="hk"><span>${esc(h)}</span><button>USE</button></div>`).join('');
+ $$('#hooks .hk').forEach((d,i)=>d.querySelector('button').onclick=()=>{const v=(L==='en'?'Remember — Vibhuti Patel: ':L==='gu'?'યાદ રાખજો — વિભૂતિ પટેલ: ':'Yaad rakhiye — Vibhuti Patel: ')+H[i];SV[ek('t')]=v;save();render();toast('Memory hook set ✓')})}
+function tips(){const T={hi:['Pehle 3 second mein hook — seedha sawaal ya chaunkane wali baat.','Apna naam shuru mein aur end mein — do baar.','Sirf ek category, sirf ek ask — har hafte alag.','Ask mein naam ya profession bolein — "shaadi wale ghar", "wedding planners".','Smile, aankh se aankh, aur memory hook dheere bolein.'],en:['Hook in the first 3 seconds — a question or a surprising line.','Say your name at the start and at the end — twice.','One category, one ask — a different one every week.','Make the ask specific — "families with a wedding", "wedding planners".','Smile, keep eye contact, and say the memory hook slowly.'],gu:['પહેલી 3 સેકન્ડમાં હૂક — સીધો સવાલ કે ચોંકાવનારી વાત.','પોતાનું નામ શરૂઆતમાં અને અંતમાં — બે વાર.','ફક્ત એક કેટેગરી, ફક્ત એક આસ્ક — દર અઠવાડિયે અલગ.','આસ્કમાં સ્પષ્ટ કહો — "લગ્ન વાળા ઘર", "વેડિંગ પ્લાનર".','સ્માઇલ, આંખમાં આંખ, અને મેમરી હૂક ધીમેથી બોલો.']}[S.lang];
+ $('#tips').innerHTML=T.map(t=>`<li>${esc(t)}</li>`).join('')}
+$$('#lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.v;render()});
+$$('#len button').forEach(b=>b.onclick=()=>{S.len=b.dataset.v;render()});
+$('#stS').onclick=()=>{S.labels=!S.labels;render()};
+$('#rs').onclick=()=>{Object.keys(SV).filter(k=>k.startsWith(C().id+'_'+S.lang+'_')).forEach(k=>delete SV[k]);save();render();toast('Reset ✓')};
+const copy=t=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied ✓'),()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Copied ✓')}catch(e){}a.remove()})};
+$('#cp').onclick=()=>copy(fullText());$('#wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(fullText()),'_blank');
+/* ---------- teleprompter ---------- */
+let tp={run:false,y:0,t:0,last:0,speed:1,fs:+(SV._tpf||0)||0,mir:false,raf:0,wl:null};
+async function lock(on){try{if(on&&'wakeLock' in navigator)tp.wl=await navigator.wakeLock.request('screen');else if(tp.wl){tp.wl.release();tp.wl=null}}catch(e){}}
+function tpLayout(){const el=$('#tpt');if(tp.fs)el.style.setProperty('--tpf',tp.fs+'px');el.innerHTML=order().map(k=>`<p>${k==='t'?'<em>':''}${esc(part(k))}${k==='t'?'</em>':''}</p>`).join('');el.classList.toggle('mir',tp.mir);tp.y=0;place()}
+function dist(){const v=$('#tpv'),el=$('#tpt');return Math.max(1,el.offsetHeight-v.clientHeight*.30)}
+function place(){const v=$('#tpv');$('#tpt').style.top=(v.clientHeight*.34-$('#tpt').offsetHeight*0)+'px';$('#tpt').style.transform=`translateY(${-tp.y}px)${tp.mir?' scaleX(-1)':''}`}
+function tpTick(ts){if(!tp.run)return;const d=(ts-tp.last)/1000;tp.last=ts;tp.t+=d;const tgt=+S.len;const D=dist();tp.y+=D/tgt*d*tp.speed;if(tp.y>D)tp.y=D;place();
+ $('#tpT').textContent=fmt(tp.t);$('#tpPr').style.width=Math.min(100,tp.t/tgt*100)+'%';$('#tpT').style.color=tp.t>tgt?'#FF9C9C':'';
+ if(tp.y>=D&&tp.t>=tgt-1){stopTp(true);return}tp.raf=requestAnimationFrame(tpTick)}
+function stopTp(done){tp.run=false;cancelAnimationFrame(tp.raf);$('#tpP').textContent=done?'↺ AGAIN':'▶ START';lock(false);if(done){try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}toast('Time! '+fmt(tp.t))}}
+function startTp(){if(tp.y>=dist()-2){tp.y=0;tp.t=0;place()}const cd=$('#cd');let n=3;cd.textContent=n;cd.classList.add('on');lock(true);const iv=setInterval(()=>{n--;if(n>0)cd.textContent=n;else{clearInterval(iv);cd.classList.remove('on');tp.run=true;tp.last=performance.now();$('#tpP').textContent='❚❚ PAUSE';tp.raf=requestAnimationFrame(tpTick)}},800)}
+$('#tpGo').onclick=()=>{$('#tp').classList.add('on');$('#tpG').textContent='TARGET '+fmt(+S.len);tp.t=0;$('#tpT').textContent='0:00';$('#tpPr').style.width='0';$('#tpP').textContent='▶ START';requestAnimationFrame(tpLayout)};
+$('#tpX').onclick=()=>{stopTp(false);$('#tp').classList.remove('on')};
+$('#tpP').onclick=()=>{if(tp.run){stopTp(false)}else startTp()};
+$('#tpv').onclick=()=>$('#tpP').click();
+$('#spM').onclick=()=>{tp.speed=Math.max(.6,+(tp.speed-.1).toFixed(1));toast('Speed '+Math.round(tp.speed*100)+'%')};
+$('#spP').onclick=()=>{tp.speed=Math.min(1.6,+(tp.speed+.1).toFixed(1));toast('Speed '+Math.round(tp.speed*100)+'%')};
+const curFs=()=>tp.fs||parseFloat(getComputedStyle($('#tpt')).fontSize);
+$('#fsM').onclick=()=>{tp.fs=Math.max(22,curFs()-4);SV._tpf=tp.fs;save();const r=tp.y/Math.max(1,dist());tpLayout();tp.y=r*dist();place()};
+$('#fsP').onclick=()=>{tp.fs=Math.min(72,curFs()+4);SV._tpf=tp.fs;save();const r=tp.y/Math.max(1,dist());tpLayout();tp.y=r*dist();place()};
+$('#tpM').onclick=()=>{tp.mir=!tp.mir;$('#tpM').classList.toggle('on',tp.mir);place()};
+addEventListener('keydown',e=>{if(!$('#tp').classList.contains('on'))return;if(e.key===' '){e.preventDefault();$('#tpP').click()}if(e.key==='Escape')$('#tpX').click()});
+/* ---------- practice recorder ---------- */
+let rec=null,rch=[],rT0=0,rIv=0,rStream=null;
+$('#recGo').onclick=async()=>{if(rec&&rec.state==='recording')return;try{rStream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast('Mic permission chahiye');return}
+ const mt=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';rec=new MediaRecorder(rStream,mt?{mimeType:mt}:undefined);rch=[];rec.ondataavailable=e=>e.data.size&&rch.push(e.data);
+ rec.onstop=()=>{const dur=(performance.now()-rT0)/1000;clearInterval(rIv);rStream.getTracks().forEach(t=>t.stop());const a=$('#ra');a.src=URL.createObjectURL(new Blob(rch,{type:rec.mimeType||'audio/webm'}));a.hidden=false;$('#rdot').style.display='none';$('#rStop').style.display='none';
+  const tgt=+S.len,dif=dur-tgt;$('#rs2').textContent='Recording ready — suniye 👇';$('#rv').textContent=Math.abs(dif)<=3?`✓ Perfect! ${fmt(dur)} — bilkul ${tgt} second ke andar.`:dif>3?`${fmt(dur)} — ${Math.round(dif)} sec zyada. Thoda tez boliye ya ek line chhoti kijiye.`:`${fmt(dur)} — ${Math.round(-dif)} sec bache hain. Aaram se, ruk-ruk kar boliye.`;$('#rv').style.color=Math.abs(dif)<=3?'#1E7B4A':'#C2185B'};
+ $('#rec').classList.add('on');$('#ra').hidden=true;$('#rv').textContent='';$('#rdot').style.display='';$('#rStop').style.display='';$('#rs2').textContent='Recording… bolna shuru kijiye';rT0=performance.now();rIv=setInterval(()=>{$('#rt').textContent=fmt((performance.now()-rT0)/1000)},250);rec.start()};
+$('#rStop').onclick=()=>{if(rec&&rec.state==='recording')rec.stop()};
+render();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js',{scope:'../'});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}
+})();
+</script></body></html>
