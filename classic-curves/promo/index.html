@@ -169,15 +169,17 @@ canvas#cv{max-width:100%;height:auto}
    <div class="mini"><button class="btn w" id="cpWa">COPY</button><button class="btn" id="opWa">OPEN WHATSAPP</button><button class="btn wine" id="shWa">SHARE WITH IMAGE</button></div>
    <div class="hint">"Share with image" phone par post + message ek saath WhatsApp mein bhejta hai.</div></div>
   <div class="pan"><div class="lab">PROMO REEL · 18 SEC<span class="r">1080×1920</span></div>
-   <div class="reel"><canvas id="rc" width="1080" height="1920"></canvas><div class="rb"><button class="btn wine" id="rPlay">▶ PLAY REEL</button><button class="btn" id="rRec">⏺ DOWNLOAD REEL VIDEO</button><div class="bar"><i id="rBar"></i></div><div class="hint" id="rHint">Is category, headline aur language se reel banti hai — music ke saath.</div></div></div></div>
+   <div class="reel"><canvas id="rc" width="1080" height="1920"></canvas><div class="rb"><button class="btn wine" id="rPlay">▶ PLAY REEL</button><button class="btn" id="rRec">⬇ MAKE REEL VIDEO (MP4)</button><div class="bar"><i id="rBar"></i></div><div class="hint" id="rHint">Is category, headline aur language se reel banti hai — music ke saath.</div></div></div></div>
  </div>
 </div></div>
 <div class="cred">DESIGNED &amp; DEVELOPED BY <b>SANX</b></div>
 <div class="modal" id="mod"><canvas id="mc" width="1080" height="1920"></canvas><button class="btn w" id="mClose">✕ CLOSE</button></div>
 <div id="toast"></div>
+<script src="../assets/mp4-muxer.js"></script>
 <script>
 const IMG={"L": "../assets/img/L.png", "CC": "../assets/img/CC.png", "P": "../assets/img/P.png", "w01_cover_bg": "../assets/img/w01_cover_bg.jpg", "w03_wedding_family": "../assets/img/w03_wedding_family.jpg", "w04_bride_groom": "../assets/img/w04_bride_groom.jpg", "w07_sangeet_look": "../assets/img/w07_sangeet_look.jpg", "w09_mom_daughter": "../assets/img/w09_mom_daughter.jpg", "w11_navratri": "../assets/img/w11_navratri.jpg", "w13_birthday": "../assets/img/w13_birthday.jpg", "w15_surprise_box": "../assets/img/w15_surprise_box.jpg", "w17_college_girls": "../assets/img/w17_college_girls.jpg", "w18_housewives": "../assets/img/w18_housewives.jpg", "w19_men_course": "../assets/img/w19_men_course.jpg", "w20_kids_class": "../assets/img/w20_kids_class.jpg", "rd_after": "../assets/img/rd_after.jpg", "c_fashion": "../assets/img/c_fashion.jpg"};
 const MUSIC='../assets/music.mp3';
+const MUSIC_AAC='../assets/music.aac';
 /* Ask Studio content — Vibhuti Patel · The Classic Curves × Graphikians Academy */
 const CATS=[
 {id:'bridal',name:'Bridal Couture',img:'w04_bride_groom',
@@ -713,28 +715,64 @@ function playReel(canvas,onEnd,withAudio=true){const x=canvas.getContext('2d');l
  playing={stop};const loop=()=>{const t=(performance.now()-t0)/1000;reelFrame(x,Math.min(t,RD));$('#rBar').style.width=Math.min(100,t/RD*100)+'%';if(t<RD+.3){playing.raf=requestAnimationFrame(loop)}else{stop();onEnd&&onEnd()}};playing.raf=requestAnimationFrame(loop)}
 $('#rPlay').onclick=()=>{if(playing)playing.stop();$('#mod').classList.add('on');playReel($('#mc'),()=>{})};
 $('#mClose').onclick=()=>{if(playing)playing.stop();$('#mod').classList.remove('on');$('#rBar').style.width='0'};
-$('#rRec').onclick=async()=>{if(playing)playing.stop();const btn=$('#rRec');btn.disabled=true;const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');reelFrame(x,0);
- const types=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1,mp4a','video/webm;codecs=vp9,opus','video/webm'];const mt=types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!mt){toast('Is browser mein video record nahi hota — Chrome use kijiye');btn.disabled=false;return}
- const vs=c.captureStream(30);let ac,dest,buf;try{ac=new AudioContext();dest=ac.createMediaStreamDestination();buf=await ac.decodeAudioData(await (await fetch(MUSIC)).arrayBuffer());dest.stream.getAudioTracks().forEach(tr=>vs.addTrack(tr))}catch(e){}
- const rec=new MediaRecorder(vs,{mimeType:mt,videoBitsPerSecond:9e6});const ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
- rec.onstop=()=>{const ext=mt.includes('mp4')?'mp4':'webm';saveBlobs([[new Blob(ch,{type:mt.split(';')[0]}),`Vibhuti_Promo_Reel_${C().id}_${LN()}.${ext}`]]);btn.disabled=false;$('#rHint').textContent=ext=='mp4'?'Reel download ho gayi ✓ (MP4)':'Reel download ho gayi ✓ (WebM — Instagram ke liye MP4 wali ready reels use kijiye)';try{ac&&ac.close()}catch(e){}};
- rec.start();if(buf){const s=ac.createBufferSource();s.buffer=buf;s.connect(dest);s.start()}$('#rHint').textContent='Recording… 18 sec ruk jaiye';playReel(c,()=>rec.stop(),false)};
+if(!window.saveBlobs)window.saveBlobs=(fs)=>fs.forEach(([b,n],k)=>setTimeout(()=>dl(URL.createObjectURL(b),n),k*400));
+$('#rRec').onclick=async()=>{
+ if(playing)playing.stop();const btn=$('#rRec'),hint=$('#rHint'),bar=$('#rBar');
+ const name=`Vibhuti_Promo_Reel_${C().id}_${LN()}.mp4`;
+ if(!window.VideoEncoder||!window.Mp4Muxer){hint.textContent='Is browser mein video nahi ban sakti — Chrome (Android) ya Safari (iPhone) ka naya version use kijiye.';toast('Browser update kijiye');return}
+ btn.disabled=true;const old=btn.innerHTML;btn.innerHTML='⏳ VIDEO BAN RAHI HAI…';
+ try{
+  const W=1080,H=1920,FPS=30,N=Math.round(RD*FPS)+6;
+  let vcfg=null;for(const codec of ['avc1.640028','avc1.4d0028','avc1.42002a','avc1.640033']){const c={codec,width:W,height:H,bitrate:5e6,framerate:FPS,avc:{format:'avc'}};try{if((await VideoEncoder.isConfigSupported(c)).supported){vcfg=c;break}}catch(e){}}
+  if(!vcfg)throw new Error('H.264 encoder not available');
+  /* audio: ready AAC frames (no encoder needed, works on every phone) */
+  let aac=null;try{const u=new Uint8Array(await (await fetch(MUSIC_AAC)).arrayBuffer());const FR=[96000,88200,64000,48000,44100,32000,24000,22050,16000,12000,11025,8000];
+   const fi=(u[2]>>2)&15,sr=FR[fi],ch=((u[2]&1)<<2)|(u[3]>>6),ot=(u[2]>>6)+1;const frames=[];let off=0;
+   while(off+7<=u.length&&u[off]===0xFF&&(u[off+1]&0xF6)===0xF0){const len=((u[off+3]&3)<<11)|(u[off+4]<<3)|(u[off+5]>>5);const hdr=(u[off+1]&1)?7:9;frames.push(u.slice(off+hdr,off+len));off+=len;if(frames.length*1024/sr>RD+.2)break}
+   if(frames.length)aac={sr,ch,frames,asc:new Uint8Array([(ot<<3)|(fi>>1),((fi&1)<<7)|(ch<<3)])}}catch(e){aac=null}
+  const muxer=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H,frameRate:FPS},audio:aac?{codec:'aac',sampleRate:aac.sr,numberOfChannels:aac.ch}:undefined,fastStart:'in-memory',firstTimestampBehavior:'offset'});
+  let err=null;
+  const venc=new VideoEncoder({output:(ch,meta)=>muxer.addVideoChunk(ch,meta),error:e=>err=e});venc.configure(vcfg);
+  const cv2=document.createElement('canvas');cv2.width=W;cv2.height=H;const x=cv2.getContext('2d');
+  for(let i=0;i<N;i++){
+   if(err)throw err;
+   reelFrame(x,Math.min(i/FPS,RD));
+   const f=new VideoFrame(cv2,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});venc.encode(f,{keyFrame:i%60===0});f.close();
+   while(venc.encodeQueueSize>4)await new Promise(r=>setTimeout(r,5));
+   if(i%6===0){bar.style.width=(i/N*92)+'%';hint.textContent=`Video ban rahi hai… ${Math.round(i/N*100)}% · app khula rakhiye`;await new Promise(r=>setTimeout(r,0))}
+  }
+  await venc.flush();venc.close();if(err)throw err;
+  if(aac){const d=Math.round(1024/aac.sr*1e6);aac.frames.forEach((f,k)=>muxer.addAudioChunkRaw(f,'key',Math.round(k*1024/aac.sr*1e6),d,k===0?{decoderConfig:{codec:'mp4a.40.2',sampleRate:aac.sr,numberOfChannels:aac.ch,description:aac.asc}}:undefined))}
+  muxer.finalize();const blob=new Blob([muxer.target.buffer],{type:'video/mp4'});
+  bar.style.width='100%';hint.textContent=`Reel ready ✓ MP4 · ${(blob.size/1048576).toFixed(1)} MB${aac?' · music ke saath':''}`;
+  saveBlobs([[blob,name]],'video');
+ }catch(e){console.error(e);hint.textContent='Video nahi ban payi ('+(e&&e.message||e)+'). Phone ka browser update karke dobara try kijiye.';toast('Video error')}
+ finally{btn.disabled=false;btn.innerHTML=old}
+};
 ready.then(()=>{if(!STYLES.find(q=>q[0]==S.style))S.style='trio';const p=planFor(dayInfo(0).idx);S.cat=p.cat;S.ver=p.ver;sync()});
 </script>
 <script>/* ===== PWA helpers: save / share on phone, update banner ===== */
 (function(){
 const isMob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 window.d2b=function(u){const i=u.indexOf(',');const m=u.slice(5,u.indexOf(';'));const s=atob(u.slice(i+1));const a=new Uint8Array(s.length);for(let k=0;k<s.length;k++)a[k]=s.charCodeAt(k);return new Blob([a],{type:m})};
-const sheet=document.createElement('div');sheet.id='saveSheet';sheet.innerHTML='<div class="bx"><b>READY ✓</b><p id="ssTxt">File taiyaar hai. Neeche button dabaiye aur "Save Image" / "Save to Files" / WhatsApp chuniye.</p><button class="btn" id="ssGo">SAVE / SHARE</button><button class="btn w" id="ssNo">CLOSE</button></div>';document.body.appendChild(sheet);
+const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const sheet=document.createElement('div');sheet.id='saveSheet';sheet.innerHTML='<div class="bx"><b id="ssT">READY ✓</b><p id="ssTxt"></p><button class="btn" id="ssSave">⬇ SAVE TO PHONE</button><button class="btn wine" id="ssShare">↗ SHARE · WHATSAPP / INSTAGRAM</button><button class="btn w" id="ssNo">CLOSE</button></div>';document.body.appendChild(sheet);
 let pending=null;
-function anchor(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
-async function share(files){const fs=files.map(([b,n])=>new File([b],n,{type:b.type||'application/octet-stream'}));if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs});return true}return false}
-window.saveBlobs=async function(files){
- if(isMob&&navigator.share){try{if(await share(files))return}catch(e){if(e&&e.name==='AbortError')return;pending=files;sheet.classList.add('on');return}}
- files.forEach(([b,n],i)=>setTimeout(()=>anchor(b,n),i*400));
-};
-document.getElementById('ssGo').onclick=async()=>{const f=pending;sheet.classList.remove('on');pending=null;if(!f)return;try{if(!(await share(f)))f.forEach(([b,n])=>anchor(b,n))}catch(e){if(!e||e.name!=='AbortError')f.forEach(([b,n])=>anchor(b,n))}};
+function anchor(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),120000)}
+const asFiles=files=>files.map(([b,n])=>new File([b],n,{type:b.type||'application/octet-stream'}));
+async function share(files){const fs=asFiles(files);if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs});return true}return false}
+window.saveBlobs=function(files,kind){
+ if(!isMob){files.forEach(([b,n],i)=>setTimeout(()=>anchor(b,n),i*400));return}
+ pending=files;const vid=kind==='video'||files.some(([b])=>/^video/.test(b.type));
+ document.getElementById('ssT').textContent=vid?'REEL READY ✓':(files.length>1?'POST + STATUS READY ✓':'IMAGE READY ✓');
+ document.getElementById('ssTxt').textContent=isIOS?(vid?'"Save to Phone" dabaiye, phir "Save Video" chuniye — video Photos mein aa jayegi. WhatsApp / Instagram ke liye "Share" dabaiye.':'"Save to Phone" dabaiye, phir "Save Image" chuniye — Photos mein aa jayegi. WhatsApp / Instagram ke liye "Share" dabaiye.'):'"Save to Phone" se file Gallery / Downloads mein save hogi. Seedha WhatsApp, Instagram ya Status par bhejne ke liye "Share" dabaiye.';
+ sheet.classList.add('on')};
+document.getElementById('ssSave').onclick=async()=>{const f=pending;if(!f)return;
+ if(isIOS){try{if(await share(f))return}catch(e){if(e&&e.name==='AbortError')return}}
+ f.forEach(([b,n],i)=>setTimeout(()=>anchor(b,n),i*500));toast('Saved ✓ · Gallery / Downloads dekhiye')};
+document.getElementById('ssShare').onclick=async()=>{const f=pending;if(!f)return;try{if(!(await share(f))){toast('Share yahan support nahi — Save kijiye')}}catch(e){if(!e||e.name!=='AbortError')toast('Share nahi hua — Save kijiye')}};
 document.getElementById('ssNo').onclick=()=>{sheet.classList.remove('on');pending=null};
+sheet.addEventListener('click',e=>{if(e.target===sheet){sheet.classList.remove('on');pending=null}});
 window.dl=function(url,name){if(url.startsWith('data:'))saveBlobs([[d2b(url),name]]);else fetch(url).then(r=>r.blob()).then(b=>saveBlobs([[b,name]]))};
 const b2=document.getElementById('dl2');if(b2)b2.onclick=()=>{saveBlobs([[d2b(pngOf('post')),fname('post')],[d2b(pngOf('status')),fname('status')]]);toast('Post + Status ✓')};
 const b1=document.getElementById('dl1');if(b1)b1.onclick=()=>{saveBlobs([[d2b(pngOf(S.fmt)),fname(S.fmt)]]);toast(isMob?'Ready ✓':'Downloaded ✓')};

@@ -502,16 +502,24 @@ ready.then(()=>{S.cat=autoCat();autoVer();sync()});
 (function(){
 const isMob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 window.d2b=function(u){const i=u.indexOf(',');const m=u.slice(5,u.indexOf(';'));const s=atob(u.slice(i+1));const a=new Uint8Array(s.length);for(let k=0;k<s.length;k++)a[k]=s.charCodeAt(k);return new Blob([a],{type:m})};
-const sheet=document.createElement('div');sheet.id='saveSheet';sheet.innerHTML='<div class="bx"><b>READY ✓</b><p id="ssTxt">File taiyaar hai. Neeche button dabaiye aur "Save Image" / "Save to Files" / WhatsApp chuniye.</p><button class="btn" id="ssGo">SAVE / SHARE</button><button class="btn w" id="ssNo">CLOSE</button></div>';document.body.appendChild(sheet);
+const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const sheet=document.createElement('div');sheet.id='saveSheet';sheet.innerHTML='<div class="bx"><b id="ssT">READY ✓</b><p id="ssTxt"></p><button class="btn" id="ssSave">⬇ SAVE TO PHONE</button><button class="btn wine" id="ssShare">↗ SHARE · WHATSAPP / INSTAGRAM</button><button class="btn w" id="ssNo">CLOSE</button></div>';document.body.appendChild(sheet);
 let pending=null;
-function anchor(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
-async function share(files){const fs=files.map(([b,n])=>new File([b],n,{type:b.type||'application/octet-stream'}));if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs});return true}return false}
-window.saveBlobs=async function(files){
- if(isMob&&navigator.share){try{if(await share(files))return}catch(e){if(e&&e.name==='AbortError')return;pending=files;sheet.classList.add('on');return}}
- files.forEach(([b,n],i)=>setTimeout(()=>anchor(b,n),i*400));
-};
-document.getElementById('ssGo').onclick=async()=>{const f=pending;sheet.classList.remove('on');pending=null;if(!f)return;try{if(!(await share(f)))f.forEach(([b,n])=>anchor(b,n))}catch(e){if(!e||e.name!=='AbortError')f.forEach(([b,n])=>anchor(b,n))}};
+function anchor(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),120000)}
+const asFiles=files=>files.map(([b,n])=>new File([b],n,{type:b.type||'application/octet-stream'}));
+async function share(files){const fs=asFiles(files);if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs});return true}return false}
+window.saveBlobs=function(files,kind){
+ if(!isMob){files.forEach(([b,n],i)=>setTimeout(()=>anchor(b,n),i*400));return}
+ pending=files;const vid=kind==='video'||files.some(([b])=>/^video/.test(b.type));
+ document.getElementById('ssT').textContent=vid?'REEL READY ✓':(files.length>1?'POST + STATUS READY ✓':'IMAGE READY ✓');
+ document.getElementById('ssTxt').textContent=isIOS?(vid?'"Save to Phone" dabaiye, phir "Save Video" chuniye — video Photos mein aa jayegi. WhatsApp / Instagram ke liye "Share" dabaiye.':'"Save to Phone" dabaiye, phir "Save Image" chuniye — Photos mein aa jayegi. WhatsApp / Instagram ke liye "Share" dabaiye.'):'"Save to Phone" se file Gallery / Downloads mein save hogi. Seedha WhatsApp, Instagram ya Status par bhejne ke liye "Share" dabaiye.';
+ sheet.classList.add('on')};
+document.getElementById('ssSave').onclick=async()=>{const f=pending;if(!f)return;
+ if(isIOS){try{if(await share(f))return}catch(e){if(e&&e.name==='AbortError')return}}
+ f.forEach(([b,n],i)=>setTimeout(()=>anchor(b,n),i*500));toast('Saved ✓ · Gallery / Downloads dekhiye')};
+document.getElementById('ssShare').onclick=async()=>{const f=pending;if(!f)return;try{if(!(await share(f))){toast('Share yahan support nahi — Save kijiye')}}catch(e){if(!e||e.name!=='AbortError')toast('Share nahi hua — Save kijiye')}};
 document.getElementById('ssNo').onclick=()=>{sheet.classList.remove('on');pending=null};
+sheet.addEventListener('click',e=>{if(e.target===sheet){sheet.classList.remove('on');pending=null}});
 window.dl=function(url,name){if(url.startsWith('data:'))saveBlobs([[d2b(url),name]]);else fetch(url).then(r=>r.blob()).then(b=>saveBlobs([[b,name]]))};
 const b2=document.getElementById('dl2');if(b2)b2.onclick=()=>{saveBlobs([[d2b(pngOf('post')),fname('post')],[d2b(pngOf('status')),fname('status')]]);toast('Post + Status ✓')};
 const b1=document.getElementById('dl1');if(b1)b1.onclick=()=>{saveBlobs([[d2b(pngOf(S.fmt)),fname(S.fmt)]]);toast(isMob?'Ready ✓':'Downloaded ✓')};
