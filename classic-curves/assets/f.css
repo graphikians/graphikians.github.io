@@ -1,0 +1,14 @@
+@font-face{font-family:'AB';src:url(fonts/archivo-black-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'AB';src:url(fonts/noto-sans-gujarati-gujarati-800-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:block;unicode-range:U+0951-0952,U+0964-0965,U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC,U+A830-A839}
+@font-face{font-family:'AR';src:url(fonts/archivo-latin-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:block}
+@font-face{font-family:'AR';src:url(fonts/noto-sans-gujarati-gujarati-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:block;unicode-range:U+0951-0952,U+0964-0965,U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC,U+A830-A839}
+@font-face{font-family:'AR';src:url(fonts/archivo-latin-600-normal.woff2) format('woff2');font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:'AR';src:url(fonts/noto-sans-gujarati-gujarati-600-normal.woff2) format('woff2');font-weight:600;font-style:normal;font-display:block;unicode-range:U+0951-0952,U+0964-0965,U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC,U+A830-A839}
+@font-face{font-family:'AR';src:url(fonts/archivo-latin-700-normal.woff2) format('woff2');font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:'AR';src:url(fonts/noto-sans-gujarati-gujarati-700-normal.woff2) format('woff2');font-weight:700;font-style:normal;font-display:block;unicode-range:U+0951-0952,U+0964-0965,U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC,U+A830-A839}
+@font-face{font-family:'AR';src:url(fonts/archivo-latin-800-normal.woff2) format('woff2');font-weight:800;font-style:normal;font-display:block}
+@font-face{font-family:'AR';src:url(fonts/noto-sans-gujarati-gujarati-800-normal.woff2) format('woff2');font-weight:800;font-style:normal;font-display:block;unicode-range:U+0951-0952,U+0964-0965,U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC,U+A830-A839}
+@font-face{font-family:'PF';src:url(fonts/playfair-display-latin-600-italic.woff2) format('woff2');font-weight:600;font-style:italic;font-display:block}
+@font-face{font-family:'Noto Sans Gujarati';src:url(fonts/noto-sans-gujarati-gujarati-500-normal.woff2) format('woff2');font-weight:500;font-style:normal;font-display:block}
+@font-face{font-family:'Noto Sans Gujarati';src:url(fonts/noto-sans-gujarati-gujarati-600-normal.woff2) format('woff2');font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:'Noto Sans Gujarati';src:url(fonts/noto-sans-gujarati-gujarati-700-normal.woff2) format('woff2');font-weight:700;font-style:normal;font-display:block}

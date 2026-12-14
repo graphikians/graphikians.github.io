@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Classic Curves · Vibhuti Patel</title>
+<link rel="stylesheet" href="assets/f.css"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#8E1240"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Classic Curves">
+<link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" href="icons/fav-32.png">
+<style>
+:root{--ink:#3A0A18;--ink2:#7A5A62;--line:#F0DCD8;--cr:#C2185B;--wine:#4A0A1C;--iv:#FFF9F4;--g:linear-gradient(120deg,#EE7A12,#D9301F 45%,#C2185B);--g2:linear-gradient(140deg,#C2185B,#8E1240 55%,#4A0A1C)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:AR,system-ui,sans-serif;color:var(--ink);background:var(--iv);min-height:100vh;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+a{color:inherit;text-decoration:none}
+.hero{position:relative;background:var(--g2);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 0;overflow:hidden;border-radius:0 0 34px 34px}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 30%,rgba(255,201,176,.28),transparent 70%)}
+.petal{position:absolute;width:10px;height:14px;border-radius:50% 50% 50% 0;background:rgba(255,201,176,.45);animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-30px) rotate(0)}to{transform:translateY(420px) rotate(360deg)}}
+.in{max-width:980px;margin:0 auto;position:relative}
+.lg{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:30px;padding:6px 12px 6px 8px;box-shadow:0 10px 26px -14px rgba(0,0,0,.5)}.lg img{height:28px}.lg i{width:1.5px;height:22px;background:var(--line)}
+.hrow{display:flex;align-items:flex-end;gap:10px;margin-top:18px}
+.htx{flex:1;padding-bottom:26px;min-width:0}
+.hi{font:600 italic 18px PF;color:#FFC9B0}
+.hero h1{font:400 clamp(34px,9vw,64px)/.95 AB;letter-spacing:.01em;margin:8px 0 10px}
+.hero h1 span{background:linear-gradient(120deg,#FFB36B,#FF6F9C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font:500 14px/1.5 AR;opacity:.88;max-width:420px}
+.ph{width:min(42vw,250px);flex:none;align-self:flex-end;filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}
+.date{display:inline-flex;gap:8px;align-items:center;margin-top:14px;font:800 11px AR;letter-spacing:.18em;background:rgba(255,255,255,.14);padding:8px 12px;border-radius:20px}
+main{max-width:980px;margin:0 auto;padding:22px 16px calc(40px + env(safe-area-inset-bottom))}
+.quick{display:flex;align-items:center;gap:14px;background:var(--g);color:#fff;border-radius:22px;padding:18px;box-shadow:0 20px 40px -22px rgba(194,24,91,.9);margin-top:-6px;position:relative;overflow:hidden}
+.quick::after{content:'';position:absolute;top:0;bottom:0;width:80px;left:-100px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:sh 3.2s ease-in-out infinite}
+@keyframes sh{0%,40%{left:-100px}100%{left:110%}}
+.quick .ic{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+.quick b{display:block;font:400 20px/1.05 AB}.quick small{font:600 13px AR;opacity:.9}
+.quick .ar{margin-left:auto;font:400 28px AR}
+.lab{display:flex;align-items:center;gap:10px;font:800 11px AR;letter-spacing:.24em;color:var(--cr);margin:28px 4px 12px}
+.lab::before{content:'';width:8px;height:8px;transform:rotate(45deg);background:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{position:relative;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 22px 44px -32px rgba(74,10,28,.55),0 0 0 1px rgba(194,24,91,.1);display:flex;flex-direction:column;transition:transform .2s}
+.card:active{transform:scale(.97)}
+.card .im{aspect-ratio:4/3;background-size:cover;background-position:center 25%;position:relative}
+.card .im::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(74,10,28,.55))}
+.card .tag{position:absolute;left:10px;top:10px;z-index:2;font:800 9px AR;letter-spacing:.16em;color:#fff;background:var(--g);padding:5px 9px;border-radius:12px}
+.card .bd{padding:12px 14px 16px}
+.card b{display:block;font:400 18px/1.05 AB;letter-spacing:.01em}
+.card small{display:block;font:500 12.5px/1.4 AR;color:var(--ink2);margin-top:6px}
+.card .go{position:absolute;right:12px;bottom:14px;width:30px;height:30px;border-radius:50%;background:#FFF1EC;color:var(--cr);display:grid;place-items:center;font:700 16px AR}
+.soon{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.soon div{background:#fff;border:1.5px dashed rgba(194,24,91,.25);border-radius:16px;padding:12px 14px;font:700 13px/1.3 AR;color:var(--ink)}
+.soon div span{display:block;font:800 9px AR;letter-spacing:.16em;color:var(--ink2);margin-top:4px}
+.inst{display:none;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:14px;margin-top:16px;box-shadow:0 0 0 1.5px rgba(194,24,91,.25)}
+.inst.on{display:flex}
+.inst img{width:44px;height:44px;border-radius:12px}
+.inst b{display:block;font:400 16px AB}.inst small{font:500 12px AR;color:var(--ink2)}
+.inst button{margin-left:auto;border:0;border-radius:22px;padding:11px 16px;font:800 11px AR;letter-spacing:.12em;color:#fff;background:var(--g2)}
+.sheet{position:fixed;inset:0;background:rgba(20,2,8,.6);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.sheet.on{display:flex}
+.sheet .bx{background:#fff;width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:24px 22px calc(24px + env(safe-area-inset-bottom))}
+.sheet h3{font:400 22px AB;margin-bottom:14px}
+.sheet ol{list-style:none;counter-reset:s}.sheet li{counter-increment:s;display:flex;gap:12px;align-items:center;font:600 15px/1.4 AR;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li::before{content:counter(s);width:28px;height:28px;flex:none;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:800 13px AR}
+.sheet svg{vertical-align:middle}
+.sheet button{width:100%;margin-top:16px;border:0;border-radius:24px;padding:14px;font:800 12px AR;letter-spacing:.14em;background:#FBEDEA;color:var(--ink)}
+.off{display:none;text-align:center;font:700 12px AR;color:var(--cr);margin-top:12px}
+.cred{text-align:center;font:700 10px AR;letter-spacing:.3em;color:var(--ink2);padding:30px 0 0}.cred b{color:var(--cr)}
+.ver{text-align:center;font:600 10px AR;color:#B8A0A5;margin-top:6px}
+#upd{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:none;align-items:center;gap:12px;background:#4A0A1C;color:#fff;font:700 13px AR;padding:10px 10px 10px 18px;border-radius:30px;box-shadow:0 16px 40px -12px rgba(0,0,0,.5);white-space:nowrap}
+#upd button{border:0;border-radius:20px;padding:9px 14px;font:800 11px AR;letter-spacing:.12em;background:var(--g);color:#fff}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}.soon{grid-template-columns:repeat(4,1fr)}.hero{padding-left:40px;padding-right:40px}}
+</style></head><body>
+<header class="hero"><div class="in">
+ <div class="lg"><img src="assets/img/L.png" alt="Graphikians Academy"><i></i><img src="assets/img/CC.png" alt="The Classic Curves"></div>
+ <div class="hrow"><div class="htx"><div class="hi" id="greet">Namaste, Vibhuti ji</div><h1>YOUR <span>STUDIO</span>, YOUR POCKET</h1><p>Posts, status, reels, captions, WhatsApp messages aur LVB asks — sab ek app mein.</p><div class="date" id="dt"></div></div>
+ <img class="ph" src="assets/img/P.png" alt=""></div>
+</div></header>
+<main>
+ <a class="quick" href="promo/"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2l2.6 6.4L21 9l-5 4.4L17.4 20 12 16.6 6.6 20 8 13.4 3 9l6.4-.6z"/></svg></div><div><b>AAJ KA POST</b><small id="qs">Ek click mein aaj ka post, status aur caption</small></div><div class="ar">›</div></a>
+ <div class="inst" id="inst"><img src="icons/icon-192.png" alt=""><div><b>APP INSTALL KIJIYE</b><small>Home screen par icon — offline bhi chalega</small></div><button id="instBtn">INSTALL</button></div>
+ <div class="off" id="off">Offline mode · saare tools phir bhi chalenge</div>
+ <div class="lab">MARKETING TOOLS</div>
+ <div class="grid">
+  <a class="card" href="promo/"><div class="im" style="background-image:url(assets/img/w04_bride_groom.jpg)"><span class="tag">SOCIAL · WHATSAPP</span></div><div class="bd"><b>PROMO STUDIO</b><small>Posts, status, reels, captions · Family, friends, clients</small></div><span class="go">›</span></a>
+  <a class="card" href="ask/"><div class="im" style="background-image:url(assets/img/w03_wedding_family.jpg)"><span class="tag">LVB</span></div><div class="bd"><b>ASK STUDIO</b><small>Weekly General + Specific ask · 1,300 headlines</small></div><span class="go">›</span></a>
+ </div>
+ <div class="lab">PRESENTATIONS</div>
+ <div class="grid">
+  <a class="card" href="presentations/lvb.html"><div class="im" style="background-image:url(assets/img/c_fashion.jpg)"><span class="tag">LVB · 7–8 MIN</span></div><div class="bd"><b>LVB PRESENTATION</b><small>Fashion designer &amp; educator · cinematic intro</small></div><span class="go">›</span></a>
+  <a class="card" href="presentations/wedding.html"><div class="im" style="background-image:url(assets/img/w01_cover_bg.jpg)"><span class="tag">WEDDING SEASON</span></div><div class="bd"><b>WEDDING SEASON</b><small>Bridal + Wedding Family presentation</small></div><span class="go">›</span></a>
+ </div>
+ <div class="lab">COMING SOON</div>
+ <div class="soon">
+  <div>Speech Script &amp; Cue Cards<span>GUJARATI</span></div><div>Referral Card Studio<span>LVB</span></div>
+  <div>Thank-You &amp; Recognition<span>STUDIO</span></div><div>Elevator Speech<span>30 / 60 SEC</span></div>
+  <div>Business Brochure<span>WHATSAPP + PRINT</span></div><div>WhatsApp Sales Desk<span>READY REPLIES</span></div>
+ </div>
+ <div class="cred">DESIGNED &amp; DEVELOPED BY <b>SANX</b></div><div class="ver">v202612141124</div>
+</main>
+<div class="sheet" id="ios"><div class="bx"><h3>IPHONE PAR INSTALL</h3><ol>
+ <li><span>Safari mein neeche <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C2185B" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><rect x="4" y="11" width="16" height="10" rx="2"/></svg> <b>Share</b> button dabaiye</span></li>
+ <li><span><b>"Add to Home Screen"</b> chuniye</span></li><li><span>Upar <b>"Add"</b> dabaiye — icon home screen par aa jayega</span></li></ol><button id="iosX">THEEK HAI</button></div></div>
+<div id="upd">Naya update aaya hai <button>REFRESH</button></div>
+<script>
+(function(){
+for(let i=0;i<10;i++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'%';p.style.animationDuration=(7+Math.random()*7)+'s';p.style.animationDelay=(-Math.random()*10)+'s';p.style.opacity=.3+Math.random()*.5;document.querySelector('.hero').appendChild(p)}
+const d=new Date(),h=d.getHours();document.getElementById('greet').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Vibhuti ji';
+document.getElementById('dt').textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const inst=document.getElementById('inst'),btn=document.getElementById('instBtn');let evt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();evt=e;if(!standalone)inst.classList.add('on')});
+if(ios&&!standalone)inst.classList.add('on');
+btn.onclick=async()=>{if(evt){evt.prompt();await evt.userChoice;evt=null;inst.classList.remove('on')}else if(ios){document.getElementById('ios').classList.add('on')}};
+document.getElementById('iosX').onclick=()=>document.getElementById('ios').classList.remove('on');
+window.addEventListener('appinstalled',()=>inst.classList.remove('on'));
+const off=document.getElementById('off');const net=()=>off.style.display=navigator.onLine?'none':'block';addEventListener('online',net);addEventListener('offline',net);net();
+const up=document.getElementById('upd');
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(reg=>{
+ const show=w=>{up.style.display='flex';up.querySelector('button').onclick=()=>w.postMessage('skip')};
+ if(reg.waiting&&navigator.serviceWorker.controller)show(reg.waiting);
+ reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)show(w)})});
+ setInterval(()=>reg.update(),30*60*1000)});
+ let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}
+})();
+</script></body></html>

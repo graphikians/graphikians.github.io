@@ -1,0 +1,12 @@
+/* Classic Curves PWA — service worker */
+const VER='cc-202612141124';
+const CORE=["./", "index.html", "manifest.webmanifest", "promo/", "promo/index.html", "ask/", "ask/index.html", "assets/f.css", "assets/music.mp3", "assets/fonts/archivo-black-latin-400-normal.woff2", "assets/fonts/archivo-latin-500-normal.woff2", "assets/fonts/archivo-latin-600-normal.woff2", "assets/fonts/archivo-latin-700-normal.woff2", "assets/fonts/archivo-latin-800-normal.woff2", "assets/fonts/noto-sans-gujarati-gujarati-500-normal.woff2", "assets/fonts/noto-sans-gujarati-gujarati-600-normal.woff2", "assets/fonts/noto-sans-gujarati-gujarati-700-normal.woff2", "assets/fonts/noto-sans-gujarati-gujarati-800-normal.woff2", "assets/fonts/playfair-display-latin-600-italic.woff2", "assets/img/CC.png", "assets/img/L.png", "assets/img/P.png", "assets/img/c_fashion.jpg", "assets/img/rd_after.jpg", "assets/img/w01_cover_bg.jpg", "assets/img/w03_wedding_family.jpg", "assets/img/w04_bride_groom.jpg", "assets/img/w07_sangeet_look.jpg", "assets/img/w09_mom_daughter.jpg", "assets/img/w11_navratri.jpg", "assets/img/w13_birthday.jpg", "assets/img/w15_surprise_box.jpg", "assets/img/w17_college_girls.jpg", "assets/img/w18_housewives.jpg", "assets/img/w19_men_course.jpg", "assets/img/w20_kids_class.jpg", "icons/apple-180.png", "icons/fav-32.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(VER).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('cc-')&&k!==VER&&k!=='cc-decks').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
+self.addEventListener('fetch',e=>{
+ const req=e.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==location.origin)return;
+ if(url.pathname.includes('/presentations/')){ /* decks: network first, keep a copy for offline */
+  e.respondWith(fetch(req).then(r=>{const cp=r.clone();caches.open('cc-decks').then(c=>c.put(req,cp));return r}).catch(()=>caches.match(req)));return}
+ e.respondWith(caches.open(VER).then(c=>c.match(req,{ignoreSearch:true}).then(hit=>hit||fetch(req).then(r=>{if(r.ok&&url.pathname.includes('/classic-curves/'))c.put(req,r.clone());return r}))));
+});

@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Promo Studio · Vibhuti Patel · The Classic Curves</title>
+<link rel="stylesheet" href="../assets/f.css"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#8E1240">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Classic Curves">
+<link rel="apple-touch-icon" href="../icons/apple-180.png"><link rel="icon" href="../icons/fav-32.png">
+<style>
+:root{--ink:#3A0A18;--ink2:#7A5A62;--line:#F0DCD8;--cr:#C2185B;--wine:#4A0A1C;--iv:#FFF9F4;--g:linear-gradient(120deg,#EE7A12,#D9301F 45%,#C2185B);--g2:linear-gradient(120deg,#C2185B,#8E1240 60%,#4A0A1C)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:AR,system-ui,sans-serif;color:var(--ink);background:var(--iv);background-image:radial-gradient(120% 80% at 50% 0%,#fff 0%,var(--iv) 60%,#F8E6E2 100%);min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+.top{display:flex;align-items:center;gap:22px;padding:16px 28px;background:var(--g2);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 10px 30px -18px rgba(74,10,28,.8)}
+.top .lg{display:flex;align-items:center;gap:14px;background:#fff;border-radius:40px;padding:7px 16px 7px 10px}.top .lg img{height:34px}.top .lg i{width:1.5px;height:28px;background:var(--line)}
+.top h1{font:400 26px/1 AB;letter-spacing:.02em}.top h1 small{display:block;font:600 italic 15px PF;letter-spacing:0;opacity:.85;margin-top:5px}
+.top .wk{margin-left:auto;display:flex;align-items:center;gap:10px;font:700 14px AR;letter-spacing:.14em}
+.top .wk button{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:700 16px AR}
+.top .wk b{font:400 22px AB;letter-spacing:.02em}
+.top .wk .today{width:auto;padding:0 14px;border-radius:20px;font:700 12px AR;letter-spacing:.14em}
+.wrap{display:grid;grid-template-columns:430px 1fr;gap:26px;padding:26px 28px 40px;max-width:1720px;margin:0 auto}
+.pan{background:#fff;border-radius:22px;box-shadow:0 26px 50px -34px rgba(74,10,28,.45),0 0 0 1px rgba(194,24,91,.1);padding:22px}
+.pan+.pan{margin-top:18px}
+.lab{font:800 12px AR;letter-spacing:.24em;color:var(--cr);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.lab::before{content:'';width:9px;height:9px;transform:rotate(45deg);background:var(--g)}
+.lab .r{margin-left:auto;color:var(--ink2);letter-spacing:.1em;font-weight:700}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:330px;overflow:auto;padding-right:4px}
+.cat{display:flex;align-items:center;gap:10px;padding:7px;border-radius:14px;border:1.5px solid var(--line);background:#fff;text-align:left;font:700 13px/1.2 AR;color:var(--ink);transition:.2s}
+.cat img{width:42px;height:42px;border-radius:21px 21px 8px 8px;object-fit:cover;flex:none}
+.cat:hover{border-color:rgba(194,24,91,.4)}
+.cat.on{border-color:var(--cr);background:#FFF1EC;box-shadow:0 0 0 2px rgba(194,24,91,.15)}
+.cat .tw{font:800 9px AR;letter-spacing:.16em;color:#fff;background:var(--g);padding:3px 7px;border-radius:10px;margin-top:4px;display:inline-block}
+.grp{font:800 10px AR;letter-spacing:.2em;color:var(--ink2);grid-column:1/-1;margin:6px 2px 0}
+.seg{display:flex;background:#FBEDEA;border-radius:30px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:26px;padding:10px 8px;font:800 12px AR;letter-spacing:.12em;color:var(--ink2)}
+.seg button.on{background:var(--g2);color:#fff;box-shadow:0 8px 16px -10px rgba(74,10,28,.8)}
+.seg .gu{font-family:'Noto Sans Gujarati',AR;letter-spacing:0;font-size:14px}
+.row{display:flex;gap:10px;margin-top:12px}
+textarea,input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font:500 15px/1.45 AR,'Noto Sans Gujarati';color:var(--ink);background:#FFFCFA;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--cr)}
+.hint{font:500 12px/1.4 AR;color:var(--ink2);margin-top:6px}
+.tg{display:flex;align-items:center;justify-content:space-between;font:700 14px AR;padding:8px 0}
+.sw{width:46px;height:26px;border-radius:13px;background:#E8D5D2;position:relative;border:0;transition:.2s}.sw::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.sw.on{background:var(--cr)}.sw.on::after{left:23px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs img{width:54px;height:54px;border-radius:27px 27px 8px 8px;object-fit:cover;border:2px solid transparent;cursor:pointer}.thumbs img.on{border-color:var(--cr)}
+.btn{border:0;border-radius:30px;padding:14px 20px;font:800 13px AR;letter-spacing:.14em;color:#fff;background:var(--g);box-shadow:0 14px 26px -14px rgba(194,24,91,.8);display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.btn.w{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px rgba(194,24,91,.3)}
+.btn.wine{background:var(--g2)}
+.btn.auto{width:100%;margin-bottom:14px;padding:16px 20px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:wait}
+.stage{display:flex;gap:26px;align-items:flex-start}
+.prev{flex:1;display:flex;flex-direction:column;align-items:center}
+.cvw{background:#fff;border-radius:22px;padding:16px;box-shadow:0 30px 60px -36px rgba(74,10,28,.55),0 0 0 1px rgba(194,24,91,.1)}
+canvas#cv{display:block;border-radius:10px;box-shadow:0 0 0 1px var(--line)}
+.dl{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+.side{width:450px;flex:none}
+.say{font:500 15px/1.6 AR,'Noto Sans Gujarati';background:#FFF6F2;border-radius:16px;padding:16px 18px;min-height:110px;white-space:pre-wrap;max-height:330px;overflow:auto}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.tabs button{border:0;border-radius:20px;padding:8px 14px;font:800 11px AR;letter-spacing:.14em;background:#FBEDEA;color:var(--ink2)}.tabs button.on{background:var(--wine);color:#fff}
+.mini{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mini .btn{padding:10px 14px;font-size:11px}
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,30px);background:var(--wine);color:#fff;font:700 14px AR;padding:12px 20px;border-radius:30px;opacity:0;transition:.3s;z-index:99}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.cred{text-align:center;font:700 11px AR;letter-spacing:.3em;color:var(--ink2);padding:10px 0 26px}.cred b{color:var(--cr)}
+.sty{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.sty button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:4px;display:flex;flex-direction:column;align-items:center;gap:4px;font:800 9px/1.2 AR;letter-spacing:.06em;color:var(--ink2)}
+.sty button canvas{width:100%;border-radius:8px;display:block}.sty button.on{border-color:var(--cr);color:var(--cr);box-shadow:0 0 0 3px rgba(194,24,91,.15)}
+.nav{display:flex;gap:8px;align-items:center}.nav button{width:42px;height:42px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:#fff;font:700 18px AR;color:var(--ink)}
+.nav button.sh{width:auto;padding:0 14px;border-radius:22px;font:800 11px AR;letter-spacing:.12em;background:var(--g);color:#fff;border:0}
+.nav select{flex:1;min-width:0;height:42px;border:1.5px solid var(--line);border-radius:14px;padding:0 10px;font:600 13px AR,'Noto Sans Gujarati';color:var(--ink);background:#FFFCFA}
+.reel{display:flex;gap:14px;align-items:center}
+.reel canvas{width:120px;height:213px;border-radius:12px;box-shadow:0 0 0 1px var(--line),0 14px 30px -20px rgba(74,10,28,.6);background:#2C0410;flex:none}
+.reel .rb{display:flex;flex-direction:column;gap:8px;flex:1}
+.reel .rb .btn{padding:12px 14px;font-size:11px}
+.bar{height:6px;border-radius:3px;background:#FBEDEA;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--g)}
+.plan{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.plan button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:6px 2px;font:800 10px/1.25 AR;letter-spacing:.06em;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:4px}
+.plan button img{width:38px;height:38px;border-radius:19px 19px 6px 6px;object-fit:cover}
+.plan button.on{border-color:var(--cr);color:var(--cr);background:#FFF1EC}
+.plan button b{font:400 14px AB;color:var(--ink)}
+.modal{position:fixed;inset:0;background:rgba(20,2,8,.82);display:none;align-items:center;justify-content:center;z-index:60;flex-direction:column;gap:14px}
+.modal.on{display:flex}.modal canvas{height:min(82vh,900px);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+@media(max-width:1380px){.stage{flex-direction:column}.side{width:100%}}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+/* ===== PWA + mobile ===== */
+html{-webkit-text-size-adjust:100%}
+body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
+.top{padding-top:calc(16px + env(safe-area-inset-top))}
+.top .home{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font:400 30px/1 AR;padding-bottom:4px}
+canvas#cv{max-width:100%;height:auto}
+.cvw{max-width:100%}
+#upd{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:120;display:none;align-items:center;gap:12px;background:#4A0A1C;color:#fff;font:700 13px AR;padding:10px 10px 10px 18px;border-radius:30px;box-shadow:0 16px 40px -12px rgba(0,0,0,.5)}
+#upd button{border:0;border-radius:20px;padding:9px 14px;font:800 11px AR;letter-spacing:.12em;background:linear-gradient(120deg,#EE7A12,#C2185B);color:#fff}
+#saveSheet{position:fixed;inset:0;z-index:130;background:rgba(20,2,8,.6);display:none;align-items:flex-end;justify-content:center}
+#saveSheet.on{display:flex}
+#saveSheet .bx{background:#fff;width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));text-align:center}
+#saveSheet .bx b{display:block;font:400 22px AB;color:#3A0A18;margin-bottom:6px}
+#saveSheet .bx p{font:500 14px/1.45 AR;color:#7A5A62;margin-bottom:16px}
+#saveSheet .bx .btn{width:100%;margin-top:8px}
+@media(max-width:1100px){
+ .wrap{grid-template-columns:1fr}
+ .stage{flex-direction:column}.side{width:100%}
+}
+@media(max-width:900px){
+ .top{flex-wrap:wrap;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+ .top .lg{padding:4px 10px 4px 6px;gap:8px}.top .lg img{height:24px}.top .lg i{height:20px}
+ .top h1{font-size:17px;flex:1;min-width:0}.top h1 small{display:none}
+ .top .wk{margin-left:0;width:100%;justify-content:space-between;gap:6px;font-size:10px;letter-spacing:.08em}
+ .top .wk b{font-size:15px}.top .wk button{width:32px;height:32px}.top .wk .today{padding:0 10px;font-size:10px}
+ .wrap{display:flex;flex-direction:column;gap:14px;padding:12px 12px calc(36px + env(safe-area-inset-bottom))}
+ .wrap>div:first-child,.stage,.side{display:contents}
+ .wrap>div:first-child>.pan{order:3;margin-top:0!important}
+ .wrap>div:first-child>.pan:first-child{order:1}
+ .wrap>div:first-child>.pan:nth-last-child(-n+2){order:6}
+ .prev{order:2}
+ .side>.pan{order:5;margin-top:0!important}
+ .pan{padding:16px 14px;border-radius:18px}
+ .pan+.pan{margin-top:0}
+ .prev{align-items:stretch}
+ .cvw{padding:8px;border-radius:16px;display:flex;justify-content:center}
+ .dl{gap:8px;margin-top:12px}.dl .btn{flex:1 1 calc(50% - 8px);padding:14px 8px;font-size:11px;letter-spacing:.08em}
+ .dl .btn.w{flex-basis:100%}
+ .cats{display:flex;overflow-x:auto;max-height:none;gap:8px;padding-bottom:6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+ .cat{flex:0 0 152px;scroll-snap-align:start}
+ .grp{display:none}
+ .sty{gap:5px}.sty button{font-size:7px;padding:3px;border-radius:9px}
+ .plan{gap:4px}.plan button{padding:5px 1px;font-size:9px}.plan button img{width:28px;height:28px}
+ .nav{gap:6px}.nav button{width:40px;height:40px}.nav button.sh{padding:0 10px;font-size:10px}
+ .seg button{padding:11px 4px;font-size:11px;letter-spacing:.06em}
+ textarea,input[type=text],.nav select{font-size:16px}
+ .say{font-size:15px;max-height:none}
+ .tabs button{padding:9px 12px}
+ .mini .btn{flex:1 1 auto}
+ .reel{flex-direction:column;align-items:stretch}.reel canvas{width:140px;height:249px;align-self:center}
+ .modal canvas{height:auto;width:min(92vw,46vh)}
+ .btn.auto{font-size:13px}
+ .thumbs img{width:48px;height:48px}
+ .lab{font-size:11px;letter-spacing:.18em}
+ .cred{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+ .setlab{font-size:12px}
+}
+
+</style></head><body>
+<div class="top"><a class="home" href="../" aria-label="Home">‹</a><div class="lg"><img id="lgA" alt=""><i></i><img id="lgB" alt=""></div>
+<h1>PROMO STUDIO<small>Vibhuti Patel · Social Media · Family · Friends · Clients</small></h1>
+<div class="wk"><button id="dPrev">‹</button><span><b id="dName">--</b></span><button id="dNext">›</button><button class="today" id="dToday">TODAY</button></div></div>
+<div class="wrap">
+<div>
+ <div class="pan"><button class="btn auto" id="auto">✦ AAJ KA POST · ONE CLICK</button>
+  <div class="lab">THIS WEEK'S PLAN</div><div class="plan" id="plan"></div></div>
+ <div class="pan"><div class="lab">CATEGORY<span class="r" id="catNo"></span></div><div class="cats" id="cats"></div></div>
+ <div class="pan"><div class="lab">LANGUAGE</div>
+  <div class="seg" id="lang"><button data-v="hi" class="on">HINGLISH</button><button data-v="en">ENGLISH</button><button data-v="gu" class="gu">ગુજરાતી</button></div>
+  <div class="lab" style="margin-top:20px">HOOK HEADLINE<span class="r" id="vNo"></span></div>
+  <div class="nav"><button id="vPrev">‹</button><select id="vSel"></select><button id="vNext">›</button><button class="sh" id="vShuf">⤮ SHUFFLE</button></div>
+  <div class="lab" style="margin-top:20px">HEADLINE</div><textarea id="hl" rows="2"></textarea><div class="hint">**do stars** ke beech ka shabd rangeen highlight hoga.</div>
+  <div class="lab" style="margin-top:18px">BENEFIT POINTS · ONE PER LINE (MAX 4)</div><textarea id="pts" rows="4"></textarea>
+  <div class="row"><button class="btn w" id="reset" style="flex:1">RESET THIS CATEGORY</button></div></div>
+ <div class="pan"><div class="lab">STYLE<span class="r" id="styName"></span></div><div class="sty" id="sty"></div></div>
+ <div class="pan"><div class="lab">DESIGN</div>
+  <div class="seg" id="fmt"><button data-v="post" class="on">POST 1080×1350</button><button data-v="status">STATUS 1080×1920</button></div>
+  <div class="tg" style="margin-top:12px">Vibhuti ji ki photo<button class="sw on" id="ph"></button></div>
+  <div class="lab" style="margin-top:8px">MAIN PHOTO</div><div class="thumbs" id="thumbs"></div></div>
+</div>
+<div class="stage">
+ <div class="prev"><div class="cvw"><canvas id="cv" width="1080" height="1350"></canvas></div>
+  <div class="dl"><button class="btn" id="dl1">⬇ DOWNLOAD PNG</button><button class="btn wine" id="dl2">⬇ POST + STATUS</button><button class="btn w" id="cap">COPY CAPTION</button></div></div>
+ <div class="side">
+  <div class="pan"><div class="lab">INSTAGRAM / FACEBOOK CAPTION</div><div class="tabs" id="capv"><button data-v="0" class="on">VERSION 1</button><button data-v="1">VERSION 2</button></div>
+   <div class="say" id="capt"></div><div class="mini"><button class="btn w" id="cpCap">COPY CAPTION</button></div></div>
+  <div class="pan"><div class="lab">WHATSAPP MESSAGE</div><div class="tabs" id="aud"><button data-v="family" class="on">FAMILY</button><button data-v="friends">FRIENDS</button><button data-v="clients">CLIENTS</button></div>
+   <input type="text" id="wn" placeholder="Naam (optional) — jaise Neha, Mamaji"><div class="say" id="wa" style="margin-top:10px"></div>
+   <div class="mini"><button class="btn w" id="cpWa">COPY</button><button class="btn" id="opWa">OPEN WHATSAPP</button><button class="btn wine" id="shWa">SHARE WITH IMAGE</button></div>
+   <div class="hint">"Share with image" phone par post + message ek saath WhatsApp mein bhejta hai.</div></div>
+  <div class="pan"><div class="lab">PROMO REEL · 18 SEC<span class="r">1080×1920</span></div>
+   <div class="reel"><canvas id="rc" width="1080" height="1920"></canvas><div class="rb"><button class="btn wine" id="rPlay">▶ PLAY REEL</button><button class="btn" id="rRec">⏺ DOWNLOAD REEL VIDEO</button><div class="bar"><i id="rBar"></i></div><div class="hint" id="rHint">Is category, headline aur language se reel banti hai — music ke saath.</div></div></div></div>
+ </div>
+</div></div>
+<div class="cred">DESIGNED &amp; DEVELOPED BY <b>SANX</b></div>
+<div class="modal" id="mod"><canvas id="mc" width="1080" height="1920"></canvas><button class="btn w" id="mClose">✕ CLOSE</button></div>
+<div id="toast"></div>
+<script>
+const IMG={"L": "../assets/img/L.png", "CC": "../assets/img/CC.png", "P": "../assets/img/P.png", "w01_cover_bg": "../assets/img/w01_cover_bg.jpg", "w03_wedding_family": "../assets/img/w03_wedding_family.jpg", "w04_bride_groom": "../assets/img/w04_bride_groom.jpg", "w07_sangeet_look": "../assets/img/w07_sangeet_look.jpg", "w09_mom_daughter": "../assets/img/w09_mom_daughter.jpg", "w11_navratri": "../assets/img/w11_navratri.jpg", "w13_birthday": "../assets/img/w13_birthday.jpg", "w15_surprise_box": "../assets/img/w15_surprise_box.jpg", "w17_college_girls": "../assets/img/w17_college_girls.jpg", "w18_housewives": "../assets/img/w18_housewives.jpg", "w19_men_course": "../assets/img/w19_men_course.jpg", "w20_kids_class": "../assets/img/w20_kids_class.jpg", "rd_after": "../assets/img/rd_after.jpg", "c_fashion": "../assets/img/c_fashion.jpg"};
+const MUSIC='../assets/music.mp3';
+/* Ask Studio content — Vibhuti Patel · The Classic Curves × Graphikians Academy */
+const CATS=[
+{id:'bridal',name:'Bridal Couture',img:'w04_bride_groom',
+ head:['Is shaadi season ki **dulhan** se milwaiye','Jinke ghar **shaadi** hai, unse milwaiye','Ek dulhan ka **dream look**, hum banayenge','Dulhan bhi. **Dulha bhi.** Ek theme.'],
+ gen:['Jinke ghar is season shaadi hai','Engagement ho chuke couples','Wedding planners & decorators','Bridal makeup artists','Jewellers & saree showrooms'],
+ spec:['Navsari ke top wedding planner','Bridal makeup studio owner','Wedding photographer','Jeweller / bridal jewellery showroom','Banquet / farmhouse owner'],
+ trig:'Jab koi bole — "beti ki shaadi ki date fix ho gayi" ya "lehenga abhi tak final nahi hua"…',
+ say:'Is wedding season mujhe aisi families se milwaiye jinke ghar shaadi hai. Dulhan ka lehenga, reception gown aur dulhe ki sherwani — hum couple ka coordinated look banate hain, unki body aur skin tone ke hisaab se.',
+ guj:'આ લગ્નની સીઝનમાં મને એવા પરિવારો સાથે મળાવો જેમના ઘરે લગ્ન છે. દુલ્હનનો લહેંગો, રિસેપ્શન ગાઉન અને વરરાજાની શેરવાની — અમે કપલનો મેચિંગ લુક ડિઝાઇન કરીએ છીએ.',
+ wa:'Namaste {name} ji 🙏\nMain aapko Vibhuti Patel se milwana chahta/chahti hoon — The Classic Curves, Navsari. Bridal & Wedding Family Specialist.\nDulhan ka lehenga, reception look aur dulhe ki sherwani — sab ek coordinated theme mein.\n📞 98259 79135'},
+{id:'family',name:'Wedding Family Theme',img:'w03_wedding_family',
+ head:['Poori family. **Ek theme.**','Shaadi mein poori family ka **royal look**','Bride side + groom side, **ek jaisi shaan**','Family photo mein **sab alag dikhen**'],
+ gen:['Jinke ghar shaadi hai — poori family','Bride ki maa aur bhabhiyan','Groom side ke parivaar','Wedding & event planners','Wedding photographers'],
+ spec:['Shaadi wala parivaar (bride side)','Shaadi wala parivaar (groom side)','Event planner jo theme weddings karte hain','Pre-wedding shoot photographer','Samaj ke mahila mandal head'],
+ trig:'Jab koi bole — "shaadi mein sab alag-alag colour pehenge, photo achhi nahi aati"…',
+ say:'Hamari expertise hai wedding family theme. Dulhan se le kar dada-dadi tak, poori family ke outfits ek colour palette mein — bride side aur groom side dono ke liye. Album dekh ke sab poochenge, kisne banaya.',
+ guj:'અમારી ખાસિયત છે વેડિંગ ફેમિલી થીમ. દુલ્હનથી લઈને દાદા-દાદી સુધી, આખા પરિવારના કપડાં એક જ કલર પેલેટમાં — કન્યા પક્ષ અને વર પક્ષ બંને માટે.',
+ wa:'Namaste {name} ji 🙏\nAapke ghar shaadi hai toh ek baar Vibhuti Patel se baat kijiye — poori family ka outfit ek theme mein design karti hain (bride side + groom side).\nThe Classic Curves, Navsari · 📞 98259 79135'},
+{id:'functions',name:'Haldi · Mehendi · Sangeet · Reception',img:'w07_sangeet_look',
+ head:['Har function. **Naya look.**','Haldi se reception tak, **har din alag**','Sangeet ki raat, **sabse alag** aap','Ek shaadi, **paanch look**'],
+ gen:['Shaadi wali families','Sangeet choreographers','Mehendi artists','Event & decor planners','DJ & sangeet night organisers'],
+ spec:['Sangeet choreographer','Mehendi artist','Haldi / mehendi decor planner','Wedding DJ','Banquet manager'],
+ trig:'Jab koi bole — "haldi aur mehendi ke liye kya pehnein, samajh nahi aa raha"…',
+ say:'Shaadi ek din ki nahi hoti — haldi, mehendi, sangeet, shaadi aur reception. Har function ke liye alag design, ek hi theme mein. Mujhe sangeet choreographers aur mehendi artists se milwaiye.',
+ guj:'લગ્ન એક દિવસનું નથી — પીઠી, મહેંદી, સંગીત, લગ્ન અને રિસેપ્શન. દરેક ફંક્શન માટે અલગ ડિઝાઇન, એક જ થીમમાં.',
+ wa:'Namaste {name} ji 🙏\nHaldi, mehendi, sangeet aur reception — har function ka alag designer look. Vibhuti Patel (The Classic Curves, Navsari) se ek baar zaroor milein.\n📞 98259 79135'},
+{id:'festival',name:'Festival Looks',img:'w11_navratri',
+ head:['Tyohar aapka. **Look hamara.**','Navratri mein **sabse alag** chaniya choli','Diwali par **poori family** ek theme mein','Har tyohar, **naya designer look**'],
+ gen:['Garba groups & clubs','Societies jahan Navratri hoti hai','Families jo Diwali par photoshoot karti hain','Ladies kitty groups','Corporate Diwali events'],
+ spec:['Garba class owner','Society Navratri committee','Kitty group admin','Corporate HR (Diwali event)','Festival event organiser'],
+ trig:'Jab koi bole — "is baar garba mein kuch alag pehnna hai"…',
+ say:'Navratri ki chaniya choli ho ya Diwali ka family look — hum har tyohar ke liye designer outfit banate hain. Garba groups aur society committees se milwaiye.',
+ guj:'નવરાત્રીની ચણિયા ચોળી હોય કે દિવાળીનો ફેમિલી લુક — અમે દરેક તહેવાર માટે ડિઝાઇનર કપડાં બનાવીએ છીએ.',
+ wa:'Namaste {name} ji 🙏\nTyohar ke liye designer chaniya choli ya family look chahiye toh Vibhuti Patel (The Classic Curves) se baat kijiye.\n📞 98259 79135'},
+{id:'twinning',name:'Twinning Looks',img:'w09_mom_daughter',
+ head:['Matching outfits. **Lifetime memories.**','Maa-beti ka **twinning look**','Mom · Daughter · Dad, **ek design**','Family photo ka **sabse pyaara look**'],
+ gen:['Moms with daughters','Young families','Couples planning photoshoots','Kids photographers','Baby & kids boutiques'],
+ spec:['Kids / family photographer','Mom bloggers & influencers','Play school owner','Kids boutique owner','Ladies club head'],
+ trig:'Jab koi bole — "beti aur main ek jaisa pehnna chahte hain"…',
+ say:'Maa-beti, maa-beti-papa, siblings ya couples — ek jaisa design, har size mein. Family photos ke liye sabse pyaara look. Mujhe young families aur kids photographers se milwaiye.',
+ guj:'મા-દીકરી, મમ્મી-દીકરી-પપ્પા, ભાઈ-બહેન કે કપલ — એક જેવી ડિઝાઇન, દરેક સાઇઝમાં.',
+ wa:'Namaste {name} ji 🙏\nMaa-beti ya poori family ka twinning look chahiye? Vibhuti Patel (The Classic Curves, Navsari) ek jaisa design har size mein banati hain.\n📞 98259 79135'},
+{id:'special',name:'Birthday & Anniversary',img:'w13_birthday',
+ head:['Har khaas din. **Khaas look.**','Bachche ka birthday, **princess look**','Saalgirah par **phir se dulhan** jaisa look','Engagement se godh bharai tak, **har din khaas**'],
+ gen:['Parents planning kids birthday','Couples with anniversary coming','Birthday & party planners','Cake & decor studios','Pre-wedding shoot couples'],
+ spec:['Birthday party planner','Cake studio owner','Balloon & decor artist','Banquet / party hall owner','Couple photographer'],
+ trig:'Jab koi bole — "bachche ka birthday aa raha hai" ya "25th anniversary hai"…',
+ say:'Birthday, anniversary, engagement, godh bharai, pre-wedding shoot — har khaas din ke liye khaas designer look. Party planners aur cake studios se milwaiye.',
+ guj:'જન્મદિવસ, લગ્નની વર્ષગાંઠ, સગાઈ, ખોળો ભરવાનો પ્રસંગ — દરેક ખાસ દિવસ માટે ખાસ ડિઝાઇનર લુક.',
+ wa:'Namaste {name} ji 🙏\nBirthday, anniversary ya engagement ke liye designer outfit chahiye toh Vibhuti Patel (The Classic Curves, Navsari) se milein.\n📞 98259 79135'},
+{id:'surprise',name:'Surprise Gift Outfit',img:'w15_surprise_box',
+ head:['Surprise **her.**','Gift mein do **designer outfit**','Wife ko surprise, **size ki chinta nahi**','Is anniversary, **ek yaadgaar gift**'],
+ gen:['Husbands planning a surprise','Boyfriends before Valentine\'s Day','Parents gifting daughters','Corporate gifting heads','Gift shop owners'],
+ spec:['Gift studio owner','Corporate gifting manager','Florist','Event surprise planner','Jeweller (gift buyers)'],
+ trig:'Jab koi bole — "wife ke liye kuch alag gift chahiye"…',
+ say:'Wife, girlfriend, beti ya maa ke liye designer outfit — sundar gift box mein. Size ki chinta nahi, unke purane outfit se naap le lete hain. Surprise poora secret rehta hai.',
+ guj:'પત્ની, દીકરી કે માતા માટે ડિઝાઇનર કપડાં — સુંદર ગિફ્ટ બોક્સમાં. સાઇઝની ચિંતા નહીં, તેમના જૂના કપડાંથી માપ લઈ લઈએ છીએ.',
+ wa:'Namaste {name} ji 🙏\nWife ya beti ko designer outfit gift karna hai? Vibhuti Patel (The Classic Curves) gift box mein deliver karti hain — size purane outfit se.\n📞 98259 79135'},
+{id:'redesign',name:'Re-Design Studio',img:'rd_after',
+ head:['Purani saree. **Naya avatar.**','Pasand aaye **tabhi payment**','Maa ki saree se **beti ka lehenga**','Almari ke kapdon ko **nayi zindagi**'],
+ gen:['Women with old silk sarees','Families with mother\'s wedding saree','Eco-conscious shoppers','Saree showrooms (old saree buyers)','Ladies groups & kitty clubs'],
+ spec:['Saree showroom owner','Ladies kitty group admin','Mahila mandal head','Dry-clean / laundry owner','Boutique owner'],
+ trig:'Jab koi bole — "mummy ki shaadi ki saree pade-pade kharab ho rahi hai"…',
+ say:'Purani saree, kurti ya dress se naya garment — aur pasand aaye tabhi payment. Maa ki shaadi ki saree se beti ka lehenga. Mujhe saree showrooms aur ladies groups se milwaiye.',
+ guj:'જૂની સાડી, કુર્તી કે ડ્રેસમાંથી નવું ગાર્મેન્ટ — અને ગમે તો જ પેમેન્ટ. મમ્મીના લગ્નની સાડીમાંથી દીકરીનો લહેંગો.',
+ wa:'Namaste {name} ji 🙏\nPurani saree se naya lehenga ya dress — pasand aaye tabhi payment. Vibhuti Patel ka Re-Design Studio (The Classic Curves, Navsari).\n📞 98259 79135'},
+{id:'course',name:'Fashion Designing Full Course',img:'c_fashion',
+ head:['Shauk ko **career** banaiye','Fashion seekho, **apna boutique** kholo','12th ke baad **creative career**','Design ka shauk? **Admission open**'],
+ gen:['12th pass students who love design','Parents looking for career courses','Schools & colleges (career fairs)','Career counsellors','Tailoring & boutique owners'],
+ spec:['School principal (career fair)','College placement head','Career counsellor','Coaching class owner','Boutique owner (staff training)'],
+ trig:'Jab koi bole — "beti ko drawing aur kapdon ka bahut shauk hai"…',
+ say:'Graphikians Academy mein Fashion Designing full course — illustration, pattern making, draping, stitching, CAD aur boutique business tak. Mujhe schools, colleges aur career counsellors se milwaiye.',
+ guj:'ગ્રાફિકિયન્સ એકેડેમીમાં ફેશન ડિઝાઇનિંગનો ફુલ કોર્સ — ડ્રોઇંગથી લઈને પોતાનું બુટિક શરૂ કરવા સુધી.',
+ wa:'Namaste {name} ji 🙏\nFashion Designing full course — Graphikians Academy, Navsari (Vibhuti Patel). Admission open, call for details.\n📞 98259 79135'},
+{id:'college',name:'Short Course · College Girls',img:'w17_college_girls',
+ head:['Apne outfits **khud design** karo','Style bhi. **Side income bhi.**','College girls ke liye **fashion course**','Weekend mein seekho **fashion design**'],
+ gen:['College girls (18–22)','Girls hostels & PGs','College cultural committees','Parents of college girls','Coaching classes'],
+ spec:['College principal','Girls hostel owner','Cultural committee head','Coaching class owner','Youth influencer'],
+ trig:'Jab koi bole — "college ke saath kuch extra seekhna hai"…',
+ say:'College girls ke liye short-term fashion course — apne outfits khud design karo, aur chaho toh side income bhi. Mujhe colleges aur girls hostels se milwaiye.',
+ guj:'કોલેજની છોકરીઓ માટે શોર્ટ ટર્મ ફેશન કોર્સ — પોતાના કપડાં જાતે ડિઝાઇન કરો, અને સાઇડ ઇન્કમ પણ.',
+ wa:'Namaste {name} ji 🙏\nCollege girls ke liye short-term fashion course — Graphikians Academy, Navsari. Call for details.\n📞 98259 79135'},
+{id:'housewives',name:'Short Course · Housewives',img:'w18_housewives',
+ head:['Ghar baithe **hunar**','Apna chhota **boutique** shuru karo','Housewives ke liye **fashion course**','Shauk se **kamai** tak'],
+ gen:['Housewives with free afternoons','Ladies kitty groups','Mahila mandals','Society women\'s clubs','Women entrepreneurs groups'],
+ spec:['Mahila mandal head','Kitty group admin','Society women\'s committee','Women entrepreneur group admin','Local influencer (homemakers)'],
+ trig:'Jab koi bole — "ghar ka kaam ho jaata hai, dopahar mein kuch karna hai"…',
+ say:'Housewives ke liye short course — ghar baithe hunar, aur apna chhota boutique shuru karne tak. Mujhe mahila mandals aur kitty groups se milwaiye.',
+ guj:'ગૃહિણીઓ માટે શોર્ટ કોર્સ — ઘરે બેઠા હુન્નર શીખો, અને પોતાનું નાનું બુટિક શરૂ કરો.',
+ wa:'Namaste {name} ji 🙏\nHousewives ke liye fashion short course — ghar baithe hunar, apna boutique. Graphikians Academy, Navsari.\n📞 98259 79135'},
+{id:'men',name:'Short Course · Men',img:'w19_men_course',
+ head:['Kurta se **sherwani** tak','Menswear design, **naya career**','Tailoring ko banao **designer business**','Men ke liye **fashion course**'],
+ gen:['Young men interested in design','Tailors who want to upgrade','Menswear shop owners','Textile & cloth merchants','Family business sons (garments)'],
+ spec:['Menswear showroom owner','Tailoring shop owner','Cloth merchant','Textile market association','Youth group head'],
+ trig:'Jab koi bole — "tailoring toh aati hai, designer kaam karna hai"…',
+ say:'Men ke liye short course — kurta, bandhgala aur sherwani design. Tailors aur menswear shops ke liye naya level. Mujhe cloth merchants aur tailoring shops se milwaiye.',
+ guj:'પુરુષો માટે શોર્ટ કોર્સ — કુર્તા, બંધગળા અને શેરવાની ડિઝાઇન. દરજી અને મેન્સવેર દુકાનો માટે નવું લેવલ.',
+ wa:'Namaste {name} ji 🙏\nMenswear design short course (kurta, bandhgala, sherwani) — Graphikians Academy, Navsari. Call for details.\n📞 98259 79135'},
+{id:'kids',name:'Kids Fashion Class · 5–10 yrs',img:'w20_kids_class',
+ head:['Chhote haath, **bade design**','Bachchon ki **creativity** ko pankh','Kids fashion class, **5–10 saal**','Vacation mein **mazedaar** fashion class'],
+ gen:['Parents of kids 5–10','Play schools & primary schools','Hobby class centres','Society kids clubs','Summer camp organisers'],
+ spec:['Primary school principal','Play school owner','Hobby centre owner','Summer camp organiser','Kids event planner'],
+ trig:'Jab koi bole — "vacation mein bachche ko kahan bhejein"…',
+ say:'Kids 5 se 10 saal ke liye fashion class — drawing, colours aur creativity, mazedaar tareeke se. Mujhe schools, play schools aur summer camp organisers se milwaiye.',
+ guj:'૫ થી ૧૦ વર્ષના બાળકો માટે ફેશન ક્લાસ — ડ્રોઇંગ, કલર અને ક્રિએટિવિટી, મજાની રીતે.',
+ wa:'Namaste {name} ji 🙏\nBachchon (5–10 saal) ke liye fun fashion class — Graphikians Academy, Navsari. Call for details.\n📞 98259 79135'}
+];
+/* Promo content — Hinglish */
+const P_HI={
+bridal:{kick:'BRIDAL COUTURE',
+ pts:['Lehenga, reception gown aur sherwani — ek theme','Body aur skin tone ke hisaab se design','Trial se final fitting tak personal care','Wedding season slots limited'],
+ heads:['Dulhan ek baar banti hai. **Look yaadgaar** ho','Aapki shaadi, **aapka signature** look','Lehenga nahi, **ek kahani** pehniye','Mirror dekh ke kahogi — **ye main hoon?**','Dulha-dulhan, **ek theme**, ek shaan','Readymade nahi, **sirf aapke liye**','Is season ki **sabse sundar** dulhan','Har photo mein **perfect fit**','Sapno ka lehenga, **aapke naap** ka','Shaadi ki tasveer, **umar bhar** saath','Reception look jo **sab yaad rakhein**','Dulhan ki chamak, **designer touch** se','Aapka rang, aapki body, **aapka design**','Ek look, **hazaar tareefein**','Couple look jo **album chura le**','Shaadi ki taiyari, **hum par chhodiye**','Kal ki dulhan, **aaj booking** kijiye','Designer bridal, **Navsari mein hi**','Dulhan ka dil, **designer ka hunar**','Sapna aapka, **design hamara**'],
+ cap:['Dulhan ek baar banti hai — toh look bhi ek dum aapka hona chahiye. 💍\nLehenga, reception gown aur dulhe ki sherwani — ek coordinated theme mein, aapki body aur skin tone ke hisaab se.\nWedding season ke slots limited hain. Aaj hi call kijiye.','Readymade lehenga sab pehente hain. Designer lehenga sirf aap. ✨\nTrial se final fitting tak — personal care, poori shaadi ke liye.\nDetails ke liye call / WhatsApp kijiye.']},
+family:{kick:'WEDDING FAMILY THEME',
+ pts:['Dulhan se dada-dadi tak — ek colour palette','Bride side + groom side dono ke liye','Har umar, har size ka designer fit','Album dekh ke sab poochenge — kisne banaya?'],
+ heads:['Poori family. **Ek theme.**','Family photo jo **frame mein lage**','Sab alag nahi, **sab saath** dikhen','Shaadi mein poori family ka **royal look**','Dadi se dulhan tak, **ek hi rang**','Album khulega, **sab poochenge**','Bride side, groom side — **dono perfect**','Ek parivaar, **ek pehchaan**','Shaadi ki photo mein **koi odd-one-out nahi**','Family ka look, **planned by designer**','Har relative **VIP lage**','Colour fight khatam, **theme ready**','Poore khandaan ka **matching magic**','Shaadi aapki, **chamak sabki**','Family theme — **hamari expertise**','Ek photo, **poori family ki shaan**','Mausi, chachi, bhabhi — **sab coordinated**','Shaadi mein entry ho toh **family ki**','Yaadein tab sundar, jab **family ek saath**','Wedding family look, **Navsari ka no. 1**'],
+ cap:['Shaadi mein sab alag-alag colour pehente hain, aur photo mein kuch jamta nahi. 😅\nHum poori family ke outfits ek colour palette mein design karte hain — dulhan se le kar dada-dadi tak.\nWedding family theme hamari expertise hai. Call / WhatsApp kijiye.','Album khulega aur sab poochenge — "ye kisne banaya?" 📸\nBride side + groom side, dono ke liye ek royal theme.\nIs season ke slots fill ho rahe hain.']},
+functions:{kick:'HALDI · MEHENDI · SANGEET · RECEPTION',
+ pts:['Har function ka alag design, ek hi theme','Haldi ka pila, mehendi ka hara — sab planned','Sangeet ke liye dance-friendly outfits','Reception ka grand look'],
+ heads:['Shaadi ek din ki nahi, **har function khaas**','Haldi se reception tak, **har look alag**','Sangeet mein **sabki nazar** aap par','Mehendi ka look, **photo ka hero**','Paanch function, **paanch avatar**','Har rasam ka **apna rang**','Dance karo bindaas, **outfit perfect**','Function badle, **look naya**','Haldi ki chamak, **designer andaaz**','Reception entry **jaise film ka scene**','Ek theme, **saare functions**','Har din naya, **har din sundar**','Sangeet night ki **queen aap**','Mehendi ki raat, **designer saath**','Functions ka plan, **outfits ready**','Rasam purani, **look naya**','Sabse zyada photos **aapki hi**','Shaadi ka har pal, **perfectly dressed**','Har function ka **signature look**','Aap tayyar, **function tayyar**'],
+ cap:['Shaadi ek din ki nahi hoti — haldi, mehendi, sangeet, shaadi aur reception. 🎉\nHar function ke liye alag design, lekin sab ek hi theme mein.\nApne functions ke liye abhi call kijiye.','Sangeet mein dance bhi karna hai aur sundar bhi dikhna hai? 💃\nComfortable bhi, designer bhi — har function ke liye.\nCall / WhatsApp for details.']},
+festival:{kick:'FESTIVAL LOOKS',
+ pts:['Navratri chaniya choli, Diwali family look','Garba groups ke liye matching sets','Har tyohar ka designer touch','Time par delivery, tension free'],
+ heads:['Tyohar aapka, **look sabse khaas**','Garba mein **sabse alag** aap','Diwali ki roshni, **designer outfit**','Chaniya choli jo **ghoome toh chamke**','Poora group, **ek matching look**','Is baar tyohar **designer wala**','Har tyohar ki **pehli pasand**','Garba ground ki **star** aap','Family Diwali, **ek rang**','Tyohar ki khushi, **dugni**','Navratri ke **nau din, nau look**','Society function mein **sabse aage**','Rang, roshni aur **aapka style**','Festive look, **zero tension**','Group photo jo **viral ho jaye**','Pooja se party tak, **perfect**','Tyohar mein **naya andaaz**','Designer chaniya choli, **aapke naap ki**','Har saal wahi? **Is baar naya**','Tyohar ka mood, **designer ka touch**'],
+ cap:['Navratri ho ya Diwali — tyohar ka look sabse khaas hona chahiye. 🪔\nGarba groups ke liye matching sets aur family ke liye festive theme.\nCall / WhatsApp kijiye.','Is baar garba ground pe sabki nazar aap par. 💫\nDesigner chaniya choli, aapke naap ki.\nDetails ke liye call kijiye.']},
+twinning:{kick:'TWINNING LOOKS',
+ pts:['Maa-beti, maa-beti-papa, siblings','Ek jaisa design, har size mein','Family photos ke liye perfect','Couple twinning bhi available'],
+ heads:['Maa aur beti, **ek jaisi pyaari**','Twinning jo **dil chhoo le**','Papa, mummy, beti — **ek theme**','Photo mein **pyaar dikhe**','Choti si copy, **badi si khushi**','Siblings ka **matching swag**','Couple look, **perfect pair**','Family twinning, **Instagram ready**','Maa-beti ki jodi, **sabse pyaari**','Ek design, **teen size**','Yaadein banaiye, **twinning mein**','Beti boli — **mummy jaisa chahiye!**','Saath dikhiye, **ek rang mein**','Twinning — **pyaar ka fashion**','Har frame mein **family bond**','Mother-daughter **goals**','Matching look, **unmatched memories**','Chhoti princess, **badi queen**','Family photo ka **best idea**','Pyaar wahi, **design naya**'],
+ cap:['Maa-beti, maa-beti-papa ya siblings — ek jaisa design, har size mein. 👩‍👧\nFamily photos ke liye sabse pyaara look.\nCall / WhatsApp kijiye.','Beti boli "mummy jaisa chahiye!" — toh banwa dijiye. 💕\nTwinning outfits jo yaadein ban jaayein.\nDetails ke liye call kijiye.']},
+special:{kick:'BIRTHDAY & ANNIVERSARY',
+ pts:['Birthday, anniversary, engagement','Godh bharai, pre-wedding shoot','Theme ke hisaab se designer look','Khaas din, khaas outfit'],
+ heads:['Khaas din, **khaas look**','Birthday pe **sabse alag** aap','Anniversary jo **phir se pyaar** jagaye','Pre-wedding shoot, **film jaisa look**','Godh bharai ka **pyaara andaaz**','Engagement look, **ring se bhi chamkila**','Party ki **star** aap','Har celebration ka **designer outfit**','Cake ke saath **look bhi perfect**','Ek din, **ek yaadgaar look**','Saal mein ek baar, **toh best**','Celebration aapka, **design hamara**','Photo jo **frame mein lage**','Party theme, **matching look**','Khushi ka din, **sundar dikhiye**','Anniversary pe **phir dulhan** jaisi','Shoot ready, **camera ready**','Har moment **special**','Is birthday **designer wala**','Special day, **special design**'],
+ cap:['Birthday, anniversary, engagement ya pre-wedding shoot — khaas din ka look bhi khaas. 🎂\nTheme ke hisaab se designer outfit.\nCall / WhatsApp kijiye.','Is anniversary phir se dulhan jaisi dikhiye. 💞\nDesigner look, aapke khaas din ke liye.\nDetails ke liye call kijiye.']},
+surprise:{kick:'SURPRISE GIFT OUTFIT',
+ pts:['Wife, girlfriend, beti ya maa ke liye','Designer outfit, sundar gift box mein','Size ki chinta nahi — purane outfit se naap','Unki smile, aapka gift'],
+ heads:['Gift jo **pehna ja sake**','Unki smile, **aapka surprise**','Wife ke liye **designer surprise**','Size ka secret, **hum sambhalenge**','Gift box khule, **aankhen chamke**','Maa ke liye **sabse pyaara** gift','Beti ka **dream dress**, surprise mein','Phool murjha jaate hain, **outfit yaad rehta hai**','Is baar gift **dil se**','Girlfriend ko **impress** kijiye','Surprise jo **yaad rahe**','Unki pasand, **hamara design**','Gift nahi, **ek ehsaas**','Anniversary surprise, **designer style**','Box mein **pyaar**, andar **outfit**','Bina bataye, **perfect fit**','Sabse khaas insaan, **sabse khaas gift**','Chocolate nahi, **couture**','Ek surprise, **hazaar duayein**','Gift karo **designer**'],
+ cap:['Phool murjha jaate hain, outfit yaad rehta hai. 🎁\nWife, girlfriend, beti ya maa ke liye designer outfit — sundar gift box mein.\nSize ki chinta nahi, purane outfit se naap le lete hain.','Unki smile hi aapka sabse bada gift hai. 💝\nSurprise designer outfit — hum sambhal lenge, aap bas gift kijiye.\nCall / WhatsApp kijiye.']},
+redesign:{kick:'RE-DESIGN STUDIO',
+ pts:['Purani saree, kurti ya dress se naya garment','Maa ki saree se beti ka lehenga','Pasand aaye tabhi payment','Yaadein wahi, look naya'],
+ heads:['Purani saree, **naya avatar**','Maa ki saree, **beti ka lehenga**','Yaadein wahi, **look naya**','Almari mein pada khazana, **naya design**','Pasand aaye **tabhi payment**','Purana kapda, **nayi kahani**','Shaadi ki saree **phir se pehniye**','Waste nahi, **redesign**','Emotion bachaiye, **style badhaiye**','Ek saree, **naya roop**','Dadi ki saree, **aaj ka fashion**','Purana bhi **designer** ban sakta hai','Almari kholiye, **magic dekhiye**','Kapda purana, **andaaz naya**','Yaad bhi, **fashion bhi**','Re-design — **smart fashion**','Banarasi saree, **naya lehenga**','Kurti se **party dress**','Purane ko **naya pyaar**','Fenkiye mat, **redesign** kijiye'],
+ cap:['Almari mein padi purani saree — maa ki, dadi ki, ya aapki shaadi ki. 💫\nUsse naya lehenga, kurti ya dress banaiye. Pasand aaye tabhi payment.\nCall / WhatsApp kijiye.','Maa ki shaadi ki saree se beti ka lehenga. 🥹\nYaadein wahi, look naya.\nDetails ke liye call kijiye.']},
+course:{kick:'FASHION DESIGNING FULL COURSE',
+ pts:['Sketch se stitching tak, sab practical','Apne designs, apna portfolio','Boutique shuru karne tak guidance','Graphikians Academy, Navsari'],
+ heads:['Shauk ko **career** banaiye','Apna **boutique**, apna naam','Fashion seekho, **pehchaan banao**','Design aapka, **label aapka**','Drawing se **dress tak**','Hunar jo **kamai** de','Fashion designer **banna hai?**','Sapna nahi, **ab plan**','Seekho, banao, **becho**','Apne kapde **khud design** karo','Talent hai? **Training hum denge**','Fashion ka **full course**, Navsari mein','Ek course, **poora career**','Boutique ki **chaabi** yahan','Creativity ko **income** banaiye','Practical seekho, **portfolio** banao','Fashion industry ka **pehla kadam**','Ghar baithe nahi, **studio mein** seekho','Aapka design, **duniya pehne**','Admissions open — **seats limited**'],
+ cap:['Fashion ka shauk hai? Usse career banaiye. ✂️\nSketch se stitching tak practical training, apna portfolio aur boutique shuru karne tak guidance.\nGraphikians Academy, Navsari. Admission details ke liye call kijiye.','Apna boutique, apna naam, apna label. 👗\nFashion Designing Full Course — seats limited.\nCall / WhatsApp kijiye.']},
+college:{kick:'SHORT COURSE · COLLEGE GIRLS',
+ pts:['Apne outfits khud design karo','College ke saath-saath seekho','Chaho toh side income bhi','Short course, fast results'],
+ heads:['College ke saath **fashion skill**','Apna outfit, **apna design**','Pocket money **khud kamao**','Style seekho, **side income** banao','Friends poochenge — **kahan se liya?**','Short course, **long benefits**','College queen ka **design secret**','Shauk ko **skill** banao','Weekend mein **fashion designer**','Degree ke saath **hunar** bhi','Apni **trend** khud banao','Fest ka look, **khud design**','Instagram ready **skills**','Ek course, **naya confidence**','Copy nahi, **create** karo','Fashion seekho, **future bachao**','Hostel se **boutique tak**','Style + skill = **aap**','College girls ka **favourite course**','Seats limited, **jaldi karo**'],
+ cap:['College ke saath-saath fashion seekho — apne outfits khud design karo. 👩‍🎓\nShort course, aur chaho toh side income bhi.\nAdmission details ke liye call kijiye.','Friends poochenge "kahan se liya?" — bolo "khud design kiya!" ✨\nCollege girls ke liye short fashion course.\nCall / WhatsApp kijiye.']},
+housewives:{kick:'SHORT COURSE · HOUSEWIVES',
+ pts:['Ghar ke kaam ke saath seekhiye','Apna chhota boutique shuru kijiye','Family ke kapde khud design','Hunar jo aapki pehchaan bane'],
+ heads:['Ghar sambhala, **ab hunar bhi**','Apni **pehchaan** banaiye','Ghar se **boutique tak**','Aapka hunar, **aapki kamai**','Sapne abhi **khatam nahi** hue','Family ke kapde, **aapka design**','Khud ke liye **ek naya shauk**','Housewife nahi, **home designer**','Seekhne ki **koi umar nahi**','Aapka time, **aapka talent**','Kitty party mein **sabse stylish**','Chhota course, **bada badlav**','Apna boutique, **apni shaan**','Ghar baithe **income ki shuruaat**','Hunar seekho, **confidence pao**','Aaj apne liye **ek kadam**','Beti ka lehenga, **mummy ka design**','Aapki creativity ko **pankh**','Mahilaon ka **favourite course**','Admissions open — **aaj call kijiye**'],
+ cap:['Ghar sambhalte-sambhalte apne sapne bhool gayi? Ab nahi. 🌸\nHousewives ke liye short fashion course — hunar se apna chhota boutique tak.\nAdmission details ke liye call kijiye.','Seekhne ki koi umar nahi hoti. 💪\nApne talent ko apni pehchaan banaiye.\nCall / WhatsApp kijiye.']},
+men:{kick:'SHORT COURSE · MEN',
+ pts:['Kurta, bandhgala, sherwani design','Tailors aur menswear shops ke liye','Naye trends, naya level','Business badhane wala hunar'],
+ heads:['Menswear ka **naya level**','Tailor se **designer** baniye','Sherwani design, **aapke haath**','Kurta nahi, **statement**','Business badhao, **design seekho**','Mard bhi **fashion** seekhte hain','Bandhgala ka **perfect cut**','Dukaan wahi, **level naya**','Trend follow nahi, **set karo**','Groom ka look, **aapka design**','Menswear ki **demand**, aapki skill','Naye customers, **naye designs**','Fashion = **business**','Stitching se **styling tak**','Aapki shop, **designer label**','Shaadi season ka **fayda uthao**','Skill upgrade, **income upgrade**','Menswear course, **Navsari mein**','Har kurta **signature**','Seats limited — **call now**'],
+ cap:['Tailor ho ya menswear shop — design seekhiye, business badhaiye. 🧵\nKurta, bandhgala aur sherwani design ka short course.\nAdmission details ke liye call kijiye.','Groom ka look ab aapka design. 🤵\nMenswear ka naya level — Graphikians Academy, Navsari.\nCall / WhatsApp kijiye.']},
+kids:{kick:'KIDS FASHION CLASS · 5–10 YRS',
+ pts:['Drawing, colours aur creativity','Mazedaar, khel-khel mein','Screen time kam, talent zyada','Chhote haathon ke bade sapne'],
+ heads:['Chhote haath, **bade sapne**','Screen nahi, **sketch**','Bachchon ki **creativity** jagaiye','Little **designers** ki class','Khel-khel mein **fashion**','Colours se **confidence**','Aapka bachcha, **future designer**','Vacation ka **best use**','Drawing ka shauk, **design ka hunar**','Mazaa bhi, **seekhna bhi**','Mobile chhodo, **colours pakdo**','Chhoti umar, **badi soch**','Bachche banayenge **apni dress**','Creativity ka **pehla class**','Weekend ki **sabse mazedaar** class','Har bachcha **artist**','Kal ka designer, **aaj ki class**','Talent ko **sahi disha**','5 se 10 saal — **fashion fun**','Seats limited — **aaj enroll**'],
+ cap:['Mobile chhodo, colours pakdo! 🎨\nKids (5–10 saal) ke liye fashion class — drawing, colours aur creativity, mazedaar tareeke se.\nAdmission details ke liye call kijiye.','Chhote haathon ke bade sapne. ✏️\nAapke bachche ki creativity ko sahi disha dijiye.\nCall / WhatsApp kijiye.']}
+};
+/* Promo content — Gujarati */
+const P_GU={
+bridal:{kick:'બ્રાઇડલ કૉચર',name:'બ્રાઇડલ ડિઝાઇન',
+ pts:['લહેંગો, રિસેપ્શન ગાઉન અને શેરવાની — એક થીમ','શરીર અને સ્કિન ટોન મુજબ ડિઝાઇન','ટ્રાયલથી ફાઇનલ ફિટિંગ સુધી પર્સનલ કેર','લગ્નસીઝનના સ્લોટ મર્યાદિત'],
+ heads:['દુલ્હન એક જ વાર બને, **લુક યાદગાર** હોય','તમારા લગ્ન, **તમારો સિગ્નેચર** લુક','લહેંગો નહીં, **એક વાર્તા** પહેરો','અરીસામાં જોઈને કહેશો — **આ હું છું?**','વર-કન્યા, **એક થીમ**, એક શાન','રેડીમેડ નહીં, **ફક્ત તમારા માટે**','આ સીઝનની **સૌથી સુંદર** દુલ્હન','દરેક ફોટોમાં **પરફેક્ટ ફિટ**','સપનાનો લહેંગો, **તમારા માપનો**','લગ્નની તસવીર, **જીવનભર** સાથે','રિસેપ્શન લુક જે **સૌ યાદ રાખે**','દુલ્હનની ચમક, **ડિઝાઇનર ટચ** સાથે','તમારો રંગ, **તમારી ડિઝાઇન**','એક લુક, **હજાર વખાણ**','કપલ લુક જે **આલ્બમ જીતી લે**','લગ્નની તૈયારી, **અમારા પર છોડો**','કાલની દુલ્હન, **આજે બુકિંગ** કરો','ડિઝાઇનર બ્રાઇડલ, **નવસારીમાં જ**','દુલ્હનનું દિલ, **ડિઝાઇનરનો હુનર**','સપનું તમારું, **ડિઝાઇન અમારી**'],
+ cap:['દુલ્હન એક જ વાર બને છે — તો લુક પણ એકદમ તમારો હોવો જોઈએ. 💍\nલહેંગો, રિસેપ્શન ગાઉન અને વરરાજાની શેરવાની — એક જ થીમમાં, તમારા શરીર અને સ્કિન ટોન મુજબ.\nલગ્નસીઝનના સ્લોટ મર્યાદિત છે. આજે જ કૉલ કરો.','રેડીમેડ લહેંગો સૌ પહેરે, ડિઝાઇનર લહેંગો ફક્ત તમે. ✨\nટ્રાયલથી ફાઇનલ ફિટિંગ સુધી પર્સનલ કેર.\nવધુ માહિતી માટે કૉલ / WhatsApp કરો.']},
+family:{kick:'વેડિંગ ફેમિલી થીમ',name:'વેડિંગ ફેમિલી થીમ',
+ pts:['દુલ્હનથી દાદા-દાદી સુધી — એક કલર પેલેટ','કન્યા પક્ષ અને વર પક્ષ બંને માટે','દરેક ઉંમર, દરેક સાઇઝમાં ડિઝાઇનર ફિટ','આલ્બમ જોઈને સૌ પૂછશે — કોણે બનાવ્યું?'],
+ heads:['આખો પરિવાર. **એક થીમ.**','ફેમિલી ફોટો જે **ફ્રેમમાં શોભે**','સૌ અલગ નહીં, **સૌ સાથે** દેખાય','લગ્નમાં આખા પરિવારનો **રૉયલ લુક**','દાદીથી દુલ્હન સુધી, **એક જ રંગ**','આલ્બમ ખૂલશે, **સૌ પૂછશે**','કન્યા પક્ષ, વર પક્ષ — **બંને પરફેક્ટ**','એક પરિવાર, **એક ઓળખ**','લગ્નના ફોટામાં **કોઈ અલગ નહીં**','પરિવારનો લુક, **ડિઝાઇનરનું પ્લાનિંગ**','દરેક સંબંધી **VIP લાગે**','કલરની માથાકૂટ ખતમ, **થીમ તૈયાર**','આખા કુટુંબનો **મેચિંગ જાદુ**','લગ્ન તમારા, **ચમક સૌની**','ફેમિલી થીમ — **અમારી ખાસિયત**','એક ફોટો, **આખા પરિવારની શાન**','માસી, કાકી, ભાભી — **સૌ મેચિંગ**','લગ્નમાં એન્ટ્રી તો **પરિવારની**','યાદો ત્યારે સુંદર, **જ્યારે પરિવાર સાથે**','વેડિંગ ફેમિલી લુક, **નવસારીનો નંબર 1**'],
+ cap:['લગ્નમાં સૌ અલગ-અલગ રંગ પહેરે અને ફોટામાં કંઈ જામે નહીં. 😅\nઅમે આખા પરિવારના કપડાં એક જ કલર પેલેટમાં ડિઝાઇન કરીએ છીએ — દુલ્હનથી દાદા-દાદી સુધી.\nવેડિંગ ફેમિલી થીમ અમારી ખાસિયત છે. કૉલ / WhatsApp કરો.','આલ્બમ ખૂલશે અને સૌ પૂછશે — "આ કોણે બનાવ્યું?" 📸\nકન્યા પક્ષ અને વર પક્ષ, બંને માટે એક રૉયલ થીમ.\nઆ સીઝનના સ્લોટ ભરાઈ રહ્યા છે.']},
+functions:{kick:'હલદી · મહેંદી · સંગીત · રિસેપ્શન',name:'લગ્નના દરેક પ્રસંગના આઉટફિટ',
+ pts:['દરેક પ્રસંગની અલગ ડિઝાઇન, એક જ થીમ','હલદીનો પીળો, મહેંદીનો લીલો — બધું પ્લાન્ડ','સંગીત માટે ડાન્સ-ફ્રેન્ડલી આઉટફિટ','રિસેપ્શનનો ગ્રાન્ડ લુક'],
+ heads:['લગ્ન એક દિવસના નહીં, **દરેક પ્રસંગ ખાસ**','હલદીથી રિસેપ્શન સુધી, **દરેક લુક અલગ**','સંગીતમાં **સૌની નજર** તમારા પર','મહેંદીનો લુક, **ફોટાનો હીરો**','પાંચ પ્રસંગ, **પાંચ અવતાર**','દરેક વિધિનો **પોતાનો રંગ**','બિંદાસ ડાન્સ કરો, **આઉટફિટ પરફેક્ટ**','પ્રસંગ બદલાય, **લુક નવો**','હલદીની ચમક, **ડિઝાઇનર અંદાજ**','રિસેપ્શન એન્ટ્રી **ફિલ્મના સીન જેવી**','એક થીમ, **બધા પ્રસંગ**','દરરોજ નવું, **દરરોજ સુંદર**','સંગીત નાઇટની **રાણી તમે**','મહેંદીની રાત, **ડિઝાઇનર સાથે**','પ્રસંગોનું પ્લાન, **આઉટફિટ તૈયાર**','વિધિ જૂની, **લુક નવો**','સૌથી વધુ ફોટા **તમારા જ**','લગ્નની દરેક પળ, **પરફેક્ટ લુક**','દરેક પ્રસંગનો **સિગ્નેચર લુક**','તમે તૈયાર, **પ્રસંગ તૈયાર**'],
+ cap:['લગ્ન એક દિવસના નથી હોતા — હલદી, મહેંદી, સંગીત, લગ્ન અને રિસેપ્શન. 🎉\nદરેક પ્રસંગ માટે અલગ ડિઝાઇન, પણ બધું એક જ થીમમાં.\nતમારા પ્રસંગો માટે હમણાં જ કૉલ કરો.','સંગીતમાં ડાન્સ પણ કરવો છે અને સુંદર પણ દેખાવું છે? 💃\nઆરામદાયક પણ, ડિઝાઇનર પણ — દરેક પ્રસંગ માટે.\nવધુ માહિતી માટે કૉલ / WhatsApp કરો.']},
+festival:{kick:'ફેસ્ટિવલ લુક',name:'તહેવારના ડિઝાઇનર આઉટફિટ',
+ pts:['નવરાત્રિ ચણિયાચોળી, દિવાળી ફેમિલી લુક','ગરબા ગ્રુપ માટે મેચિંગ સેટ','દરેક તહેવારનો ડિઝાઇનર ટચ','સમયસર ડિલિવરી, ટેન્શન ફ્રી'],
+ heads:['તહેવાર તમારો, **લુક સૌથી ખાસ**','ગરબામાં **સૌથી અલગ** તમે','દિવાળીની રોશની, **ડિઝાઇનર આઉટફિટ**','ચણિયાચોળી જે **ઘૂમે ને ચમકે**','આખું ગ્રુપ, **એક મેચિંગ લુક**','આ વખતે તહેવાર **ડિઝાઇનર વાળો**','દરેક તહેવારની **પહેલી પસંદ**','ગરબા ગ્રાઉન્ડની **સ્ટાર** તમે','ફેમિલી દિવાળી, **એક રંગ**','તહેવારની ખુશી, **બમણી**','નવરાત્રિના **નવ દિવસ, નવ લુક**','સોસાયટી ફંક્શનમાં **સૌથી આગળ**','રંગ, રોશની અને **તમારી સ્ટાઇલ**','ફેસ્ટિવ લુક, **ઝીરો ટેન્શન**','ગ્રુપ ફોટો જે **વાયરલ થઈ જાય**','પૂજાથી પાર્ટી સુધી, **પરફેક્ટ**','તહેવારમાં **નવો અંદાજ**','ડિઝાઇનર ચણિયાચોળી, **તમારા માપની**','દર વર્ષે એ જ? **આ વખતે નવું**','તહેવારનો મૂડ, **ડિઝાઇનરનો ટચ**'],
+ cap:['નવરાત્રિ હોય કે દિવાળી — તહેવારનો લુક સૌથી ખાસ હોવો જોઈએ. 🪔\nગરબા ગ્રુપ માટે મેચિંગ સેટ અને પરિવાર માટે ફેસ્ટિવ થીમ.\nકૉલ / WhatsApp કરો.','આ વખતે ગરબા ગ્રાઉન્ડ પર સૌની નજર તમારા પર. 💫\nડિઝાઇનર ચણિયાચોળી, તમારા માપની.\nવધુ માહિતી માટે કૉલ કરો.']},
+twinning:{kick:'ટ્વિનિંગ લુક',name:'ટ્વિનિંગ આઉટફિટ',
+ pts:['મા-દીકરી, મા-દીકરી-પપ્પા, ભાઈ-બહેન','એક જેવી ડિઝાઇન, દરેક સાઇઝમાં','ફેમિલી ફોટા માટે પરફેક્ટ','કપલ ટ્વિનિંગ પણ ઉપલબ્ધ'],
+ heads:['મા અને દીકરી, **એક જેવી વહાલી**','ટ્વિનિંગ જે **દિલ જીતી લે**','પપ્પા, મમ્મી, દીકરી — **એક થીમ**','ફોટામાં **પ્રેમ દેખાય**','નાની કૉપી, **મોટી ખુશી**','ભાઈ-બહેનનો **મેચિંગ સ્વેગ**','કપલ લુક, **પરફેક્ટ જોડી**','ફેમિલી ટ્વિનિંગ, **Instagram રેડી**','મા-દીકરીની જોડી, **સૌથી વહાલી**','એક ડિઝાઇન, **ત્રણ સાઇઝ**','યાદો બનાવો, **ટ્વિનિંગમાં**','દીકરી બોલી — **મમ્મી જેવું જોઈએ!**','સાથે દેખાઓ, **એક રંગમાં**','ટ્વિનિંગ — **પ્રેમની ફેશન**','દરેક ફ્રેમમાં **ફેમિલી બોન્ડ**','મા-દીકરી **ગોલ્સ**','મેચિંગ લુક, **અનોખી યાદો**','નાની રાજકુમારી, **મોટી રાણી**','ફેમિલી ફોટોનો **બેસ્ટ આઇડિયા**','પ્રેમ એ જ, **ડિઝાઇન નવી**'],
+ cap:['મા-દીકરી, મા-દીકરી-પપ્પા કે ભાઈ-બહેન — એક જેવી ડિઝાઇન, દરેક સાઇઝમાં. 👩‍👧\nફેમિલી ફોટા માટે સૌથી વહાલો લુક.\nકૉલ / WhatsApp કરો.','દીકરી બોલી "મમ્મી જેવું જોઈએ!" — તો બનાવડાવી દો. 💕\nટ્વિનિંગ આઉટફિટ જે યાદ બની જાય.\nવધુ માહિતી માટે કૉલ કરો.']},
+special:{kick:'બર્થડે અને એનિવર્સરી',name:'ખાસ દિવસના ડિઝાઇનર લુક',
+ pts:['બર્થડે, એનિવર્સરી, સગાઈ','સીમંત, પ્રી-વેડિંગ શૂટ','થીમ મુજબ ડિઝાઇનર લુક','ખાસ દિવસ, ખાસ આઉટફિટ'],
+ heads:['ખાસ દિવસ, **ખાસ લુક**','બર્થડે પર **સૌથી અલગ** તમે','એનિવર્સરી જે **ફરી પ્રેમ** જગાડે','પ્રી-વેડિંગ શૂટ, **ફિલ્મ જેવો લુક**','સીમંતનો **વહાલો અંદાજ**','સગાઈનો લુક, **વીંટીથી પણ ચમકીલો**','પાર્ટીની **સ્ટાર** તમે','દરેક ઉજવણીનો **ડિઝાઇનર આઉટફિટ**','કેક સાથે **લુક પણ પરફેક્ટ**','એક દિવસ, **એક યાદગાર લુક**','વર્ષમાં એક વાર, **તો બેસ્ટ**','ઉજવણી તમારી, **ડિઝાઇન અમારી**','ફોટો જે **ફ્રેમમાં શોભે**','પાર્ટી થીમ, **મેચિંગ લુક**','ખુશીનો દિવસ, **સુંદર દેખાઓ**','એનિવર્સરીએ **ફરી દુલ્હન** જેવા','શૂટ રેડી, **કેમેરા રેડી**','દરેક પળ **સ્પેશિયલ**','આ બર્થડે **ડિઝાઇનર વાળો**','સ્પેશિયલ દિવસ, **સ્પેશિયલ ડિઝાઇન**'],
+ cap:['બર્થડે, એનિવર્સરી, સગાઈ કે પ્રી-વેડિંગ શૂટ — ખાસ દિવસનો લુક પણ ખાસ. 🎂\nથીમ મુજબ ડિઝાઇનર આઉટફિટ.\nકૉલ / WhatsApp કરો.','આ એનિવર્સરીએ ફરી દુલ્હન જેવા દેખાઓ. 💞\nતમારા ખાસ દિવસ માટે ડિઝાઇનર લુક.\nવધુ માહિતી માટે કૉલ કરો.']},
+surprise:{kick:'સરપ્રાઇઝ ગિફ્ટ આઉટફિટ',name:'સરપ્રાઇઝ ગિફ્ટ આઉટફિટ',
+ pts:['પત્ની, ગર્લફ્રેન્ડ, દીકરી કે મા માટે','ડિઝાઇનર આઉટફિટ, સુંદર ગિફ્ટ બૉક્સમાં','સાઇઝની ચિંતા નહીં — જૂના કપડાંથી માપ','તેમનું સ્મિત, તમારી ગિફ્ટ'],
+ heads:['ગિફ્ટ જે **પહેરી શકાય**','તેમનું સ્મિત, **તમારું સરપ્રાઇઝ**','પત્ની માટે **ડિઝાઇનર સરપ્રાઇઝ**','સાઇઝનું સિક્રેટ, **અમે સંભાળીશું**','ગિફ્ટ બૉક્સ ખૂલે, **આંખો ચમકે**','મા માટે **સૌથી વહાલી** ગિફ્ટ','દીકરીનો **ડ્રીમ ડ્રેસ**, સરપ્રાઇઝમાં','ફૂલ કરમાઈ જાય, **આઉટફિટ યાદ રહે**','આ વખતે ગિફ્ટ **દિલથી**','ગર્લફ્રેન્ડને **ઇમ્પ્રેસ** કરો','સરપ્રાઇઝ જે **યાદ રહે**','તેમની પસંદ, **અમારી ડિઝાઇન**','ગિફ્ટ નહીં, **એક અહેસાસ**','એનિવર્સરી સરપ્રાઇઝ, **ડિઝાઇનર સ્ટાઇલ**','બૉક્સમાં **પ્રેમ**, અંદર **આઉટફિટ**','કહ્યા વગર, **પરફેક્ટ ફિટ**','સૌથી ખાસ વ્યક્તિ, **સૌથી ખાસ ગિફ્ટ**','ચૉકલેટ નહીં, **કૉચર**','એક સરપ્રાઇઝ, **હજાર આશીર્વાદ**','ગિફ્ટ આપો **ડિઝાઇનર**'],
+ cap:['ફૂલ કરમાઈ જાય, આઉટફિટ યાદ રહે. 🎁\nપત્ની, ગર્લફ્રેન્ડ, દીકરી કે મા માટે ડિઝાઇનર આઉટફિટ — સુંદર ગિફ્ટ બૉક્સમાં.\nસાઇઝની ચિંતા નહીં, જૂના કપડાંથી માપ લઈ લઈએ છીએ.','તેમનું સ્મિત જ તમારી સૌથી મોટી ગિફ્ટ છે. 💝\nસરપ્રાઇઝ ડિઝાઇનર આઉટફિટ — બાકી અમે સંભાળીશું.\nકૉલ / WhatsApp કરો.']},
+redesign:{kick:'રી-ડિઝાઇન સ્ટુડિયો',name:'રી-ડિઝાઇન',
+ pts:['જૂની સાડી, કુર્તી કે ડ્રેસમાંથી નવું ગાર્મેન્ટ','માની સાડીમાંથી દીકરીનો લહેંગો','પસંદ આવે તો જ પેમેન્ટ','યાદો એ જ, લુક નવો'],
+ heads:['જૂની સાડી, **નવો અવતાર**','માની સાડી, **દીકરીનો લહેંગો**','યાદો એ જ, **લુક નવો**','કબાટમાં પડેલો ખજાનો, **નવી ડિઝાઇન**','પસંદ આવે **તો જ પેમેન્ટ**','જૂનું કપડું, **નવી વાર્તા**','લગ્નની સાડી **ફરી પહેરો**','વેસ્ટ નહીં, **રી-ડિઝાઇન**','લાગણી બચાવો, **સ્ટાઇલ વધારો**','એક સાડી, **નવું રૂપ**','દાદીની સાડી, **આજની ફેશન**','જૂનું પણ **ડિઝાઇનર** બની શકે','કબાટ ખોલો, **જાદુ જુઓ**','કપડું જૂનું, **અંદાજ નવો**','યાદ પણ, **ફેશન પણ**','રી-ડિઝાઇન — **સ્માર્ટ ફેશન**','બનારસી સાડી, **નવો લહેંગો**','કુર્તીમાંથી **પાર્ટી ડ્રેસ**','જૂનાને **નવો પ્રેમ**','ફેંકશો નહીં, **રી-ડિઝાઇન** કરો'],
+ cap:['કબાટમાં પડેલી જૂની સાડી — માની, દાદીની કે તમારા લગ્નની. 💫\nતેમાંથી નવો લહેંગો, કુર્તી કે ડ્રેસ બનાવો. પસંદ આવે તો જ પેમેન્ટ.\nકૉલ / WhatsApp કરો.','માના લગ્નની સાડીમાંથી દીકરીનો લહેંગો. 🥹\nયાદો એ જ, લુક નવો.\nવધુ માહિતી માટે કૉલ કરો.']},
+course:{kick:'ફેશન ડિઝાઇનિંગ ફુલ કોર્સ',name:'ફેશન ડિઝાઇનિંગ ફુલ કોર્સ',
+ pts:['સ્કેચથી સ્ટિચિંગ સુધી, બધું પ્રેક્ટિકલ','પોતાની ડિઝાઇન, પોતાનો પોર્ટફોલિયો','બુટિક શરૂ કરવા સુધી માર્ગદર્શન','ગ્રાફિકિયન્સ એકેડમી, નવસારી'],
+ heads:['શોખને **કરિયર** બનાવો','પોતાનું **બુટિક**, પોતાનું નામ','ફેશન શીખો, **ઓળખ બનાવો**','ડિઝાઇન તમારી, **લેબલ તમારું**','ડ્રોઇંગથી **ડ્રેસ સુધી**','હુનર જે **કમાણી** આપે','ફેશન ડિઝાઇનર **બનવું છે?**','સપનું નહીં, **હવે પ્લાન**','શીખો, બનાવો, **વેચો**','પોતાના કપડાં **જાતે ડિઝાઇન** કરો','ટેલેન્ટ છે? **ટ્રેનિંગ અમે આપીશું**','ફેશનનો **ફુલ કોર્સ**, નવસારીમાં','એક કોર્સ, **આખું કરિયર**','બુટિકની **ચાવી** અહીં','ક્રિએટિવિટીને **આવક** બનાવો','પ્રેક્ટિકલ શીખો, **પોર્ટફોલિયો** બનાવો','ફેશન ઇન્ડસ્ટ્રીનું **પહેલું પગલું**','ઘરે બેસીને નહીં, **સ્ટુડિયોમાં** શીખો','તમારી ડિઝાઇન, **દુનિયા પહેરે**','એડમિશન શરૂ — **સીટ મર્યાદિત**'],
+ cap:['ફેશનનો શોખ છે? તેને કરિયર બનાવો. ✂️\nસ્કેચથી સ્ટિચિંગ સુધી પ્રેક્ટિકલ ટ્રેનિંગ, પોતાનો પોર્ટફોલિયો અને બુટિક શરૂ કરવા સુધી માર્ગદર્શન.\nગ્રાફિકિયન્સ એકેડમી, નવસારી. એડમિશન માટે કૉલ કરો.','પોતાનું બુટિક, પોતાનું નામ, પોતાનું લેબલ. 👗\nફેશન ડિઝાઇનિંગ ફુલ કોર્સ — સીટ મર્યાદિત.\nકૉલ / WhatsApp કરો.']},
+college:{kick:'શોર્ટ કોર્સ · કૉલેજ ગર્લ્સ',name:'કૉલેજ ગર્લ્સ માટે શોર્ટ ફેશન કોર્સ',
+ pts:['પોતાના આઉટફિટ જાતે ડિઝાઇન કરો','કૉલેજની સાથે-સાથે શીખો','ઇચ્છો તો સાઇડ ઇન્કમ પણ','શોર્ટ કોર્સ, ઝડપી પરિણામ'],
+ heads:['કૉલેજ સાથે **ફેશન સ્કિલ**','પોતાનો આઉટફિટ, **પોતાની ડિઝાઇન**','પૉકેટ મની **જાતે કમાઓ**','સ્ટાઇલ શીખો, **સાઇડ ઇન્કમ** બનાવો','ફ્રેન્ડ્સ પૂછશે — **ક્યાંથી લીધું?**','શોર્ટ કોર્સ, **લાંબો ફાયદો**','કૉલેજ ક્વીનનું **ડિઝાઇન સિક્રેટ**','શોખને **સ્કિલ** બનાવો','વીકએન્ડમાં **ફેશન ડિઝાઇનર**','ડિગ્રી સાથે **હુનર** પણ','તમારો **ટ્રેન્ડ** જાતે બનાવો','ફેસ્ટનો લુક, **જાતે ડિઝાઇન**','Instagram રેડી **સ્કિલ**','એક કોર્સ, **નવો કૉન્ફિડન્સ**','કૉપી નહીં, **ક્રિએટ** કરો','ફેશન શીખો, **ભવિષ્ય ઘડો**','હૉસ્ટેલથી **બુટિક સુધી**','સ્ટાઇલ + સ્કિલ = **તમે**','કૉલેજ ગર્લ્સનો **ફેવરિટ કોર્સ**','સીટ મર્યાદિત, **જલ્દી કરો**'],
+ cap:['કૉલેજની સાથે-સાથે ફેશન શીખો — પોતાના આઉટફિટ જાતે ડિઝાઇન કરો. 👩‍🎓\nશોર્ટ કોર્સ, અને ઇચ્છો તો સાઇડ ઇન્કમ પણ.\nએડમિશન માટે કૉલ કરો.','ફ્રેન્ડ્સ પૂછશે "ક્યાંથી લીધું?" — કહો "જાતે ડિઝાઇન કર્યું!" ✨\nકૉલેજ ગર્લ્સ માટે શોર્ટ ફેશન કોર્સ.\nકૉલ / WhatsApp કરો.']},
+housewives:{kick:'શોર્ટ કોર્સ · ગૃહિણીઓ',name:'ગૃહિણીઓ માટે શોર્ટ ફેશન કોર્સ',
+ pts:['ઘરકામની સાથે શીખો','પોતાનું નાનું બુટિક શરૂ કરો','પરિવારના કપડાં જાતે ડિઝાઇન','હુનર જે તમારી ઓળખ બને'],
+ heads:['ઘર સંભાળ્યું, **હવે હુનર પણ**','પોતાની **ઓળખ** બનાવો','ઘરથી **બુટિક સુધી**','તમારો હુનર, **તમારી કમાણી**','સપનાં હજી **પૂરાં નથી** થયાં','પરિવારના કપડાં, **તમારી ડિઝાઇન**','પોતાના માટે **એક નવો શોખ**','ગૃહિણી નહીં, **હોમ ડિઝાઇનર**','શીખવાની **કોઈ ઉંમર નથી**','તમારો સમય, **તમારું ટેલેન્ટ**','કિટી પાર્ટીમાં **સૌથી સ્ટાઇલિશ**','નાનો કોર્સ, **મોટો બદલાવ**','પોતાનું બુટિક, **પોતાની શાન**','ઘરેથી **આવકની શરૂઆત**','હુનર શીખો, **કૉન્ફિડન્સ મેળવો**','આજે પોતાના માટે **એક પગલું**','દીકરીનો લહેંગો, **મમ્મીની ડિઝાઇન**','તમારી ક્રિએટિવિટીને **પાંખો**','મહિલાઓનો **ફેવરિટ કોર્સ**','એડમિશન શરૂ — **આજે કૉલ કરો**'],
+ cap:['ઘર સંભાળતાં-સંભાળતાં પોતાનાં સપનાં ભૂલી ગયાં? હવે નહીં. 🌸\nગૃહિણીઓ માટે શોર્ટ ફેશન કોર્સ — હુનરથી પોતાના નાના બુટિક સુધી.\nએડમિશન માટે કૉલ કરો.','શીખવાની કોઈ ઉંમર નથી હોતી. 💪\nતમારા ટેલેન્ટને તમારી ઓળખ બનાવો.\nકૉલ / WhatsApp કરો.']},
+men:{kick:'શોર્ટ કોર્સ · પુરુષો',name:'પુરુષો માટે શોર્ટ ફેશન કોર્સ',
+ pts:['કુર્તા, બંધગળા, શેરવાની ડિઝાઇન','દરજી અને મેન્સવેર દુકાનો માટે','નવા ટ્રેન્ડ, નવું લેવલ','બિઝનેસ વધારતો હુનર'],
+ heads:['મેન્સવેરનું **નવું લેવલ**','દરજીમાંથી **ડિઝાઇનર** બનો','શેરવાની ડિઝાઇન, **તમારા હાથમાં**','કુર્તો નહીં, **સ્ટેટમેન્ટ**','બિઝનેસ વધારો, **ડિઝાઇન શીખો**','પુરુષો પણ **ફેશન** શીખે','બંધગળાનો **પરફેક્ટ કટ**','દુકાન એ જ, **લેવલ નવું**','ટ્રેન્ડ ફૉલો નહીં, **સેટ કરો**','વરરાજાનો લુક, **તમારી ડિઝાઇન**','મેન્સવેરની **માંગ**, તમારી સ્કિલ','નવા ગ્રાહકો, **નવી ડિઝાઇન**','ફેશન = **બિઝનેસ**','સ્ટિચિંગથી **સ્ટાઇલિંગ સુધી**','તમારી દુકાન, **ડિઝાઇનર લેબલ**','લગ્નસીઝનનો **ફાયદો ઉઠાવો**','સ્કિલ અપગ્રેડ, **આવક અપગ્રેડ**','મેન્સવેર કોર્સ, **નવસારીમાં**','દરેક કુર્તો **સિગ્નેચર**','સીટ મર્યાદિત — **કૉલ કરો**'],
+ cap:['દરજી હો કે મેન્સવેર શૉપ — ડિઝાઇન શીખો, બિઝનેસ વધારો. 🧵\nકુર્તા, બંધગળા અને શેરવાની ડિઝાઇનનો શોર્ટ કોર્સ.\nએડમિશન માટે કૉલ કરો.','વરરાજાનો લુક હવે તમારી ડિઝાઇન. 🤵\nમેન્સવેરનું નવું લેવલ — ગ્રાફિકિયન્સ એકેડમી, નવસારી.\nકૉલ / WhatsApp કરો.']},
+kids:{kick:'કિડ્સ ફેશન ક્લાસ · 5–10 વર્ષ',name:'બાળકો માટે ફેશન ક્લાસ',
+ pts:['ડ્રોઇંગ, રંગો અને ક્રિએટિવિટી','મજેદાર, રમતાં-રમતાં','સ્ક્રીન ટાઇમ ઓછો, ટેલેન્ટ વધુ','નાના હાથનાં મોટાં સપનાં'],
+ heads:['નાના હાથ, **મોટાં સપનાં**','સ્ક્રીન નહીં, **સ્કેચ**','બાળકોની **ક્રિએટિવિટી** જગાડો','નાના **ડિઝાઇનર્સનો** ક્લાસ','રમતાં-રમતાં **ફેશન**','રંગોથી **કૉન્ફિડન્સ**','તમારું બાળક, **ભાવિ ડિઝાઇનર**','વેકેશનનો **બેસ્ટ ઉપયોગ**','ડ્રોઇંગનો શોખ, **ડિઝાઇનનો હુનર**','મજા પણ, **શીખવું પણ**','મોબાઇલ છોડો, **રંગ પકડો**','નાની ઉંમર, **મોટી સોચ**','બાળકો બનાવશે **પોતાનો ડ્રેસ**','ક્રિએટિવિટીનો **પહેલો ક્લાસ**','વીકએન્ડનો **સૌથી મજેદાર** ક્લાસ','દરેક બાળક **આર્ટિસ્ટ**','કાલનો ડિઝાઇનર, **આજનો ક્લાસ**','ટેલેન્ટને **સાચી દિશા**','5 થી 10 વર્ષ — **ફેશન ફન**','સીટ મર્યાદિત — **આજે જ જોડાઓ**'],
+ cap:['મોબાઇલ છોડો, રંગ પકડો! 🎨\nબાળકો (5–10 વર્ષ) માટે ફેશન ક્લાસ — ડ્રોઇંગ, રંગો અને ક્રિએટિવિટી, મજેદાર રીતે.\nએડમિશન માટે કૉલ કરો.','નાના હાથનાં મોટાં સપનાં. ✏️\nતમારા બાળકની ક્રિએટિવિટીને સાચી દિશા આપો.\nકૉલ / WhatsApp કરો.']}
+};
+/* Promo content — English */
+const P_EN={
+bridal:{kick:'BRIDAL COUTURE',name:'Bridal Couture',
+ pts:['Lehenga, reception gown & sherwani — one theme','Designed for her body and skin tone','Personal care from trial to final fitting','Wedding season slots are limited'],
+ heads:['A bride happens once. **Make it unforgettable**','Your wedding, **your signature look**','Don\'t wear a lehenga. **Wear a story**','One look in the mirror — **is that me?**','Bride and groom, **one theme**','Not ready-made. **Made only for you**','The **most beautiful bride** of the season','A **perfect fit** in every photo','Your dream lehenga, **your measurements**','Wedding photos you\'ll **love forever**','A reception look **everyone remembers**','Bridal glow, **designer touch**','Your colour, your body, **your design**','One look, **a thousand compliments**','A couple look that **steals the album**','Wedding prep? **Leave it to us**','Tomorrow\'s bride, **book today**','Designer bridal, **right here in Navsari**','A bride\'s heart, **a designer\'s craft**','Your dream, **our design**'],
+ cap:['A bride happens once — so the look should be completely yours. 💍\nLehenga, reception gown and the groom\'s sherwani — in one coordinated theme, designed for your body and skin tone.\nWedding season slots are limited. Call today.','Everyone wears ready-made. Only you wear designer. ✨\nPersonal care from trial to final fitting, for the whole wedding.\nCall / WhatsApp for details.']},
+family:{kick:'WEDDING FAMILY THEME',name:'Wedding Family Theme',
+ pts:['From bride to grandparents — one colour palette','For both bride and groom sides','A designer fit for every age and size','Everyone will ask — who designed this?'],
+ heads:['Whole family. **One theme**','A family photo **worth framing**','Not mismatched. **Perfectly together**','A **royal look** for the whole family','From grandma to bride, **one colour**','Open the album. **Everyone asks**','Bride side, groom side — **both perfect**','One family, **one identity**','No odd one out **in wedding photos**','Family looks, **planned by a designer**','Every relative **looks VIP**','No colour fights. **Theme ready**','**Matching magic** for the whole family','Your wedding, **everyone shines**','Family themes — **our expertise**','One photo, **the whole family\'s pride**','Aunts, cousins, sisters — **all coordinated**','The family entry **everyone remembers**','Memories look best **together**','Wedding family looks — **Navsari\'s No. 1**'],
+ cap:['At weddings everyone wears a different colour, and the photos just don\'t come together. 😅\nWe design the whole family\'s outfits in one colour palette — from the bride to the grandparents.\nWedding family themes are our expertise. Call / WhatsApp.','The album opens and everyone asks — "who designed this?" 📸\nOne royal theme for both the bride\'s and groom\'s families.\nThis season\'s slots are filling up.']},
+functions:{kick:'HALDI · MEHENDI · SANGEET · RECEPTION',name:'Wedding Function Outfits',
+ pts:['A different design for each function, one theme','Haldi yellows, mehendi greens — all planned','Dance-friendly outfits for the sangeet','A grand look for the reception'],
+ heads:['A wedding isn\'t one day. **Every function matters**','Haldi to reception, **a new look daily**','At the sangeet, **all eyes on you**','The mehendi look, **hero of the photos**','Five functions. **Five avatars**','Every ritual **has its colour**','Dance freely. **Perfect outfit**','New function, **new look**','The haldi glow, **designer style**','A reception entry **like a movie scene**','One theme, **every function**','Every day new, **every day beautiful**','Sangeet night\'s **queen: you**','Mehendi night, **with a designer**','Functions planned, **outfits ready**','Old rituals, **new looks**','Most photos **will be yours**','Every wedding moment, **perfectly dressed**','A **signature look** for every function','You\'re ready. **The function is ready**'],
+ cap:['A wedding isn\'t one day — haldi, mehendi, sangeet, wedding and reception. 🎉\nA different design for every function, all in one theme.\nCall now for your functions.','Want to dance at the sangeet and look stunning too? 💃\nComfortable and designer — for every function.\nCall / WhatsApp for details.']},
+festival:{kick:'FESTIVAL LOOKS',name:'Festive Designer Outfits',
+ pts:['Navratri chaniya choli, Diwali family looks','Matching sets for garba groups','A designer touch for every festival','On-time delivery, zero tension'],
+ heads:['Your festival, **your most special look**','At garba, **you stand out**','Diwali lights, **designer outfit**','A chaniya choli that **twirls and shines**','The whole group, **one matching look**','This year, **a designer festival**','The **first choice** every festival','Garba ground\'s **star: you**','Family Diwali, **one colour**','Festival joy, **doubled**','Nine nights, **nine looks**','At the society function, **ahead of all**','Colour, light and **your style**','Festive look, **zero tension**','A group photo that **goes viral**','From pooja to party, **perfect**','A **new style** this festival','Designer chaniya choli, **your size**','Same every year? **Something new now**','Festive mood, **designer touch**'],
+ cap:['Navratri or Diwali — your festive look should be the most special. 🪔\nMatching sets for garba groups and festive themes for families.\nCall / WhatsApp.','This year, all eyes on you at the garba ground. 💫\nDesigner chaniya choli, made to your size.\nCall for details.']},
+twinning:{kick:'TWINNING LOOKS',name:'Twinning Outfits',
+ pts:['Mom-daughter, mom-daughter-dad, siblings','The same design in every size','Perfect for family photos','Couple twinning available too'],
+ heads:['Mother and daughter, **equally adorable**','Twinning that **melts hearts**','Papa, mummy, daughter — **one theme**','Let the photo **show the love**','A little copy, **a big joy**','Siblings\' **matching swag**','Couple look, **the perfect pair**','Family twinning, **Instagram ready**','Mother-daughter duo, **the sweetest**','One design, **three sizes**','Make memories **in twinning**','"I want what mummy wears!" — **Done**','Be seen together, **in one colour**','Twinning — **the fashion of love**','**Family bond** in every frame','Mother-daughter **goals**','Matching looks, **unmatched memories**','Little princess, **big queen**','The **best idea** for family photos','Same love, **new design**'],
+ cap:['Mom-daughter, mom-daughter-dad or siblings — the same design in every size. 👩‍👧\nThe sweetest look for family photos.\nCall / WhatsApp.','Your daughter says "I want what mummy wears!" — so let\'s make it. 💕\nTwinning outfits that become memories.\nCall for details.']},
+special:{kick:'BIRTHDAY & ANNIVERSARY',name:'Special Occasion Looks',
+ pts:['Birthdays, anniversaries, engagements','Baby showers, pre-wedding shoots','Theme-based designer looks','A special outfit for a special day'],
+ heads:['Special day, **special look**','On your birthday, **stand out**','An anniversary that **rekindles love**','Pre-wedding shoot, **a movie look**','Baby shower, **graceful style**','An engagement look **brighter than the ring**','The **party\'s star: you**','A designer outfit for **every celebration**','With the cake, **the look is perfect too**','One day, **one unforgettable look**','Once a year? **Make it the best**','Your celebration, **our design**','A photo **worth framing**','Party theme, **matching look**','A happy day, **look beautiful**','On your anniversary, **a bride again**','Shoot ready, **camera ready**','Every moment **special**','This birthday, **designer**','Special day, **special design**'],
+ cap:['Birthday, anniversary, engagement or pre-wedding shoot — a special day deserves a special look. 🎂\nTheme-based designer outfits.\nCall / WhatsApp.','This anniversary, look like a bride again. 💞\nA designer look for your special day.\nCall for details.']},
+surprise:{kick:'SURPRISE GIFT OUTFIT',name:'Surprise Gift Outfits',
+ pts:['For your wife, girlfriend, daughter or mom','A designer outfit in a beautiful gift box','No size worry — we take it from an old outfit','Her smile, your gift'],
+ heads:['A gift **she can wear**','Her smile, **your surprise**','A **designer surprise** for your wife','Her size is a secret? **We\'ll handle it**','The box opens. **Her eyes light up**','The **sweetest gift** for mom','Your daughter\'s **dream dress**, as a surprise','Flowers fade. **An outfit stays**','This time, a gift **from the heart**','**Impress** your girlfriend','A surprise **she\'ll remember**','Her taste, **our design**','Not just a gift. **A feeling**','Anniversary surprise, **designer style**','**Love** in the box, **couture** inside','No measuring. **Perfect fit**','Your most special person, **the best gift**','Not chocolates. **Couture**','One surprise, **a thousand blessings**','Gift **designer**'],
+ cap:['Flowers fade, an outfit stays. 🎁\nA designer outfit for your wife, girlfriend, daughter or mom — in a beautiful gift box.\nNo size worry, we take it from an old outfit.','Her smile is your biggest gift. 💝\nA surprise designer outfit — we handle everything, you just gift it.\nCall / WhatsApp.']},
+redesign:{kick:'RE-DESIGN STUDIO',name:'Re-Design',
+ pts:['Old saree, kurti or dress into a new garment','Mom\'s saree into her daughter\'s lehenga','Pay only if you love it','Same memories, new look'],
+ heads:['Old saree, **new avatar**','Mom\'s saree, **daughter\'s lehenga**','Same memories, **new look**','A wardrobe treasure, **a new design**','Pay **only if you love it**','Old fabric, **new story**','Wear your wedding saree **again**','Not waste. **Redesign**','Save the emotion, **upgrade the style**','One saree, **a new form**','Grandma\'s saree, **today\'s fashion**','Old can **become designer**','Open the wardrobe, **see magic**','Old fabric, **new attitude**','Memory **and fashion**','Redesign — **smart fashion**','Banarasi saree, **new lehenga**','Kurti into **party dress**','New love **for old clothes**','Don\'t throw it. **Redesign it**'],
+ cap:['That old saree in the wardrobe — your mom\'s, your grandma\'s or your own wedding saree. 💫\nTurn it into a new lehenga, kurti or dress. Pay only if you love it.\nCall / WhatsApp.','Mom\'s wedding saree becomes her daughter\'s lehenga. 🥹\nSame memories, new look.\nCall for details.']},
+course:{kick:'FASHION DESIGNING FULL COURSE',name:'Fashion Designing Full Course',
+ pts:['Sketch to stitching — fully practical','Your own designs, your own portfolio','Guidance until you start a boutique','Graphikians Academy, Navsari'],
+ heads:['Turn your passion **into a career**','Your own **boutique**, your own name','Learn fashion, **build an identity**','Your design, **your label**','From drawing **to dress**','A skill that **earns**','Want to be **a fashion designer?**','Not a dream. **A plan now**','Learn, create, **sell**','**Design** your own clothes','Got talent? **We\'ll train you**','A **full fashion course** in Navsari','One course, **a whole career**','The **key to a boutique** is here','Turn creativity **into income**','Learn practically, **build a portfolio**','Your **first step** into fashion','Learn in a **real studio**','Your design, **worn by the world**','Admissions open — **limited seats**'],
+ cap:['Love fashion? Make it your career. ✂️\nPractical training from sketch to stitching, your own portfolio and guidance until you start a boutique.\nGraphikians Academy, Navsari. Call for admission details.','Your own boutique, your own name, your own label. 👗\nFashion Designing Full Course — limited seats.\nCall / WhatsApp.']},
+college:{kick:'SHORT COURSE · COLLEGE GIRLS',name:'Short Fashion Course for College Girls',
+ pts:['Design your own outfits','Learn alongside college','Earn a side income if you like','Short course, fast results'],
+ heads:['Fashion skills **alongside college**','Your outfit, **your design**','Earn **your own pocket money**','Learn style, **build side income**','Friends will ask — **"where\'s it from?"**','Short course, **long benefits**','The college queen\'s **design secret**','Turn a hobby **into a skill**','**Fashion designer** on weekends','A **skill** with your degree','Create **your own trend**','Fest look, **self-designed**','**Instagram-ready** skills','One course, **new confidence**','Don\'t copy. **Create**','Learn fashion, **shape your future**','From hostel **to boutique**','Style + skill = **you**','College girls\' **favourite course**','Seats limited. **Hurry**'],
+ cap:['Learn fashion alongside college — design your own outfits. 👩‍🎓\nA short course, with a side income if you want.\nCall for admission details.','Friends will ask "where\'s it from?" — say "I designed it!" ✨\nShort fashion course for college girls.\nCall / WhatsApp.']},
+housewives:{kick:'SHORT COURSE · HOMEMAKERS',name:'Short Fashion Course for Homemakers',
+ pts:['Learn alongside home duties','Start your own small boutique','Design your family\'s clothes','A skill that becomes your identity'],
+ heads:['You run the home. **Now build a skill**','Build **your own identity**','From home **to boutique**','Your skill, **your income**','Your dreams **aren\'t over yet**','Family clothes, **your design**','A **new passion** for yourself','Not just a homemaker. **A designer**','There\'s **no age** to learn','Your time, **your talent**','At the kitty party, **most stylish**','Small course, **big change**','Your own boutique, **your own pride**','**Start earning** from home','Learn a skill, **gain confidence**','Today, **one step for yourself**','Daughter\'s lehenga, **mom\'s design**','Give your creativity **wings**','Women\'s **favourite course**','Admissions open — **call today**'],
+ cap:['Forgot your own dreams while running the home? Not anymore. 🌸\nA short fashion course for homemakers — from a skill to your own small boutique.\nCall for admission details.','There\'s no age to learn. 💪\nMake your talent your identity.\nCall / WhatsApp.']},
+men:{kick:'SHORT COURSE · MEN',name:'Short Fashion Course for Men',
+ pts:['Kurta, bandhgala & sherwani design','For tailors and menswear shops','New trends, new level','A skill that grows your business'],
+ heads:['A **new level** in menswear','From tailor **to designer**','Sherwani design, **in your hands**','Not a kurta. **A statement**','Grow your business, **learn design**','Men **learn fashion too**','The **perfect cut** of a bandhgala','Same shop, **new level**','Don\'t follow trends. **Set them**','The groom\'s look, **your design**','Menswear **demand**, your skill','New customers, **new designs**','Fashion = **business**','From stitching **to styling**','Your shop, **a designer label**','Use the **wedding season**','Skill upgrade, **income upgrade**','Menswear course, **in Navsari**','Every kurta **a signature**','Seats limited — **call now**'],
+ cap:['Tailor or menswear shop — learn design, grow your business. 🧵\nA short course in kurta, bandhgala and sherwani design.\nCall for admission details.','The groom\'s look, now your design. 🤵\nA new level in menswear — Graphikians Academy, Navsari.\nCall / WhatsApp.']},
+kids:{kick:'KIDS FASHION CLASS · 5–10 YRS',name:'Kids Fashion Class',
+ pts:['Drawing, colours and creativity','Fun, learning through play','Less screen time, more talent','Big dreams for little hands'],
+ heads:['Small hands, **big dreams**','Not screens. **Sketches**','Spark your child\'s **creativity**','A class for **little designers**','Fashion **through play**','Confidence **through colours**','Your child, **a future designer**','The **best use** of vacation','Love for drawing, **skill in design**','Fun and **learning**','Drop the phone, **pick up colours**','Young age, **big ideas**','Kids make **their own dress**','The **first class** in creativity','The **most fun** weekend class','Every child **an artist**','Tomorrow\'s designer, **today\'s class**','The **right direction** for talent','Ages 5 to 10 — **fashion fun**','Seats limited — **enroll today**'],
+ cap:['Drop the phone, pick up colours! 🎨\nFashion class for kids (5–10 years) — drawing, colours and creativity, the fun way.\nCall for admission details.','Big dreams for little hands. ✏️\nGive your child\'s creativity the right direction.\nCall / WhatsApp.']}
+};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#lgA').src=IMG.L;$('#lgB').src=IMG.CC;
+const IM={};const ready=Promise.all(Object.keys(IMG).map(k=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=IMG[k];IM[k]=i})).concat([document.fonts.load('100px AB'),document.fonts.load('600 20px AR'),document.fonts.load('italic 600 30px PF'),document.fonts.load('100px AB','ગુજરાતી'),document.fonts.load('600 20px AR','ગુજરાતી'),document.fonts.load('700 20px AR','ગુજરાતી')]));
+const KEY='vibhu_promo_studio_v1';let SV={};try{SV=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+/* ---------- daily plan ---------- */
+const ORDER=['bridal','family','course','functions','twinning','college','bridal','special','surprise','family','housewives','redesign','festival','men','kids'];
+const COURSES=['course','college','housewives','men','kids'];
+const DAYS=['SUN','MON','TUE','WED','THU','FRI','SAT'],MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+let dOff=0;
+function dayInfo(off){const d=new Date();d.setDate(d.getDate()+off);const idx=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return{d,idx,lab:`${DAYS[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`}}
+function planFor(idx){const id=ORDER[((idx%ORDER.length)+ORDER.length)%ORDER.length];const cat=CATS.findIndex(c=>c.id==id);const ver=((Math.floor(idx/ORDER.length)*7+idx)%20+20)%20;return{cat,ver,style:STYLES[((idx%5)+5)%5][0]}}
+/* ---------- state ---------- */
+let S={cat:0,ver:0,fmt:'post',photo:true,img:null,lang:SV._lang||'hi',style:(SV._style||'trio'),capv:0,aud:'family'};
+const C=()=>CATS[S.cat];
+const PD=()=>(S.lang=='gu'?P_GU:S.lang=='en'?P_EN:P_HI)[C().id];const LN=()=>S.lang=='gu'?'Gujarati':S.lang=='en'?'English':'Hinglish';
+const isCourse=()=>COURSES.includes(C().id);
+const SUBT=()=>isCourse()?'Fashion Designer & Educator':'Bridal & Wedding Family Specialist';
+const ek=()=>C().id+'_'+S.lang;
+function curHead(){const e=SV[ek()];if(e&&e.h!=null&&e.v==S.ver)return e.h;return PD().heads[S.ver%PD().heads.length]}
+function curPts(){const e=SV[ek()];if(e&&e.a!=null)return e.a;return PD().pts.join('\n')}
+/* ---------- captions & whatsapp ---------- */
+const TAGS={bridal:'#BridalLehenga #DesignerLehenga #BridalCouture #DulhanLook',family:'#WeddingFamily #FamilyTheme #MatchingOutfits #WeddingVibes',functions:'#HaldiLook #MehendiOutfit #SangeetNight #ReceptionLook',festival:'#NavratriLook #ChaniyaCholi #DiwaliOutfit #FestiveWear',twinning:'#MotherDaughter #Twinning #FamilyTwinning #MatchingOutfits',special:'#BirthdayOutfit #AnniversaryLook #PreWeddingShoot #PartyWear',surprise:'#GiftForHer #SurpriseGift #DesignerGift #GiftIdeas',redesign:'#SareeRedesign #OldToNew #SustainableFashion #UpcycledFashion',course:'#FashionDesigningCourse #FashionInstitute #BoutiqueBusiness #FashionCareer',college:'#CollegeGirls #FashionCourse #SkillDevelopment #SideIncome',housewives:'#Housewives #WomenEmpowerment #HomeBoutique #FashionCourse',men:'#Menswear #SherwaniDesign #KurtaDesign #TailorTraining',kids:'#KidsActivity #KidsFashion #CreativeKids #SummerCamp'};
+const BASE_TAGS='#TheClassicCurves #GraphikiansAcademy #VibhutiPatel #Navsari #NavsariFashion #FashionDesigner #Gujarat';
+function caption(v){const p=PD(),gu=S.lang=='gu';const sig=gu?'વિભૂતિ પટેલ · The Classic Curves × Graphikians Academy\n📞 98259 79135 · 142-145, સેન્ટ્રલ બજાર, વિદ્યાકુંજ સ્કૂલ સામે, નવસારી':'Vibhuti Patel · The Classic Curves × Graphikians Academy\n📞 98259 79135 · 142-145, Central Bazaar, Opp. Vidyakunj School, Navsari';
+ return `${p.cap[v%p.cap.length]}\n\n${sig}\n\n${BASE_TAGS} ${TAGS[C().id]||''} #WeddingSeason`}
+function waMsg(aud,nm){const p=PD(),gu=S.lang=='gu',c=isCourse();const pts=p.pts.map(t=>'✨ '+t).join('\n');const n=nm?(gu?nm+' ':nm+' '):'';
+ const title=gu||S.lang=='en'?p.name:C().name;
+ if(S.lang=='en'){
+  const hello={family:`Hello ${n}🙏`,friends:`Hi ${n}😊`,clients:`Dear ${n?n+'ji ':''}🙏`};
+  const open={family:c?`Some happy news to share ❤️ Admissions for *${title}* are now open at Graphikians Academy.`:`Some happy news to share ❤️ This wedding season, The Classic Curves is taking orders for *${title}*.`,
+   friends:c?`Guess what? I'm now teaching *${title}* at Graphikians Academy, Navsari! 🎉`:`Wanted to tell you — I'm now taking special orders for *${title}* at The Classic Curves! 🎉`,
+   clients:c?`Thank you for your trust. Admissions for the new *${title}* batch are now open at Graphikians Academy.`:`Thank you for your trust. This wedding season we're taking bookings for *${title}*.`};
+  const close={family:`If anyone in the family or your circle needs this, please share my number. Your blessings are my strength 🙏`,
+   friends:`If anyone in your circle needs this, please share my number — it would mean a lot! 💕`,
+   clients:`If anyone in your family or friends needs this, please share my number. Call / WhatsApp for details.`};
+  return `${hello[aud]}\n${open[aud]}\n\n${pts}\n\n${close[aud]}\n\n— Vibhuti Patel\n${c?'Graphikians Academy':'The Classic Curves'} · Navsari\n📞 98259 79135`}
+ if(!gu){
+  const hello={family:`Namaste ${n}🙏`,friends:`Hi ${n}😊`,clients:`Namaste ${n?n+'ji ':''}🙏`};
+  const open={family:c?`Ek khushkhabri share karni thi ❤️ Graphikians Academy mein *${title}* ke admissions shuru ho gaye hain.`:`Ek khushkhabri share karni thi ❤️ Is wedding season The Classic Curves mein hum le rahe hain *${title}* ke orders.`,
+   friends:c?`Tujhe pata hai? Main ab *${title}* sikha rahi hoon — Graphikians Academy, Navsari mein! 🎉`:`Ek baat batani thi — main ab *${title}* ke special orders le rahi hoon, The Classic Curves pe! 🎉`,
+   clients:c?`Aapke bharose ke liye dil se shukriya. Graphikians Academy mein *${title}* ke naye batch ke admissions shuru hain.`:`Aapke bharose ke liye dil se shukriya. Is wedding season hum *${title}* ke liye bookings le rahe hain.`};
+  const close={family:`Agar ghar mein ya jaan-pehchaan mein kisi ko zaroorat ho, toh mera number zaroor share kijiye. Aapka aashirwad hi meri taakat hai 🙏`,
+   friends:`Tere circle mein kisi ko chahiye toh mera number share kar dena — bahut help hogi! 💕`,
+   clients:`Aapke parivaar ya dosto mein kisi ko zaroorat ho toh please mera number share kijiye. Details ke liye call / WhatsApp kijiye.`};
+  return `${hello[aud]}\n${open[aud]}\n\n${pts}\n\n${close[aud]}\n\n— Vibhuti Patel\n${c?'Graphikians Academy':'The Classic Curves'} · Navsari\n📞 98259 79135`}
+ const hello={family:`નમસ્તે ${n}🙏`,friends:`હાય ${n}😊`,clients:`નમસ્તે ${n?n+'જી ':''}🙏`};
+ const open={family:c?`એક ખુશખબર આપવી હતી ❤️ ગ્રાફિકિયન્સ એકેડમીમાં *${title}*નાં એડમિશન શરૂ થઈ ગયાં છે.`:`એક ખુશખબર આપવી હતી ❤️ આ લગ્નસીઝનમાં The Classic Curves માં અમે *${title}*ના ઓર્ડર લઈ રહ્યાં છીએ.`,
+  friends:c?`તને ખબર છે? હું હવે *${title}* શીખવું છું — ગ્રાફિકિયન્સ એકેડમી, નવસારીમાં! 🎉`:`એક વાત કહેવી હતી — હું હવે *${title}*ના સ્પેશિયલ ઓર્ડર લઉં છું, The Classic Curves પર! 🎉`,
+  clients:c?`તમારા વિશ્વાસ બદલ દિલથી આભાર. ગ્રાફિકિયન્સ એકેડમીમાં *${title}*ની નવી બેચનાં એડમિશન શરૂ છે.`:`તમારા વિશ્વાસ બદલ દિલથી આભાર. આ લગ્નસીઝનમાં અમે *${title}* માટે બુકિંગ લઈ રહ્યાં છીએ.`};
+ const close={family:`ઘરમાં કે ઓળખીતામાં કોઈને જરૂર હોય તો મારો નંબર જરૂર શેર કરજો. તમારા આશીર્વાદ જ મારી તાકાત છે 🙏`,friends:`તારા સર્કલમાં કોઈને જોઈતું હોય તો મારો નંબર શેર કરી દેજે — બહુ મદદ થશે! 💕`,clients:`તમારા પરિવાર કે મિત્રોમાં કોઈને જરૂર હોય તો મારો નંબર શેર કરજો. વધુ માહિતી માટે કૉલ / WhatsApp કરો.`};
+ return `${hello[aud]}\n${open[aud]}\n\n${pts}\n\n${close[aud]}\n\n— વિભૂતિ પટેલ\n${c?'Graphikians Academy':'The Classic Curves'} · નવસારી\n📞 98259 79135`}
+/* ---------- UI ---------- */
+function buildPlan(){let h='';for(let k=0;k<7;k++){const di=dayInfo(dOff+k-((dayInfo(dOff).d.getDay()+6)%7));const p=planFor(di.idx);const c=CATS[p.cat];const on=di.idx==dayInfo(dOff).idx;h+=`<button class="${on?'on':''}" data-o="${k-((dayInfo(dOff).d.getDay()+6)%7)}"><img src="${IMG[c.img]}"><span>${DAYS[di.d.getDay()]}<br><b>${di.d.getDate()}</b></span></button>`}
+ $('#plan').innerHTML=h;$$('#plan button').forEach(b=>b.onclick=()=>{dOff+=+b.dataset.o;applyDay()})}
+function buildCats(){const a=planFor(dayInfo(dOff).idx).cat;let h='<div class="grp">FASHION PROJECTS</div>';CATS.forEach((c,i)=>{if(c.id=='course')h+='<div class="grp">COURSES · ADMISSIONS</div>';h+=`<button class="cat${i==S.cat?' on':''}" data-i="${i}"><img src="${IMG[c.img]}" alt=""><span>${c.name}${i==a?'<br><span class="tw">TODAY</span>':''}</span></button>`});$('#cats').innerHTML=h;
+ $$('.cat').forEach(b=>b.onclick=()=>{S.cat=+b.dataset.i;S.img=null;S.ver=0;sync()});$('#catNo').textContent=`${S.cat+1} / ${CATS.length}`}
+function buildVers(){const L=PD().heads,n=L.length;S.ver=((S.ver%n)+n)%n;$('#vSel').innerHTML=L.map((h,i)=>`<option value="${i}"${i==S.ver?' selected':''}>${i+1}. ${h.replace(/\*\*/g,'')}</option>`).join('');$('#vNo').textContent=`${S.ver+1} / ${n}`}
+$('#vSel').onchange=()=>{S.ver=+$('#vSel').value;sync()};$('#vPrev').onclick=()=>{S.ver--;sync()};$('#vNext').onclick=()=>{S.ver++;sync()};$('#vShuf').onclick=()=>{S.ver=Math.floor(Math.random()*PD().heads.length);sync()};
+function buildThumbs(){const ks=[...new Set([C().img,'w04_bride_groom','w03_wedding_family','w01_cover_bg','w07_sangeet_look','w09_mom_daughter','w11_navratri','w13_birthday','w15_surprise_box','rd_after','c_fashion','w17_college_girls','w18_housewives','w19_men_course','w20_kids_class'])];const cur=S.img||C().img;
+ $('#thumbs').innerHTML=ks.map(k=>`<img src="${IMG[k]}" data-k="${k}" class="${k==cur?'on':''}">`).join('');$$('#thumbs img').forEach(i=>i.onclick=()=>{S.img=i.dataset.k;sync()})}
+function setSeg(id,v){$$(`#${id} button`).forEach(b=>b.classList.toggle('on',b.dataset.v==v))}
+function buildSty(){const host=$('#sty');if(!host.children.length){host.innerHTML=STYLES.map(([k,n])=>`<button data-k="${k}"><canvas width="216" height="270"></canvas>${n.toUpperCase()}</button>`).join('');$$('#sty button').forEach(b=>b.onclick=()=>{S.style=b.dataset.k;SV._style=S.style;save();sync()})}
+ const big=document.createElement('canvas');big.width=1080;big.height=1350;const bx=big.getContext('2d');
+ $$('#sty button').forEach(b=>{b.classList.toggle('on',b.dataset.k==S.style);render(bx,1080,1350,'post',b.dataset.k);const c=b.querySelector('canvas').getContext('2d');c.clearRect(0,0,216,270);c.drawImage(big,0,0,216,270)});$('#styName').textContent=STYLES.find(q=>q[0]==S.style)[1].toUpperCase()}
+function sync(){$('#dName').textContent=dOff==0?'TODAY · '+dayInfo(0).lab:dayInfo(dOff).lab;buildPlan();buildCats();buildVers();buildThumbs();setSeg('fmt',S.fmt);setSeg('lang',S.lang);setSeg('capv',String(S.capv));setSeg('aud',S.aud);$('#ph').classList.toggle('on',S.photo);
+ $('#hl').value=curHead().replace(/\n/g,' ');$('#pts').value=curPts();$('#capt').textContent=caption(S.capv);updWa();buildSty();draw();reelThumb()}
+function updWa(){$('#wa').textContent=waMsg(S.aud,$('#wn').value.trim())}
+$('#hl').oninput=()=>{SV[ek()]=Object.assign(SV[ek()]||{},{h:$('#hl').value,v:S.ver});save();draw();reelThumb()};
+$('#pts').oninput=()=>{SV[ek()]=Object.assign(SV[ek()]||{},{a:$('#pts').value});save();draw();reelThumb()};
+$('#reset').onclick=()=>{delete SV[ek()];save();sync();toast('Reset ✓')};
+$$('#fmt button').forEach(b=>b.onclick=()=>{S.fmt=b.dataset.v;sync()});
+$$('#lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.v;SV._lang=S.lang;save();sync()});
+$$('#capv button').forEach(b=>b.onclick=()=>{S.capv=+b.dataset.v;sync()});
+$$('#aud button').forEach(b=>b.onclick=()=>{S.aud=b.dataset.v;sync()});
+$('#ph').onclick=()=>{S.photo=!S.photo;sync()};
+function applyDay(){const p=planFor(dayInfo(dOff).idx);S.cat=p.cat;S.ver=p.ver;S.style=p.style;S.img=null;sync()}
+$('#auto').onclick=()=>{dOff=0;applyDay();toast('Aaj: '+C().name+' ✓')};
+$('#dPrev').onclick=()=>{dOff--;applyDay()};$('#dNext').onclick=()=>{dOff++;applyDay()};$('#dToday').onclick=()=>{dOff=0;applyDay()};
+$('#wn').oninput=updWa;
+const copy=t=>{navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast('Copied ✓'),()=>fallback(t)):fallback(t)};
+function fallback(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Copied ✓')}catch(e){}a.remove()}
+$('#cpCap').onclick=$('#cap').onclick=()=>copy(caption(S.capv));$('#cpWa').onclick=()=>copy($('#wa').textContent);
+$('#opWa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent($('#wa').textContent),'_blank');
+$('#shWa').onclick=async()=>{try{const b=d2b(pngOf(S.fmt));const f=new File([b],fname(S.fmt),{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:$('#wa').textContent})}else{copy($('#wa').textContent);dl(pngOf(S.fmt),fname(S.fmt));toast('Image downloaded + message copied ✓')}}catch(e){}};
+/* ---------- canvas rendering ---------- */
+const PA=['#EE7A12','#D9301F','#C2185B','#8E1240'];
+function grad(x,c,x0,x1){const g=x.createLinearGradient(x0,0,x1,0);g.addColorStop(0,'#EE7A12');g.addColorStop(.45,'#D9301F');g.addColorStop(1,'#C2185B');return g}
+function parse(s){s=s.replace(/\*\*\s*([,.!?;:])/g,'$1**');const out=[];let hi=false;s.split(/(\*\*)/).forEach(p=>{if(p=='**'){hi=!hi;return}p.split(/\s+/).filter(Boolean).forEach(w=>out.push({w,hi}))});return out}
+function layoutHead(x,words,maxW,maxL,szMax,szMin){x.letterSpacing='0px';for(let sz=szMax;sz>=szMin;sz-=2){x.font=`${sz}px AB`;const sp=x.measureText(' ').width;const ws=words.map(o=>x.measureText(o.w.toUpperCase()).width);const n=ws.length;let best=null;
+  const tryP=(L)=>{const rec=(i,l,acc)=>{if(l==1){const lines=acc.concat([[i,n]]);const wd=lines.map(([a,b])=>ws.slice(a,b).reduce((s,v)=>s+v,0)+sp*(b-a-1));const mx=Math.max(...wd);if(mx<=maxW){const sc=mx-Math.min(...wd)*.6;if(!best||sc<best.sc)best={sc,lines,wd}}return}for(let j=i+1;j<=n-l+1;j++)rec(j,l-1,acc.concat([[i,j]]))};rec(0,L,[])};
+  for(let L=1;L<=Math.min(maxL,n);L++){tryP(L);if(best)break}
+  if(best)return{sz,lines:best.lines,wd:best.wd,ws,sp}}
+ x.font=`${szMin}px AB`;const sp=x.measureText(' ').width;const ws=words.map(o=>x.measureText(o.w.toUpperCase()).width);return{sz:szMin,lines:[[0,words.length]],wd:[ws.reduce((a,b)=>a+b,0)],ws,sp}}
+function drawHead(x,words,L,cx,top,lh,align,base='#3A0A18',hi=null){let y=top;L.lines.forEach(([a,b],k)=>{y+=L.sz*(k?(S.lang=='gu'?1.18:lh):(S.lang=='gu'?0.95:0.82));let xx=align=='c'?cx-L.wd[k]/2:cx;for(let i=a;i<b;i++){const o=words[i];x.font=`${L.sz}px AB`;x.fillStyle=o.hi?(hi?hi(xx,xx+L.ws[i]):grad(x,0,xx,xx+L.ws[i])):base;x.fillText(o.w.toUpperCase(),xx,y);xx+=L.ws[i]+L.sp}});return y+L.sz*0.18}
+function wrap(x,t,maxW){const w=t.split(/\s+/);const lines=[];let cur='';w.forEach(p=>{const tt=cur?cur+' '+p:p;if(x.measureText(tt).width>maxW&&cur){lines.push(cur);cur=p}else cur=tt});if(cur)lines.push(cur);return lines}
+function archPath(x,X0,Y0,w,h){const r=w/2;x.beginPath();x.moveTo(X0,Y0+h);x.lineTo(X0,Y0+r);x.arc(X0+r,Y0+r,r,Math.PI,0);x.lineTo(X0+w,Y0+h);x.closePath()}
+function cover(x,im,X0,Y0,w,h,fx=.5,fy=.35){if(!im||!im.naturalWidth)return;const s=Math.max(w/im.naturalWidth,h/im.naturalHeight),iw=im.naturalWidth*s,ih=im.naturalHeight*s;x.drawImage(im,X0+(w-iw)*fx,Y0+(h-ih)*fy,iw,ih)}
+function diamond(x,cx,cy,s,fill){x.save();x.translate(cx,cy);x.rotate(Math.PI/4);x.fillStyle=fill;x.fillRect(-s/2,-s/2,s,s);x.restore()}
+function petal(x,px,py,s,r,col,a){x.save();x.globalAlpha=a;x.translate(px,py);x.rotate(r);x.fillStyle=col;x.beginPath();x.moveTo(0,-s);x.bezierCurveTo(s*.9,-s*.6,s*.8,s*.7,0,s);x.bezierCurveTo(-s*.8,s*.7,-s*.9,-s*.6,0,-s);x.fill();x.restore()}
+/* ================= extra pro styles ================= */
+const STYLES=[['trio','Gallery Trio'],['statement','Statement'],['medallion','Wine Medallion'],['polaroid','Polaroid Board'],['wave','Photo Wave']];
+function render(x,W,H,fmt,style){style=style||S.style;x.save();x.letterSpacing='0px';x.textAlign='left';x.textBaseline='alphabetic';
+ (({trio:rTrio,statement:rStatement,medallion:rMedallion,polaroid:rPolaroid,wave:rWave})[style]||rTrio)(x,W,H,fmt);x.restore()}
+const askList=()=>curPts().split('\n').map(s=>s.trim()).filter(Boolean).slice(0,4);
+const kickTxt=()=>PD().kick;
+const catImg=()=>IM[S.img||C().img];
+function hiWarm(x){return (a,b)=>{const g=x.createLinearGradient(a,0,b,0);g.addColorStop(0,'#FFB36B');g.addColorStop(1,'#FF6F9C');return g}}
+function logos(x,W,py,st,ctr=true,X0=0,sc=.84){const L=IM.L,CC=IM.CC,lh=(st?64:56)*sc,ch=(st?80:70)*sc,lw=L.naturalWidth*lh/L.naturalHeight,cw=CC.naturalWidth*ch/CC.naturalHeight,gap=34*sc,pw=lw+cw+gap+56*sc,ph=ch+28*sc;let px=ctr?W/2-pw/2:X0;
+ const PX=ctr?px:(X0<0?W+X0-pw:X0);px=PX;x.save();x.fillStyle='rgba(30,2,10,.18)';x.beginPath();x.roundRect(px+3,py+8,pw,ph,ph/2);x.fill();x.fillStyle='#fff';x.beginPath();x.roundRect(px,py,pw,ph,ph/2);x.fill();x.restore();
+ const lx=px+28*sc;x.drawImage(L,lx,py+ph/2-lh/2,lw,lh);x.fillStyle='#F0DCD8';x.fillRect(lx+lw+gap/2-1,py+16*sc,2,ph-32*sc);x.drawImage(CC,lx+lw+gap,py+ph/2-ch/2,cw,ch);return{y:py+ph,w:pw}}
+function kicker(x,W,y,st,col,al='c',X0=0){const t=kickTxt();const GU=S.lang=='gu';x.font=`700 ${GU?(st?32:27):(st?26:22)}px AR`;x.letterSpacing=(GU?0:(st?7:6))+'px';const kw=x.measureText(t).width;const sx=al=='c'?W/2-kw/2:X0+26;diamond(x,sx-22,y-8,12,grad(x,0,0,W));x.fillStyle=col;x.fillText(t,sx,y);x.letterSpacing='0px';return y}
+function ownerBand(x,W,H,st,bandY,bandH,opt={}){const L=opt.left??50,R=opt.right??W-50;x.save();x.fillStyle='rgba(30,2,10,.22)';x.beginPath();x.roundRect(L,bandY+12,R-L,bandH,bandH/2);x.fill();
+ let bg;if(opt.warm){bg=x.createLinearGradient(L,0,R,0);bg.addColorStop(0,'#EE7A12');bg.addColorStop(.5,'#D9301F');bg.addColorStop(1,'#C2185B')}else if(opt.ivory){bg='#FFF9F4'}else{bg=x.createLinearGradient(L,0,R,0);bg.addColorStop(0,'#C2185B');bg.addColorStop(.6,'#8E1240');bg.addColorStop(1,'#4A0A1C')}
+ x.fillStyle=bg;x.beginPath();x.roundRect(L,bandY,R-L,bandH,bandH/2);x.fill();x.restore();const tc=opt.ivory?'#3A0A18':'#fff',sc=opt.ivory?'#C2185B':'#FFE1D2';
+ let tx=L+50;if(S.photo&&IM.P){const P=IM.P,ph=opt.ph||(st?320:280),phW=P.naturalWidth*ph/P.naturalHeight;const pX=opt.photoRight?R-30-phW:L+24;x.save();x.beginPath();x.rect(0,0,W,bandY+bandH);x.clip();x.drawImage(P,pX,bandY+bandH-ph,phW,ph);x.restore();if(!opt.photoRight)tx=pX+phW+20}
+ const rx=opt.photoRight&&S.photo&&IM.P?R-30-IM.P.naturalWidth*(opt.ph||(st?320:280))/IM.P.naturalHeight-24:R-50;
+ x.font=`${st?40:34}px AB`;const pw2=x.measureText('98259 79135').width;let ns=st?44:38;const room=(opt.photoRight?rx-pw2-30:R-50-pw2-30)-tx;x.font=`${ns}px AB`;while(x.measureText('VIBHUTI PATEL').width>room&&ns>22){ns-=2;x.font=`${ns}px AB`}
+ x.fillStyle=tc;x.fillText('VIBHUTI PATEL',tx,bandY+bandH*.46);let ss=st?26:22;x.font=`italic 600 ${ss}px PF`;while(x.measureText(SUBT()).width>room&&ss>14){ss--;x.font=`italic 600 ${ss}px PF`}x.fillStyle=sc;x.fillText(SUBT(),tx,bandY+bandH*.74);
+ const px2=opt.photoRight&&S.photo?rx:R-50;x.textAlign='right';x.font=`700 ${st?17:14}px AR`;x.letterSpacing='4px';x.fillStyle=opt.ivory?'#7A5A62':'rgba(255,255,255,.8)';const nsz=st?40:34,nb=bandY+bandH*.5+nsz*.42;x.fillText('CALL FOR DETAILS',px2,nb-nsz*.78-6);x.letterSpacing='0px';x.font=`${nsz}px AB`;x.fillStyle=tc;x.fillText('98259 79135',px2,nb);x.textAlign='left'}
+function addr(x,W,y,st,col){x.font=`700 ${st?17:14}px AR`;x.letterSpacing='3px';x.fillStyle=col;x.textAlign='center';x.fillText('142-145, CENTRAL BAZAAR, OPP. VIDYAKUNJ SCHOOL, NAVSARI',W/2,y);x.textAlign='left';x.letterSpacing='0px'}
+function petals(x,W,H,n,a,seed=7){let sd=seed;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};for(let i=0;i<n;i++)petal(x,r()*W,r()*H,8+r()*12,r()*6,['#C2185B','#E9677A','#EE7A12','#F4A3B4'][i%4],a)}
+function glassAsks(x,asks,x0,x1,top,h,sz,dark=true){const n=asks.length||1;let s=sz,L,gap;for(;s>=18;s-=2){x.font=`600 ${s}px AR`;L=asks.map(a=>wrap(x,a,x1-x0-110));gap=s*.55;const tot=L.reduce((a,l)=>a+l.length*s*1.25+s*1.0,0)+(n-1)*gap;if(tot<=h)break}
+ const tot=L.reduce((a,l)=>a+l.length*s*1.25+s*1.0,0)+(n-1)*gap;let y=top+Math.max(0,(h-tot)/2);
+ asks.forEach((a,i)=>{const bh=L[i].length*s*1.25+s*1.0;x.save();x.beginPath();x.roundRect(x0,y,x1-x0,bh,bh/2>40?26:bh/2);x.fillStyle=dark?'rgba(255,240,232,.09)':'rgba(255,255,255,.9)';x.fill();x.strokeStyle=dark?'rgba(255,201,176,.35)':'rgba(194,24,91,.18)';x.lineWidth=1.5;x.stroke();x.restore();
+  const cy=y+bh/2;x.beginPath();x.arc(x0+42,cy,s*.9,0,7);x.fillStyle=grad(x,0,x0+20,x0+64);x.fill();x.fillStyle='#fff';x.font=`${Math.round(s*.7)}px AB`;x.textAlign='center';x.fillText(String(i+1).padStart(2,'0'),x0+42,cy+s*.25);x.textAlign='left';
+  x.font=`600 ${s}px AR`;x.fillStyle=dark?'#FFF3EC':'#3A0A18';L[i].forEach((l,k)=>x.fillText(l,x0+84,y+s*1.35+k*s*1.25-(L[i].length-1)*0+(s*0.0)));y+=bh+gap})}
+
+function fitHead(x,words,maxW,maxH,maxL,szMax,szMin,lh){lh=S.lang=='gu'?1.18:.95;x.letterSpacing='0px';const n=words.length;for(let sz=szMax;sz>=szMin;sz-=2){x.font=`${sz}px AB`;const sp=x.measureText(' ').width;const ws=words.map(o=>x.measureText(o.w.toUpperCase()).width);
+  for(let L=1;L<=Math.min(maxL,n);L++){const hh=sz*(0.82+(L-1)*lh)+sz*.16;if(hh>maxH)break;let best=null;
+   const rec=(i,l,acc)=>{if(l==1){const lines=acc.concat([[i,n]]);const wd=lines.map(([a,b])=>ws.slice(a,b).reduce((q,v)=>q+v,0)+sp*(b-a-1));const mx=Math.max(...wd);if(mx<=maxW){const sc=mx-Math.min(...wd);if(!best||sc<best.sc)best={sc,lines,wd}}return}for(let j=i+1;j<=n-l+1;j++)rec(j,l-1,acc.concat([[i,j]]))};rec(0,L,[]);
+   if(best)return{sz,lines:best.lines,wd:best.wd,ws,sp,h:hh}}}
+ x.font=`${szMin}px AB`;const sp=x.measureText(' ').width;const ws=words.map(o=>x.measureText(o.w.toUpperCase()).width);return{sz:szMin,lines:[[0,n]],wd:[ws.reduce((a,b)=>a+b,0)+sp*(n-1)],ws,sp,h:szMin}}
+function chips(x,asks,x0,x1,top,bot,cols,sz,dark=false){const cw2=(x1-x0-(cols-1)*18)/cols,rows=Math.ceil(asks.length/cols);let s=sz,Ls,rh;for(;s>=18;s--){x.font=`600 ${s}px AR`;Ls=asks.map(a=>wrap(x,a,cw2-s*2.6));rh=Math.max(...Ls.map(l=>l.length))*s*1.22+s*1.05;if(rows*rh+(rows-1)*12<=bot-top)break}
+ const sy=top+Math.max(0,(bot-top-(rows*rh+(rows-1)*12))/2);
+ asks.forEach((a,i)=>{const c=i%cols,r=Math.floor(i/cols);let cx0=x0+c*(cw2+18);if(cols==2&&i==asks.length-1&&asks.length%2==1)cx0=(x0+x1)/2-cw2/2;const yy=sy+r*(rh+12);
+  x.save();x.fillStyle=dark?'rgba(255,240,232,.10)':'#fff';x.beginPath();x.roundRect(cx0,yy,cw2,rh,Math.min(rh/2,26));x.fill();x.strokeStyle=dark?'rgba(255,201,176,.4)':'rgba(194,24,91,.22)';x.lineWidth=1.5;x.stroke();x.restore();
+  const dc=cx0+s*1.2;diamond(x,dc,yy+rh/2,s*1.15,grad(x,0,dc-s,dc+s));x.fillStyle='#fff';x.font=`${Math.round(s*.6)}px AB`;x.textAlign='center';x.fillText(String(i+1).padStart(2,'0'),dc,yy+rh/2+s*.21);x.textAlign='left';
+  x.font=`600 ${s}px AR`;x.fillStyle=dark?'#FFF3EC':'#3A0A18';const ls=Ls[i];const ty=yy+rh/2-(ls.length*s*1.22)/2+s*.92;ls.forEach((l,k)=>x.fillText(l,cx0+s*2.35,ty+k*s*1.22))})}
+function ivoryBase(x,W,H,frame=true){x.fillStyle='#FFF9F4';x.fillRect(0,0,W,H);const rg=x.createRadialGradient(W/2,H*.4,W*.3,W/2,H*.45,H*.85);rg.addColorStop(0,'rgba(255,249,244,0)');rg.addColorStop(1,'rgba(242,200,196,.6)');x.fillStyle=rg;x.fillRect(0,0,W,H);petals(x,W,H,12,.2,31);
+ if(frame){x.strokeStyle='rgba(194,24,91,.32)';x.lineWidth=2;x.strokeRect(26,26,W-52,H-52);x.strokeStyle='rgba(217,138,106,.4)';x.lineWidth=1.2;x.strokeRect(36,36,W-72,H-72)}}
+function rr(x,X0,Y0,w,h,r){x.beginPath();x.roundRect(X0,Y0,w,h,r)}
+const TNAME={w04_bride_groom:'Bridal',w03_wedding_family:'Wedding Family',w07_sangeet_look:'Sangeet',w09_mom_daughter:'Twinning',w11_navratri:'Navratri',w15_surprise_box:'Surprise Gift',w13_birthday:'Birthday',rd_after:'Re-Design',c_fashion:'Fashion Class',w01_cover_bg:'Couture',w17_college_girls:'College Girls',w18_housewives:'Housewives',w19_men_course:'Menswear',w20_kids_class:'Kids Class'};
+/* ---- STATEMENT ---- */
+function rStatement(x,W,H,fmt){const st=fmt=='status';ivoryBase(x,W,H);const lg=logos(x,W,st?62:46,st);const ky=lg.y+(st?70:52);kicker(x,W,ky,st,'#C2185B');
+ const words=parse(curHead());const HL=fitHead(x,words,W-110,st?420:340,3,st?140:150,60);const hb=drawHead(x,words,HL,W/2,ky+(st?22:16),.95,'c');
+ const bandH=st?165:140,bandY=H-(st?80:60)-bandH,pTop=S.photo?bandY-(st?130:105):bandY,cB=pTop-(st?18:12);const asks=askList();
+ const top=hb+(st?40:26);const ph=st?Math.min(560,(cB-top)*.5):Math.min(430,(cB-top)*.52);
+ x.save();x.fillStyle='rgba(74,10,28,.16)';rr(x,68,top+12,W-120,ph,30);x.fill();rr(x,60,top,W-120,ph,30);x.clip();cover(x,catImg(),60,top,W-120,ph,.5,.28);x.restore();x.strokeStyle='rgba(217,138,106,.85)';x.lineWidth=2;rr(x,48,top-12,W-96,ph+24,38);x.stroke();
+ const tg=(isCourse()?'GRAPHIKIANS ACADEMY':'THE CLASSIC CURVES');x.font=`800 ${st?17:15}px AR`;x.letterSpacing='4px';const tw2=x.measureText(tg).width+40;x.save();x.fillStyle=grad(x,0,90,90+tw2);rr(x,90,top-20,tw2,40,20);x.fill();x.fillStyle='#fff';x.fillText(tg,110,top+6);x.restore();x.letterSpacing='0px';
+ chips(x,asks,60,W-60,top+ph+(st?36:24),cB,st?1:2,st?38:28);ownerBand(x,W,H,st,bandY,bandH,{ph:st?300:250});addr(x,W,H-(st?36:28),st,'#7A5A62')}
+/* ---- WINE MEDALLION ---- */
+function rMedallion(x,W,H,fmt){const st=fmt=='status';const bg=x.createRadialGradient(W/2,H*.5,60,W/2,H*.5,H*.85);bg.addColorStop(0,'#5C0A22');bg.addColorStop(.6,'#2C0410');bg.addColorStop(1,'#14020a');x.fillStyle=bg;x.fillRect(0,0,W,H);petals(x,W,H,18,.32,13);
+ x.strokeStyle='rgba(255,201,176,.35)';x.lineWidth=1.5;x.strokeRect(26,26,W-52,H-52);
+ const lg=logos(x,W,st?62:46,st);const ky=lg.y+(st?70:52);kicker(x,W,ky,st,'#FFC9B0');
+ const words=parse(curHead());const HL=fitHead(x,words,W-110,st?420:330,3,st?140:140,60);const hb=drawHead(x,words,HL,W/2,ky+(st?22:16),.95,'c','#FFF3EC',hiWarm(x));
+ const bandH=st?165:140,bandY=H-(st?80:60)-bandH,pTop=S.photo?bandY-(st?130:105):bandY,cB=pTop-(st?18:12);const asks=askList();
+ const ring=(cx,cy,r)=>{x.save();x.beginPath();x.arc(cx,cy,r+30,0,7);x.fillStyle='rgba(255,201,176,.06)';x.fill();const cg=x.createConicGradient(-.6,cx,cy);['#EE7A12','#D9301F','#C2185B','#0074A8','#EE7A12'].forEach((c,i)=>cg.addColorStop(i/4,c));x.strokeStyle=cg;x.lineWidth=12;x.beginPath();x.arc(cx,cy,r+14,0,7);x.stroke();
+  x.setLineDash([3,10]);x.strokeStyle='rgba(255,201,176,.6)';x.lineWidth=2;x.beginPath();x.arc(cx,cy,r+36,0,7);x.stroke();x.setLineDash([]);x.beginPath();x.arc(cx,cy,r,0,7);x.clip();cover(x,catImg(),cx-r,cy-r,2*r,2*r,.5,.25);x.restore();diamond(x,cx,cy-r-36,20,grad(x,0,cx-10,cx+10))};
+ if(!st){const top=hb+30,h=cB-top,r=Math.min(230,h/2-40);ring(W-90-r-20,top+h/2,r);chips(x,asks,60,W-90-2*r-100,top,cB,1,28,true)}
+ else{const top=hb+40,r=Math.min(260,(cB-top)*.24);ring(W/2,top+r+40,r);chips(x,asks,70,W-70,top+2*r+110,cB,1,38,true)}
+ ownerBand(x,W,H,st,bandY,bandH,{warm:true,ph:st?300:250});addr(x,W,H-(st?36:28),st,'rgba(255,201,176,.75)')}
+/* ---- POLAROID BOARD ---- */
+function rPolaroid(x,W,H,fmt){const st=fmt=='status';ivoryBase(x,W,H,false);x.fillStyle='rgba(194,24,91,.07)';for(let yy=40;yy<H;yy+=36)for(let xx=40;xx<W;xx+=36){x.beginPath();x.arc(xx,yy,1.6,0,7);x.fill()}
+ x.strokeStyle='rgba(194,24,91,.32)';x.lineWidth=2;x.strokeRect(26,26,W-52,H-52);
+ const lg=logos(x,W,st?62:46,st);const ky=lg.y+(st?70:52);kicker(x,W,ky,st,'#C2185B');
+ const words=parse(curHead());const HL=fitHead(x,words,W-110,st?420:320,3,st?140:140,60);const hb=drawHead(x,words,HL,W/2,ky+(st?22:16),.95,'c');
+ const bandH=st?165:140,bandY=H-(st?80:60)-bandH,pTop=S.photo?bandY-(st?130:105):bandY,cB=pTop-(st?18:12);const asks=askList();
+ const k0=S.img||C().img;const others=TRIO.filter(k=>k!=k0);const off=(S.cat*3)%others.length;const ks=[others[off],k0,others[(off+1)%others.length]];
+ const top=hb+(st?50:34);const pw=st?250:226,phh=pw*1.08,fr=14,cap=st?58:50;const tilt=[-.08,0,.07],dx=[-(pw*.92),0,pw*.92],dy=[24,0,30];
+ [0,2,1].forEach(i=>{const cx=W/2+dx[i],cy=top+(phh+fr+cap)/2+dy[i];x.save();x.translate(cx,cy);x.rotate(tilt[i]);const w=pw+2*fr,h=phh+fr+cap;x.fillStyle='rgba(40,4,14,.22)';x.fillRect(-w/2+8,-h/2+12,w,h);x.fillStyle='#fff';x.fillRect(-w/2,-h/2,w,h);
+  x.save();x.beginPath();x.rect(-w/2+fr,-h/2+fr,pw,phh);x.clip();cover(x,IM[ks[i]],-w/2+fr,-h/2+fr,pw,phh,.5,.25);x.restore();
+  let cf=st?30:26;x.font=`italic 600 ${cf}px PF`;while(x.measureText(TNAME[ks[i]]||'').width>pw-10&&cf>14){cf--;x.font=`italic 600 ${cf}px PF`}x.fillStyle='#C2185B';x.textAlign='center';x.fillText(TNAME[ks[i]]||'',0,h/2-cap*.34);x.textAlign='left';
+  x.fillStyle='rgba(255,190,160,.75)';x.save();x.translate(0,-h/2);x.rotate(-.06);x.fillRect(-46,-14,92,28);x.restore();x.restore()});
+ chips(x,asks,60,W-60,top+phh+fr+cap+(st?70:44),cB,st?1:2,st?38:28);ownerBand(x,W,H,st,bandY,bandH,{ph:st?300:250});addr(x,W,H-(st?36:28),st,'#7A5A62')}
+/* ---- PHOTO WAVE ---- */
+function rWave(x,W,H,fmt){const st=fmt=='status';x.fillStyle='#FFF9F4';x.fillRect(0,0,W,H);const phH=H*(st?.32:.33);
+ cover(x,catImg(),0,0,W,phH+60,.5,.28);const g=x.createLinearGradient(0,0,0,220);g.addColorStop(0,'rgba(30,2,10,.55)');g.addColorStop(1,'rgba(30,2,10,0)');x.fillStyle=g;x.fillRect(0,0,W,220);
+ logos(x,W,st?54:40,st);
+ const wave=(off)=>{x.beginPath();x.moveTo(0,phH+off);for(let xx=0;xx<=W;xx+=10)x.lineTo(xx,phH+off+Math.sin(xx/W*Math.PI*2+.6)*28);};
+ x.save();wave(0);x.lineTo(W,H);x.lineTo(0,H);x.closePath();x.fillStyle='#FFF9F4';x.fill();x.restore();
+ x.save();wave(-8);x.strokeStyle=grad(x,0,0,W);x.lineWidth=5;x.stroke();wave(8);x.strokeStyle='rgba(217,138,106,.6)';x.lineWidth=1.5;x.stroke();x.restore();diamond(x,W/2,phH-8+Math.sin(.5*Math.PI*2+.6)*28,22,grad(x,0,W/2-11,W/2+11));
+ petals(x,W,H,8,.18,41);x.strokeStyle='rgba(194,24,91,.3)';x.lineWidth=2;x.strokeRect(26,26,W-52,H-52);
+ const ky=phH+(st?96:78);kicker(x,W,ky,st,'#C2185B');
+ const bandH=st?165:140,bandY=H-(st?80:60)-bandH,pTop=S.photo?bandY-(st?130:105):bandY,cB=pTop-(st?18:12);const asks=askList();
+ const words=parse(curHead());const HL=fitHead(x,words,W-110,st?380:250,3,st?136:130,56);const hb=drawHead(x,words,HL,W/2,ky+(st?22:16),.95,'c');
+ chips(x,asks,60,W-60,hb+(st?30:20),cB,st?1:2,st?38:28);ownerBand(x,W,H,st,bandY,bandH,{ph:st?300:250});addr(x,W,H-(st?36:28),st,'#7A5A62')}
+/* ---- 5: GALLERY TRIO ---- */
+const TRIO=['w04_bride_groom','w03_wedding_family','w07_sangeet_look','w09_mom_daughter','w11_navratri','w15_surprise_box','w13_birthday','rd_after','c_fashion','w01_cover_bg'];
+function rTrio(x,W,H,fmt){const st=fmt=='status';x.fillStyle='#FFF9F4';x.fillRect(0,0,W,H);const rg=x.createRadialGradient(W/2,H*.4,W*.3,W/2,H*.45,H*.85);rg.addColorStop(0,'rgba(255,249,244,0)');rg.addColorStop(1,'rgba(242,200,196,.6)');x.fillStyle=rg;x.fillRect(0,0,W,H);petals(x,W,H,12,.2,31);
+ x.strokeStyle='rgba(194,24,91,.35)';x.lineWidth=2;x.strokeRect(26,26,W-52,H-52);
+ const lg=logos(x,W,st?62:46,st);const ky=lg.y+(st?70:52);kicker(x,W,ky,st,'#C2185B');
+ const words=parse(curHead());const HL=fitHead(x,words,W-110,st?420:280,3,st?140:130,56);const hb=drawHead(x,words,HL,W/2,ky+(st?22:16),.95,'c');
+ const k0=S.img||C().img;const others=TRIO.filter(k=>k!=k0);const off=S.cat*2%others.length;const ks=[others[off],k0,others[(off+1)%others.length]];
+ const aw=st?270:260,gap=st?36:30,top=hb+(st?56:42),ah=st?330:270;const tot=3*aw+2*gap;ks.forEach((k,i)=>{const ax=W/2-tot/2+i*(aw+gap),big=i==1,yy=top+(big?0:30),hh=big?ah:ah-30;
+  x.save();x.fillStyle='rgba(74,10,28,.14)';archPath(x,ax+6,yy+14,aw,hh);x.fill();archPath(x,ax,yy,aw,hh);x.clip();cover(x,IM[k],ax,yy,aw,hh,.5,.3);x.restore();x.strokeStyle='rgba(217,138,106,.85)';x.lineWidth=2.2;archPath(x,ax-10,yy-10,aw+20,hh+10);x.stroke();diamond(x,ax+aw/2,yy-26,big?18:13,grad(x,0,ax,ax+aw))});
+ const bandH=st?170:140,bandY=H-(st?80:60)-bandH,pTop=S.photo?bandY-(st?140:110):bandY;const asks=askList();const gy=top+ah+(st?50:34),gB=pTop-(st?24:16);
+ const cols=st?1:2,cw2=(W-160-(cols-1)*20)/cols,rows=Math.ceil(asks.length/cols);let s=st?40:26;let Ls;for(;s>=16;s-=1){x.font=`600 ${s}px AR`;Ls=asks.map(a=>wrap(x,a,cw2-80));const rh=Math.max(...Ls.map(l=>l.length))*s*1.25+s*1.1;if(rows*rh+(rows-1)*12<=gB-gy)break}
+ x.font=`600 ${s}px AR`;const rh=Math.max(...Ls.map(l=>l.length))*s*1.25+s*1.1;const sy=gy+Math.max(0,(gB-gy-(rows*rh+(rows-1)*12))/2);
+ asks.forEach((a,i)=>{const c=i%cols,r=Math.floor(i/cols);let cx0=80+c*(cw2+20);if(cols==2&&i==asks.length-1&&asks.length%2==1)cx0=W/2-cw2/2;const yy=sy+r*(rh+12);
+  x.save();x.fillStyle='#fff';x.beginPath();x.roundRect(cx0,yy,cw2,rh,rh/2>34?24:rh/2);x.fill();x.strokeStyle='rgba(194,24,91,.2)';x.lineWidth=1.5;x.stroke();x.restore();diamond(x,cx0+36,yy+rh/2,Math.max(30,s*1.15),grad(x,0,cx0+20,cx0+52));x.fillStyle='#fff';x.font=`${Math.round(s*.62)}px AB`;x.textAlign='center';x.fillText(String(i+1).padStart(2,'0'),cx0+36,yy+rh/2+s*.22);x.textAlign='left';
+  x.font=`600 ${s}px AR`;x.fillStyle='#3A0A18';const ls=Ls[i];const ty=yy+rh/2-(ls.length*s*1.25)/2+s*.95;ls.forEach((l,k)=>x.fillText(l,cx0+44+Math.max(26,s*1.05),ty+k*s*1.25))});
+ ownerBand(x,W,H,st,bandY,bandH,{ph:st?300:250});addr(x,W,H-(st?36:28),st,'#7A5A62')}
+function drawAsks(x,asks,x0,x1,top,h,sz,col='#3A0A18',ln='rgba(194,24,91,.14)'){const n=asks.length||1;let s=sz;let L;for(;s>=20;s-=2){x.font=`600 ${s}px AR`;L=asks.map(a=>wrap(x,a,x1-x0-74));const tot=L.reduce((a,l)=>a+l.length,0)*s*1.25+(n-1)*s*.9;if(tot<=h)break}
+ const tot=L.reduce((a,l)=>a+l.length,0)*s*1.25+(n-1)*s*.9;let y=top+Math.max(0,(h-tot)/2);
+ asks.forEach((a,i)=>{const lines=L[i];const bh=lines.length*s*1.25;const cy=y+bh/2;diamond(x,x0+24,cy,40,grad(x,0,x0,x0+48));x.fillStyle='#fff';x.font=`${Math.round(s*.62)}px AB`;x.textAlign='center';x.fillText(String(i+1).padStart(2,'0'),x0+24,cy+s*.22);x.textAlign='left';
+  x.font=`600 ${s}px AR`;x.fillStyle=col;lines.forEach((l,k)=>x.fillText(l,x0+70,y+s*1.0+k*s*1.25));y+=bh;if(i<n-1){x.strokeStyle=ln;x.lineWidth=1.5;x.beginPath();x.moveTo(x0+70,y+s*.45);x.lineTo(x1,y+s*.45);x.stroke();y+=s*.9}})}
+const cv=$('#cv');
+function draw(){const st=S.fmt=='status';cv.width=1080;cv.height=st?1920:1350;cv.style.width=(st?430:560)+'px';render(cv.getContext('2d'),1080,cv.height,S.fmt)}
+function pngOf(fmt){const c=document.createElement('canvas');c.width=1080;c.height=fmt=='status'?1920:1350;render(c.getContext('2d'),c.width,c.height,fmt);return c.toDataURL('image/png')}
+function dl(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+const fname=fmt=>`Vibhuti_Promo_${C().id}_${LN()}_${S.ver+1}_${fmt=='status'?'Status_1080x1920':'Post_1080x1350'}.png`;
+$('#dl1').onclick=()=>{dl(pngOf(S.fmt),fname(S.fmt));toast('Downloaded ✓')};
+$('#dl2').onclick=()=>{dl(pngOf('post'),fname('post'));setTimeout(()=>{dl(pngOf('status'),fname('status'));toast('Post + Status ✓')},400)};
+/* ================= REEL ================= */
+const RD=18;
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const RC={};function off(k,W,H){if(!RC[k]){RC[k]=document.createElement('canvas');RC[k].width=W;RC[k].height=H}return RC[k]}
+function reelImgs(){const k0=S.img||C().img;const others=TRIO.filter(k=>k!=k0);return[k0,others[S.cat%others.length],others[(S.cat+3)%others.length]]}
+function sceneA(x,W,H,t){const ks=reelImgs();x.fillStyle='#14020a';x.fillRect(0,0,W,H);const s=1.06+t*0.012;x.save();x.translate(W/2,H*.42);x.scale(s,s);x.translate(-W/2,-H*.42);cover(x,IM[ks[0]],0,0,W,H*.8,.5,.3);x.restore();
+ const g=x.createLinearGradient(0,H*.34,0,H*.8);g.addColorStop(0,'rgba(20,2,10,0)');g.addColorStop(1,'#14020a');x.fillStyle=g;x.fillRect(0,0,W,H*.8);x.fillStyle='#14020a';x.fillRect(0,H*.8-1,W,H*.2+1);
+ const tg=x.createLinearGradient(0,0,0,260);tg.addColorStop(0,'rgba(20,2,10,.55)');tg.addColorStop(1,'rgba(20,2,10,0)');x.fillStyle=tg;x.fillRect(0,0,W,260);
+ x.globalAlpha=ease(t/.6);logos(x,W,70,true,true,0,.9);x.globalAlpha=1;petals(x,W,H,14,.25*ease(t/1),5);
+ const words=parse(curHead());const HL=fitHead(x,words,W-120,560,3,156,64);const top=H*.69-HL.h/2;
+ const ka=ease((t-.5)/.6);x.globalAlpha=ka;kicker(x,W,top-40,true,'#FFC9B0');x.globalAlpha=1;
+ let y=top;const GU=S.lang=='gu';HL.lines.forEach(([a,b],k)=>{y+=HL.sz*(k?(GU?1.18:.95):(GU?.95:.82));const p=ease((t-.9-k*.45)/.7);if(p<=0)return;x.save();x.globalAlpha=p;x.translate(0,(1-p)*50);let xx=W/2-HL.wd[k]/2;for(let i=a;i<b;i++){const o=words[i];x.font=`${HL.sz}px AB`;x.fillStyle=o.hi?hiWarm(x)(xx,xx+HL.ws[i]):'#FFF3EC';x.fillText(o.w.toUpperCase(),xx,y);xx+=HL.ws[i]+HL.sp}x.restore()});
+ const la=ease((t-2.4)/.8);x.globalAlpha=la;x.fillStyle=grad(x,0,W/2-120,W/2+120);x.fillRect(W/2-120*la,y+70,240*la,6);x.font='italic 600 46px PF';x.textAlign='center';x.fillStyle='#FFC9B0';x.fillText((isCourse()?'Graphikians Academy':'The Classic Curves')+' · Navsari',W/2,y+150);x.textAlign='left';x.globalAlpha=1}
+function sceneB(x,W,H,t){ivoryBase(x,W,H,true);const ks=reelImgs();const aw=820,ah=900,ax=W/2-aw/2,ay=150;const p=ease(t/.8);
+ x.save();x.globalAlpha=p;x.translate(0,(1-p)*60);x.fillStyle='rgba(74,10,28,.16)';archPath(x,ax+10,ay+18,aw,ah);x.fill();archPath(x,ax,ay,aw,ah);x.clip();const s=1.04+t*.01;x.translate(W/2,ay+ah/2);x.scale(s,s);x.translate(-W/2,-(ay+ah/2));cover(x,IM[ks[1]],ax,ay,aw,ah,.5,.3);x.restore();
+ x.globalAlpha=p;x.strokeStyle='rgba(217,138,106,.85)';x.lineWidth=3;archPath(x,ax-14,ay-14,aw+28,ah+14);x.stroke();diamond(x,W/2,ay-40,24,grad(x,0,W/2-12,W/2+12));x.globalAlpha=1;
+ const kt=PD().kick,GU=S.lang=='gu';x.globalAlpha=ease((t-.4)/.6);x.font=`700 ${GU?44:36}px AR`;x.letterSpacing=(GU?0:8)+'px';x.textAlign='center';x.fillStyle=grad(x,0,200,W-200);x.fillText(kt,W/2+(GU?0:4),ay+ah+92);x.letterSpacing='0px';x.textAlign='left';x.globalAlpha=1;
+ const pts=askList();const top=ay+ah+125,bot=H-110,n=pts.length||1,gap=26;let s2=46,Ls;for(;s2>=28;s2-=2){x.font=`600 ${s2}px AR`;Ls=pts.map(a=>wrap(x,a,W-200-110));const tot=Ls.reduce((a,l)=>a+l.length*s2*1.25+s2*1.1,0)+(n-1)*gap;if(tot<=bot-top)break}
+ x.font=`600 ${s2}px AR`;const tot=Ls.reduce((a,l)=>a+l.length*s2*1.25+s2*1.1,0)+(n-1)*gap;let y=top+Math.max(0,(bot-top-tot)/2);
+ pts.forEach((a,i)=>{const bh=Ls[i].length*s2*1.25+s2*1.1;const q=ease((t-1.0-i*1.15)/.6);if(q>0){x.save();x.globalAlpha=q;x.translate((1-q)*-120,0);x.fillStyle='#fff';x.beginPath();x.roundRect(100,y,W-200,bh,Math.min(bh/2,34));x.fill();x.strokeStyle='rgba(194,24,91,.25)';x.lineWidth=2;x.stroke();diamond(x,150,y+bh/2,s2*1.15,grad(x,0,130,170));x.fillStyle='#fff';x.font=`${Math.round(s2*.6)}px AB`;x.textAlign='center';x.fillText(String(i+1).padStart(2,'0'),150,y+bh/2+s2*.21);x.textAlign='left';
+  x.font=`600 ${s2}px AR`;x.fillStyle='#3A0A18';Ls[i].forEach((l,k)=>x.fillText(l,205,y+bh/2-(Ls[i].length*s2*1.25)/2+s2*.95+k*s2*1.25));x.restore()}y+=bh+gap});
+ addr(x,W,H-60,true,'#7A5A62')}
+function sceneC(x,W,H,t){const bg=x.createRadialGradient(W/2,H*.45,60,W/2,H*.45,H*.9);bg.addColorStop(0,'#6A0C28');bg.addColorStop(.6,'#2C0410');bg.addColorStop(1,'#14020a');x.fillStyle=bg;x.fillRect(0,0,W,H);petals(x,W,H,18,.3,13);
+ x.strokeStyle='rgba(255,201,176,.35)';x.lineWidth=1.5;x.strokeRect(26,26,W-52,H-52);
+ x.globalAlpha=ease(t/.6);logos(x,W,90,true,true,0,1);x.globalAlpha=1;
+ const cx=W/2,cy=720,r=380;const p=ease((t-.2)/.9);x.save();x.globalAlpha=p;const cg=x.createConicGradient(-.6+t*.25,cx,cy);['#EE7A12','#D9301F','#C2185B','#0074A8','#EE7A12'].forEach((c,i)=>cg.addColorStop(i/4,c));x.strokeStyle=cg;x.lineWidth=12;x.beginPath();x.arc(cx,cy,r+16,0,7);x.stroke();
+ x.beginPath();x.arc(cx,cy,r,0,7);x.fillStyle='#FFF1EA';x.fill();x.beginPath();x.arc(cx,cy,r,0,Math.PI);x.lineTo(cx-r,cy-r*2);x.lineTo(cx+r,cy-r*2);x.closePath();x.clip();
+ if(IM.P&&IM.P.naturalWidth){const P=IM.P,ph=r*2.25,pw=P.naturalWidth*ph/P.naturalHeight;x.drawImage(P,cx-pw/2,cy+r-ph+(1-p)*80,pw,ph)}x.restore();
+ const a2=ease((t-.9)/.6);x.globalAlpha=a2;x.textAlign='center';x.font='96px AB';x.fillStyle='#FFF3EC';x.fillText('VIBHUTI PATEL',W/2,cy+r+150);x.font='italic 600 44px PF';x.fillStyle='#FFC9B0';x.fillText(SUBT(),W/2,cy+r+218);x.globalAlpha=1;
+ const a3=ease((t-1.6)/.6);x.globalAlpha=a3;x.font='700 30px AR';x.letterSpacing='10px';x.fillStyle='rgba(255,201,176,.9)';x.fillText('CALL FOR DETAILS',W/2+5,cy+r+330);x.letterSpacing='0px';
+ const pw2=720,ph2=150,py2=cy+r+370;x.save();const bgp=x.createLinearGradient(W/2-pw2/2,0,W/2+pw2/2,0);bgp.addColorStop(0,'#EE7A12');bgp.addColorStop(.5,'#D9301F');bgp.addColorStop(1,'#C2185B');x.fillStyle=bgp;x.beginPath();x.roundRect(W/2-pw2/2,py2,pw2,ph2,ph2/2);x.fill();
+ const sh=((t*.6)%1.6)-.3;const sg=x.createLinearGradient(W/2-pw2/2+sh*pw2-120,0,W/2-pw2/2+sh*pw2+120,0);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(.5,'rgba(255,255,255,.35)');sg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=sg;x.fill();x.restore();
+ x.font='86px AB';x.fillStyle='#fff';x.fillText('98259 79135',W/2,py2+ph2/2+31);x.globalAlpha=1;
+ const a4=ease((t-2.2)/.6);x.globalAlpha=a4;x.font='700 24px AR';x.letterSpacing='4px';x.fillStyle='rgba(255,201,176,.8)';x.fillText('142-145, CENTRAL BAZAAR, OPP. VIDYAKUNJ SCHOOL',W/2+2,py2+ph2+80);x.fillText('NAVSARI',W/2+2,py2+ph2+120);x.letterSpacing='0px';x.textAlign='left';x.globalAlpha=1}
+const SC=[[0,5.4,sceneA],[5.4,12.4,sceneB],[12.4,RD,sceneC]];
+function reelFrame(x,t){const W=1080,H=1920;x.save();x.letterSpacing='0px';x.textAlign='left';x.textBaseline='alphabetic';const F=.6;
+ for(let i=0;i<SC.length;i++){const[a,b,fn]=SC[i];if(t>=a&&t<b){fn(x,W,H,t-a);if(i<SC.length-1&&t>b-F){const o=off('n',W,H),ox=o.getContext('2d');ox.save();ox.letterSpacing='0px';ox.textAlign='left';SC[i+1][2](ox,W,H,t-SC[i+1][0]+F-(b-t));ox.restore();const q=ease((t-(b-F))/F);x.save();x.globalAlpha=q;x.beginPath();x.arc(W/2,H/2,q*H*1.1,0,7);x.clip();x.drawImage(o,0,0);x.restore()}break}}
+ if(t>=RD)SC[2][2](x,W,H,RD-SC[2][0]);x.restore()}
+function reelThumb(){const x=$('#rc').getContext('2d');reelFrame(x,3.6)}
+let playing=null;
+function playReel(canvas,onEnd,withAudio=true){const x=canvas.getContext('2d');let ac=null,src=null;const t0=performance.now();
+ if(withAudio&&MUSIC.length>5){try{ac=new AudioContext();fetch(MUSIC).then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(buf=>{if(!playing)return;src=ac.createBufferSource();src.buffer=buf;src.connect(ac.destination);src.start()})}catch(e){}}
+ const stop=()=>{cancelAnimationFrame(playing&&playing.raf);try{src&&src.stop()}catch(e){}try{ac&&ac.close()}catch(e){}playing=null};
+ playing={stop};const loop=()=>{const t=(performance.now()-t0)/1000;reelFrame(x,Math.min(t,RD));$('#rBar').style.width=Math.min(100,t/RD*100)+'%';if(t<RD+.3){playing.raf=requestAnimationFrame(loop)}else{stop();onEnd&&onEnd()}};playing.raf=requestAnimationFrame(loop)}
+$('#rPlay').onclick=()=>{if(playing)playing.stop();$('#mod').classList.add('on');playReel($('#mc'),()=>{})};
+$('#mClose').onclick=()=>{if(playing)playing.stop();$('#mod').classList.remove('on');$('#rBar').style.width='0'};
+$('#rRec').onclick=async()=>{if(playing)playing.stop();const btn=$('#rRec');btn.disabled=true;const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');reelFrame(x,0);
+ const types=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1,mp4a','video/webm;codecs=vp9,opus','video/webm'];const mt=types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!mt){toast('Is browser mein video record nahi hota — Chrome use kijiye');btn.disabled=false;return}
+ const vs=c.captureStream(30);let ac,dest,buf;try{ac=new AudioContext();dest=ac.createMediaStreamDestination();buf=await ac.decodeAudioData(await (await fetch(MUSIC)).arrayBuffer());dest.stream.getAudioTracks().forEach(tr=>vs.addTrack(tr))}catch(e){}
+ const rec=new MediaRecorder(vs,{mimeType:mt,videoBitsPerSecond:9e6});const ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ rec.onstop=()=>{const ext=mt.includes('mp4')?'mp4':'webm';saveBlobs([[new Blob(ch,{type:mt.split(';')[0]}),`Vibhuti_Promo_Reel_${C().id}_${LN()}.${ext}`]]);btn.disabled=false;$('#rHint').textContent=ext=='mp4'?'Reel download ho gayi ✓ (MP4)':'Reel download ho gayi ✓ (WebM — Instagram ke liye MP4 wali ready reels use kijiye)';try{ac&&ac.close()}catch(e){}};
+ rec.start();if(buf){const s=ac.createBufferSource();s.buffer=buf;s.connect(dest);s.start()}$('#rHint').textContent='Recording… 18 sec ruk jaiye';playReel(c,()=>rec.stop(),false)};
+ready.then(()=>{if(!STYLES.find(q=>q[0]==S.style))S.style='trio';const p=planFor(dayInfo(0).idx);S.cat=p.cat;S.ver=p.ver;sync()});
+</script>
+<script>/* ===== PWA helpers: save / share on phone, update banner ===== */
+(function(){
+const isMob=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+window.d2b=function(u){const i=u.indexOf(',');const m=u.slice(5,u.indexOf(';'));const s=atob(u.slice(i+1));const a=new Uint8Array(s.length);for(let k=0;k<s.length;k++)a[k]=s.charCodeAt(k);return new Blob([a],{type:m})};
+const sheet=document.createElement('div');sheet.id='saveSheet';sheet.innerHTML='<div class="bx"><b>READY ✓</b><p id="ssTxt">File taiyaar hai. Neeche button dabaiye aur "Save Image" / "Save to Files" / WhatsApp chuniye.</p><button class="btn" id="ssGo">SAVE / SHARE</button><button class="btn w" id="ssNo">CLOSE</button></div>';document.body.appendChild(sheet);
+let pending=null;
+function anchor(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+async function share(files){const fs=files.map(([b,n])=>new File([b],n,{type:b.type||'application/octet-stream'}));if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs});return true}return false}
+window.saveBlobs=async function(files){
+ if(isMob&&navigator.share){try{if(await share(files))return}catch(e){if(e&&e.name==='AbortError')return;pending=files;sheet.classList.add('on');return}}
+ files.forEach(([b,n],i)=>setTimeout(()=>anchor(b,n),i*400));
+};
+document.getElementById('ssGo').onclick=async()=>{const f=pending;sheet.classList.remove('on');pending=null;if(!f)return;try{if(!(await share(f)))f.forEach(([b,n])=>anchor(b,n))}catch(e){if(!e||e.name!=='AbortError')f.forEach(([b,n])=>anchor(b,n))}};
+document.getElementById('ssNo').onclick=()=>{sheet.classList.remove('on');pending=null};
+window.dl=function(url,name){if(url.startsWith('data:'))saveBlobs([[d2b(url),name]]);else fetch(url).then(r=>r.blob()).then(b=>saveBlobs([[b,name]]))};
+const b2=document.getElementById('dl2');if(b2)b2.onclick=()=>{saveBlobs([[d2b(pngOf('post')),fname('post')],[d2b(pngOf('status')),fname('status')]]);toast('Post + Status ✓')};
+const b1=document.getElementById('dl1');if(b1)b1.onclick=()=>{saveBlobs([[d2b(pngOf(S.fmt)),fname(S.fmt)]]);toast(isMob?'Ready ✓':'Downloaded ✓')};
+if(isMob){if(b1)b1.innerHTML='⬇ SAVE / SHARE';}
+/* update banner */
+const up=document.createElement('div');up.id='upd';up.innerHTML='Naya update aaya hai <button>REFRESH</button>';document.body.appendChild(up);
+if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(reg=>{
+ const show=w=>{up.style.display='flex';up.querySelector('button').onclick=()=>w.postMessage('skip')};
+ if(reg.waiting&&navigator.serviceWorker.controller)show(reg.waiting);
+ reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)show(w)})});
+ setInterval(()=>reg.update(),30*60*1000)});
+ let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}
+/* keep preview width sensible */
+const _draw=window.draw;if(typeof draw==='function'){window.draw=function(){_draw();const st=S.fmt=='status';cv.style.width='100%';cv.style.maxWidth=(st?430:560)+'px'};}
+window.addEventListener('resize',()=>{try{draw()}catch(e){}});
+try{draw()}catch(e){}
+})();
+</script></body></html>
