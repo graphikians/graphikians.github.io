@@ -1,0 +1,38 @@
+/* ===== Featured "Today on Tap Trap" pop-up ===== */
+.feat{text-align:center}
+.ftrail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:2px -18px 0;padding:6px 0 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ftrail::-webkit-scrollbar{display:none}
+.ftc{flex:0 0 100%;scroll-snap-align:center;box-sizing:border-box;padding:0 18px;text-align:left;cursor:pointer}
+.ftc>*{position:relative}
+.ftc{position:relative}
+.ftc::before{content:'';position:absolute;inset:0 18px;border-radius:22px;
+  background:radial-gradient(circle at 85% 0%,rgba(255,255,255,.22),transparent 45%),linear-gradient(150deg,var(--acc) 0%,var(--acc2) 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 10px 22px rgba(40,10,120,.3)}
+.ftc>.fttag{display:inline-block;margin:14px 0 0 14px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.95);color:#4b1fb0;font-size:10.5px;font-weight:800;letter-spacing:.8px}
+.ft-imp>.fttag{color:#c8143c}
+.fttop{display:flex;align-items:center;gap:12px;padding:10px 14px 2px}
+.ftic{flex:0 0 74px;height:74px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(20,0,60,.38));box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),0 8px 16px rgba(20,0,60,.3);position:relative}
+.ftic>svg,.ftic>.ic{width:50px;height:50px;filter:drop-shadow(0 3px 4px rgba(40,10,120,.25))}
+.ftic.two{display:flex;gap:0;justify-content:center;align-items:center}.ftic.two>svg{width:30px;height:30px}.ftplus{color:#fff;font-size:16px;font-style:normal;margin:0 1px}
+.ftlock{position:absolute;right:-6px;bottom:-6px;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.ftlock .ic,.ftlock svg{width:16px!important;height:16px!important}.ftlock svg *{fill:#4b1fb0!important}
+.ftnm{min-width:0}.ftnm b{display:block;color:#fff;font-size:27px;line-height:1.02;letter-spacing:.3px;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.ftnm small{display:block;margin-top:3px;color:rgba(255,255,255,.88);font-size:12.5px;font-weight:600;line-height:1.3}
+.ftrules{list-style:none;margin:8px 14px 0;padding:0}
+.ftrules li{position:relative;padding-left:18px;margin:4px 0;color:#fff;font-size:12.5px;font-weight:600;line-height:1.3}
+.ftrules li::before{content:'';position:absolute;left:3px;top:5px;width:7px;height:7px;border-radius:2px;background:#fff;transform:rotate(45deg)}
+.ftnote{margin:6px 14px 0;color:rgba(255,255,255,.8);font-size:11.5px;font-weight:700}
+.ftfoot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 14px 14px;padding:8px;border-radius:14px;background:rgba(10,0,40,.28);min-height:38px}
+.ftfoot .rc{background:#fff;box-shadow:none;font-size:12px;padding:3px 8px}
+.ftl{color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.4px;padding:3px 6px}.ftl.ok{background:rgba(255,255,255,.16);border-radius:8px}
+.ftprog{flex:1;display:flex;align-items:baseline;justify-content:center;gap:6px;background:rgba(255,255,255,.14);border-radius:10px;padding:4px 6px;color:#fff}
+.ftprog b{font-size:22px}.ftprog small{font-size:11px;font-weight:700;opacity:.9}
+.ftbar{flex:1;height:12px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.ftbar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#fff,#d9c8ff)}
+.ftbar.red>i{background:linear-gradient(90deg,#fff,#ffc2cd)}
+.ftc.lk .ftic>svg{filter:grayscale(.6) opacity(.6)}
+.ftdots{display:flex;justify-content:center;gap:7px;margin:0 0 12px}
+.ftdots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#d8cbf7;transition:width .25s,background .25s}
+.ftdots button.on{width:26px;background:#743ae8}.ftdots button.imp.on{background:#ff3b5c}
+.feat .ftgo{width:100%}
+@media (max-height:700px){.ftic{flex-basis:60px;height:60px}.ftic>svg{width:40px;height:40px}.ftnm b{font-size:23px}.ftrules li:nth-child(2){display:none}}

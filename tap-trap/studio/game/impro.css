@@ -1,0 +1,66 @@
+/* ===== Impossible 100 screen ===== */
+#s-imp.on{display:flex;flex-direction:column}
+#s-imp .impscr{flex:1;padding-bottom:16px}
+.ixhero{position:relative;overflow:hidden;margin:4px 0 12px;padding:22px 16px 16px;border-radius:26px;text-align:center;color:#fff;
+  background:radial-gradient(circle at 50% 24%,#c0213f 0%,#6d0a26 42%,#24061a 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 12px 30px rgba(109,10,38,.5);border:1.5px solid rgba(255,120,140,.35)}
+.ihrays{position:absolute;left:50%;top:70px;width:560px;height:560px;margin:-280px 0 0 -280px;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 8deg,transparent 8deg 22deg);animation:spin 26s linear infinite;pointer-events:none}
+.ihglow{position:absolute;left:50%;top:70px;width:180px;height:180px;margin:-90px 0 0 -90px;border-radius:50%;background:radial-gradient(rgba(255,59,92,.7),transparent 70%);animation:ihpulse 1.8s ease-in-out infinite;pointer-events:none}
+@keyframes ihpulse{50%{transform:scale(1.25);opacity:.6}}
+.ihsk{position:relative;display:inline-grid;place-items:center;width:96px;height:96px;border-radius:30px;background:linear-gradient(180deg,#ff5a75,#a3112f);box-shadow:0 8px 0 #5a0718,0 0 0 4px rgba(255,255,255,.18),0 16px 30px rgba(0,0,0,.4);animation:ihbob 2.4s ease-in-out infinite}
+.ihsk svg{width:62px;height:62px}.ihsk svg path{fill:#fff}
+@keyframes ihbob{50%{transform:translateY(-5px) rotate(-3deg)}}
+.ixhero h2{position:relative;margin:12px 0 2px;font-size:42px;letter-spacing:1px;line-height:1;text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.ixhero h2 em{font-style:normal;color:#ff6b84}
+.ixhero>p{position:relative;font-size:13px;font-weight:600;opacity:.88;margin:0 0 14px}
+.ihstats{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ihstats>span{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12)}
+.ihstats b{font-size:28px;line-height:1}.ihstats b small{font-size:14px;opacity:.65}.ihstats>span>small{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;opacity:.75;margin-top:3px}
+.ixrules{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.ixrules span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;text-align:center}
+.ixrules .ic,.ixrules svg{width:24px;height:24px}.ixrules span:nth-child(2) svg path{fill:#ff6b84}
+.ixrules b{font-size:11px;line-height:1.15}
+/* tower */
+.tower{position:relative;display:flex;flex-direction:column;gap:7px;padding:10px 10px 0;border-radius:24px;background:linear-gradient(180deg,rgba(255,59,92,.16),rgba(116,58,232,.14));border:1.5px solid rgba(255,255,255,.12)}
+.tower::before{content:'';position:absolute;left:38px;top:16px;bottom:40px;width:4px;border-radius:4px;background:linear-gradient(180deg,#ff3b5c,#743ae8);opacity:.5}
+.flr{position:relative;display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:10px;padding:9px 10px 9px 6px;border-radius:18px;text-align:left;color:#fff;
+  background:linear-gradient(90deg,hsl(calc(262 + var(--t) * 9.5) 58% 30%),hsl(calc(262 + var(--t) * 9.5) 52% 20%));border:1.5px solid rgba(255,255,255,.1);transition:transform .15s}
+.flr:active{transform:scale(.98)}
+.fnum{position:relative;z-index:1;display:grid;place-items:center;width:50px;height:50px;border-radius:15px;font-size:24px;background:#1b0b3a;border:2px solid rgba(255,255,255,.2);box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.finfo{display:flex;flex-direction:column;gap:2px;min-width:0}.finfo b{font-size:17px;line-height:1.05;letter-spacing:.4px}
+.finfo small{font-size:10.5px;font-weight:600;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbar{display:block;height:5px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:3px}.fbar i{display:block;height:100%;background:linear-gradient(90deg,#ff6b84,#fff)}
+.frew{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.frew .cp{padding:2px 7px 2px 3px;font-size:11px;background:rgba(0,0,0,.25)}.frew .cp .ic,.frew .cp svg{width:15px;height:15px}.frew .cp.dim{opacity:.45}
+.frew em{font-style:normal;font-size:9.5px;font-weight:900;letter-spacing:.6px;padding:1px 6px;border-radius:6px}
+.fdone{background:#22c55e;color:#fff}.fbest{background:rgba(255,255,255,.18)}
+.flr.on{background:linear-gradient(90deg,#ff3b5c,#9a1235);border-color:#fff;box-shadow:0 0 0 3px rgba(255,59,92,.35),0 10px 24px rgba(255,59,92,.45);transform:scale(1.02)}
+.flr.on .fnum{background:#fff;color:#c41d3c;border-color:#fff}
+.flr.done:not(.on) .fnum{background:#14532d;border-color:#22c55e}
+.tbase{margin:4px -10px 0;padding:8px;text-align:center;font-size:16px;letter-spacing:3px;color:#fff;border-radius:0 0 22px 22px;background:linear-gradient(180deg,#743ae8,#4a1fae)}
+/* sticky dock */
+.impdock{display:flex;align-items:stretch;gap:10px;padding:10px 14px calc(10px);background:linear-gradient(180deg,rgba(27,11,58,0),rgba(27,11,58,.96) 30%);position:relative;z-index:3}
+.impsel{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:70px;border-radius:18px;background:#fff;color:#c41d3c;box-shadow:0 5px 0 #c9b8f5}
+.impsel small{font-size:10px;font-weight:900;color:#8a6fd1;text-transform:uppercase;letter-spacing:1px}.impsel b{font-size:32px;line-height:1}
+.impgo2{flex:1;flex-direction:column;gap:0}.impgo2 .an{font-size:24px;display:flex;align-items:center;gap:6px}.impgo2 .an .ic,.impgo2 .an svg{width:20px;height:20px}.impgo2 small{font-size:11px;font-weight:700;opacity:.9}
+.impgo2.btn.pri{background:linear-gradient(180deg,#ff5a75,#c41d3c)!important;box-shadow:0 6px 0 #7a0d24,0 10px 24px rgba(196,29,60,.45)!important}
+/* in play, toasts sit low (between board and boosters) so they never cover the rule or the round bar */
+.playing .toast{top:auto!important;bottom:calc(var(--ban, 0px) + 128px);font-size:15px;padding:8px 14px;max-width:calc(100% - 40px)}
+/* ===== pro level-start sheet ===== */
+.prepro{gap:10px}
+.prehero{position:relative;overflow:hidden;margin:-4px -4px 2px;padding:18px 14px 14px;border-radius:24px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 0%,#9a6df5,#5a24c9 55%,#2a1260);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 10px 24px rgba(90,36,201,.35)}
+.prehero.boss{background:radial-gradient(circle at 50% 0%,#ff5a75,#a3112f 55%,#3d0614);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 10px 24px rgba(163,17,47,.4)}
+.phrays{position:absolute;left:50%;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;background:repeating-conic-gradient(rgba(255,255,255,.08) 0 8deg,transparent 8deg 22deg);animation:spin 24s linear infinite;pointer-events:none}
+.phfuse{position:relative;display:block;width:74px;height:74px;margin:0 auto -2px}.phfuse svg{width:100%;height:100%}
+.phworld{position:relative;display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.18)}
+.prehero h2{position:relative;margin:8px 0 4px!important;font-size:44px!important;line-height:1;color:#fff!important;text-shadow:0 4px 0 rgba(0,0,0,.28)}
+.prehero.boss h2{font-size:30px!important}
+.phtype{position:relative;display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 5px;border-radius:999px;background:#fff;color:#5a24c9;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.phtype .ltb,.phtype svg{position:static!important;width:24px!important;height:24px!important}.phtype b{font-size:13px;font-weight:900}
+.phdesc{position:relative;margin:8px 0 0;font-size:13px;font-weight:600;opacity:.92}
+.phstars{position:relative;display:flex;justify-content:center;gap:6px;margin-top:10px}
+.phstars span svg{width:30px;height:30px}.phstars span svg path{fill:rgba(255,255,255,.25)}.phstars span.on svg path{fill:#fff}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pstats span{display:flex;flex-direction:column;align-items:center;padding:9px 4px;border-radius:16px;background:#f3eeff;border:1.5px solid #e2d7ff}
+.pstats b{font-size:26px;line-height:1;color:#2a1260}.pstats small{font-size:10.5px;font-weight:800;color:#8a6fd1;text-transform:uppercase;letter-spacing:.6px;margin-top:2px}
+.prule{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font-size:12px;font-weight:700;color:#6a4fc0}.prule .ic,.prule svg{width:15px;height:15px}
+.prego{font-size:30px!important;animation:qpulse 1.4s ease-in-out infinite;box-shadow:0 7px 0 #4a1fae,0 12px 28px rgba(116,58,232,.45)!important}

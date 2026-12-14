@@ -1,0 +1,96 @@
+/* ================= PERFORMANCE PASS (loaded last) =================
+   Phones repaint anything that animates box-shadow, filter or backdrop blur every frame.
+   Keep the look, move motion to transform/opacity only, and stop idle effects. */
+.tbar>i{transform-origin:left center;will-change:transform}
+/* no live background blur */
+#nav,.ov,.sheet,.cp,.pill,#pauseBtn,.ob,.qm,.sicon,.tab,.fcard,.gear,.back{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#nav{background:linear-gradient(180deg,#2c1070,#17063f)}
+/* static ambience instead of full-screen animated layers */
+#bg::before{animation:none}
+#app.fever #bg{animation:none;filter:none}
+/* glows: static, never animated */
+.playbig{animation:breathe 2s ease-in-out infinite}
+.fever .stage,.fever .board{animation:none}
+.stage.jlow{animation:none}
+/* fever ring: rotate a pre-drawn layer (GPU) instead of repainting a conic gradient */
+#app.fever .stage::after{animation:none;background:linear-gradient(90deg,#ff8ac8,#9a6df5,#3ee6ff,#ff8ac8);opacity:.95}
+/* shine sweeps only on the main PLAY button */
+.pri::after,.evhero::after,.evc.fest::after{animation:none;display:none}
+.playbig::after{will-change:transform}
+/* cheaper card/stage shadows */
+.mode,.evc,.qrow,.trial,.ach,.brow,.wchest,.item,.wban{box-shadow:0 5px 0 var(--cardlip),0 8px 16px rgba(6,0,28,.35)}
+.stage{box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 0 0 2px rgba(196,171,255,.35),0 10px 26px rgba(4,0,20,.55)}
+#app.jstreak .stage:not(.jlow){box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 0 0 2px rgba(196,171,255,.8),0 0 22px rgba(154,109,245,.7)}
+/* promote animated pieces to their own layers */
+.fusebox::before,.fs-rays,.node.cur::after,.hbomb,.mover,.jcombo,.jfly,.mfloat,.splash{will-change:transform}
+.stage{will-change:transform}
+/* drop-shadow filters on moving SVGs are costly: use them only on the big home FUSE */
+.hbomb,.mover,.mgroot .bombopt svg{filter:none}
+/* ===== PERF PASS 2 =====
+   SVG children animated with transform force a layout every frame on Android.
+   Sparks: opacity-only flicker (no layout). Moving HTML pieces get their own GPU layer. */
+.fuse .spark,.spark{animation:spk2 .6s ease-in-out infinite alternate!important;transform:none!important}
+@keyframes spk2{to{opacity:.4}}
+.toast{will-change:transform,opacity}
+.stagewrap .bb.adglow,.stagewrap .bb.live{will-change:transform}
+.stagewrap .bb.adglow .ic{animation:none!important}
+#hearts .hrt,#hearts>svg{will-change:transform}
+.gdrop,.mwneedle,.btn.auto .autobar{will-change:transform}
+/* hearts: beat the HTML wrapper on its own layer; the glowing SVG inside stays still and is drawn once */
+#hearts .hrt.on>svg{animation:none!important}
+#hearts .hrt.on{animation:hbeat 1.6s ease-in-out infinite;will-change:transform}
+/* ---- soft win (replaces the heavy burst) ---- */
+.stagewrap{position:relative}
+.stage.solved .mgroot{opacity:.5;transition:opacity .18s}
+.vsoft{position:absolute;left:50%;bottom:10px;z-index:8;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;background:#fff;color:#3d1499;
+  box-shadow:0 8px 18px rgba(30,6,90,.35);pointer-events:none;transform:translate(-50%,0);animation:vsoft .42s cubic-bezier(.2,1.5,.5,1) both,vsoftout .2s .5s ease-in forwards;will-change:transform,opacity;white-space:nowrap}
+.vsoft i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#743ae8,#9a6df5);color:#fff;font-style:normal;font-weight:900;font-size:15px}
+.vsoft b{font-size:19px;letter-spacing:.5px}.vsoft span{font-size:17px;color:#743ae8}
+.vsoft em{font-style:normal;font-weight:800;font-size:12.5px;color:#fff;background:linear-gradient(135deg,#ff6b3d,#ff3b5c);border-radius:99px;padding:3px 9px}
+@keyframes vsoft{0%{transform:translate(-50%,18px) scale(.7);opacity:0}100%{transform:translate(-50%,0) scale(1);opacity:1}}
+@keyframes vsoftout{to{transform:translate(-50%,-10px) scale(.96);opacity:0}}
+.tapok{position:fixed;z-index:60;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid rgba(255,255,255,.9);pointer-events:none;transform:scale(.35);opacity:.95;animation:tapok .4s ease-out forwards;will-change:transform,opacity}
+@keyframes tapok{to{transform:scale(1.25);opacity:0}}
+/* twist call-out on the challenge card */
+.word .twcall{font-style:normal;display:inline-block;padding:1px 8px;margin-right:4px;border-radius:99px;background:#ff3b5c;color:#fff;font-weight:800;font-size:.85em;letter-spacing:.5px}
+.word .wcat.tw{background:#ff3b5c!important;color:#fff!important}
+/* ---- Hands Off: pro temptation boards ---- */
+.ho-board{position:absolute;inset:0;overflow:hidden}
+.ho-gems,.ho-rain,.ho-chest,.ho-fake,.ho-fuse,.ho-btnwrap{position:absolute;inset:0}
+.ho-gem{position:absolute;width:58px;height:58px;animation:hogem 1.4s ease-in-out infinite alternate;will-change:transform}
+.ho-gem svg{width:100%;height:100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+.ho-gem b{position:absolute;right:-12px;top:-8px;background:#fff;color:#743ae8;font-size:12px;padding:1px 6px;border-radius:99px;box-shadow:0 3px 6px rgba(0,0,0,.25)}
+@keyframes hogem{to{transform:translate(var(--dx),var(--dy)) scale(1.08)}}
+.ho-btnwrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.ho-btn{width:150px;height:150px;border-radius:50%;border:0;color:#fff;font-size:44px;background:radial-gradient(circle at 35% 30%,#b892ff,#743ae8 60%,#4b1fb0);box-shadow:0 10px 0 #3a158c,0 18px 30px rgba(20,4,60,.5),inset 0 4px 0 rgba(255,255,255,.35);animation:hobtn .7s ease-in-out infinite alternate;will-change:transform}
+.ho-btn.now{background:radial-gradient(circle at 35% 30%,#7dffa8,#2fcf6c 60%,#138a43);box-shadow:0 10px 0 #0d6a33,0 0 0 10px rgba(47,207,108,.25),0 18px 30px rgba(20,4,60,.5);animation-duration:.25s}
+.ho-btnwrap small{color:#e6dcff;font-weight:700;font-size:13px}
+@keyframes hobtn{to{transform:scale(1.07)}}
+.ho-chest{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.ho-shake{width:140px;height:140px;animation:hoshake .5s ease-in-out infinite;will-change:transform}.ho-shake svg{width:100%;height:100%}
+@keyframes hoshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg) scale(1.04)}75%{transform:rotate(7deg) scale(1.04)}}
+.ho-pill{background:#fff;color:#743ae8;font-size:15px;padding:8px 16px;border-radius:99px;box-shadow:0 6px 0 #c3abff;animation:hobtn .6s ease-in-out infinite alternate}
+.ho-top{position:absolute;left:50%;top:10px;transform:translateX(-50%);animation:none}
+.ho-fake{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;opacity:0;transition:opacity .2s}
+.ho-fake.on{opacity:1}
+.ho-fake .ho-pillwin{position:static;transform:none;animation:none}
+.ho-next{border:0;border-radius:18px;padding:14px 34px;font-size:24px;color:#fff;background:linear-gradient(180deg,#a97cff,#743ae8);box-shadow:0 6px 0 #3f17a6,0 12px 20px rgba(20,4,60,.4);animation:hobtn .5s ease-in-out infinite alternate}
+.ho-fuse{display:flex;align-items:center;justify-content:center;gap:6px}
+.ho-fuse>svg,.ho-fuse>.fuse{width:130px;height:130px;animation:hobtn .8s ease-in-out infinite alternate}
+.ho-bub{max-width:46%;background:#fff;color:#3d1499;font-weight:800;font-size:15px;line-height:1.25;padding:10px 12px;border-radius:16px 16px 16px 4px;box-shadow:0 6px 14px rgba(20,4,60,.35)}
+.ho-rain span{position:absolute;top:-60px;width:44px;height:44px;animation:horain 1.5s linear infinite;will-change:transform}
+.ho-rain span svg{width:100%;height:100%}
+.ho-rain .ho-pill{position:absolute;top:10px;width:auto;height:auto}
+@keyframes horain{to{transform:translateY(560px) rotate(200deg)}}
+.ho-chest,.ho-fake,.ho-fuse,.ho-btnwrap{z-index:2}.ho-fuse .ho-bub{position:relative;z-index:3}
+/* ---- playtest fixes ---- */
+.mgroot .mg-grid.mgspin{animation:mgspin 6s linear infinite;transform-origin:50% 50%}
+@keyframes mgspin{from{transform:rotate(0) scale(.7)}to{transform:rotate(360deg) scale(.7)}}
+.mgroot .queue{flex-wrap:nowrap}.mgroot .qp{width:clamp(40px,12.5vw,56px)}
+.mgroot .lockq .qopts .qsvg{width:100%;height:auto;max-height:84px}.mgroot .lockq .qo{padding:6px 4px}
+.mgroot .beam{margin-top:46px;align-items:flex-start}.mgroot .pan{flex:none;height:auto;transform:translateY(calc(-100% - 8px));font-size:clamp(22px,6.5vw,32px);padding:6px 14px;line-height:1.1}
+.mgroot .bub:not(.pop){animation-name:bubfloat!important}
+@keyframes bubfloat{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 6px))}}
+.mgroot .pp{animation:ppwander 2s ease-in-out infinite alternate!important}
+@keyframes ppwander{to{transform:translate(4px,-3px)}}
+.mgroot .cm svg{width:clamp(120px,36vw,160px)}

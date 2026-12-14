@@ -1,0 +1,97 @@
+/* ===== Pro pop-ups (see popups.js) ===== */
+.ov.pp{background:radial-gradient(circle at 50% 42%,rgba(116,58,232,.5),rgba(10,2,34,.9) 72%)}
+.ov.pp.pp-danger{background:radial-gradient(circle at 50% 42%,rgba(200,20,70,.42),rgba(14,2,24,.92) 72%)}
+.ov.pp>.sheet{z-index:1;padding-top:16px;border-radius:30px;animation:ppin .42s cubic-bezier(.2,1.35,.45,1) both;
+  box-shadow:0 0 0 5px rgba(255,255,255,.95),0 0 0 9px rgba(154,109,245,.45),0 34px 70px rgba(4,0,20,.75),0 0 80px rgba(116,58,232,.45)}
+.ov.pp.pp-danger>.sheet{box-shadow:0 0 0 5px rgba(255,255,255,.95),0 0 0 9px rgba(255,59,92,.45),0 34px 70px rgba(4,0,20,.75),0 0 80px rgba(255,59,92,.4)}
+@keyframes ppin{0%{transform:scale(.62) translateY(30px);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+
+/* deep header band behind hero + ribbon */
+.ov.pp>.sheet::before{height:84px;border-radius:30px 30px 0 0;
+  background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.14) 0 2px,transparent 3px) 0 0/22px 22px,
+    radial-gradient(120% 140% at 50% 0%,#9a6df5 0%,#743ae8 45%,#3d1499 100%)}
+.ov.pp.pp-nohero>.sheet::before{height:46px}
+.ov.pp.pp-danger>.sheet::before{background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.14) 0 2px,transparent 3px) 0 0/22px 22px,
+  radial-gradient(120% 140% at 50% 0%,#ff5a75 0%,#c8143c 40%,#4b0f6e 100%)}
+
+/* hero */
+.phero{position:relative;z-index:3;display:flex;justify-content:center;align-items:center;height:92px;margin:0 auto 8px;pointer-events:none;animation:pphero .62s .1s cubic-bezier(.2,1.6,.45,1) both}
+.pp-float .phero{height:104px;margin:-78px auto 6px}
+.phero::before{content:'';position:absolute;left:50%;top:50%;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.85) 0%,rgba(205,180,255,.45) 34%,transparent 66%)}
+.pp-danger .phero::before{background:radial-gradient(circle,rgba(255,255,255,.8) 0%,rgba(255,140,160,.4) 34%,transparent 66%)}
+.phero>*{position:relative}
+.phero>svg,.phero>.fuse,.phero>.ic,.phero>.chart{width:112px!important;height:112px!important;margin:0!important;filter:drop-shadow(0 12px 14px rgba(30,5,90,.5))}
+.phero .unlic{width:112px;height:112px;margin:0;border-radius:32px;background:linear-gradient(160deg,#fff,#efe6ff);box-shadow:0 0 0 4px #fff,0 0 0 8px #9a6df5,0 14px 24px rgba(40,10,120,.45);animation:none}
+.phero .unlic .ic{width:70px;height:70px}
+.phero .chbig{width:124px;height:124px;margin:0}
+.phero .stkfire{margin:0}
+.phero .lhearts{gap:4px;padding:10px 14px;border-radius:22px;background:linear-gradient(180deg,#fff,#f2ebff);box-shadow:0 0 0 4px #fff,0 12px 22px rgba(40,10,120,.4)}
+.phero .lhearts i{width:38px;height:38px}
+.phero .pcal{width:104px;height:104px;border-radius:30px;display:grid;place-items:center;background:linear-gradient(160deg,#fff,#efe6ff);box-shadow:0 0 0 4px #fff,0 0 0 8px #9a6df5,0 14px 24px rgba(40,10,120,.45)}
+.phero .pcal .ic{width:64px;height:64px}
+.phero .x3{position:absolute;left:calc(50% + 30px);top:2px;z-index:2}
+@keyframes pphero{0%{transform:translateY(-40px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+
+/* ribbon title */
+.prib{position:relative;z-index:2;margin:0 -6px 12px;padding:9px 16px 11px;border-radius:14px;text-align:center;
+  background:linear-gradient(180deg,#a97cff 0%,#7d44f0 48%,#6430d8 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 5px 0 #3f17a6,0 12px 20px rgba(40,10,120,.35);animation:pprib .45s .05s cubic-bezier(.2,1.5,.5,1) both}
+.pp-float .prib{margin:0 -32px 14px}
+.pp-float .prib::before,.pp-float .prib::after{content:'';position:absolute;bottom:-13px;width:16px;height:13px;background:#2c0f7a}
+.pp-float .prib::before{left:0;clip-path:polygon(0 0,100% 0,100% 100%)}
+.pp-float .prib::after{right:0;clip-path:polygon(0 0,100% 0,0 100%)}
+.pp-danger .prib{background:linear-gradient(180deg,#ff7d93 0%,#ff3b5c 48%,#d81e45 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 5px 0 #8f0c2a,0 12px 20px rgba(140,10,40,.35)}
+.pp-danger.pp-float .prib::before,.pp-danger.pp-float .prib::after{background:#6a0820}
+.ov.pp .prib h2{margin:0;color:#fff!important;-webkit-text-fill-color:#fff;background:none!important;filter:none!important;
+  font-size:clamp(27px,8vw,36px);line-height:1.02;letter-spacing:.5px;text-shadow:0 3px 0 rgba(40,8,120,.55)}
+.pp-danger .prib h2{text-shadow:0 3px 0 rgba(120,6,30,.55)}
+.ov.pp .prib .kick{margin:0 0 2px;color:#f1e8ff;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800}
+@keyframes pprib{0%{transform:scaleX(.3);opacity:0}100%{transform:none;opacity:1}}
+
+/* close: round badge on the corner */
+.ov.pp>.sheet>.x{top:-14px;right:-12px;width:42px;height:42px;border-radius:50%;background:linear-gradient(180deg,#fff,#efe6ff);color:#6430d8;font-size:17px;
+  box-shadow:0 0 0 3px #7d44f0,0 6px 12px rgba(20,4,60,.45);z-index:5}
+.ov.pp:not(.pp-float)>.sheet>.x{top:8px;right:8px;width:36px;height:36px}
+
+/* light rays behind celebrations */
+.prays{position:absolute;left:50%;top:44%;width:980px;height:980px;margin:-490px 0 0 -490px;border-radius:50%;pointer-events:none;z-index:0;
+  background:repeating-conic-gradient(from 0deg,rgba(190,160,255,.22) 0deg 9deg,transparent 9deg 22.5deg);
+  -webkit-mask:radial-gradient(circle,#000 12%,transparent 62%);mask:radial-gradient(circle,#000 12%,transparent 62%);
+  animation:pprays 26s linear infinite,ppfade .5s both;will-change:transform}
+@keyframes pprays{to{transform:rotate(360deg)}}
+@keyframes ppfade{from{opacity:0}}
+
+/* rewards pop in one by one */
+.ov.pp .chips .rc,.ov.pp .chcont>span,.ov.pp .days .day{animation:ppchip .42s cubic-bezier(.2,1.6,.5,1) both}
+.ov.pp .chips .rc:nth-child(1),.ov.pp .chcont>span:nth-child(1),.ov.pp .days .day:nth-child(1){animation-delay:.22s}
+.ov.pp .chips .rc:nth-child(2),.ov.pp .chcont>span:nth-child(2),.ov.pp .days .day:nth-child(2){animation-delay:.3s}
+.ov.pp .chips .rc:nth-child(3),.ov.pp .chcont>span:nth-child(3),.ov.pp .days .day:nth-child(3){animation-delay:.38s}
+.ov.pp .chips .rc:nth-child(4),.ov.pp .chcont>span:nth-child(4),.ov.pp .days .day:nth-child(4){animation-delay:.46s}
+.ov.pp .chips .rc:nth-child(5),.ov.pp .days .day:nth-child(5){animation-delay:.54s}
+.ov.pp .chips .rc:nth-child(6),.ov.pp .days .day:nth-child(6){animation-delay:.62s}
+.ov.pp .days .day:nth-child(7){animation-delay:.7s}
+.ov.pp .chips .rc{box-shadow:0 0 0 2px #fff,0 6px 14px rgba(116,58,232,.25)}
+@keyframes ppchip{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+
+/* buttons: glossy + a shine sweep on the main action */
+.ov.pp .btn.pri,.ov.pp .btn.ad{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 5px 0 rgba(0,0,0,.22),0 10px 18px rgba(40,10,120,.28)}
+.ov.pp .btn.pri::after,.ov.pp .btn.ad::after{content:'';position:absolute;top:0;bottom:0;left:0;width:40%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-120%) skewX(-18deg);animation:ppshine 2.6s 1s ease-in-out infinite}
+@keyframes ppshine{0%,55%{transform:translateX(-120%) skewX(-18deg)}100%{transform:translateX(320%) skewX(-18deg)}}
+.ov.pp .btn.ad .ic{animation:none}
+
+/* exit ghost */
+.ppghost{pointer-events:none!important;z-index:41;animation:ppout .2s ease-in both}
+.ppghost>.sheet{animation:ppout2 .2s ease-in both}
+.ppghost .prays{display:none}
+@keyframes ppout{to{opacity:0}}
+@keyframes ppout2{to{transform:scale(.86) translateY(14px)}}
+
+@media (max-height:680px){.pp-float .phero{height:88px;margin-top:-64px}.phero>svg,.phero>.fuse,.phero>.ic,.phero>.chart{width:92px!important;height:92px!important}.phero .unlic,.phero .pcal{width:92px;height:92px}.phero .chbig{width:100px;height:100px}}
+@media (prefers-reduced-motion:reduce){.prays,.ov.pp .btn::after{animation:none}}
+.ov.pp.pp-float>.sheet{overflow:visible}
+.prib{align-self:stretch;justify-self:stretch}
+.ov.pp .days .day:nth-child(5){animation-delay:.42s}.ov.pp .days .day:nth-child(6){animation-delay:.46s}.ov.pp .days .day:nth-child(7){animation-delay:.5s}
+.ov.pp .prib+.bubble{margin:-2px auto 8px;max-width:92%;font-size:13px}
+.phero>.fuse{width:134px!important;height:134px!important}

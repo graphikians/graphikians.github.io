@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../prelude.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="viewport-fit=cover,width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#2a0f6b">
+<title>Tap Trap</title>
+<meta name="claude:search" content="Tap Trap is a reflex arcade game: gems pop up on a board and you tap the safe ones while dodging spiky red bombs. Rule cards like Only Circles, Only Blue, Reverse and Hands Off change what is safe mid-run. It has a 150-level campaign with FUSE the bomb villain as boss, eight modes, weekly and festival events, quests, trials, a shop and a season pass. It plays like whack-a-mole crossed with a focus test.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css?v=1796995032">
+<link rel="stylesheet" href="style.css?v=1796995032">
+<link rel="stylesheet" href="theme.css?v=1796995032">
+<link rel="stylesheet" href="perf.css?v=1797147685">
+<link rel="stylesheet" href="pro.css?v=1797010955">
+<link rel="stylesheet" href="screens2.css?v=1796995032">
+<link rel="stylesheet" href="welcome.css?v=1796997380">
+<link rel="stylesheet" href="viral.css?v=1797096986">
+<link rel="stylesheet" href="impro.css?v=1797056346">
+<link rel="stylesheet" href="popups.css?v=1797098683">
+<link rel="stylesheet" href="promo.css?v=1797099667">
+</head>
+<body>
+<div id="welcome" aria-label="Tap Trap">
+  <div class="wl-rays"></div>
+  <div class="wl-float"><i class="g g1"></i><i class="b b1"></i><i class="g g2"></i><i class="b b2"></i><i class="g g3"></i><i class="b b3"></i><i class="g g4"></i><i class="s s1"></i><i class="s s2"></i><i class="s s3"></i></div>
+  <div class="wl-mid">
+    <div class="wl-fuse"></div>
+    <h1 class="wl-logo an"><span class="t">TAP</span><span class="r">TRAP</span></h1>
+    <p class="wl-tag">Tap fast. Read faster. Never touch the bomb.</p>
+    <div class="wl-load"><i></i></div>
+    <button class="wl-start an">TAP TO START</button>
+  </div>
+  <div class="wl-love">Love from <b>Sanx</b> <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88C20 66 6 50 6 32C6 18 17 8 30 8C39 8 46 13 50 20C54 13 61 8 70 8C83 8 94 18 94 32C94 50 80 66 50 88Z" fill="#ff3b5c"/></svg></div>
+</div>
+<div id="bg"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="g-purple" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ece2ff"/><stop offset=".45" stop-color="#9a6df5"/><stop offset="1" stop-color="#5420cf"/></radialGradient>
+<radialGradient id="g-blue" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e0f1ff"/><stop offset=".45" stop-color="#3b8cf6"/><stop offset="1" stop-color="#1546b8"/></radialGradient>
+<radialGradient id="g-green" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e2ffe9"/><stop offset=".45" stop-color="#2fcf6c"/><stop offset="1" stop-color="#0e7a3a"/></radialGradient>
+<radialGradient id="g-red" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff9aac"/><stop offset=".5" stop-color="#ff3b5c"/><stop offset="1" stop-color="#9d0f2b"/></radialGradient>
+<radialGradient id="g-pink" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffe0ea"/><stop offset=".5" stop-color="#ff6b9a"/><stop offset="1" stop-color="#c41d5a"/></radialGradient>
+<linearGradient id="g-prism" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ee6ff"/><stop offset=".5" stop-color="#9a6df5"/><stop offset="1" stop-color="#ff6bd5"/></linearGradient>
+<linearGradient id="g-diamond" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#bff4ff"/><stop offset="1" stop-color="#5fb7ff"/></linearGradient>
+<linearGradient id="g-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9c4dc"/><stop offset=".55" stop-color="#8d86a8"/><stop offset="1" stop-color="#e9e6f5"/></linearGradient>
+<clipPath id="k-circle"><circle cx="50" cy="50" r="36"/></clipPath>
+<clipPath id="k-square"><rect x="17" y="17" width="66" height="66" rx="16"/></clipPath>
+<clipPath id="k-diamond"><polygon points="50,9 91,50 50,91 9,50"/></clipPath>
+</defs></svg>
+
+<div id="app">
+  <section id="s-home" class="scr"></section>
+  <section id="s-map" class="scr"></section>
+  <section id="s-modes" class="scr"></section>
+  <section id="s-events" class="scr"></section>
+  <section id="s-chal" class="scr"></section>
+  <section id="s-shop" class="scr"></section>
+  <section id="s-event" class="scr"></section>
+  <section id="s-imp" class="scr"></section>
+  <section id="s-quests" class="scr"></section>
+  <section id="s-play" class="scr">
+    <div id="scene" class="scene w1"></div>
+    <div id="score" class="hidden-score" aria-live="polite">0</div>
+    <div class="pills"><span class="pill" id="mtitle">Level 1</span><span class="pillr"><span class="pill" id="combo">No combo</span><button id="pauseBtn" aria-label="Pause"><svg width="18" height="18" viewBox="0 0 20 20"><rect x="3" y="2" width="5" height="16" rx="2" fill="#fff"/><rect x="12" y="2" width="5" height="16" rx="2" fill="#fff"/></svg></button></span></div>
+    <div class="obj" id="obj"></div><div id="mechbar" class="mechbar"></div>
+    <div class="stagewrap" id="stagewrap">
+      <div class="word" id="word"></div>
+      <div class="stage" id="stage"></div>
+      <div id="bossTalk" class="talk"></div>
+      <div id="hearts" class="heartrow" aria-label="Hearts"></div>
+      <div class="playfoot"><div id="boostbar"></div><div class="fevwrap"><b class="an">FEVER</b><div class="fevtrack"><div id="fevfill"></div><span id="fevtxt">8 wins in a row = 2× points</span></div></div></div>
+    </div>
+  </section>
+  <nav id="nav"></nav>
+  <div id="ruleov" class="ov"><div class="card rc" id="rcard"></div></div>
+  <div id="countov" class="ov"><div><div id="cnum" class="an">3</div><div class="csub">Get ready</div></div></div>
+  <div id="overlays"></div>
+  <div id="toast" class="toast"></div>
+</div>
+<div id="fx"></div><div id="flash"></div>
+
+<script src="ads.config.js?v=1796995032"></script>
+<script src="build.js?v=1797139902"></script>
+<script src="data.js?v=1797000075"></script>
+<script src="core.js?v=1797139574"></script>
+<script src="audio.js?v=1797056081"></script>
+<script src="art.js?v=1796995032"></script>
+<script src="microgames.js?v=1797147596"></script>
+<script src="microgames2.js?v=1797147596"></script>
+<script src="game.js?v=1797144904"></script>
+<script src="mech.js?v=1797144789"></script>
+<script src="season.js?v=1797056081"></script>
+<script src="juice.js?v=1797144789"></script>
+<script src="ui.js?v=1797056346"></script>
+<script src="economy.js?v=1797139574"></script>
+<script src="avatars.js?v=1796998931"></script>
+<script src="modes2.js?v=1796995032"></script>
+<script src="evscreen.js?v=1796995032"></script>
+<script src="chal.js?v=1796995032"></script>
+<script src="pro.js?v=1796995032"></script>
+<script src="polish.js?v=1797010869"></script>
+<script src="screens2.js?v=1796995032"></script>
+<script src="welcome.js?v=1796998645"></script>
+<script src="viral.js?v=1797144789"></script>
+<script src="impro.js?v=1797056363"></script>
+<script src="native.js?v=1797098324"></script>
+<script src="fx.js?v=1796995032"></script>
+<script src="popups.js?v=1797099563"></script>
+<script src="promo.js?v=1797139902"></script>
+<script src="update.js?v=1797139902"></script>
+</body>
+</html>
