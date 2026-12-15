@@ -784,6 +784,123 @@ LIB.push(
  en:['Parents today are choosing creative classes over screens — and kids are happier.','Kids fashion class — drawing, colours, paper dolls and designing their own dress.','Today\'s give: keep one "no screen evening" every week — with the whole family.','Introduce me to society kids clubs and play schools.'],
  gu:['આજકાલ મા-બાપ સ્ક્રીનને બદલે ક્રિએટિવ ક્લાસ પસંદ કરે છે — અને બાળકો ખુશ છે.','કિડ્સ ફેશન ક્લાસ — ડ્રોઇંગ, રંગો, પેપર ડૉલ અને પોતાનો ડ્રેસ ડિઝાઇન.','આજનું ગિવ: અઠવાડિયામાં એક દિવસ "નો સ્ક્રીન સાંજ" રાખો — આખા પરિવાર સાથે.','મને સોસાયટી કિડ્સ ક્લબ અને પ્લે સ્કૂલ સાથે મળાવો.']}
 );
+/* Offer/benefit gives — order matches speeches of each category in LIB */
+const GIVES={
+bridal:[
+ ['LVB members ki beti ke liye pehli bridal consultation aur look ka sketch bilkul free.','For LVB members\' daughters, the first bridal consultation and look sketch are completely free.','LVB મેમ્બર્સની દીકરી માટે પહેલી બ્રાઇડલ કન્સલ્ટેશન અને લુકનો સ્કેચ બિલકુલ ફ્રી.'],
+ ['Aapke refer kiye har dulhan ko skin-tone colour consultation free.','Every bride you refer gets a free skin-tone colour consultation.','તમે રેફર કરેલી દરેક દુલ્હનને સ્કિન-ટોન કલર કન્સલ્ટેશન ફ્રી.'],
+ ['Members ke referrals ko wedding season mein priority slot milega.','Members\' referrals get a priority slot this wedding season.','મેમ્બર્સના રેફરલને લગ્નસીઝનમાં પ્રાયોરિટી સ્લોટ મળશે.'],
+ ['Dulhan ki booking par uski maa ke outfit ki styling consultation free.','With every bridal booking, the bride\'s mother gets a free styling consultation.','દુલ્હનના બુકિંગ પર તેની માના આઉટફિટની સ્ટાઇલિંગ કન્સલ્ટેશન ફ્રી.'],
+ ['Har bridal booking par trial ke din dupatta draping styling free.','With every bridal booking, dupatta-draping styling on trial day is free.','દરેક બ્રાઇડલ બુકિંગ પર ટ્રાયલના દિવસે દુપટ્ટા ડ્રેપિંગ સ્ટાઇલિંગ ફ્રી.'],
+ ['Bridal lehenga ke saath reception look ka sketch free.','A free reception-look sketch with every bridal lehenga.','બ્રાઇડલ લહેંગા સાથે રિસેપ્શન લુકનો સ્કેચ ફ્રી.'],
+ ['Couple booking par dulhe ka safa ya pocket square lehenge se match karke free.','With a couple booking, the groom\'s safa or pocket square is matched to the lehenga, free.','કપલ બુકિંગ પર વરરાજાનો સાફો કે પૉકેટ સ્ક્વેર લહેંગા સાથે મેચ કરીને ફ્રી.'],
+ ['Members ke ghar fabric swatches dikhane ki home visit free — Navsari mein.','A free home visit to show fabric swatches to members\' families — in Navsari.','મેમ્બર્સના ઘરે ફેબ્રિક સ્વૉચ બતાવવા માટે હોમ વિઝિટ ફ્રી — નવસારીમાં.'],
+ ['Shaadi ke din tak saare alterations free.','All alterations are free right up to the wedding day.','લગ્નના દિવસ સુધી બધાં ઑલ્ટરેશન ફ્રી.'],
+ ['Har dulhan ko apne outfits ka trial-to-wedding planner card free.','Every bride gets a free trial-to-wedding planner card for her outfits.','દરેક દુલ્હનને પોતાના આઉટફિટનું ટ્રાયલ-ટુ-વેડિંગ પ્લાનર કાર્ડ ફ્રી.'],
+ ['Bridal lehenga ke saath matching designer potli bag free.','A matching designer potli bag free with every bridal lehenga.','બ્રાઇડલ લહેંગા સાથે મેચિંગ ડિઝાઇનર પોટલી બૅગ ફ્રી.'],
+ ['Bridal booking par mehendi function ke look ka idea sketch free.','With a bridal booking, a free idea sketch for the mehendi look.','બ્રાઇડલ બુકિંગ પર મહેંદીના લુકનો આઇડિયા સ્કેચ ફ્રી.'],
+ ['LVB members ki family ke liye bridal par special member benefit.','A special member benefit on bridal for LVB members\' families.','LVB મેમ્બર્સના પરિવાર માટે બ્રાઇડલ પર સ્પેશિયલ મેમ્બર બેનિફિટ.'],
+ ['Har bridal booking ke saath shaadi ke din ki emergency kit free.','A free wedding-day emergency kit with every bridal booking.','દરેક બ્રાઇડલ બુકિંગ સાથે લગ્નના દિવસની ઇમરજન્સી કિટ ફ્રી.']],
+family:[
+ ['Members ki family ke liye wedding colour palette chart bilkul free.','A completely free wedding colour-palette chart for members\' families.','મેમ્બર્સના પરિવાર માટે વેડિંગ કલર પેલેટ ચાર્ટ બિલકુલ ફ્રી.'],
+ ['Family theme ki pehli planning meeting aapke refer kiye parivaar ke liye free.','The first family-theme planning meeting is free for any family you refer.','ફેમિલી થીમની પહેલી પ્લાનિંગ મીટિંગ તમે રેફર કરેલા પરિવાર માટે ફ્રી.'],
+ ['10 se zyada logon ki family booking par bachchon ke outfit ki design free.','For family bookings of 10+, the kids\' outfit design is free.','10થી વધુ લોકોના ફેમિલી બુકિંગ પર બાળકોના આઉટફિટની ડિઝાઇન ફ્રી.'],
+ ['Family booking par sabke liye ek digital theme card free — WhatsApp group ke liye.','A free digital theme card for family bookings — ready for the WhatsApp group.','ફેમિલી બુકિંગ પર સૌ માટે એક ડિજિટલ થીમ કાર્ડ ફ્રી — WhatsApp ગ્રુપ માટે.'],
+ ['Bride side ki booking par groom side ka colour palette bhi free.','Book the bride\'s side and get the groom\'s side colour palette free.','કન્યા પક્ષના બુકિંગ પર વર પક્ષનું કલર પેલેટ પણ ફ્રી.'],
+ ['10+ members ki family ke liye naap lene ki home visit free — Navsari mein.','A free measurement home visit for families of 10+ — in Navsari.','10+ સભ્યોના પરિવાર માટે માપ લેવા હોમ વિઝિટ ફ્રી — નવસારીમાં.'],
+ ['Buzurgon ke outfits ki comfort consultation free.','A free comfort consultation for the elders\' outfits.','વડીલોના આઉટફિટની કમ્ફર્ટ કન્સલ્ટેશન ફ્રી.'],
+ ['Family booking par photographer ke liye pose aur colour guide free.','With a family booking, a free pose and colour guide for the photographer.','ફેમિલી બુકિંગ પર ફોટોગ્રાફર માટે પોઝ અને કલર ગાઇડ ફ્રી.'],
+ ['Members ke refer kiye parivaar ko family theme par special member benefit.','A special member benefit on family themes for families referred by members.','મેમ્બર્સે રેફર કરેલા પરિવારને ફેમિલી થીમ પર સ્પેશિયલ મેમ્બર બેનિફિટ.'],
+ ['Har family theme ke saath naam-wale tag par delivery free.','Name-tagged delivery free with every family theme.','દરેક ફેમિલી થીમ સાથે નામવાળા ટૅગ પર ડિલિવરી ફ્રી.'],
+ ['Family booking par theme ka naam aur palette card design free.','With a family booking, the theme name and palette card are designed free.','ફેમિલી બુકિંગ પર થીમનું નામ અને પેલેટ કાર્ડ ડિઝાઇન ફ્રી.'],
+ ['20+ logon ki family par ek bachche ka outfit design bilkul free.','For families of 20+, one child\'s outfit design is completely free.','20+ લોકોના પરિવાર પર એક બાળકના આઉટફિટની ડિઝાઇન બિલકુલ ફ્રી.'],
+ ['Members ke referrals ko family theme mein priority slot.','Members\' referrals get a priority slot for family themes.','મેમ્બર્સના રેફરલને ફેમિલી થીમમાં પ્રાયોરિટી સ્લોટ.'],
+ ['Family theme ki pehli palette meeting free — bina kisi booking ke.','The first family palette meeting is free — no booking needed.','ફેમિલી થીમની પહેલી પેલેટ મીટિંગ ફ્રી — કોઈ બુકિંગ વગર.']],
+functions:[
+ ['Members ki family ke liye function-wise outfit plan sheet free.','A free function-wise outfit plan sheet for members\' families.','મેમ્બર્સના પરિવાર માટે પ્રસંગ મુજબ આઉટફિટ પ્લાન શીટ ફ્રી.'],
+ ['Sangeet outfit booking par dance-fit trial free.','A free dance-fit trial with every sangeet outfit booking.','સંગીત આઉટફિટ બુકિંગ પર ડાન્સ-ફિટ ટ્રાયલ ફ્રી.'],
+ ['Teen ya zyada functions ki booking par ek function ka dupatta styling free.','Book three or more functions and one function\'s dupatta styling is free.','ત્રણ કે વધુ પ્રસંગોના બુકિંગ પર એક પ્રસંગની દુપટ્ટા સ્ટાઇલિંગ ફ્રી.'],
+ ['Aapke refer kiye parivaar ko functions ka colour calendar free.','Families you refer get a free function colour calendar.','તમે રેફર કરેલા પરિવારને પ્રસંગોનું કલર કૅલેન્ડર ફ્રી.'],
+ ['Functions ki booking par haldi outfit ki pehli consultation free.','With a functions booking, the first haldi-outfit consultation is free.','પ્રસંગોના બુકિંગ પર હલદી આઉટફિટની પહેલી કન્સલ્ટેશન ફ્રી.'],
+ ['Reception look ka sketch functions booking ke saath free.','A free reception-look sketch with every functions booking.','પ્રસંગોના બુકિંગ સાથે રિસેપ્શન લુકનો સ્કેચ ફ્રી.'],
+ ['Members ke referrals ko functions ke outfits mein priority slot.','Members\' referrals get a priority slot for function outfits.','મેમ્બર્સના રેફરલને પ્રસંગોના આઉટફિટમાં પ્રાયોરિટી સ્લોટ.'],
+ ['Har haldi outfit ke saath stain-care guide free.','A free stain-care guide with every haldi outfit.','દરેક હલદી આઉટફિટ સાથે સ્ટેન-કેર ગાઇડ ફ્રી.']],
+festival:[
+ ['Members ke garba group ke liye colour theme design free.','A free colour-theme design for members\' garba groups.','મેમ્બર્સના ગરબા ગ્રુપ માટે કલર થીમ ડિઝાઇન ફ્રી.'],
+ ['10+ logon ke group par group leader ka dupatta free.','For groups of 10+, the group leader\'s dupatta is free.','10+ લોકોના ગ્રુપ પર ગ્રુપ લીડરનો દુપટ્ટો ફ્રી.'],
+ ['Garba group ke liye ek sample trial free.','One free sample trial for any garba group.','ગરબા ગ્રુપ માટે એક સેમ્પલ ટ્રાયલ ફ્રી.'],
+ ['Members ki societies ko group order par special member benefit.','A special member benefit on group orders for members\' societies.','મેમ્બર્સની સોસાયટીને ગ્રુપ ઓર્ડર પર સ્પેશિયલ મેમ્બર બેનિફિટ.'],
+ ['Members ki family ke liye Diwali colour palette free.','A free Diwali colour palette for members\' families.','મેમ્બર્સના પરિવાર માટે દિવાળી કલર પેલેટ ફ્રી.'],
+ ['Society ke liye ek free festive styling talk — 30 minute.','A free 30-minute festive styling talk for your society.','સોસાયટી માટે એક ફ્રી ફેસ્ટિવ સ્ટાઇલિંગ ટૉક — 30 મિનિટ.']],
+twinning:[
+ ['Members ke liye mother-daughter twinning design sketch free.','A free mother-daughter twinning design sketch for members.','મેમ્બર્સ માટે મા-દીકરી ટ્વિનિંગ ડિઝાઇન સ્કેચ ફ્રી.'],
+ ['Twinning order par bachchi ki matching hair accessory free.','A matching hair accessory for the little one free with every twinning order.','ટ્વિનિંગ ઓર્ડર પર બાળકીની મેચિંગ હેર એક્સેસરી ફ્રી.'],
+ ['Twinning order ke saath family photoshoot colour guide free.','A free family-photoshoot colour guide with every twinning order.','ટ્વિનિંગ ઓર્ડર સાથે ફેમિલી ફોટોશૂટ કલર ગાઇડ ફ્રી.'],
+ ['Members ki families ko twinning par special member benefit.','A special member benefit on twinning for members\' families.','મેમ્બર્સના પરિવારોને ટ્વિનિંગ પર સ્પેશિયલ મેમ્બર બેનિફિટ.'],
+ ['Pehli consultation mein aapki family ke liye twinning idea board free.','A free twinning idea board for your family at the first consultation.','પહેલી કન્સલ્ટેશનમાં તમારા પરિવાર માટે ટ્વિનિંગ આઇડિયા બોર્ડ ફ્રી.'],
+ ['Couple twinning par matching potli ya pocket square free.','A matching potli or pocket square free with couple twinning.','કપલ ટ્વિનિંગ પર મેચિંગ પોટલી કે પૉકેટ સ્ક્વેર ફ્રી.']],
+special:[
+ ['Members ki anniversary ke liye couple colour palette free.','A free couple colour palette for members\' anniversaries.','મેમ્બર્સની એનિવર્સરી માટે કપલ કલર પેલેટ ફ્રી.'],
+ ['Kisi bhi party outfit ke liye pehla theme-look idea free.','The first theme-look idea for any party outfit is free.','કોઈ પણ પાર્ટી આઉટફિટ માટે પહેલો થીમ-લુક આઇડિયા ફ્રી.'],
+ ['Pre-wedding shoot booking par outfit-change plan free.','A free outfit-change plan with every pre-wedding shoot booking.','પ્રી-વેડિંગ શૂટ બુકિંગ પર આઉટફિટ-ચેન્જ પ્લાન ફ્રી.'],
+ ['Birthday outfit ke saath party look ka sketch free.','A free party-look sketch with every birthday outfit.','બર્થડે આઉટફિટ સાથે પાર્ટી લુકનો સ્કેચ ફ્રી.'],
+ ['Godh bharai ke liye comfort styling consultation free.','A free comfort-styling consultation for baby showers.','સીમંત માટે કમ્ફર્ટ સ્ટાઇલિંગ કન્સલ્ટેશન ફ્રી.'],
+ ['Members ke referrals ko special day outfits mein priority slot.','Members\' referrals get a priority slot for special-day outfits.','મેમ્બર્સના રેફરલને ખાસ દિવસના આઉટફિટમાં પ્રાયોરિટી સ્લોટ.']],
+surprise:[
+ ['Har surprise outfit ke saath gift wrapping aur handwritten card free.','Free gift wrapping and a handwritten card with every surprise outfit.','દરેક સરપ્રાઇઝ આઉટફિટ સાથે ગિફ્ટ રૅપિંગ અને હાથે લખેલું કાર્ડ ફ્રી.'],
+ ['Members ke liye purane outfit se size lene ki service free.','Free sizing from an old outfit for members.','મેમ્બર્સ માટે જૂના કપડાંમાંથી સાઇઝ લેવાની સર્વિસ ફ્રી.'],
+ ['Navsari mein secret surprise delivery free.','Free secret surprise delivery within Navsari.','નવસારીમાં સિક્રેટ સરપ્રાઇઝ ડિલિવરી ફ્રી.'],
+ ['Gift ke baad ek alteration bilkul free.','One alteration after the gift is completely free.','ગિફ્ટ પછી એક ઑલ્ટરેશન બિલકુલ ફ્રી.'],
+ ['Members ke surprise orders par special member benefit.','A special member benefit on members\' surprise orders.','મેમ્બર્સના સરપ્રાઇઝ ઓર્ડર પર સ્પેશિયલ મેમ્બર બેનિફિટ.'],
+ ['Surprise ke liye pehli idea consultation free — phone par bhi.','The first surprise-idea consultation is free — even over the phone.','સરપ્રાઇઝ માટે પહેલી આઇડિયા કન્સલ્ટેશન ફ્રી — ફોન પર પણ.']],
+redesign:[
+ ['Members ke liye redesign consultation free — saree le kar aaiye.','A free redesign consultation for members — just bring the saree.','મેમ્બર્સ માટે રી-ડિઝાઇન કન્સલ્ટેશન ફ્રી — સાડી લઈને આવો.'],
+ ['Aapki saree kya ban sakti hai — uska sketch free.','A free sketch of what your saree can become.','તમારી સાડી શું બની શકે — તેનો સ્કેચ ફ્રી.'],
+ ['Members ki family ko redesign par special member benefit.','A special member benefit on redesign for members\' families.','મેમ્બર્સના પરિવારને રી-ડિઝાઇન પર સ્પેશિયલ મેમ્બર બેનિફિટ.'],
+ ['Ek saath teen sarees laaiye — teeno ke redesign ideas free.','Bring three sarees together — redesign ideas for all three, free.','એક સાથે ત્રણ સાડી લાવો — ત્રણેયના રી-ડિઝાઇન આઇડિયા ફ્રી.'],
+ ['Purani silk ki free fabric health check.','A free fabric health check for your old silks.','જૂની સિલ્કનું ફ્રી ફેબ્રિક હેલ્થ ચેક.'],
+ ['Har redesign ke bache kapde se matching potli free.','A matching potli from the leftover fabric free with every redesign.','દરેક રી-ડિઝાઇનના બચેલા કપડામાંથી મેચિંગ પોટલી ફ્રી.'],
+ ['Redesign ke before-after photos ka sundar frame free.','A beautiful before-after photo frame of your redesign, free.','રી-ડિઝાઇનના બિફોર-આફ્ટર ફોટાની સુંદર ફ્રેમ ફ્રી.']],
+course:[
+ ['Members ke bachchon ke liye ek demo class free.','One free demo class for members\' children.','મેમ્બર્સનાં બાળકો માટે એક ડેમો ક્લાસ ફ્રી.'],
+ ['Student aur parents ke liye career counselling session free.','A free career-counselling session for the student and parents.','સ્ટુડન્ટ અને માતા-પિતા માટે કરિયર કાઉન્સેલિંગ સેશન ફ્રી.'],
+ ['Kisi bhi creative student ka portfolio review free.','A free portfolio review for any creative student.','કોઈ પણ ક્રિએટિવ સ્ટુડન્ટનો પોર્ટફોલિયો રિવ્યુ ફ્રી.'],
+ ['Members ki family ke liye studio visit aur course walkthrough free.','A free studio visit and course walkthrough for members\' families.','મેમ્બર્સના પરિવાર માટે સ્ટુડિયો વિઝિટ અને કોર્સ વૉકથ્રૂ ફ્રી.'],
+ ['Members ke refer kiye students ko admission par special member benefit.','A special member benefit on admission for students referred by members.','મેમ્બર્સે રેફર કરેલા સ્ટુડન્ટ્સને એડમિશન પર સ્પેશિયલ મેમ્બર બેનિફિટ.'],
+ ['Pehle hafte ki trial class free — pasand aaye tabhi admission.','The first week\'s trial class is free — admission only if you like it.','પહેલા અઠવાડિયાનો ટ્રાયલ ક્લાસ ફ્રી — પસંદ આવે તો જ એડમિશન.'],
+ ['Members ke referrals ko agli batch mein priority seat.','Members\' referrals get a priority seat in the next batch.','મેમ્બર્સના રેફરલને આવતી બેચમાં પ્રાયોરિટી સીટ.'],
+ ['Boutique shuru karne ki guidance ka ek session free.','One free session of boutique-startup guidance.','બુટિક શરૂ કરવાના માર્ગદર્શનનું એક સેશન ફ્રી.'],
+ ['Aapke school ya college mein free career talk — fashion par.','A free career talk on fashion at your school or college.','તમારી સ્કૂલ કે કૉલેજમાં ફેશન પર ફ્રી કરિયર ટૉક.'],
+ ['Members ke bachchon ke liye free creativity check — kaunsa course sahi hai.','A free creativity check for members\' children — which course fits.','મેમ્બર્સનાં બાળકો માટે ફ્રી ક્રિએટિવિટી ચેક — કયો કોર્સ સાચો છે.']],
+college:[
+ ['Members ki college-going beti ke liye demo class free.','A free demo class for members\' college-going daughters.','મેમ્બર્સની કૉલેજ જતી દીકરી માટે ડેમો ક્લાસ ફ્રી.'],
+ ['College fest ke liye ek free styling workshop.','A free styling workshop for a college fest.','કૉલેજ ફેસ્ટ માટે એક ફ્રી સ્ટાઇલિંગ વર્કશૉપ.'],
+ ['Friends ke group mein admission par group benefit.','A group benefit when friends join together.','ફ્રેન્ડ્સના ગ્રુપમાં એડમિશન પર ગ્રુપ બેનિફિટ.'],
+ ['Pehle weekend ki trial class free.','The first weekend\'s trial class is free.','પહેલા વીકએન્ડનો ટ્રાયલ ક્લાસ ફ્રી.'],
+ ['Har student ko Instagram portfolio starter guide free.','A free Instagram-portfolio starter guide for every student.','દરેક સ્ટુડન્ટને Instagram પોર્ટફોલિયો સ્ટાર્ટર ગાઇડ ફ્રી.'],
+ ['Members ki family ko admission par special member benefit.','A special member benefit on admission for members\' families.','મેમ્બર્સના પરિવારને એડમિશન પર સ્પેશિયલ મેમ્બર બેનિફિટ.']],
+housewives:[
+ ['Members ki family ki mahilaon ke liye demo class free.','A free demo class for the women in members\' families.','મેમ્બર્સના પરિવારની મહિલાઓ માટે ડેમો ક્લાસ ફ્રી.'],
+ ['Afternoon batch ki pehli trial class free.','The first afternoon-batch trial class is free.','બપોરની બેચનો પહેલો ટ્રાયલ ક્લાસ ફ્રી.'],
+ ['Ghar se boutique shuru karne ki guidance ka session free.','A free guidance session on starting a boutique from home.','ઘરેથી બુટિક શરૂ કરવાના માર્ગદર્શનનું સેશન ફ્રી.'],
+ ['Aapki society ya kitty group mein ek free fashion workshop.','A free fashion workshop at your society or kitty group.','તમારી સોસાયટી કે કિટી ગ્રુપમાં એક ફ્રી ફેશન વર્કશૉપ.'],
+ ['Group mein admission par special group benefit.','A special group benefit for group admissions.','ગ્રુપમાં એડમિશન પર સ્પેશિયલ ગ્રુપ બેનિફિટ.'],
+ ['Ek free blouse-design session — seekhne ka maza dekhiye.','A free blouse-design session — see how fun learning is.','એક ફ્રી બ્લાઉઝ-ડિઝાઇન સેશન — શીખવાની મજા જુઓ.']],
+men:[
+ ['Tailor members ke liye menswear demo class free.','A free menswear demo class for tailor members.','દરજી મેમ્બર્સ માટે મેન્સવેર ડેમો ક્લાસ ફ્રી.'],
+ ['Menswear shop owners ke liye free trend session — wedding season.','A free wedding-season trend session for menswear shop owners.','મેન્સવેર શૉપ માલિકો માટે ફ્રી ટ્રેન્ડ સેશન — લગ્નસીઝન.'],
+ ['Members ki shop ke staff ke liye ek free intro session.','A free intro session for the staff of members\' shops.','મેમ્બર્સની દુકાનના સ્ટાફ માટે એક ફ્રી ઇન્ટ્રો સેશન.'],
+ ['Kisi bhi tailor ke ek pattern ka free review.','A free review of any tailor\'s pattern.','કોઈ પણ દરજીની એક પેટર્નનો ફ્રી રિવ્યુ.'],
+ ['Members ke refer kiye students ko admission par special member benefit.','A special member benefit on admission for students referred by members.','મેમ્બર્સે રેફર કરેલા સ્ટુડન્ટ્સને એડમિશન પર સ્પેશિયલ મેમ્બર બેનિફિટ.']],
+kids:[
+ ['Members ke bachchon ke liye trial class free.','A free trial class for members\' children.','મેમ્બર્સનાં બાળકો માટે ટ્રાયલ ક્લાસ ફ્રી.'],
+ ['Har bachche ka free creativity check — parents ke saath.','A free creativity check for every child — with the parents.','દરેક બાળકનો ફ્રી ક્રિએટિવિટી ચેક — માતા-પિતા સાથે.'],
+ ['Bhai-behen saath join karein toh siblings benefit.','A siblings benefit when brothers and sisters join together.','ભાઈ-બહેન સાથે જોડાય તો સિબ્લિંગ્સ બેનિફિટ.'],
+ ['Aapki society ya school mein ek free kids craft workshop.','A free kids craft workshop at your society or school.','તમારી સોસાયટી કે સ્કૂલમાં એક ફ્રી કિડ્સ ક્રાફ્ટ વર્કશૉપ.'],
+ ['Vacation batch ki pehli demo class free.','The first demo class of the vacation batch is free.','વેકેશન બેચનો પહેલો ડેમો ક્લાસ ફ્રી.'],
+ ['Members ki family ko admission par special member benefit.','A special member benefit on admission for members\' families.','મેમ્બર્સના પરિવારને એડમિશન પર સ્પેશિયલ મેમ્બર બેનિફિટ.']]
+};
+(function(){const PRE={hi:'Mera give: ',en:'My give: ',gu:'મારું ગિવ: '};const pos={};LIB.forEach(s=>{const k=s.c;const i=pos[k]||0;pos[k]=i+1;const g=(GIVES[k]||[])[i];if(g){s.hi[2]=PRE.hi+g[0];s.en[2]=PRE.en+g[1];s.gu[2]=PRE.gu+g[2]}})})();
 
 (function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -843,7 +960,7 @@ $('#shf').onclick=()=>{const p=pool();if(p.length>1){let n;do{n=p[Math.floor(Mat
 function hooks(){const L=S.lang;const H={hi:['Aapki shaadi, hamari zimmedaari.','Shauk ko career banaiye.','Ek parivaar, ek theme — The Classic Curves.','Dulhan ka sapna, designer ka hunar.','Purani saree, naya avatar.','Shaadi ka look? Vibhuti Patel ko yaad kijiye.'],en:['Your wedding, our responsibility.','Turn your passion into a career.','One family, one theme — The Classic Curves.','A bride\'s dream, a designer\'s craft.','Old saree, new avatar.','Wedding look? Think Vibhuti Patel.'],gu:['તમારાં લગ્ન, અમારી જવાબદારી.','શોખને કરિયર બનાવો.','એક પરિવાર, એક થીમ — The Classic Curves.','દુલ્હનનું સપનું, ડિઝાઇનરનો હુનર.','જૂની સાડી, નવો અવતાર.','લગ્નનો લુક? વિભૂતિ પટેલને યાદ કરો.']}[L];
  $('#hooks').innerHTML=H.map(h=>`<div class="hk"><span>${esc(h)}</span><button>USE</button></div>`).join('');
  $$('#hooks .hk').forEach((d,i)=>d.querySelector('button').onclick=()=>{SV[ek('t')]=(L==='en'?'Remember — Vibhuti Patel: ':L==='gu'?'યાદ રાખજો — વિભૂતિ પટેલ: ':'Yaad rakhiye — Vibhuti Patel: ')+H[i];save();render();toast('Memory hook set ✓')})}
-function tips(){const T={hi:['Pehle 3 second mein hook — trigger wahi kaam karta hai.','Naam shuru mein aur end mein — do baar.','GIVE pehle, ASK baad mein — pehle value, phir request.','Ask hamesha specific — profession ya situation ka naam lijiye.','Smile, aankh se aankh, aur memory hook dheere bolein.'],en:['Hook in the first 3 seconds — that\'s where the trigger works.','Say your name at the start and at the end — twice.','GIVE first, ASK after — value first, then the request.','Keep the ask specific — name a profession or situation.','Smile, keep eye contact, and say the memory hook slowly.'],gu:['પહેલી 3 સેકન્ડમાં હૂક — ટ્રિગર ત્યાં જ કામ કરે છે.','નામ શરૂઆતમાં અને અંતમાં — બે વાર.','પહેલાં GIVE, પછી ASK — પહેલાં વેલ્યુ, પછી વિનંતી.','આસ્ક હંમેશા સ્પષ્ટ — પ્રોફેશન કે પરિસ્થિતિનું નામ લો.','સ્માઇલ, આંખમાં આંખ, અને મેમરી હૂક ધીમેથી બોલો.']}[S.lang];
+function tips(){const T={hi:['Pehle 3 second mein hook — trigger wahi kaam karta hai.','Naam shuru mein aur end mein — do baar.','GIVE pehle, ASK baad mein — pehle members ko offer, phir request.','Ask hamesha specific — profession ya situation ka naam lijiye.','Smile, aankh se aankh, aur memory hook dheere bolein.'],en:['Hook in the first 3 seconds — that\'s where the trigger works.','Say your name at the start and at the end — twice.','GIVE first, ASK after — an offer for members first, then the request.','Keep the ask specific — name a profession or situation.','Smile, keep eye contact, and say the memory hook slowly.'],gu:['પહેલી 3 સેકન્ડમાં હૂક — ટ્રિગર ત્યાં જ કામ કરે છે.','નામ શરૂઆતમાં અને અંતમાં — બે વાર.','પહેલાં GIVE, પછી ASK — પહેલાં મેમ્બર્સને ઑફર, પછી વિનંતી.','આસ્ક હંમેશા સ્પષ્ટ — પ્રોફેશન કે પરિસ્થિતિનું નામ લો.','સ્માઇલ, આંખમાં આંખ, અને મેમરી હૂક ધીમેથી બોલો.']}[S.lang];
  $('#tips').innerHTML=T.map(t=>`<li>${esc(t)}</li>`).join('')}
 $$('#lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.v;const s=cur();if(s&&s.my)S.id=null;render()});
 $$('#len button').forEach(b=>b.onclick=()=>{S.len=b.dataset.v;render()});
@@ -876,12 +993,12 @@ Length: 30-second speech. YOU write only 4 parts (${wc} words total for the 4 pa
 === STRUCTURE OF EACH SPEECH ===
 HOOK  — first line, 1 sentence, uses the trigger above strongly (this is where the trigger works).
 OFFER — 1 sentence: what we do for this category, benefit-first.
-GIVE  — 1 sentence: a genuinely useful, practical fashion / wedding / learning tip for the room. Start it with "${L==='gu'?'આજનું ગિવ:':L==='en'?'Today\'s give:':'Aaj ka give:'}". No discount, no free service, no promise.
+GIVE  — 1 sentence: an OFFER or BENEFIT for LVB members, their families or the people they refer — e.g. free consultation, free design sketch, free demo / trial class, free colour palette, priority slot, free styling session, gift wrapping, "special member benefit". Start it with "${L==='gu'?'મારું ગિવ:':L==='en'?'My give:':'Mera give:'}". Never write a price, rupee amount or % discount.
 ASK   — 1 sentence: a SPECIFIC introduction request (name the profession, group or situation — e.g. wedding planners, families with a wedding in Jan–Feb, kitty groups).
 
 === RULES ===
 1. Write 5 NEW speeches. Each must have a different hook idea and a different GIVE tip.
-2. Do NOT repeat or rephrase these existing hooks:
+2. Do NOT repeat or rephrase these existing hooks, and use a different offer in each GIVE:
 ${ex||'- (none)'}
 3. Never invent numbers, client stories, testimonials, awards, years of experience or prices. Use "imagine…", questions, trends or general truths instead.
 4. Very simple words for a local audience. Warm, confident, professional. No hashtags, no emojis.
