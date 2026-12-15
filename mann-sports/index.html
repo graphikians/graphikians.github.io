@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mann Sports</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mann Sports">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:Anton;src:url(app/fonts/Anton-Regular.woff2) format("woff2");font-display:block}
+@font-face{font-family:BC;src:url(app/fonts/BarlowCondensed-SemiBold.woff2) format("woff2");font-display:block}
+@font-face{font-family:Bar;src:url(app/fonts/Barlow-Medium.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Bar;src:url(app/fonts/Barlow-SemiBold.woff2) format("woff2");font-weight:600 800}
+:root{--red:#D51213;--red2:#F2585C;--dark:#8E0B0C;--ink:#141414;--mut:#6b6b6b;--line:#ECE7E1;
+--tex:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--tex);color:var(--ink);font:500 15px/1.45 Bar,system-ui,sans-serif;overscroll-behavior-y:contain}
+button{font:inherit;cursor:pointer}
+.scr{position:fixed;inset:0;display:none}.scr.on{display:block}
+
+/* ---------- SPLASH ---------- */
+#splash{background:var(--tex);overflow:hidden;z-index:50}
+#splash .ring{position:absolute;left:50%;top:40%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;border:2px solid var(--red);opacity:0;animation:ring 2.4s cubic-bezier(.2,.7,.2,1) infinite}
+#splash .ring:nth-child(2){animation-delay:.6s}#splash .ring:nth-child(3){animation-delay:1.2s}
+@keyframes ring{0%{transform:scale(.4);opacity:.55}100%{transform:scale(2.6);opacity:0}}
+#splash .disc{position:absolute;left:50%;top:40%;width:248px;height:248px;margin:-124px 0 0 -124px;border-radius:50%;background:radial-gradient(circle at 32% 28%,var(--red2),var(--red) 52%,var(--dark));box-shadow:0 30px 60px -20px rgba(142,11,12,.6);transform:scale(0);animation:pop .9s cubic-bezier(.34,1.56,.64,1) .15s forwards;overflow:hidden}
+#splash .disc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 1.6s ease 1.1s}
+@keyframes pop{to{transform:scale(1)}}
+@keyframes sweep{to{transform:translateX(120%)}}
+#splash .ph{position:absolute;left:50%;top:40%;width:300px;margin-left:-150px;transform:translateY(-118px);height:248px;overflow:hidden;border-radius:0 0 150px 150px;pointer-events:none}
+#splash .ph img{position:absolute;left:50%;bottom:0;width:250px;margin-left:-125px;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.9,.25,1) .55s forwards}
+@keyframes rise{to{transform:translateY(0)}}
+#splash .logo{position:absolute;left:50%;top:calc(40% + 150px);width:250px;margin-left:-125px;opacity:0;transform:translateY(18px) scale(.94);animation:fin .7s ease 1.05s forwards;filter:drop-shadow(0 10px 18px rgba(0,0,0,.12))}
+#splash .nm{position:absolute;left:0;right:0;top:calc(40% + 238px);text-align:center;font:400 34px/1 Anton;letter-spacing:2px;color:var(--ink);overflow:hidden;height:40px}
+#splash .nm span{display:inline-block;transform:translateY(140%);animation:up .6s cubic-bezier(.2,.9,.25,1) forwards}
+@keyframes up{to{transform:translateY(0)}}
+#splash .rl{position:absolute;left:0;right:0;top:calc(40% + 282px);text-align:center;font:600 13px BC;letter-spacing:5px;color:var(--red);opacity:0;animation:fin .6s ease 2s forwards}
+#splash .ft{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));text-align:center;font:600 11.5px BC;letter-spacing:4px;color:var(--mut);opacity:0;animation:fin .6s ease 2.1s forwards}
+#splash .bar{position:absolute;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));width:140px;margin-left:-70px;height:3px;border-radius:3px;background:#eee;overflow:hidden}
+#splash .bar i{position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left;animation:load 2.7s ease forwards}
+@keyframes load{to{transform:scaleX(1)}}
+@keyframes fin{to{opacity:1;transform:none}}
+#splash.out{animation:sout .5s ease forwards}
+@keyframes sout{to{opacity:0;transform:scale(1.04)}}
+
+/* ---------- PIN ---------- */
+#pin{background:var(--tex);z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom))}
+#pin.on{display:flex}
+#pin .pm{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 32% 28%,var(--red2),var(--red) 52%,var(--dark));display:flex;align-items:flex-end;justify-content:center;overflow:hidden;box-shadow:0 18px 36px -14px rgba(142,11,12,.55)}
+#pin .pm img{width:80px}
+#pin h2{font:400 30px/1.05 Anton;letter-spacing:1px;margin:18px 0 6px;text-align:center}
+#pin p{margin:0 0 22px;color:var(--mut);text-align:center;font-size:14px;max-width:300px}
+.dots{display:flex;gap:16px;margin-bottom:26px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--red);transition:.15s}
+.dots i.f{background:var(--red);transform:scale(1.1)}
+.dots.sh{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.kp{display:grid;grid-template-columns:repeat(3,76px);gap:14px 22px}
+.kp button{width:76px;height:76px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.25),inset 0 0 0 1.5px var(--line);font:400 30px Anton;color:var(--ink);transition:transform .1s,background .1s}
+.kp button:active{transform:scale(.92);background:#fff2f2}
+.kp .e{background:none;box-shadow:none;font:600 14px BC;letter-spacing:2px;color:var(--mut)}
+.pinx{margin-top:20px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.btn{border:0;border-radius:14px;background:var(--red);color:#fff;font:600 16px BC;letter-spacing:2px;padding:14px 24px;box-shadow:0 12px 24px -12px rgba(213,18,19,.8)}
+.btn.g{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.lnk{border:0;background:none;color:var(--red);font:600 13px BC;letter-spacing:2px}
+
+/* ---------- HOME ---------- */
+#home{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.05)}
+.top img{height:34px}
+.ib{width:40px;height:40px;border-radius:12px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);display:flex;align-items:center;justify-content:center}
+.ib svg{width:20px;height:20px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.hero{position:relative;margin:16px 0 8px;border-radius:26px;padding:22px 20px 20px;color:#fff;background:linear-gradient(135deg,#F2585C 0%,var(--red) 45%,var(--dark));overflow:hidden;min-height:196px;box-shadow:0 22px 40px -22px rgba(142,11,12,.75)}
+.hero::before{content:"";position:absolute;right:-60px;top:-40px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%)}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px)}
+.hero img{position:absolute;right:-6px;bottom:0;height:188px;z-index:1;filter:drop-shadow(-8px 0 18px rgba(0,0,0,.25))}
+.hero .t{position:relative;z-index:2;max-width:62%}
+.hero small{font:600 11.5px BC;letter-spacing:4px;opacity:.85}
+.hero h1{font:400 34px/1 Anton;letter-spacing:.5px;margin:6px 0 8px}
+.hero p{margin:0 0 14px;font-size:13.5px;opacity:.92;line-height:1.35}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 10px;font:600 12px BC;letter-spacing:1.5px}
+.strip{margin:4px 0 0;font:600 11px BC;letter-spacing:3.5px;color:var(--red);text-align:center}
+.sec{margin-top:26px}
+.sec h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:400 20px Anton;letter-spacing:1px}
+.sec h3 em{font:600 12px BC;letter-spacing:2px;color:#fff;background:var(--red);border-radius:20px;padding:2px 9px;font-style:normal}
+.sec h3::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--line),transparent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{position:relative;text-decoration:none;background:#fff;border-radius:20px;padding:14px 14px 13px;box-shadow:0 12px 26px -20px rgba(0,0,0,.35),inset 0 0 0 1.5px var(--line);border:0;text-align:left;color:inherit;display:flex;flex-direction:column;gap:9px;opacity:0;transform:translateY(14px);transition:transform .12s}
+.card.in{animation:cin .5s cubic-bezier(.2,.9,.25,1) forwards}
+@keyframes cin{to{opacity:1;transform:none}}
+.card:active{transform:scale(.97)}
+.ic{width:44px;height:44px;border-radius:14px;background:linear-gradient(140deg,var(--red2),var(--red) 55%,var(--dark));display:flex;align-items:center;justify-content:center;box-shadow:0 10px 18px -10px rgba(213,18,19,.8)}
+.ic svg{width:22px;height:22px;stroke:#fff}
+.card b{font:400 17px/1.08 Anton;letter-spacing:.4px}
+.card span{font-size:12.5px;color:var(--mut);line-height:1.3}
+.card .tag{position:absolute;right:12px;top:14px;font:600 10px BC;letter-spacing:1.5px;color:var(--red);background:#fff1f1;border-radius:8px;padding:2px 7px}
+.card.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px}
+.card.wide .tx{display:flex;flex-direction:column;gap:3px;flex:1}.card.wide{padding-top:22px}.card.wide .tag{top:8px;right:10px}
+.doc{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:10px;box-shadow:0 12px 26px -20px rgba(0,0,0,.35),inset 0 0 0 1.5px var(--line);margin-bottom:10px;opacity:0;transform:translateY(14px)}
+.doc.in{animation:cin .5s cubic-bezier(.2,.9,.25,1) forwards}
+.doc .th{width:58px;height:74px;border-radius:10px;background:#f4f1ec center/cover;flex:none;box-shadow:0 6px 12px -8px rgba(0,0,0,.4)}
+.doc .tx{flex:1;display:flex;flex-direction:column;gap:2px}
+.doc b{font:400 16px/1.1 Anton;letter-spacing:.3px}.doc span{font-size:12px;color:var(--mut)}
+.doc .ac{display:flex;gap:6px}
+.sb{width:42px;height:42px;border-radius:12px;border:0;display:flex;align-items:center;justify-content:center;background:#fff3f3}
+.sb svg{width:20px;height:20px;stroke:var(--red)}
+.sb.wa{background:#e9f9ee}.sb.wa svg{stroke:none;fill:#1fa855}
+.imgs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.im{background:#fff;border-radius:18px;padding:8px;box-shadow:0 12px 26px -20px rgba(0,0,0,.35),inset 0 0 0 1.5px var(--line);opacity:0;transform:translateY(14px)}
+.im.in{animation:cin .5s cubic-bezier(.2,.9,.25,1) forwards}
+.im .th{aspect-ratio:4/5;border-radius:12px;background:#f4f1ec center/cover}
+.im b{display:block;font:400 14px Anton;letter-spacing:.3px;margin:8px 4px 6px}
+.im .ac{display:flex;gap:6px}.im .ac button{flex:1}
+.ft2{text-align:center;color:#a3a3a3;font-size:11.5px;margin:34px 0 0}
+.ft2 b{color:var(--red)}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}.imgs{grid-template-columns:repeat(4,1fr)}}
+
+/* install banner */
+#inst{display:none;margin:14px 0 0;background:#141414;color:#fff;border-radius:18px;padding:14px;align-items:center;gap:12px}
+#inst.on{display:flex}#inst img{width:44px;height:44px;border-radius:12px}#inst div{flex:1;font-size:13px;line-height:1.35}#inst b{font:400 16px Anton;letter-spacing:.5px;display:block}
+#inst button{border:0;border-radius:12px;background:var(--red);color:#fff;font:600 14px BC;letter-spacing:1.5px;padding:10px 14px}
+
+/* ---------- VIEWER ---------- */
+#view{background:#1b1b1b;z-index:30;display:none;flex-direction:column}
+#view.on{display:flex}
+#view .vt{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:#111;color:#fff}
+#view .vt b{flex:1;font:400 17px Anton;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view .vt .ib{background:#262626;box-shadow:none}#view .vt .ib svg{stroke:#fff}
+#view .vb{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 10px calc(90px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;align-items:center}
+#view .vb img{width:100%;max-width:900px;border-radius:6px;background:#2a2a2a;box-shadow:0 10px 30px -12px #000}
+#view .vf{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.85) 40%)}
+#view .vf button{flex:1}
+
+/* ---------- SHEET (settings) ---------- */
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .bx{width:100%;max-width:560px;background:#fff;border-radius:26px 26px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));animation:sup .3s ease}
+@keyframes sup{from{transform:translateY(100%)}}
+.sheet h4{font:400 24px Anton;letter-spacing:.5px;margin:0 0 14px}
+.row{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid #f1f1f1;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;color:inherit}
+.row .ic{width:38px;height:38px;border-radius:12px}.row .ic svg{width:18px;height:18px}
+.row div{flex:1;display:flex;flex-direction:column}.row b{font:600 15.5px Bar}.row span{font-size:12.5px;color:var(--mut)}
+.prog{height:6px;border-radius:6px;background:#f2f2f2;overflow:hidden;margin-top:6px;display:none}.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+#toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#141414;color:#fff;border-radius:14px;padding:11px 16px;font-size:13.5px;opacity:0;transition:.25s;z-index:80;pointer-events:none;max-width:88vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<section id="splash" class="scr on" aria-label="Mann Sports">
+  <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  <div class="disc"></div>
+  <div class="ph"><img src="app/img/founder.webp" alt=""></div>
+  <img class="logo" src="app/img/logo.webp" alt="Mann Sports">
+  <div class="nm" id="spName"></div>
+  <div class="rl">FOUNDER · MANN SPORTS</div>
+  <div class="bar"><i></i></div>
+  <div class="ft">BULK ORDERS SHIPPED INDIA &amp; ABROAD</div>
+</section>
+
+<!-- PIN -->
+<section id="pin" class="scr">
+  <div class="pm"><img src="app/img/founder.webp" alt=""></div>
+  <h2 id="pinT">APP UNLOCK</h2>
+  <p id="pinP">Apna 4-digit PIN daaliye</p>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="kp" id="kp"></div>
+  <div class="pinx" id="pinX"></div>
+</section>
+
+<!-- HOME -->
+<section id="home" class="scr">
+  <div class="top">
+    <img src="app/img/logo.webp" alt="Mann Sports">
+    <button class="ib" id="bSet" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  </div>
+  <div class="wrap">
+    <div class="hero">
+      <img src="app/img/founder.webp" alt="Yogesh Chapaneri">
+      <div class="t">
+        <small id="greet">NAMASTE</small>
+        <h1>YOGESHBHAI</h1>
+        <p>Aapke saare business tools, ek hi app mein.</p>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+    <div class="strip">BULK ORDERS SHIPPED INDIA &amp; ABROAD</div>
+    <div id="inst"><img src="icons/icon-192.png" alt=""><div><b>APP INSTALL KAREIN</b><span id="instT"></span></div><button id="instB">INSTALL</button></div>
+    <div id="secs"></div>
+    <p class="ft2">Mann Sports · Eru Char Rasta, Navsari · 95740 50550<br>Designed &amp; Developed by <b>SANX</b></p>
+  </div>
+</section>
+
+<!-- VIEWER -->
+<section id="view" class="scr">
+  <div class="vt">
+    <button class="ib" id="vBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <b id="vTitle"></b>
+  </div>
+  <div class="vb" id="vBody"></div>
+  <div class="vf"><button class="btn g" id="vSave">SAVE</button><button class="btn" id="vShare">WHATSAPP / SHARE</button></div>
+</section>
+
+<!-- SETTINGS -->
+<div class="sheet" id="sheet"><div class="bx">
+  <h4>SETTINGS</h4>
+  <button class="row" id="sPin"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>PIN badlein</b><span>Naya 4-digit PIN set karein</span></div></button>
+  <button class="row" id="sOff"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg></span><div><b>Offline ke liye sab download karein</b><span id="offT">Internet ke bina bhi saare tools chalenge</span><div class="prog" id="offP"><i></i></div></div></button>
+  <button class="row" id="sLock"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></span><div><b>App lock karein</b><span>Agli baar PIN maangega</span></div></button>
+  <button class="row" id="sHelp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><div><b>Madad chahiye?</b><span>SANX support · 98245 03600</span></div></button>
+  <p style="text-align:center;color:#aaa;font-size:12px;margin:14px 0 0">Mann Sports App · v<span id="ver"></span> · Licence MS-LVB-2026-0001</p>
+</div></div>
+<div id="toast"></div>
+
+<script>
+(function(){
+const VER='1.0.0';
+const $=s=>document.querySelector(s);
+const I={
+ deck:'<path d="M3 4h18v12H3z"/><path d="M8 20h8M12 16v4"/><path d="m10 8 4 2-4 2z"/>',
+ deck2:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 12l3-3 2 2 4-4M8 20h8"/>',
+ post:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m20 15-4-4-8 8"/>',
+ status:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/><path d="m10 9 3 2-3 2z"/>',
+ card:'<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16c.7-1.5 1.8-2 3-2s2.3.5 3 2M14 9h5M14 13h4"/>',
+ award:'<circle cx="12" cy="9" r="6"/><path d="m8.5 13.5-1.5 8 5-3 5 3-1.5-8"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ sig:'<path d="M3 17c3-4 5-10 7-10s-1 9 1 9 3-5 5-5 1 4 3 4 2-1 2-1"/><path d="M3 21h18"/>',
+ ask:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M12 8v4M12 15.5v.5"/>',
+ mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>',
+ prompt:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/>',
+ desk:'<path d="M20.5 3.5A11 11 0 0 0 3.6 17.7L2 22l4.4-1.5A11 11 0 0 0 20.5 3.5z"/><path d="M8.5 9.5c.5 2 2 3.5 4 4l1.2-1.2 2.3 1v1.8c-4 .5-8.8-4.2-8.4-8.3H9.4l.9 2.3z"/>',
+ kit:'<path d="M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/>',
+ share:'<path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/>',
+ dl:'<path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/>',
+ eye:'<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>'
+};
+const WA='<svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 24 12c0-3.2-1.2-6.1-3.6-8.4z"/></svg>';
+const ico=(k,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="${w||2}" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+
+const SECTIONS=[
+ {t:'PRESENTATIONS',tools:[
+  {id:'lvb-presentation',n:'Cinematic Hyper Code Presentation',d:'LVB networking presentation',i:'deck',tag:'LANDSCAPE',w:1},
+  {id:'business-presentations',n:'Business Presentations',d:'Master + har product ki presentation',i:'deck2',tag:'LANDSCAPE',w:1}]},
+ {t:'ROZ KA MARKETING',tools:[
+  {id:'post-studio',n:'Daily Post Studio',d:'Roz ke premium posts',i:'post'},
+  {id:'status-studio',n:'Daily Status Studio',d:'Status, story aur reels',i:'status'},
+  {id:'referral-cards',n:'Referral Card Studio',d:'60 referral cards',i:'card'},
+  {id:'thank-you-studio',n:'Thank-You Studio',d:'Thank-you post + certificate',i:'award'}]},
+ {t:'NETWORKING',tools:[
+  {id:'ask-studio',n:'Ask Studio',d:'General + Specific Asks',i:'ask'},
+  {id:'elevator-speech',n:'Elevator Speech Studio',d:'30 / 60 sec speeches',i:'mic'},
+  {id:'teleprompter',n:'Elevator Teleprompter',d:'29-sec speech prompter',i:'prompt',w:1}]},
+ {t:'SALES & CUSTOMERS',tools:[
+  {id:'sales-desk',n:'WhatsApp Sales Desk',d:'Enquiry, follow-up, delivery',i:'desk'},
+  {id:'design-your-kit',n:'Design Your Kit',d:'Live jersey designer',i:'kit'},
+  {id:'email-studio',n:'Email Studio',d:'Ready email templates',i:'mail'},
+  {id:'email-signature',n:'Pro Email Signature',d:'Gmail / Outlook signature',i:'sig'}]}
+];
+const DOCS=[
+ {f:'networking-brochure',n:'16-Page Networking Brochure',d:'LVB / networking ke liye'},
+ {f:'business-brochure-showroom',n:'Business Brochure · Showroom',d:'Customers ke liye'},
+ {f:'business-brochure-red-edition',n:'Business Brochure · Red Edition',d:'Customers ke liye'},
+ {f:'general-ask-book',n:'General Ask Book',d:'Networking members ke liye'},
+ {f:'referral-triggers',n:'60 Referral Triggers',d:'Kaun refer kar sakta hai'},
+ {f:'speech-script',n:'Speech Script + Cue Cards',d:'Gujarati presentation speech'},
+ {f:'presentation-backup',n:'Presentation Backup',d:'PDF version of the LVB deck'}
+];
+const IMGS=[
+ {f:'general-ask-post.jpg',n:'General Ask Post'},{f:'general-ask-status.jpg',n:'General Ask Status'},
+ {f:'25-general-asks.jpg',n:'25 General Asks'},{f:'email-signature.png',n:'Email Signature Image'}
+];
+const PAGES={"business-brochure-red-edition": ["business-brochure-red-edition-01.jpg", "business-brochure-red-edition-02.jpg", "business-brochure-red-edition-03.jpg", "business-brochure-red-edition-04.jpg", "business-brochure-red-edition-05.jpg", "business-brochure-red-edition-06.jpg", "business-brochure-red-edition-07.jpg", "business-brochure-red-edition-08.jpg", "business-brochure-red-edition-09.jpg", "business-brochure-red-edition-10.jpg", "business-brochure-red-edition-11.jpg", "business-brochure-red-edition-12.jpg", "business-brochure-red-edition-13.jpg", "business-brochure-red-edition-14.jpg", "business-brochure-red-edition-15.jpg", "business-brochure-red-edition-16.jpg"], "business-brochure-showroom": ["business-brochure-showroom-01.jpg", "business-brochure-showroom-02.jpg", "business-brochure-showroom-03.jpg", "business-brochure-showroom-04.jpg", "business-brochure-showroom-05.jpg", "business-brochure-showroom-06.jpg", "business-brochure-showroom-07.jpg", "business-brochure-showroom-08.jpg", "business-brochure-showroom-09.jpg", "business-brochure-showroom-10.jpg", "business-brochure-showroom-11.jpg", "business-brochure-showroom-12.jpg", "business-brochure-showroom-13.jpg", "business-brochure-showroom-14.jpg", "business-brochure-showroom-15.jpg", "business-brochure-showroom-16.jpg"], "general-ask-book": ["general-ask-book-01.jpg", "general-ask-book-02.jpg", "general-ask-book-03.jpg", "general-ask-book-04.jpg", "general-ask-book-05.jpg", "general-ask-book-06.jpg", "general-ask-book-07.jpg", "general-ask-book-08.jpg", "general-ask-book-09.jpg", "general-ask-book-10.jpg", "general-ask-book-11.jpg", "general-ask-book-12.jpg", "general-ask-book-13.jpg", "general-ask-book-14.jpg", "general-ask-book-15.jpg", "general-ask-book-16.jpg", "general-ask-book-17.jpg"], "networking-brochure": ["networking-brochure-01.jpg", "networking-brochure-02.jpg", "networking-brochure-03.jpg", "networking-brochure-04.jpg", "networking-brochure-05.jpg", "networking-brochure-06.jpg", "networking-brochure-07.jpg", "networking-brochure-08.jpg", "networking-brochure-09.jpg", "networking-brochure-10.jpg", "networking-brochure-11.jpg", "networking-brochure-12.jpg", "networking-brochure-13.jpg", "networking-brochure-14.jpg", "networking-brochure-15.jpg", "networking-brochure-16.jpg"], "presentation-backup": ["presentation-backup-01.jpg", "presentation-backup-02.jpg", "presentation-backup-03.jpg", "presentation-backup-04.jpg", "presentation-backup-05.jpg", "presentation-backup-06.jpg", "presentation-backup-07.jpg", "presentation-backup-08.jpg", "presentation-backup-09.jpg", "presentation-backup-10.jpg", "presentation-backup-11.jpg", "presentation-backup-12.jpg"], "referral-triggers": ["referral-triggers-01.jpg", "referral-triggers-02.jpg", "referral-triggers-03.jpg", "referral-triggers-04.jpg", "referral-triggers-05.jpg", "referral-triggers-06.jpg", "referral-triggers-07.jpg", "referral-triggers-08.jpg", "referral-triggers-09.jpg", "referral-triggers-10.jpg"], "speech-script": ["speech-script-1.jpg", "speech-script-2.jpg", "speech-script-3.jpg", "speech-script-4.jpg", "speech-script-5.jpg", "speech-script-6.jpg", "speech-script-7.jpg"]};
+const ALL=[...SECTIONS.flatMap(s=>s.tools.map(t=>'tools/'+t.id+'.html')),...DOCS.map(d=>'docs/'+d.f+'.pdf'),...DOCS.flatMap(d=>(PAGES[d.f]||[]).map(p=>'docs/pages/'+p)),...IMGS.map(i=>'docs/'+i.f)];
+
+/* ---------- helpers ---------- */
+const store={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
+async function hash(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mann-sports|'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=7;for(const c of 'mann|'+p)h=(h*31+c.charCodeAt(0))>>>0;return 'x'+h}}
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));if(id!=='splash')document.querySelector('meta[name=theme-color]').content=id==='view'?'#111111':'#ffffff'}
+const params=new URLSearchParams(location.search);const goTo=params.get('to');
+const unlocked=()=>{try{return sessionStorage.getItem('ms-ok')==='1'}catch(e){return false}};
+function setOK(){try{sessionStorage.setItem('ms-ok','1')}catch(e){}}
+
+/* ---------- splash ---------- */
+const nm='YOGESH CHAPANERI';$('#spName').innerHTML=[...nm].map((c,i)=>`<span style="animation-delay:${1.25+i*.035}s">${c===' '?'&nbsp;':c}</span>`).join('');
+const quick=unlocked()||location.hash==='#home';
+setTimeout(()=>{$('#splash').classList.add('out');setTimeout(afterSplash,450)},quick?350:3000);
+if(quick)$('#splash').style.display='none';
+
+function afterSplash(){
+  if(unlocked()){enterHome();return}
+  if(!store.g('ms-pin')){firstRun();return}
+  unlockScreen();
+}
+
+/* ---------- PIN ---------- */
+let buf='',onDone=null;
+function keypad(){
+  const k=$('#kp');k.innerHTML='';
+  ['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(x=>{
+    const b=document.createElement('button');b.type='button';
+    if(!x){b.className='e';b.style.visibility='hidden'}
+    else if(x==='⌫'){b.className='e';b.textContent='DEL';b.onclick=()=>{buf=buf.slice(0,-1);dots()}}
+    else{b.textContent=x;b.onclick=()=>{if(buf.length<4){buf+=x;dots();if(navigator.vibrate)navigator.vibrate(8);if(buf.length===4)setTimeout(()=>{const v=buf;buf='';dots();onDone&&onDone(v)},140)}}}
+    k.appendChild(b)});
+}
+function dots(){[...$('#dots').children].forEach((d,i)=>d.classList.toggle('f',i<buf.length))}
+function shake(){const d=$('#dots');d.classList.remove('sh');void d.offsetWidth;d.classList.add('sh');if(navigator.vibrate)navigator.vibrate([40,40,40])}
+function pinUI(t,p,x){$('#pinT').textContent=t;$('#pinP').innerHTML=p;$('#pinX').innerHTML=x||'';buf='';dots();keypad();show('pin')}
+function firstRun(){
+  pinUI('APNA PIN SET KAREIN','App aapke business tools ko safe rakhta hai.<br>Abhi PIN <b>1234</b> hai. Apna naya PIN chuniye.',
+   '<button class="btn" id="fNew">NAYA PIN BANAYEIN</button><button class="lnk" id="fKeep">1234 HI RAKHEIN</button>');
+  $('#kp').style.display='none';$('#dots').style.display='none';
+  $('#fNew').onclick=()=>{$('#kp').style.display='';$('#dots').style.display='';newPin(()=>{setOK();enterHome();toast('Naya PIN set ho gaya')})};
+  $('#fKeep').onclick=async()=>{store.s('ms-pin',await hash('1234'));setOK();enterHome();toast('PIN 1234 hai — Settings se kabhi bhi badal sakte hain')};
+}
+function newPin(done,back){
+  pinUI('NAYA PIN','4-digit naya PIN daaliye',back?'<button class="lnk" id="pBack">CANCEL</button>':'');
+  if(back)$('#pBack').onclick=back;
+  onDone=v1=>{
+    pinUI('PIN CONFIRM','Wahi PIN dobara daaliye',back?'<button class="lnk" id="pBack">CANCEL</button>':'');
+    if(back)$('#pBack').onclick=back;
+    onDone=async v2=>{if(v1!==v2){shake();toast('PIN match nahi hua, phir se try karein');setTimeout(()=>newPin(done,back),500);return}store.s('ms-pin',await hash(v1));done()}};
+}
+let tries=0;
+function unlockScreen(){
+  pinUI('APP UNLOCK','Apna 4-digit PIN daaliye','<button class="lnk" id="pForgot">PIN BHOOL GAYE?</button>');
+  $('#pForgot').onclick=()=>toast('SANX support se sampark karein: 98245 03600');
+  onDone=async v=>{if(await hash(v)===store.g('ms-pin')){setOK();tries=0;enterHome()}else{tries++;shake();$('#pinP').textContent=tries>2?'Galat PIN — dhyan se daaliye':'Galat PIN, dobara try karein'}};
+}
+
+/* ---------- HOME ---------- */
+let built=false;
+function enterHome(){
+  if(goTo&&SECTIONS.some(s=>s.tools.some(t=>t.id===goTo))){location.replace('tools/'+goTo+'.html');return}
+  if(!built)buildHome();
+  show('home');history.replaceState(null,'',location.pathname+'#home');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -20px 0px'});
+  document.querySelectorAll('.card,.doc,.im').forEach((c,i)=>{c.style.animationDelay=(i%6)*.05+'s';io.observe(c)});
+}
+function buildHome(){
+  built=true;
+  const h=new Date().getHours();$('#greet').textContent=h<12?'GOOD MORNING':h<17?'GOOD AFTERNOON':'GOOD EVENING';
+  const nT=SECTIONS.reduce((a,s)=>a+s.tools.length,0);
+  $('#chips').innerHTML=`<span>${nT} TOOLS</span><span>${DOCS.length} PDFs</span><span>${IMGS.length} IMAGES</span>`;
+  let html='';
+  SECTIONS.forEach(s=>{
+    html+=`<div class="sec"><h3>${s.t}<em>${s.tools.length}</em></h3><div class="grid">`;
+    s.tools.forEach(t=>{html+=t.w?
+      `<a class="card wide" href="tools/${t.id}.html"><span class="ic">${ico(t.i)}</span><span class="tx"><b>${t.n}</b><span>${t.d}</span></span>${t.tag?`<span class="tag">${t.tag}</span>`:''}</a>`:
+      `<a class="card" href="tools/${t.id}.html"><span class="ic">${ico(t.i)}</span><b>${t.n}</b><span>${t.d}</span></a>`});
+    html+='</div></div>'});
+  html+=`<div class="sec"><h3>DOCUMENTS<em>${DOCS.length}</em></h3>`;
+  DOCS.forEach((d,i)=>{const p=PAGES[d.f]||[];html+=`<div class="doc"><div class="th" style="background-image:url('docs/pages/${p[0]}')"></div><div class="tx"><b>${d.n}</b><span>${d.d} · ${p.length} pages</span></div><div class="ac"><button class="sb" data-open="${i}" aria-label="Open">${ico('eye',2.2)}</button><button class="sb wa" data-share="${i}" aria-label="Share">${WA}</button></div></div>`});
+  html+=`</div><div class="sec"><h3>READY IMAGES<em>${IMGS.length}</em></h3><div class="imgs">`;
+  IMGS.forEach((m,i)=>{html+=`<div class="im"><div class="th" data-img="${i}" style="background-image:url('docs/${m.f}')"></div><b>${m.n}</b><div class="ac"><button class="sb" data-isave="${i}" aria-label="Save">${ico('dl',2.2)}</button><button class="sb wa" data-ishare="${i}" aria-label="Share">${WA}</button></div></div>`});
+  html+='</div></div>';
+  $('#secs').innerHTML=html;
+  $('#secs').addEventListener('click',e=>{
+    const b=e.target.closest('[data-open],[data-share],[data-img],[data-isave],[data-ishare]');if(!b)return;
+    const D=b.dataset;
+    if(D.open!=null)openDoc(DOCS[+D.open]);
+    if(D.share!=null)shareFile('docs/'+DOCS[+D.share].f+'.pdf','MannSports_'+DOCS[+D.share].n.replace(/[^\w]+/g,'_')+'.pdf');
+    if(D.img!=null)openImg(IMGS[+D.img]);
+    if(D.isave!=null)saveFile('docs/'+IMGS[+D.isave].f,'MannSports_'+IMGS[+D.isave].f);
+    if(D.ishare!=null)shareFile('docs/'+IMGS[+D.ishare].f,'MannSports_'+IMGS[+D.ishare].f);
+  });
+  installUI();
+}
+
+/* ---------- share / save ---------- */
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+async function fileOf(url,name){const r=await fetch(url);const b=await r.blob();return new File([b],name,{type:b.type||(name.endsWith('.pdf')?'application/pdf':name.endsWith('.png')?'image/png':'image/jpeg')})}
+async function shareFile(url,name){
+  try{const f=await fileOf(url,name);
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}
+  }catch(e){if(e&&e.name==='AbortError')return}
+  dlFile(url,name);toast('Download ho gaya — WhatsApp mein attach karein');
+}
+async function saveFile(url,name){
+  if(isIOS){toast('Menu mein "Save Image" chuniye');return shareFile(url,name)}
+  dlFile(url,name);toast('Gallery / Downloads mein save ho gaya');
+}
+function dlFile(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+
+/* ---------- viewer ---------- */
+let cur=null;
+function openDoc(d){cur={url:'docs/'+d.f+'.pdf',name:'MannSports_'+d.n.replace(/[^\w]+/g,'_')+'.pdf',pdf:1};$('#vTitle').textContent=d.n;
+  $('#vBody').innerHTML=(PAGES[d.f]||[]).map(p=>`<img loading="lazy" src="docs/pages/${p}" alt="">`).join('');$('#vSave').textContent='PDF SAVE';openView()}
+function openImg(m){cur={url:'docs/'+m.f,name:'MannSports_'+m.f};$('#vTitle').textContent=m.n;$('#vBody').innerHTML=`<img src="docs/${m.f}" alt="">`;$('#vSave').textContent='GALLERY SAVE';openView()}
+function openView(){show('view');$('#vBody').scrollTop=0;history.pushState({v:1},'',location.pathname+'#view')}
+$('#vBack').onclick=()=>history.back();
+addEventListener('popstate',()=>{if($('#view').classList.contains('on'))show('home')});
+$('#vShare').onclick=()=>cur&&shareFile(cur.url,cur.name);
+$('#vSave').onclick=()=>{if(!cur)return;if(cur.pdf){isIOS?shareFile(cur.url,cur.name):(dlFile(cur.url,cur.name),toast('PDF download ho gaya'))}else saveFile(cur.url,cur.name)};
+
+/* ---------- settings ---------- */
+$('#ver').textContent=VER;
+$('#bSet').onclick=()=>$('#sheet').classList.add('on');
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('on')};
+$('#sLock').onclick=()=>{try{sessionStorage.removeItem('ms-ok')}catch(e){}$('#sheet').classList.remove('on');unlockScreen()};
+$('#sHelp').onclick=()=>{location.href='https://wa.me/919824503600?text='+encodeURIComponent('Namaste Sanx, Mann Sports app ke baare mein madad chahiye.')};
+$('#sPin').onclick=()=>{$('#sheet').classList.remove('on');
+  pinUI('PURANA PIN','Pehle apna abhi ka PIN daaliye','<button class="lnk" id="pBack">CANCEL</button>');$('#pBack').onclick=()=>show('home');
+  onDone=async v=>{if(await hash(v)!==store.g('ms-pin')){shake();$('#pinP').textContent='Galat PIN, dobara try karein';return}
+    newPin(()=>{show('home');toast('Naya PIN set ho gaya')},()=>show('home'))}};
+$('#sOff').onclick=async()=>{
+  if(!('caches' in window)){toast('Is phone par offline save support nahi hai');return}
+  const p=$('#offP'),bar=p.firstElementChild,t=$('#offT');p.style.display='block';let n=0;
+  const c=await caches.open('ms-content-v1');
+  for(const u of ALL){try{if(!(await c.match(u))){const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r)}}catch(e){}n++;bar.style.width=(n/ALL.length*100)+'%';t.textContent=`Download ho raha hai… ${n}/${ALL.length}`}
+  t.textContent='✓ Sab offline ready — internet ke bina bhi chalega';store.s('ms-offline',VER);
+};
+if(store.g('ms-offline'))$('#offT').textContent='✓ Offline ready';
+
+/* ---------- install ---------- */
+let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;installUI()});
+function installUI(){
+  const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(sa){$('#inst').classList.remove('on');return}
+  if(isIOS){$('#instT').textContent='Neeche Share ⬆️ dabaiye → "Add to Home Screen"';$('#instB').style.display='none';$('#inst').classList.add('on')}
+  else if(bip){$('#instT').textContent='Phone par app ki tarah ek tap mein kholiye';$('#instB').style.display='';$('#inst').classList.add('on');$('#instB').onclick=async()=>{bip.prompt();await bip.userChoice;bip=null;$('#inst').classList.remove('on')}}
+}
+
+/* ---------- service worker ---------- */
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>
