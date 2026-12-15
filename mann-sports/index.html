@@ -428,7 +428,7 @@ if(store.g('ms-offline')===VER)$('#offT').textContent='✓ Offline ready';
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;installUI()});
 function installUI(){
   const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(sa){$('#inst').classList.remove('on');return}
-  if(isIOS){$('#instT').textContent='Neeche Share ⬆️ dabaiye → "Add to Home Screen"';$('#instB').style.display='none';$('#inst').classList.add('on')}
+  if(isIOS){$('#instT').textContent='Safari: Share (ya ⋯ → Share) → "Add to Home Screen" → Add';$('#instB').style.display='none';$('#inst').classList.add('on')}
   else if(bip){$('#instT').textContent='Phone par app ki tarah ek tap mein kholiye';$('#instB').style.display='';$('#inst').classList.add('on');$('#instB').onclick=async()=>{bip.prompt();await bip.userChoice;bip=null;$('#inst').classList.remove('on')}}
 }
 
