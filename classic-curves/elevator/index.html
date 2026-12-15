@@ -131,9 +131,9 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
   </div>
  </div>
 </div>
-<div class="sheet" id="aiS"><div class="bx"><h3>✦ FULL PROMPT <span id="aiTag"></span></h3><p class="sub">Is selection ke hisaab se AI 5 nayi speeches banayega — ChatGPT, Claude ya Gemini mein paste kijiye. Jawab copy karke "PASTE AI SPEECHES" mein daaliye, speeches studio mein jud jayengi.</p>
+<div class="sheet" id="aiS"><div class="bx"><h3>✦ FULL PROMPT <span id="aiTag"></span></h3><p class="sub">Is selection ke hisaab se AI 5 nayi speeches banayega — ChatGPT ya Gemini mein paste kijiye (prompt apne aap copy ho jaata hai). Jawab copy karke "PASTE AI SPEECHES" mein daaliye, speeches studio mein jud jayengi.</p>
  <div class="pbox" id="pTxt"></div>
- <div class="row3"><button class="btn" id="pCopy">COPY PROMPT</button><a class="btn wine" id="pGpt" target="_blank" rel="noopener">OPEN CHATGPT</a><a class="btn ai" id="pCl" target="_blank" rel="noopener">OPEN CLAUDE</a></div>
+ <div class="row3"><button class="btn" id="pCopy">COPY PROMPT</button><a class="btn wine" id="pGpt" target="_blank" rel="noopener">OPEN CHATGPT</a><a class="btn ai" id="pCl" href="https://gemini.google.com/app" target="_blank" rel="noopener">OPEN GEMINI</a></div>
  <button class="btn w full" id="aiX" style="width:100%;margin-top:10px">CLOSE</button></div></div>
 <div class="sheet" id="imS"><div class="bx"><h3>⤓ PASTE AI SPEECHES <span id="imTag"></span></h3><p class="sub">AI ka poora jawab yahan paste kijiye (### SPEECH 1 … format). Intro aur memory hook app apne aap jodega.</p>
  <textarea id="imT" placeholder="### SPEECH 1&#10;TRIGGER: FOMO&#10;HOOK: …&#10;OFFER: …&#10;GIVE: …&#10;ASK: …"></textarea>
@@ -898,7 +898,7 @@ ASK: ...
 ### SPEECH 2
 ...(same format up to SPEECH 5)`}
 $('#aiGo').onclick=()=>{const t=buildPrompt();$('#pTxt').textContent=t;const s=cur();$('#aiTag').textContent=`${C().name.split('·')[0].trim().toUpperCase()} · ${TR[S.trig!=='all'?S.trig:(s?s.t:'fomo')][0]} · ${LN[S.lang].toUpperCase()}`;
- $('#pGpt').href='https://chatgpt.com/?q='+encodeURIComponent(t);$('#pCl').href='https://claude.ai/new?q='+encodeURIComponent(t);$('#aiS').classList.add('on')};
+ $('#pGpt').href='https://chatgpt.com/?q='+encodeURIComponent(t);$('#aiS').classList.add('on')};
 $('#pCopy').onclick=()=>copy($('#pTxt').textContent);
 $('#pGpt').addEventListener('click',()=>copy($('#pTxt').textContent));$('#pCl').addEventListener('click',()=>copy($('#pTxt').textContent));
 $('#aiX').onclick=()=>$('#aiS').classList.remove('on');
