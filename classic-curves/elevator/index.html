@@ -11,11 +11,11 @@ html{-webkit-text-size-adjust:100%}
 body{font-family:AR,'Noto Sans Gujarati',system-ui,sans-serif;color:var(--ink);background:var(--iv);min-height:100vh;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .top{position:sticky;top:0;z-index:20;background:var(--g2);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 12px;box-shadow:0 10px 30px -18px rgba(74,10,28,.8)}
-.tr{display:flex;align-items:center;gap:10px;max-width:1100px;margin:0 auto}
+.tr{display:flex;align-items:center;gap:10px;max-width:1180px;margin:0 auto}
 .home{width:38px;height:38px;flex:none;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font:400 28px/1 AR;color:#fff;text-decoration:none;padding-bottom:3px}
 .tt{flex:1;min-width:0}.tt b{display:block;font:400 18px/1 AB;letter-spacing:.02em}.tt small{font:600 italic 13px PF;color:#FFC9B0}
 .wk{font:800 10px AR;letter-spacing:.14em;background:rgba(255,255,255,.16);padding:8px 12px;border-radius:16px;white-space:nowrap}
-.wrap{max-width:1100px;margin:0 auto;padding:16px 14px calc(30px + env(safe-area-inset-bottom));display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 14px calc(30px + env(safe-area-inset-bottom));display:grid;grid-template-columns:400px 1fr;gap:18px;align-items:start}
 .pan{background:#fff;border-radius:22px;box-shadow:0 26px 50px -34px rgba(74,10,28,.45),0 0 0 1px rgba(194,24,91,.1);padding:18px}
 .pan+.pan{margin-top:14px}
 .lab{font:800 11px AR;letter-spacing:.22em;color:var(--cr);display:flex;align-items:center;gap:10px;margin-bottom:10px}
@@ -24,20 +24,32 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .seg button{flex:1;border-radius:24px;padding:11px 4px;font:800 11px AR;letter-spacing:.1em;color:var(--ink2)}
 .seg button.on{background:var(--g2);color:#fff;box-shadow:0 8px 16px -10px rgba(74,10,28,.8)}
 .seg .gu{font:800 14px 'Noto Sans Gujarati';letter-spacing:0}
-.big button{padding:14px 4px;font-size:13px}.big button b{display:block;font:400 22px/1 AB;letter-spacing:.02em}
+.big button{padding:12px 4px;font-size:12px}.big button b{display:block;font:400 22px/1 AB;letter-spacing:.02em}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cat{display:flex;align-items:center;gap:9px;padding:7px;border-radius:14px;border:1.5px solid var(--line);background:#fff;text-align:left;font:700 12.5px/1.2 AR}
+.cat{display:flex;align-items:center;gap:9px;padding:7px;border-radius:14px;border:1.5px solid var(--line);background:#fff;text-align:left;font:700 12.5px/1.2 AR,'Noto Sans Gujarati'}
 .cat img{width:40px;height:40px;border-radius:20px 20px 7px 7px;object-fit:cover;flex:none}
 .cat.on{border-color:var(--cr);background:#FFF1EC;box-shadow:0 0 0 2px rgba(194,24,91,.15)}
 .cat .tw{display:inline-block;margin-top:3px;font:800 8.5px AR;letter-spacing:.14em;color:#fff;background:var(--g);padding:3px 7px;border-radius:9px}
+.cat em{font:800 9px AR;font-style:normal;color:var(--ink2);letter-spacing:.08em}
 .grp{grid-column:1/-1;font:800 10px AR;letter-spacing:.2em;color:var(--ink2);margin:4px 2px 0}
-.sh{position:relative;overflow:hidden;border-radius:22px;background:var(--g2);color:#fff;padding:18px 18px 16px;box-shadow:0 26px 50px -30px rgba(74,10,28,.8)}
-.sh::after{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,176,.35),transparent 70%)}
-.sh .k{font:800 10px AR;letter-spacing:.24em;color:#FFC9B0}.sh h2{font:400 24px/1.05 AB;margin:6px 0 10px;letter-spacing:.01em}
-.meta{display:flex;gap:8px;flex-wrap:wrap}.meta span{font:800 10px AR;letter-spacing:.12em;background:rgba(255,255,255,.16);padding:7px 10px;border-radius:12px}
-.meta span.ok{background:#fff;color:var(--wine)}
-.speech{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.trg{display:flex;flex-wrap:wrap;gap:6px}
+.tg2{border-radius:16px;padding:8px 11px;font:800 10px AR;letter-spacing:.1em;background:#FBEDEA;color:var(--ink2)}
+.tg2 i{font-style:normal;opacity:.65;margin-left:4px}
+.tg2.on{background:var(--g);color:#fff}
+.tg2:disabled{opacity:.35}
+.sh{position:relative;overflow:hidden;border-radius:22px;background:var(--g2);color:#fff;padding:16px 18px;box-shadow:0 26px 50px -30px rgba(74,10,28,.8)}
+.sh::after{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,176,.35),transparent 70%);pointer-events:none}
+.sh .k{font:800 10px AR;letter-spacing:.22em;color:#FFC9B0}.sh h2{font:400 23px/1.05 AB;margin:6px 0 10px;letter-spacing:.01em}
+.meta{display:flex;gap:7px;flex-wrap:wrap}.meta span{font:800 10px AR;letter-spacing:.1em;background:rgba(255,255,255,.16);padding:7px 10px;border-radius:12px}
+.meta span.ok{background:#fff;color:var(--wine)}.meta span.tgc{background:#FFC9B0;color:var(--wine)}
+.nav{display:flex;gap:8px;align-items:center;margin-top:12px;position:relative;z-index:2}
+.nav button{width:44px;height:44px;flex:none;border-radius:50%;background:rgba(255,255,255,.16);font:700 20px AR;color:#fff}
+.nav select{flex:1;min-width:0;height:44px;border:0;border-radius:14px;padding:0 10px;font:600 13px AR,'Noto Sans Gujarati';color:var(--ink);background:#fff}
+.nav .sf{width:auto;padding:0 12px;border-radius:22px;font:800 10px AR;letter-spacing:.12em}
+.speech{margin-top:14px;display:flex;flex-direction:column;gap:9px}
 .part{border-radius:16px;background:#FFF9F6;border:1.5px solid var(--line);padding:10px 14px 12px;position:relative}
+.part.give{background:#F2FAF5;border-color:#BFE3CC}.part.give .pl{color:#1E7B4A}.part.give .pl i{background:linear-gradient(120deg,#2FA36B,#1E7B4A)}
+.part.ask{background:#FFF1EC;border-color:#F5C3B5}
 .part .pl{font:800 9.5px AR;letter-spacing:.2em;color:var(--cr);display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .part .pl i{width:22px;height:22px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:400 11px AB;font-style:normal}
 .part [contenteditable]{font:500 18px/1.6 AR,'Noto Sans Gujarati';outline:none;border-radius:8px;padding:2px 4px;margin:0 -4px}
@@ -45,65 +57,89 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .part.edited::after{content:'EDITED';position:absolute;right:10px;top:10px;font:800 8.5px AR;letter-spacing:.14em;color:#fff;background:#8E1240;padding:3px 7px;border-radius:8px}
 .plain .part{background:transparent;border:0;padding:0}.plain .pl{display:none}.plain .part [contenteditable]{font-size:19px}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.btn{border:0;border-radius:28px;padding:15px 12px;font:800 12px AR;letter-spacing:.12em;color:#fff;background:var(--g);box-shadow:0 14px 26px -14px rgba(194,24,91,.8);display:flex;align-items:center;justify-content:center;gap:8px}
+.btn{border:0;border-radius:28px;padding:15px 12px;font:800 12px AR;letter-spacing:.12em;color:#fff;background:var(--g);box-shadow:0 14px 26px -14px rgba(194,24,91,.8);display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .btn.wine{background:var(--g2)}.btn.w{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px rgba(194,24,91,.3)}
+.btn.ai{background:linear-gradient(120deg,#0074A8,#4A0A1C);box-shadow:0 14px 26px -14px rgba(0,116,168,.8)}
 .btn.full{grid-column:1/-1}
-.tg{display:flex;align-items:center;justify-content:space-between;font:700 13px AR;margin-top:12px;color:var(--ink2)}
+.tgl{display:flex;align-items:center;justify-content:space-between;font:700 13px AR;margin-top:12px;color:var(--ink2)}
 .sw{width:44px;height:25px;border-radius:13px;background:#E8D5D2;position:relative;transition:.2s}.sw::after{content:'';position:absolute;left:3px;top:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}.sw.on{background:var(--cr)}.sw.on::after{left:22px}
 .rec{display:none;margin-top:14px;background:#FFF6F2;border-radius:18px;padding:14px}
 .rec.on{display:block}.rec .rr{display:flex;align-items:center;gap:12px}
 .rec .dot{width:14px;height:14px;border-radius:50%;background:#D9301F;animation:bl 1s infinite}@keyframes bl{50%{opacity:.2}}
 .rec b{font:400 26px/1 AB;font-variant-numeric:tabular-nums}.rec small{font:700 12px AR;color:var(--ink2);flex:1}
-.rec audio{width:100%;margin-top:10px}
-.verdict{margin-top:8px;font:700 13px AR}
+.rec audio{width:100%;margin-top:10px}.verdict{margin-top:8px;font:700 13px AR}
 .hooks{display:flex;flex-direction:column;gap:8px}
 .hk{display:flex;align-items:center;gap:10px;background:#FFF9F6;border-radius:14px;padding:10px 12px;font:600 14px/1.4 AR,'Noto Sans Gujarati'}
 .hk span{flex:1}.hk button{font:800 10px AR;letter-spacing:.12em;color:var(--cr);padding:6px 8px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(194,24,91,.25)}
 .tips li{font:600 13.5px/1.5 AR,'Noto Sans Gujarati';color:var(--ink2);margin:0 0 6px 18px}
 .cred{text-align:center;font:700 10px AR;letter-spacing:.3em;color:var(--ink2);padding:22px 0 0}.cred b{color:var(--cr)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat div{background:#FFF6F2;border-radius:14px;padding:10px;text-align:center}.stat b{display:block;font:400 22px/1 AB;color:var(--cr)}.stat small{font:800 9px AR;letter-spacing:.14em;color:var(--ink2)}
+/* sheets */
+.sheet{position:fixed;inset:0;z-index:70;background:rgba(20,2,8,.6);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .bx{background:#fff;width:100%;max-width:720px;max-height:90vh;overflow:auto;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.sheet h3{font:400 22px AB;margin-bottom:4px;display:flex;align-items:center;gap:10px}.sheet h3 span{margin-left:auto;font:800 10px AR;letter-spacing:.14em;color:var(--ink2)}
+.sheet p.sub{font:600 13px/1.5 AR;color:var(--ink2);margin-bottom:12px}
+.pbox{background:#1E0510;color:#FFE3D8;border-radius:16px;padding:14px;font:500 12.5px/1.55 ui-monospace,Menlo,Consolas,monospace,'Noto Sans Gujarati';white-space:pre-wrap;max-height:38vh;overflow:auto}
+.sheet .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.sheet .row3 .btn{padding:13px 6px;font-size:11px}
+.sheet textarea{width:100%;min-height:160px;border:1.5px solid var(--line);border-radius:14px;padding:12px;font:500 15px/1.5 AR,'Noto Sans Gujarati';color:var(--ink);background:#FFFCFA;margin-top:10px}
+.sheet .step{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font:800 11px AR;letter-spacing:.16em;color:var(--cr)}.sheet .step i{width:22px;height:22px;flex:none;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:400 11px AB;font-style:normal}
 /* teleprompter */
 .tp{position:fixed;inset:0;z-index:80;background:radial-gradient(120% 80% at 50% 0%,#4A0A1C,#14020a);color:#FFF3EC;display:none;flex-direction:column}
 .tp.on{display:flex}
-.tph{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(180deg,rgba(20,2,10,.95),rgba(20,2,10,0));position:relative;z-index:3}
-.tph button{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);font:800 13px AR;color:#fff}
+.tph{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;position:relative;z-index:3}
+.tph button{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);font:800 13px AR;color:#fff}.tph button.on{background:#fff;color:var(--wine)}
 .tph .tm{flex:1;text-align:center;font:400 30px/1 AB;font-variant-numeric:tabular-nums}.tph .tm small{display:block;font:800 9px AR;letter-spacing:.2em;color:#FFC9B0;margin-top:4px}
 .tpv{flex:1;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 72%,transparent 100%)}
-.tpt{position:absolute;left:0;right:0;padding:0 7vw;font:600 var(--tpf,40px)/1.5 AR,'Noto Sans Gujarati';will-change:transform;text-align:left}
-.tpt.mir{transform:scaleX(-1)}
-.tpt p{margin-bottom:.7em}.tpt em{font-style:normal;color:#FFC9B0}
+.tpt{position:absolute;left:0;right:0;padding:0 7vw;font:600 var(--tpf,40px)/1.5 AR,'Noto Sans Gujarati';will-change:transform}
+.tpt p{margin-bottom:.7em}.tpt em{font-style:normal;color:#FFC9B0}.tpt .gv{color:#9FE3BC}
 .tpline{position:absolute;left:0;right:0;top:34%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,201,176,.5),transparent);z-index:2;pointer-events:none}
-.tpb{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(20,2,10,.95),rgba(20,2,10,0));position:relative;z-index:3}
+.tpb{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));position:relative;z-index:3}
 .tpb button{height:48px;min-width:48px;padding:0 14px;border-radius:24px;background:rgba(255,255,255,.12);font:800 12px AR;letter-spacing:.08em;color:#fff}
 .tpb .play{background:var(--g);min-width:120px;font-size:13px}
-.tpb .on{background:#fff;color:var(--wine)}
-.cd{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font:400 160px/1 AB;color:#fff;z-index:4;background:rgba(20,2,10,.6)}
-.cd.on{display:flex}
+.cd{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font:400 160px/1 AB;color:#fff;z-index:4;background:rgba(20,2,10,.6)}.cd.on{display:flex}
 .prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.1)}.prog i{display:block;height:100%;width:0;background:var(--g)}
-#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--wine);color:#fff;font:700 14px AR;padding:12px 20px;border-radius:30px;opacity:0;transition:.3s;z-index:99;pointer-events:none}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--wine);color:#fff;font:700 14px AR;padding:12px 20px;border-radius:30px;opacity:0;transition:.3s;z-index:99;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:900px){.wrap{display:flex;flex-direction:column}.wrap .pan{width:100%;min-width:0}.cats{max-width:100%}.wrap>div{display:contents}#pCats{order:1}#pMain{order:2}.tt small{display:none}.wk{font-size:9px;padding:7px 9px;max-width:46vw;overflow:hidden;text-overflow:ellipsis}#pHooks{order:3}#pTips{order:4}.pan+.pan{margin-top:0}.cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.cat{flex:0 0 150px;scroll-snap-align:start}.grp{display:none}.part [contenteditable]{font-size:17px}.tpt{--tpf:34px}}
+@media(max-width:900px){.wrap{display:flex;flex-direction:column}.wrap>div{display:contents}.wrap .pan{width:100%;min-width:0;margin-top:0!important}#pCats{order:1}#pTrg{order:2}#pMain{order:3}#pHooks{order:4}#pTips{order:5}
+ .cats,.trg{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;max-width:100%}.cat{flex:0 0 150px;scroll-snap-align:start}.tg2{flex:none}.grp{display:none}
+ .part [contenteditable]{font-size:17px}.tpt{--tpf:34px}.tt small{display:none}.wk{font-size:9px;padding:7px 9px;max-width:44vw;overflow:hidden;text-overflow:ellipsis}.sheet .row3{grid-template-columns:1fr}}
 </style></head><body>
-<header class="top"><div class="tr"><a class="home" href="../" aria-label="Home">‹</a><div class="tt"><b>ELEVATOR SPEECH</b><small>30 / 60 sec · LVB weekly round</small></div><span class="wk" id="wk"></span></div></header>
+<header class="top"><div class="tr"><a class="home" href="../" aria-label="Home">‹</a><div class="tt"><b>ELEVATOR SPEECH</b><small>100 speeches · Give + Ask · LVB weekly round</small></div><span class="wk" id="wk"></span></div></header>
 <div class="wrap">
  <div>
   <div class="pan" id="pCats"><div class="lab">CATEGORY<span class="r" id="cn"></span></div><div class="cats" id="cats"></div></div>
+  <div class="pan" id="pTrg"><div class="lab">TRIGGER<span class="r" id="tn"></span></div><div class="trg" id="trg"></div></div>
   <div class="pan" id="pHooks"><div class="lab">MEMORY HOOKS · END LINE</div><div class="hooks" id="hooks"></div></div>
   <div class="pan" id="pTips"><div class="lab">5 GOLDEN RULES</div><ol class="tips" id="tips"></ol></div>
  </div>
  <div>
   <div class="pan" id="pMain">
+   <div class="stat"><div><b id="sAll">100</b><small>READY</small></div><div><b id="sMy">0</b><small>MY AI SPEECHES</small></div><div><b>19</b><small>TRIGGERS</small></div></div>
    <div class="seg" id="lang"><button data-v="hi" class="on">HINGLISH</button><button data-v="en">ENGLISH</button><button data-v="gu" class="gu">ગુજરાતી</button></div>
-   <div class="seg big" id="len" style="margin-top:10px"><button data-v="30" class="on"><b>30</b>SECONDS</button><button data-v="60"><b>60</b>SECONDS</button></div>
-   <div class="sh" style="margin-top:14px"><div class="k" id="kk"></div><h2 id="ttl"></h2><div class="meta"><span id="est"></span><span id="wc"></span><span id="fm">HOOK → INTRO → OFFER → ASK → MEMORY HOOK</span></div></div>
+   <div class="seg big" id="len" style="margin-top:10px"><button data-v="30" class="on"><b>30</b>SEC · GIVE + ASK</button><button data-v="60"><b>60</b>SEC · + STORY</button></div>
+   <div class="sh" style="margin-top:14px"><div class="k" id="kk"></div><h2 id="ttl"></h2><div class="meta"><span class="tgc" id="tgc"></span><span id="est"></span><span id="wc"></span></div>
+    <div class="nav"><button id="pv" aria-label="Previous">‹</button><select id="sel" aria-label="Choose speech"></select><button id="nx" aria-label="Next">›</button><button class="sf" id="shf">⤮</button></div></div>
    <div class="speech" id="sp"></div>
-   <div class="tg">Structure labels dikhayein<button class="sw on" id="stS"></button></div>
-   <div class="acts"><button class="btn wine full" id="tpGo">▶ TELEPROMPTER</button><button class="btn" id="recGo">🎙 PRACTICE &amp; RECORD</button><button class="btn w" id="cp">COPY TEXT</button><button class="btn w" id="wa">WHATSAPP</button><button class="btn w" id="rs">RESET EDITS</button></div>
+   <div class="tgl">Structure labels dikhayein<button class="sw on" id="stS" aria-label="Labels"></button></div>
+   <div class="acts"><button class="btn wine full" id="tpGo">▶ TELEPROMPTER</button><button class="btn" id="recGo">🎙 PRACTICE &amp; RECORD</button><button class="btn w" id="cp">COPY TEXT</button><button class="btn w" id="wa">WHATSAPP</button><button class="btn w" id="rs">RESET EDITS</button>
+    <button class="btn ai full" id="aiGo">✦ FULL PROMPT · NEXT 5 SPEECHES</button><button class="btn w full" id="imGo">⤓ PASTE AI SPEECHES · ADD TO STUDIO</button></div>
    <div class="rec" id="rec"><div class="rr"><span class="dot" id="rdot"></span><b id="rt">0:00</b><small id="rs2">Recording… bolna shuru kijiye</small><button class="btn" id="rStop" style="padding:10px 16px">■ STOP</button></div><audio id="ra" controls hidden></audio><div class="verdict" id="rv"></div></div>
    <div class="cred">DESIGNED &amp; DEVELOPED BY <b>SANX</b></div>
   </div>
  </div>
 </div>
-<div class="tp" id="tp"><div class="tph"><button id="tpX">✕</button><div class="tm"><span id="tpT">0:00</span><small id="tpG">TARGET 0:30</small></div><button id="tpM" title="Mirror">⇋</button></div>
+<div class="sheet" id="aiS"><div class="bx"><h3>✦ FULL PROMPT <span id="aiTag"></span></h3><p class="sub">Is selection ke hisaab se AI 5 nayi speeches banayega — ChatGPT, Claude ya Gemini mein paste kijiye. Jawab copy karke "PASTE AI SPEECHES" mein daaliye, speeches studio mein jud jayengi.</p>
+ <div class="pbox" id="pTxt"></div>
+ <div class="row3"><button class="btn" id="pCopy">COPY PROMPT</button><a class="btn wine" id="pGpt" target="_blank" rel="noopener">OPEN CHATGPT</a><a class="btn ai" id="pCl" target="_blank" rel="noopener">OPEN CLAUDE</a></div>
+ <button class="btn w full" id="aiX" style="width:100%;margin-top:10px">CLOSE</button></div></div>
+<div class="sheet" id="imS"><div class="bx"><h3>⤓ PASTE AI SPEECHES <span id="imTag"></span></h3><p class="sub">AI ka poora jawab yahan paste kijiye (### SPEECH 1 … format). Intro aur memory hook app apne aap jodega.</p>
+ <textarea id="imT" placeholder="### SPEECH 1&#10;TRIGGER: FOMO&#10;HOOK: …&#10;OFFER: …&#10;GIVE: …&#10;ASK: …"></textarea>
+ <div class="row3" style="grid-template-columns:1fr 1fr"><button class="btn" id="imAdd">ADD TO MY SPEECHES</button><button class="btn w" id="imX">CLOSE</button></div>
+ <button class="btn w" id="imClr" style="width:100%;margin-top:10px">DELETE ALL MY AI SPEECHES</button></div></div>
+<div class="tp" id="tp"><div class="tph"><button id="tpX" aria-label="Close">✕</button><div class="tm"><span id="tpT">0:00</span><small id="tpG">TARGET 0:30</small></div><button id="tpM" title="Mirror">⇋</button></div>
  <div class="tpv" id="tpv"><div class="tpline"></div><div class="tpt" id="tpt"></div><div class="cd" id="cd">3</div></div>
  <div class="tpb"><button id="fsM">A−</button><button id="spM">SLOW</button><button class="play" id="tpP">▶ START</button><button id="spP">FAST</button><button id="fsP">A+</button></div><div class="prog"><i id="tpPr"></i></div></div>
 <div id="toast"></div>
@@ -215,6 +251,61 @@ const CATS=[
  guj:'૫ થી ૧૦ વર્ષના બાળકો માટે ફેશન ક્લાસ — ડ્રોઇંગ, કલર અને ક્રિએટિવિટી, મજાની રીતે.',
  wa:'Namaste {name} ji 🙏\nBachchon (5–10 saal) ke liye fun fashion class — Graphikians Academy, Navsari. Call for details.\n📞 98259 79135'}
 ];
+/* Promo content — Hinglish */
+const P_HI={
+bridal:{kick:'BRIDAL COUTURE',
+ pts:['Lehenga, reception gown aur sherwani — ek theme','Body aur skin tone ke hisaab se design','Trial se final fitting tak personal care','Wedding season slots limited'],
+ heads:['Dulhan ek baar banti hai. **Look yaadgaar** ho','Aapki shaadi, **aapka signature** look','Lehenga nahi, **ek kahani** pehniye','Mirror dekh ke kahogi — **ye main hoon?**','Dulha-dulhan, **ek theme**, ek shaan','Readymade nahi, **sirf aapke liye**','Is season ki **sabse sundar** dulhan','Har photo mein **perfect fit**','Sapno ka lehenga, **aapke naap** ka','Shaadi ki tasveer, **umar bhar** saath','Reception look jo **sab yaad rakhein**','Dulhan ki chamak, **designer touch** se','Aapka rang, aapki body, **aapka design**','Ek look, **hazaar tareefein**','Couple look jo **album chura le**','Shaadi ki taiyari, **hum par chhodiye**','Kal ki dulhan, **aaj booking** kijiye','Designer bridal, **Navsari mein hi**','Dulhan ka dil, **designer ka hunar**','Sapna aapka, **design hamara**'],
+ cap:['Dulhan ek baar banti hai — toh look bhi ek dum aapka hona chahiye. 💍\nLehenga, reception gown aur dulhe ki sherwani — ek coordinated theme mein, aapki body aur skin tone ke hisaab se.\nWedding season ke slots limited hain. Aaj hi call kijiye.','Readymade lehenga sab pehente hain. Designer lehenga sirf aap. ✨\nTrial se final fitting tak — personal care, poori shaadi ke liye.\nDetails ke liye call / WhatsApp kijiye.']},
+family:{kick:'WEDDING FAMILY THEME',
+ pts:['Dulhan se dada-dadi tak — ek colour palette','Bride side + groom side dono ke liye','Har umar, har size ka designer fit','Album dekh ke sab poochenge — kisne banaya?'],
+ heads:['Poori family. **Ek theme.**','Family photo jo **frame mein lage**','Sab alag nahi, **sab saath** dikhen','Shaadi mein poori family ka **royal look**','Dadi se dulhan tak, **ek hi rang**','Album khulega, **sab poochenge**','Bride side, groom side — **dono perfect**','Ek parivaar, **ek pehchaan**','Shaadi ki photo mein **koi odd-one-out nahi**','Family ka look, **planned by designer**','Har relative **VIP lage**','Colour fight khatam, **theme ready**','Poore khandaan ka **matching magic**','Shaadi aapki, **chamak sabki**','Family theme — **hamari expertise**','Ek photo, **poori family ki shaan**','Mausi, chachi, bhabhi — **sab coordinated**','Shaadi mein entry ho toh **family ki**','Yaadein tab sundar, jab **family ek saath**','Wedding family look, **Navsari ka no. 1**'],
+ cap:['Shaadi mein sab alag-alag colour pehente hain, aur photo mein kuch jamta nahi. 😅\nHum poori family ke outfits ek colour palette mein design karte hain — dulhan se le kar dada-dadi tak.\nWedding family theme hamari expertise hai. Call / WhatsApp kijiye.','Album khulega aur sab poochenge — "ye kisne banaya?" 📸\nBride side + groom side, dono ke liye ek royal theme.\nIs season ke slots fill ho rahe hain.']},
+functions:{kick:'HALDI · MEHENDI · SANGEET · RECEPTION',
+ pts:['Har function ka alag design, ek hi theme','Haldi ka pila, mehendi ka hara — sab planned','Sangeet ke liye dance-friendly outfits','Reception ka grand look'],
+ heads:['Shaadi ek din ki nahi, **har function khaas**','Haldi se reception tak, **har look alag**','Sangeet mein **sabki nazar** aap par','Mehendi ka look, **photo ka hero**','Paanch function, **paanch avatar**','Har rasam ka **apna rang**','Dance karo bindaas, **outfit perfect**','Function badle, **look naya**','Haldi ki chamak, **designer andaaz**','Reception entry **jaise film ka scene**','Ek theme, **saare functions**','Har din naya, **har din sundar**','Sangeet night ki **queen aap**','Mehendi ki raat, **designer saath**','Functions ka plan, **outfits ready**','Rasam purani, **look naya**','Sabse zyada photos **aapki hi**','Shaadi ka har pal, **perfectly dressed**','Har function ka **signature look**','Aap tayyar, **function tayyar**'],
+ cap:['Shaadi ek din ki nahi hoti — haldi, mehendi, sangeet, shaadi aur reception. 🎉\nHar function ke liye alag design, lekin sab ek hi theme mein.\nApne functions ke liye abhi call kijiye.','Sangeet mein dance bhi karna hai aur sundar bhi dikhna hai? 💃\nComfortable bhi, designer bhi — har function ke liye.\nCall / WhatsApp for details.']},
+festival:{kick:'FESTIVAL LOOKS',
+ pts:['Navratri chaniya choli, Diwali family look','Garba groups ke liye matching sets','Har tyohar ka designer touch','Time par delivery, tension free'],
+ heads:['Tyohar aapka, **look sabse khaas**','Garba mein **sabse alag** aap','Diwali ki roshni, **designer outfit**','Chaniya choli jo **ghoome toh chamke**','Poora group, **ek matching look**','Is baar tyohar **designer wala**','Har tyohar ki **pehli pasand**','Garba ground ki **star** aap','Family Diwali, **ek rang**','Tyohar ki khushi, **dugni**','Navratri ke **nau din, nau look**','Society function mein **sabse aage**','Rang, roshni aur **aapka style**','Festive look, **zero tension**','Group photo jo **viral ho jaye**','Pooja se party tak, **perfect**','Tyohar mein **naya andaaz**','Designer chaniya choli, **aapke naap ki**','Har saal wahi? **Is baar naya**','Tyohar ka mood, **designer ka touch**'],
+ cap:['Navratri ho ya Diwali — tyohar ka look sabse khaas hona chahiye. 🪔\nGarba groups ke liye matching sets aur family ke liye festive theme.\nCall / WhatsApp kijiye.','Is baar garba ground pe sabki nazar aap par. 💫\nDesigner chaniya choli, aapke naap ki.\nDetails ke liye call kijiye.']},
+twinning:{kick:'TWINNING LOOKS',
+ pts:['Maa-beti, maa-beti-papa, siblings','Ek jaisa design, har size mein','Family photos ke liye perfect','Couple twinning bhi available'],
+ heads:['Maa aur beti, **ek jaisi pyaari**','Twinning jo **dil chhoo le**','Papa, mummy, beti — **ek theme**','Photo mein **pyaar dikhe**','Choti si copy, **badi si khushi**','Siblings ka **matching swag**','Couple look, **perfect pair**','Family twinning, **Instagram ready**','Maa-beti ki jodi, **sabse pyaari**','Ek design, **teen size**','Yaadein banaiye, **twinning mein**','Beti boli — **mummy jaisa chahiye!**','Saath dikhiye, **ek rang mein**','Twinning — **pyaar ka fashion**','Har frame mein **family bond**','Mother-daughter **goals**','Matching look, **unmatched memories**','Chhoti princess, **badi queen**','Family photo ka **best idea**','Pyaar wahi, **design naya**'],
+ cap:['Maa-beti, maa-beti-papa ya siblings — ek jaisa design, har size mein. 👩‍👧\nFamily photos ke liye sabse pyaara look.\nCall / WhatsApp kijiye.','Beti boli "mummy jaisa chahiye!" — toh banwa dijiye. 💕\nTwinning outfits jo yaadein ban jaayein.\nDetails ke liye call kijiye.']},
+special:{kick:'BIRTHDAY & ANNIVERSARY',
+ pts:['Birthday, anniversary, engagement','Godh bharai, pre-wedding shoot','Theme ke hisaab se designer look','Khaas din, khaas outfit'],
+ heads:['Khaas din, **khaas look**','Birthday pe **sabse alag** aap','Anniversary jo **phir se pyaar** jagaye','Pre-wedding shoot, **film jaisa look**','Godh bharai ka **pyaara andaaz**','Engagement look, **ring se bhi chamkila**','Party ki **star** aap','Har celebration ka **designer outfit**','Cake ke saath **look bhi perfect**','Ek din, **ek yaadgaar look**','Saal mein ek baar, **toh best**','Celebration aapka, **design hamara**','Photo jo **frame mein lage**','Party theme, **matching look**','Khushi ka din, **sundar dikhiye**','Anniversary pe **phir dulhan** jaisi','Shoot ready, **camera ready**','Har moment **special**','Is birthday **designer wala**','Special day, **special design**'],
+ cap:['Birthday, anniversary, engagement ya pre-wedding shoot — khaas din ka look bhi khaas. 🎂\nTheme ke hisaab se designer outfit.\nCall / WhatsApp kijiye.','Is anniversary phir se dulhan jaisi dikhiye. 💞\nDesigner look, aapke khaas din ke liye.\nDetails ke liye call kijiye.']},
+surprise:{kick:'SURPRISE GIFT OUTFIT',
+ pts:['Wife, girlfriend, beti ya maa ke liye','Designer outfit, sundar gift box mein','Size ki chinta nahi — purane outfit se naap','Unki smile, aapka gift'],
+ heads:['Gift jo **pehna ja sake**','Unki smile, **aapka surprise**','Wife ke liye **designer surprise**','Size ka secret, **hum sambhalenge**','Gift box khule, **aankhen chamke**','Maa ke liye **sabse pyaara** gift','Beti ka **dream dress**, surprise mein','Phool murjha jaate hain, **outfit yaad rehta hai**','Is baar gift **dil se**','Girlfriend ko **impress** kijiye','Surprise jo **yaad rahe**','Unki pasand, **hamara design**','Gift nahi, **ek ehsaas**','Anniversary surprise, **designer style**','Box mein **pyaar**, andar **outfit**','Bina bataye, **perfect fit**','Sabse khaas insaan, **sabse khaas gift**','Chocolate nahi, **couture**','Ek surprise, **hazaar duayein**','Gift karo **designer**'],
+ cap:['Phool murjha jaate hain, outfit yaad rehta hai. 🎁\nWife, girlfriend, beti ya maa ke liye designer outfit — sundar gift box mein.\nSize ki chinta nahi, purane outfit se naap le lete hain.','Unki smile hi aapka sabse bada gift hai. 💝\nSurprise designer outfit — hum sambhal lenge, aap bas gift kijiye.\nCall / WhatsApp kijiye.']},
+redesign:{kick:'RE-DESIGN STUDIO',
+ pts:['Purani saree, kurti ya dress se naya garment','Maa ki saree se beti ka lehenga','Pasand aaye tabhi payment','Yaadein wahi, look naya'],
+ heads:['Purani saree, **naya avatar**','Maa ki saree, **beti ka lehenga**','Yaadein wahi, **look naya**','Almari mein pada khazana, **naya design**','Pasand aaye **tabhi payment**','Purana kapda, **nayi kahani**','Shaadi ki saree **phir se pehniye**','Waste nahi, **redesign**','Emotion bachaiye, **style badhaiye**','Ek saree, **naya roop**','Dadi ki saree, **aaj ka fashion**','Purana bhi **designer** ban sakta hai','Almari kholiye, **magic dekhiye**','Kapda purana, **andaaz naya**','Yaad bhi, **fashion bhi**','Re-design — **smart fashion**','Banarasi saree, **naya lehenga**','Kurti se **party dress**','Purane ko **naya pyaar**','Fenkiye mat, **redesign** kijiye'],
+ cap:['Almari mein padi purani saree — maa ki, dadi ki, ya aapki shaadi ki. 💫\nUsse naya lehenga, kurti ya dress banaiye. Pasand aaye tabhi payment.\nCall / WhatsApp kijiye.','Maa ki shaadi ki saree se beti ka lehenga. 🥹\nYaadein wahi, look naya.\nDetails ke liye call kijiye.']},
+course:{kick:'FASHION DESIGNING FULL COURSE',
+ pts:['Sketch se stitching tak, sab practical','Apne designs, apna portfolio','Boutique shuru karne tak guidance','Graphikians Academy, Navsari'],
+ heads:['Shauk ko **career** banaiye','Apna **boutique**, apna naam','Fashion seekho, **pehchaan banao**','Design aapka, **label aapka**','Drawing se **dress tak**','Hunar jo **kamai** de','Fashion designer **banna hai?**','Sapna nahi, **ab plan**','Seekho, banao, **becho**','Apne kapde **khud design** karo','Talent hai? **Training hum denge**','Fashion ka **full course**, Navsari mein','Ek course, **poora career**','Boutique ki **chaabi** yahan','Creativity ko **income** banaiye','Practical seekho, **portfolio** banao','Fashion industry ka **pehla kadam**','Ghar baithe nahi, **studio mein** seekho','Aapka design, **duniya pehne**','Admissions open — **seats limited**'],
+ cap:['Fashion ka shauk hai? Usse career banaiye. ✂️\nSketch se stitching tak practical training, apna portfolio aur boutique shuru karne tak guidance.\nGraphikians Academy, Navsari. Admission details ke liye call kijiye.','Apna boutique, apna naam, apna label. 👗\nFashion Designing Full Course — seats limited.\nCall / WhatsApp kijiye.']},
+college:{kick:'SHORT COURSE · COLLEGE GIRLS',
+ pts:['Apne outfits khud design karo','College ke saath-saath seekho','Chaho toh side income bhi','Short course, fast results'],
+ heads:['College ke saath **fashion skill**','Apna outfit, **apna design**','Pocket money **khud kamao**','Style seekho, **side income** banao','Friends poochenge — **kahan se liya?**','Short course, **long benefits**','College queen ka **design secret**','Shauk ko **skill** banao','Weekend mein **fashion designer**','Degree ke saath **hunar** bhi','Apni **trend** khud banao','Fest ka look, **khud design**','Instagram ready **skills**','Ek course, **naya confidence**','Copy nahi, **create** karo','Fashion seekho, **future bachao**','Hostel se **boutique tak**','Style + skill = **aap**','College girls ka **favourite course**','Seats limited, **jaldi karo**'],
+ cap:['College ke saath-saath fashion seekho — apne outfits khud design karo. 👩‍🎓\nShort course, aur chaho toh side income bhi.\nAdmission details ke liye call kijiye.','Friends poochenge "kahan se liya?" — bolo "khud design kiya!" ✨\nCollege girls ke liye short fashion course.\nCall / WhatsApp kijiye.']},
+housewives:{kick:'SHORT COURSE · HOUSEWIVES',
+ pts:['Ghar ke kaam ke saath seekhiye','Apna chhota boutique shuru kijiye','Family ke kapde khud design','Hunar jo aapki pehchaan bane'],
+ heads:['Ghar sambhala, **ab hunar bhi**','Apni **pehchaan** banaiye','Ghar se **boutique tak**','Aapka hunar, **aapki kamai**','Sapne abhi **khatam nahi** hue','Family ke kapde, **aapka design**','Khud ke liye **ek naya shauk**','Housewife nahi, **home designer**','Seekhne ki **koi umar nahi**','Aapka time, **aapka talent**','Kitty party mein **sabse stylish**','Chhota course, **bada badlav**','Apna boutique, **apni shaan**','Ghar baithe **income ki shuruaat**','Hunar seekho, **confidence pao**','Aaj apne liye **ek kadam**','Beti ka lehenga, **mummy ka design**','Aapki creativity ko **pankh**','Mahilaon ka **favourite course**','Admissions open — **aaj call kijiye**'],
+ cap:['Ghar sambhalte-sambhalte apne sapne bhool gayi? Ab nahi. 🌸\nHousewives ke liye short fashion course — hunar se apna chhota boutique tak.\nAdmission details ke liye call kijiye.','Seekhne ki koi umar nahi hoti. 💪\nApne talent ko apni pehchaan banaiye.\nCall / WhatsApp kijiye.']},
+men:{kick:'SHORT COURSE · MEN',
+ pts:['Kurta, bandhgala, sherwani design','Tailors aur menswear shops ke liye','Naye trends, naya level','Business badhane wala hunar'],
+ heads:['Menswear ka **naya level**','Tailor se **designer** baniye','Sherwani design, **aapke haath**','Kurta nahi, **statement**','Business badhao, **design seekho**','Mard bhi **fashion** seekhte hain','Bandhgala ka **perfect cut**','Dukaan wahi, **level naya**','Trend follow nahi, **set karo**','Groom ka look, **aapka design**','Menswear ki **demand**, aapki skill','Naye customers, **naye designs**','Fashion = **business**','Stitching se **styling tak**','Aapki shop, **designer label**','Shaadi season ka **fayda uthao**','Skill upgrade, **income upgrade**','Menswear course, **Navsari mein**','Har kurta **signature**','Seats limited — **call now**'],
+ cap:['Tailor ho ya menswear shop — design seekhiye, business badhaiye. 🧵\nKurta, bandhgala aur sherwani design ka short course.\nAdmission details ke liye call kijiye.','Groom ka look ab aapka design. 🤵\nMenswear ka naya level — Graphikians Academy, Navsari.\nCall / WhatsApp kijiye.']},
+kids:{kick:'KIDS FASHION CLASS · 5–10 YRS',
+ pts:['Drawing, colours aur creativity','Mazedaar, khel-khel mein','Screen time kam, talent zyada','Chhote haathon ke bade sapne'],
+ heads:['Chhote haath, **bade sapne**','Screen nahi, **sketch**','Bachchon ki **creativity** jagaiye','Little **designers** ki class','Khel-khel mein **fashion**','Colours se **confidence**','Aapka bachcha, **future designer**','Vacation ka **best use**','Drawing ka shauk, **design ka hunar**','Mazaa bhi, **seekhna bhi**','Mobile chhodo, **colours pakdo**','Chhoti umar, **badi soch**','Bachche banayenge **apni dress**','Creativity ka **pehla class**','Weekend ki **sabse mazedaar** class','Har bachcha **artist**','Kal ka designer, **aaj ki class**','Talent ko **sahi disha**','5 se 10 saal — **fashion fun**','Seats limited — **aaj enroll**'],
+ cap:['Mobile chhodo, colours pakdo! 🎨\nKids (5–10 saal) ke liye fashion class — drawing, colours aur creativity, mazedaar tareeke se.\nAdmission details ke liye call kijiye.','Chhote haathon ke bade sapne. ✏️\nAapke bachche ki creativity ko sahi disha dijiye.\nCall / WhatsApp kijiye.']}
+};
 /* Elevator speeches — parts: h=hook, s=story (60s only), o=offer, m=more (60s only), a=ask */
 const EV_COMMON={
  intro:{hi:'Main hoon Vibhuti Patel — The Classic Curves aur Graphikians Academy, Navsari.',en:'I\'m Vibhuti Patel — The Classic Curves and Graphikians Academy, Navsari.',gu:'હું વિભૂતિ પટેલ — The Classic Curves અને ગ્રાફિકિયન્સ એકેડમી, નવસારી.'},
@@ -277,62 +368,556 @@ kids:{
  gu:{h:'આજનાં બાળકો આખો દિવસ ફોનમાં રહે છે — તો કેમ ન તેમના હાથમાં રંગ આપીએ?',s:"જ્યારે બાળક પોતાની ઢીંગલી માટે જાતે ડ્રેસ ડિઝાઇન કરે, ત્યારે તેની આંખમાં જે ચમક હોય — એ જ સાચું શીખવું છે.",o:'5 થી 10 વર્ષનાં બાળકો માટે ફેશન ક્લાસ — ડ્રોઇંગ, રંગો અને ક્રિએટિવિટી, મજેદાર રીતે.',m:'સ્ક્રીન ટાઇમ ઓછો, કૉન્ફિડન્સ વધુ.',a:'મને માતા-પિતા, પ્લે સ્કૂલ અને હૉબી ક્લાસ સેન્ટર સાથે મળાવો.'}}
 };
 
+const LIB=[];
+/* 100 speeches — batch 1 (bridal 14, family 6). parts: [hook, offer, give, ask] */
+LIB.push(
+{c:'bridal',t:'fomo',
+ hi:['Jan–Feb ki shaadiyon ke designer slots abhi se bharne lage hain.','Hum dulhan ka lehenga, reception gown aur dulhe ki sherwani ek theme mein design karte hain.','Aaj ka give: lehenga ka fabric hamesha shaadi ki lighting mein check kijiye, dukaan ki light mein nahi.','Mujhe un families se milwaiye jinke ghar Jan–Feb mein shaadi hai.'],
+ en:['Designer slots for January–February weddings are already filling up.','We design the bride\'s lehenga, reception gown and the groom\'s sherwani in one theme.','Today\'s give: always check lehenga fabric in wedding lighting, not shop lighting.','Introduce me to families with a wedding in January or February.'],
+ gu:['જાન્યુઆરી–ફેબ્રુઆરીનાં લગ્નના ડિઝાઇનર સ્લોટ અત્યારથી ભરાવા લાગ્યા છે.','અમે દુલ્હનનો લહેંગો, રિસેપ્શન ગાઉન અને વરરાજાની શેરવાની એક થીમમાં ડિઝાઇન કરીએ છીએ.','આજનું ગિવ: લહેંગાનું ફેબ્રિક હંમેશા લગ્નની લાઇટમાં ચેક કરો, દુકાનની લાઇટમાં નહીં.','મને એવા પરિવારો સાથે મળાવો જેમના ઘરે જાન્યુઆરી–ફેબ્રુઆરીમાં લગ્ન છે.']},
+{c:'bridal',t:'urgency',
+ hi:['Designer lehenga ko banne mein 45 se 60 din lagte hain — aur shaadi ki date nahi rukti.','Sketch, fabric, trial aur final fitting — hum sab time par poora karte hain.','Aaj ka give: shaadi se kam se kam do mahine pehle outfit ki planning shuru kijiye.','Mujhe un families se milwaiye jinki shaadi ki date abhi-abhi fix hui hai.'],
+ en:['A designer lehenga takes 45 to 60 days to make — and the wedding date won\'t wait.','Sketch, fabric, trial and final fitting — we finish everything on time.','Today\'s give: start planning the wedding outfit at least two months ahead.','Introduce me to families whose wedding date has just been fixed.'],
+ gu:['ડિઝાઇનર લહેંગો બનતાં 45 થી 60 દિવસ લાગે છે — અને લગ્નની તારીખ રાહ જોતી નથી.','સ્કેચ, ફેબ્રિક, ટ્રાયલ અને ફાઇનલ ફિટિંગ — અમે બધું સમયસર પૂરું કરીએ છીએ.','આજનું ગિવ: લગ્નના ઓછામાં ઓછા બે મહિના પહેલાં આઉટફિટનું પ્લાનિંગ શરૂ કરો.','મને એવા પરિવારો સાથે મળાવો જેમના લગ્નની તારીખ હમણાં જ નક્કી થઈ છે.']},
+{c:'bridal',t:'scarcity',
+ hi:['Har bride ko personal attention milna chahiye — isliye hum ek season mein limited brides hi lete hain.','Har dulhan ka look uski body aur skin tone ke hisaab se, bilkul alag.','Aaj ka give: heavy lehenga ke saath halki jewellery — look zyada classy lagta hai.','Mujhe un brides se milwaiye jo readymade se kuch alag chahti hain.'],
+ en:['Every bride deserves personal attention — so we take only a limited number of brides each season.','Each bride\'s look is made for her body and skin tone — completely unique.','Today\'s give: with a heavy lehenga, keep the jewellery lighter — it looks far more classy.','Introduce me to brides who want something better than ready-made.'],
+ gu:['દરેક દુલ્હનને પર્સનલ ધ્યાન મળવું જોઈએ — એટલે અમે એક સીઝનમાં મર્યાદિત દુલ્હન જ લઈએ છીએ.','દરેક દુલ્હનનો લુક તેના શરીર અને સ્કિન ટોન મુજબ, એકદમ અલગ.','આજનું ગિવ: ભારે લહેંગા સાથે હળવી જ્વેલરી — લુક વધુ ક્લાસી લાગે છે.','મને એવી દુલ્હન સાથે મળાવો જે રેડીમેડથી કંઈક અલગ ઇચ્છે છે.']},
+{c:'bridal',t:'emotion',
+ hi:['Ek maa ka sabse bada sapna — beti ko dulhan ke roop mein dekhna.','Us sapne ko hum design karte hain — lehenga se le kar reception look tak.','Aaj ka give: dulhan ke outfit mein maa ki koi ek purani cheez zaroor jodiye — yaad hamesha saath rahegi.','Mujhe un maaon se milwaiye jinki beti ki shaadi is season mein hai.'],
+ en:['A mother\'s biggest dream — seeing her daughter as a bride.','We design that dream — from the lehenga to the reception look.','Today\'s give: add one small heirloom from the mother to the bridal outfit — the memory stays forever.','Introduce me to mothers whose daughter is getting married this season.'],
+ gu:['એક માનું સૌથી મોટું સપનું — દીકરીને દુલ્હનના રૂપમાં જોવી.','એ સપનાને અમે ડિઝાઇન કરીએ છીએ — લહેંગાથી રિસેપ્શન લુક સુધી.','આજનું ગિવ: દુલ્હનના આઉટફિટમાં માની કોઈ એક જૂની વસ્તુ જરૂર જોડો — યાદ હંમેશા સાથે રહેશે.','મને એવી માતાઓ સાથે મળાવો જેમની દીકરીનાં લગ્ન આ સીઝનમાં છે.']},
+{c:'bridal',t:'regret',
+ hi:['Shaadi ki photo 30 saal rehti hai — galat lehenga ka afsos bhi.','Isliye hum pehle sketch dikhate hain, phir trial, phir perfect fitting.','Aaj ka give: bridal outfit ka final trial shaadi se 10 din pehle zaroor rakhiye.','Mujhe un families se milwaiye jo abhi lehenga dhoondh rahi hain.'],
+ en:['Wedding photos last 30 years — and so does the regret of a wrong lehenga.','That\'s why we show a sketch first, then a trial, then the perfect fitting.','Today\'s give: always keep the final bridal trial 10 days before the wedding.','Introduce me to families who are still searching for the lehenga.'],
+ gu:['લગ્નના ફોટા 30 વર્ષ રહે છે — ખોટા લહેંગાનો અફસોસ પણ.','એટલે અમે પહેલાં સ્કેચ બતાવીએ છીએ, પછી ટ્રાયલ, પછી પરફેક્ટ ફિટિંગ.','આજનું ગિવ: બ્રાઇડલ આઉટફિટની ફાઇનલ ટ્રાયલ લગ્નના 10 દિવસ પહેલાં જરૂર રાખો.','મને એવા પરિવારો સાથે મળાવો જે હજી લહેંગો શોધી રહ્યા છે.']},
+{c:'bridal',t:'authority',
+ hi:['Main designer bhi hoon aur fashion teacher bhi — design ka har niyam roz sikhati hoon.','Wahi samajh har dulhan ke lehenge mein jaati hai — cut, colour aur fall.','Aaj ka give: chhoti height ki dulhan ke liye vertical work wala lehenga lambai badhata hai.','Mujhe bridal makeup artists aur wedding planners se milwaiye.'],
+ en:['I\'m a designer and a fashion teacher — I teach the rules of design every day.','That knowledge goes into every bride\'s lehenga — cut, colour and fall.','Today\'s give: for a petite bride, a lehenga with vertical work adds height.','Introduce me to bridal makeup artists and wedding planners.'],
+ gu:['હું ડિઝાઇનર પણ છું અને ફેશન ટીચર પણ — ડિઝાઇનના દરેક નિયમ રોજ શીખવું છું.','એ જ સમજ દરેક દુલ્હનના લહેંગામાં જાય છે — કટ, કલર અને ફૉલ.','આજનું ગિવ: નાની હાઇટની દુલ્હન માટે વર્ટિકલ વર્કવાળો લહેંગો ઊંચાઈ વધારે છે.','મને બ્રાઇડલ મેકઅપ આર્ટિસ્ટ અને વેડિંગ પ્લાનર સાથે મળાવો.']},
+{c:'bridal',t:'curiosity',
+ hi:['Kya aap jaante hain, dulhan ki photo mein sabse pehle kya dikhta hai? Na chehra, na jewellery…','…uska lehenga ka fall. Hum wahi perfect banate hain — har dulhan ke liye alag.','Aaj ka give: lehenga ka kali-cut fall photo mein sabse royal dikhta hai.','Mujhe wedding photographers aur pre-wedding shoot studios se milwaiye.'],
+ en:['Do you know what shows first in a bride\'s photo? Not her face, not the jewellery…','…it\'s the fall of her lehenga. We make that perfect — different for every bride.','Today\'s give: a kali-cut lehenga has the most royal fall in photos.','Introduce me to wedding photographers and pre-wedding shoot studios.'],
+ gu:['ખબર છે, દુલ્હનના ફોટામાં સૌથી પહેલાં શું દેખાય છે? ન ચહેરો, ન જ્વેલરી…','…તેના લહેંગાનો ફૉલ. અમે એ જ પરફેક્ટ બનાવીએ છીએ — દરેક દુલ્હન માટે અલગ.','આજનું ગિવ: કળી-કટ લહેંગાનો ફૉલ ફોટામાં સૌથી રૉયલ દેખાય છે.','મને વેડિંગ ફોટોગ્રાફર અને પ્રી-વેડિંગ શૂટ સ્ટુડિયો સાથે મળાવો.']},
+{c:'bridal',t:'story',
+ hi:['Sochiye — dulhan stage par aati hai aur ek pal ke liye poora hall chup ho jaata hai.','Woh pal hum design karte hain — lehenga, dupatta aur entry look.','Aaj ka give: entry ke liye lamba trail wala dupatta sabse dramatic lagta hai.','Mujhe un families se milwaiye jo dulhan ki entry yaadgaar banana chahti hain.'],
+ en:['Imagine — the bride walks onto the stage and the whole hall goes quiet for a moment.','We design that moment — the lehenga, the dupatta and the entry look.','Today\'s give: a dupatta with a long trail makes the most dramatic entry.','Introduce me to families who want an unforgettable bridal entry.'],
+ gu:['વિચારો — દુલ્હન સ્ટેજ પર આવે અને એક પળ માટે આખો હૉલ શાંત થઈ જાય.','એ પળ અમે ડિઝાઇન કરીએ છીએ — લહેંગો, દુપટ્ટો અને એન્ટ્રી લુક.','આજનું ગિવ: એન્ટ્રી માટે લાંબી ટ્રેલવાળો દુપટ્ટો સૌથી ડ્રામેટિક લાગે છે.','મને એવા પરિવારો સાથે મળાવો જે દુલ્હનની એન્ટ્રી યાદગાર બનાવવા માંગે છે.']},
+{c:'bridal',t:'contrast',
+ hi:['Readymade lehenga mein dulhan size ke hisaab se adjust hoti hai — designer lehenga dulhan ke hisaab se banta hai.','Yahi fark hai — aur yahi hum karte hain.','Aaj ka give: readymade le rahe ho toh blouse hamesha alag se stitch karwaiye.','Mujhe un brides se milwaiye jo showroom ghoom-ghoom kar thak gayi hain.'],
+ en:['With a ready-made lehenga, the bride adjusts to the size — a designer lehenga adjusts to the bride.','That\'s the difference — and that\'s what we do.','Today\'s give: if you buy ready-made, always get the blouse stitched separately.','Introduce me to brides who are tired of going from showroom to showroom.'],
+ gu:['રેડીમેડ લહેંગામાં દુલ્હન સાઇઝ મુજબ ગોઠવાય છે — ડિઝાઇનર લહેંગો દુલ્હન મુજબ બને છે.','આ જ ફરક છે — અને આ જ અમે કરીએ છીએ.','આજનું ગિવ: રેડીમેડ લો તો બ્લાઉઝ હંમેશા અલગથી સીવડાવો.','મને એવી દુલ્હન સાથે મળાવો જે શોરૂમ ફરી-ફરીને થાકી ગઈ છે.']},
+{c:'bridal',t:'pride',
+ hi:['Har maa-baap chahte hain ki log kahein — "dulhan sabse sundar lagi."','Hum aisa look banate hain ki ye baat har mehmaan kahe.','Aaj ka give: dulhan ka colour uski skin tone ke undertone se chuniye — warm ya cool.','Mujhe un families se milwaiye jo beti ki shaadi ki taiyari kar rahi hain.'],
+ en:['Every parent wants people to say — "the bride looked the most beautiful."','We create a look that makes every guest say it.','Today\'s give: choose the bride\'s colour by her skin undertone — warm or cool.','Introduce me to families preparing for their daughter\'s wedding.'],
+ gu:['દરેક મા-બાપ ઇચ્છે છે કે લોકો કહે — "દુલ્હન સૌથી સુંદર લાગી."','અમે એવો લુક બનાવીએ છીએ કે દરેક મહેમાન આ વાત કહે.','આજનું ગિવ: દુલ્હનનો રંગ તેની સ્કિન ટોનના અન્ડરટોન મુજબ પસંદ કરો — વૉર્મ કે કૂલ.','મને એવા પરિવારો સાથે મળાવો જે દીકરીનાં લગ્નની તૈયારી કરી રહ્યા છે.']},
+{c:'bridal',t:'question',
+ hi:['Shaadi ki shopping mein sabse zyada tension kis cheez ki hoti hai? Dulhan ke lehenge ki.','Woh tension hum le lete hain — design se delivery tak.','Aaj ka give: lehenga order karte waqt delivery date shaadi se 15 din pehle likhwaiye.','Mujhe un logon se milwaiye jinke ghar shaadi ki shopping shuru hone wali hai.'],
+ en:['What causes the most stress in wedding shopping? The bride\'s lehenga.','We take that stress away — from design to delivery.','Today\'s give: when ordering, put the delivery date 15 days before the wedding in writing.','Introduce me to people whose wedding shopping is about to begin.'],
+ gu:['લગ્નની ખરીદીમાં સૌથી વધુ ટેન્શન શેનું હોય છે? દુલ્હનના લહેંગાનું.','એ ટેન્શન અમે લઈ લઈએ છીએ — ડિઝાઇનથી ડિલિવરી સુધી.','આજનું ગિવ: લહેંગો ઓર્ડર કરો ત્યારે ડિલિવરી તારીખ લગ્નના 15 દિવસ પહેલાંની લખાવો.','મને એવા લોકો સાથે મળાવો જેમના ઘરે લગ્નની ખરીદી શરૂ થવાની છે.']},
+{c:'bridal',t:'exclusive',
+ hi:['Aapki beti ka lehenga kisi aur ke paas nahi hoga — kabhi nahi.','Har design sirf ek baar banta hai, sirf ek dulhan ke liye.','Aaj ka give: designer se hamesha apne design ka sketch copy le kar rakhiye.','Mujhe un families se milwaiye jo kuch bilkul unique chahti hain.'],
+ en:['Your daughter\'s lehenga will never be worn by anyone else — ever.','Every design is made once, for one bride only.','Today\'s give: always keep a copy of your design sketch from the designer.','Introduce me to families who want something truly one of a kind.'],
+ gu:['તમારી દીકરીનો લહેંગો બીજા કોઈ પાસે નહીં હોય — ક્યારેય નહીં.','દરેક ડિઝાઇન ફક્ત એક જ વાર બને છે, ફક્ત એક દુલ્હન માટે.','આજનું ગિવ: ડિઝાઇનર પાસેથી હંમેશા પોતાની ડિઝાઇનનો સ્કેચ કૉપી રાખો.','મને એવા પરિવારો સાથે મળાવો જે કંઈક એકદમ યુનિક ઇચ્છે છે.']},
+{c:'bridal',t:'convenience',
+ hi:['Dulhan ke paas time kam hota hai aur kaam zyada.','Isliye hum ek hi jagah — design, fabric, stitching aur fitting — sab sambhalte hain.','Aaj ka give: saare trials ek list mein likhiye — kis din kaunsa outfit.','Mujhe working brides aur unki families se milwaiye.'],
+ en:['A bride has little time and a lot to do.','So we handle everything in one place — design, fabric, stitching and fitting.','Today\'s give: write all trials in one list — which outfit on which day.','Introduce me to working brides and their families.'],
+ gu:['દુલ્હન પાસે સમય ઓછો અને કામ વધારે હોય છે.','એટલે અમે એક જ જગ્યાએ — ડિઝાઇન, ફેબ્રિક, સિલાઈ અને ફિટિંગ — બધું સંભાળીએ છીએ.','આજનું ગિવ: બધી ટ્રાયલ એક લિસ્ટમાં લખો — કયા દિવસે કયો આઉટફિટ.','મને વર્કિંગ દુલ્હન અને તેમના પરિવારો સાથે મળાવો.']},
+{c:'bridal',t:'humor',
+ hi:['Shaadi mein dulha late aa sakta hai — lehenga nahi!','Isliye hum time par delivery ka vaada karte hain, aur nibhate hain.','Aaj ka give: shaadi ke din ek chhoti emergency kit rakhiye — safety pins, dhaaga, tape.','Mujhe un families se milwaiye jinke ghar band-baaja bajne wala hai.'],
+ en:['At a wedding the groom can be late — the lehenga can\'t!','That\'s why we promise on-time delivery, and keep it.','Today\'s give: keep a small emergency kit on the wedding day — safety pins, thread, tape.','Introduce me to families where the wedding band is about to play.'],
+ gu:['લગ્નમાં વરરાજા મોડા આવી શકે — લહેંગો નહીં!','એટલે અમે સમયસર ડિલિવરીનું વચન આપીએ છીએ, અને નિભાવીએ છીએ.','આજનું ગિવ: લગ્નના દિવસે નાની ઇમરજન્સી કિટ રાખો — સેફ્ટી પિન, દોરો, ટેપ.','મને એવા પરિવારો સાથે મળાવો જેમના ઘરે શરણાઈ વાગવાની છે.']},
+{c:'family',t:'social',
+ hi:['Aaj kal Navsari ki shaadiyon mein ek naya trend hai — poori family ek theme mein.','Hum bride side aur groom side, dono families ke outfits ek colour palette mein design karte hain.','Aaj ka give: family theme mein 2 main colours aur 1 accent colour se zyada mat rakhiye.','Mujhe un families se milwaiye jinke ghar shaadi hai.'],
+ en:['There\'s a new trend in Navsari weddings — the whole family in one theme.','We design both the bride\'s and groom\'s families in one colour palette.','Today\'s give: in a family theme, keep 2 main colours and just 1 accent colour.','Introduce me to families with a wedding at home.'],
+ gu:['આજકાલ નવસારીનાં લગ્નમાં એક નવો ટ્રેન્ડ છે — આખો પરિવાર એક થીમમાં.','અમે કન્યા પક્ષ અને વર પક્ષ, બંને પરિવારના કપડાં એક કલર પેલેટમાં ડિઝાઇન કરીએ છીએ.','આજનું ગિવ: ફેમિલી થીમમાં 2 મુખ્ય રંગ અને ફક્ત 1 એક્સેન્ટ રંગ રાખો.','મને એવા પરિવારો સાથે મળાવો જેમના ઘરે લગ્ન છે.']},
+{c:'family',t:'regret',
+ hi:['Album khulta hai — aur ek mama-ji neon green mein! Phir saalon tak wahi photo.','Isliye hum poori family ke outfits pehle se plan karte hain.','Aaj ka give: family ka WhatsApp group banaiye aur colour palette pehle hi share kijiye.','Mujhe un families se milwaiye jo shaadi ki planning shuru kar rahi hain.'],
+ en:['The album opens — and one uncle is in neon green! That photo stays for years.','That\'s why we plan the whole family\'s outfits in advance.','Today\'s give: make a family WhatsApp group and share the colour palette early.','Introduce me to families starting their wedding planning.'],
+ gu:['આલ્બમ ખૂલે — અને એક મામા નિયૉન ગ્રીનમાં! પછી વર્ષો સુધી એ જ ફોટો.','એટલે અમે આખા પરિવારના આઉટફિટ પહેલેથી પ્લાન કરીએ છીએ.','આજનું ગિવ: પરિવારનું WhatsApp ગ્રુપ બનાવો અને કલર પેલેટ પહેલેથી શેર કરો.','મને એવા પરિવારો સાથે મળાવો જે લગ્નનું પ્લાનિંગ શરૂ કરી રહ્યા છે.']},
+{c:'family',t:'value',
+ hi:['Poori family ka look ek designer se — matlab kam bhaag-daud, kam kharcha, zyada shaan.','Hum har umar aur har size ke liye ek theme mein outfits banate hain.','Aaj ka give: bachchon ke outfits shaadi se sirf 2 hafte pehle final fitting kijiye — woh jaldi badhte hain.','Mujhe joint families aur samaj ke shaadi coordinators se milwaiye.'],
+ en:['The whole family\'s look from one designer — less running around, less cost, more grandeur.','We make outfits for every age and size in one theme.','Today\'s give: do kids\' final fitting only 2 weeks before the wedding — they grow fast.','Introduce me to joint families and community wedding coordinators.'],
+ gu:['આખા પરિવારનો લુક એક જ ડિઝાઇનર પાસેથી — એટલે ઓછી દોડધામ, ઓછો ખર્ચ, વધુ શાન.','અમે દરેક ઉંમર અને દરેક સાઇઝ માટે એક થીમમાં આઉટફિટ બનાવીએ છીએ.','આજનું ગિવ: બાળકોનું ફાઇનલ ફિટિંગ લગ્નના ફક્ત 2 અઠવાડિયા પહેલાં કરો — તેઓ જલ્દી મોટા થાય છે.','મને સંયુક્ત પરિવારો અને સમાજના લગ્ન કોઓર્ડિનેટર સાથે મળાવો.']},
+{c:'family',t:'pride',
+ hi:['Jab poori family ek saath entry karti hai — log khade ho kar dekhte hain.','Woh royal entry hum design karte hain — dada-dadi se le kar chhote bachchon tak.','Aaj ka give: family entry ke liye ladies ek shade, gents uska darker shade — perfect lagta hai.','Mujhe un families se milwaiye jo shaadi mein grand entry chahti hain.'],
+ en:['When the whole family walks in together — people stand up to watch.','We design that royal entry — from grandparents to the little ones.','Today\'s give: for the family entry, ladies in one shade and gents in its darker shade look perfect.','Introduce me to families who want a grand entry at the wedding.'],
+ gu:['જ્યારે આખો પરિવાર સાથે એન્ટ્રી કરે — લોકો ઊભા થઈને જુએ છે.','એ રૉયલ એન્ટ્રી અમે ડિઝાઇન કરીએ છીએ — દાદા-દાદીથી નાનાં બાળકો સુધી.','આજનું ગિવ: ફેમિલી એન્ટ્રી માટે બહેનો એક શેડમાં, ભાઈઓ તેના ડાર્ક શેડમાં — પરફેક્ટ લાગે છે.','મને એવા પરિવારો સાથે મળાવો જે લગ્નમાં ગ્રાન્ડ એન્ટ્રી ઇચ્છે છે.']},
+{c:'family',t:'pas',
+ hi:['Shaadi mein sabse zyada jhagde kis baat par hote hain? Kaun kya pehnega!','Hum poori family ka theme ek baar mein tay kar dete hain — sab khush, koi tension nahi.','Aaj ka give: theme decide karte waqt sabse bade buzurg ki pasand pehle poochiye.','Mujhe un families se milwaiye jinke ghar badi shaadi hai.'],
+ en:['What do families argue about most at weddings? Who will wear what!','We settle the whole family\'s theme in one go — everyone happy, no tension.','Today\'s give: when deciding the theme, ask the eldest member\'s choice first.','Introduce me to families with a big wedding coming up.'],
+ gu:['લગ્નમાં સૌથી વધુ ઝઘડા શેના પર થાય છે? કોણ શું પહેરશે!','અમે આખા પરિવારની થીમ એક જ વારમાં નક્કી કરી દઈએ છીએ — સૌ ખુશ, કોઈ ટેન્શન નહીં.','આજનું ગિવ: થીમ નક્કી કરતી વખતે સૌથી મોટા વડીલની પસંદ પહેલાં પૂછો.','મને એવા પરિવારો સાથે મળાવો જેમના ઘરે મોટાં લગ્ન છે.']},
+{c:'family',t:'fomo',
+ hi:['Is season sabse zyada demand family theme ki hai — aur family ke outfits mein sabse zyada time lagta hai.','Hum 10 se 50 logon tak ki family ka look ek theme mein design karte hain.','Aaj ka give: badi family ka theme kam se kam 60 din pehle final kijiye.','Mujhe un families se milwaiye jinke ghar March tak shaadi hai.'],
+ en:['Family themes are in the highest demand this season — and family outfits take the longest to make.','We design one-theme looks for families of 10 to 50 people.','Today\'s give: finalise a big family\'s theme at least 60 days ahead.','Introduce me to families with a wedding before March.'],
+ gu:['આ સીઝનમાં સૌથી વધુ માંગ ફેમિલી થીમની છે — અને પરિવારના આઉટફિટમાં સૌથી વધુ સમય લાગે છે.','અમે 10 થી 50 લોકોના પરિવારનો લુક એક થીમમાં ડિઝાઇન કરીએ છીએ.','આજનું ગિવ: મોટા પરિવારની થીમ ઓછામાં ઓછા 60 દિવસ પહેલાં ફાઇનલ કરો.','મને એવા પરિવારો સાથે મળાવો જેમના ઘરે માર્ચ સુધીમાં લગ્ન છે.']}
+);
+/* batch 2: family 8, functions 8, festival 4 */
+LIB.push(
+{c:'family',t:'emotion',
+ hi:['Dadi ki aankhon mein us din chamak hoti hai, jab poora parivaar ek saath sajta hai.','Hum us pal ke liye poori family ka look ek theme mein banate hain.','Aaj ka give: buzurgon ke outfits mein halka fabric aur aaram pehle rakhiye.','Mujhe un families se milwaiye jinke ghar teen peedhiyan ek saath shaadi mein hongi.'],
+ en:['A grandmother\'s eyes light up the day the whole family dresses up together.','For that moment, we design the whole family\'s look in one theme.','Today\'s give: for elders, choose light fabric and comfort first.','Introduce me to families where three generations will celebrate together.'],
+ gu:['એ દિવસે દાદીની આંખમાં ચમક હોય છે, જ્યારે આખો પરિવાર સાથે સજે છે.','એ પળ માટે અમે આખા પરિવારનો લુક એક થીમમાં બનાવીએ છીએ.','આજનું ગિવ: વડીલોના આઉટફિટમાં હળવું ફેબ્રિક અને આરામ પહેલાં રાખો.','મને એવા પરિવારો સાથે મળાવો જેમના લગ્નમાં ત્રણ પેઢી સાથે હશે.']},
+{c:'family',t:'authority',
+ hi:['Colour theory hum roz class mein sikhate hain — aur wahi har family theme mein lagate hain.','Isliye hamari family photos mein har rang ek doosre se baat karta hai.','Aaj ka give: dark skin tone par jewel tones — emerald, wine, royal blue — sabse achhe lagte hain.','Mujhe wedding photographers aur decorators se milwaiye.'],
+ en:['We teach colour theory in class every day — and apply it to every family theme.','That\'s why every colour in our family photos talks to the next.','Today\'s give: jewel tones — emerald, wine, royal blue — flatter deeper skin tones the most.','Introduce me to wedding photographers and decorators.'],
+ gu:['કલર થિયરી અમે રોજ ક્લાસમાં શીખવીએ છીએ — અને એ જ દરેક ફેમિલી થીમમાં લગાવીએ છીએ.','એટલે અમારા ફેમિલી ફોટામાં દરેક રંગ એકબીજા સાથે વાત કરે છે.','આજનું ગિવ: ઘઉંવર્ણી સ્કિન પર જ્વેલ ટોન — એમરલ્ડ, વાઇન, રૉયલ બ્લુ — સૌથી સારા લાગે છે.','મને વેડિંગ ફોટોગ્રાફર અને ડેકોરેટર સાથે મળાવો.']},
+{c:'family',t:'curiosity',
+ hi:['Ek photo mein 40 log — aur har koi perfect. Raaz kya hai?','Raaz hai ek designer ka planned colour palette — jo hum har family ke liye banate hain.','Aaj ka give: group photo mein sabse bright rang beech mein, halke rang kinaaron par.','Mujhe un logon se milwaiye jinke ghar shaadi ki taiyari chal rahi hai.'],
+ en:['Forty people in one photo — and everyone looks perfect. What\'s the secret?','It\'s a designer-planned colour palette — which we create for every family.','Today\'s give: in a group photo, brightest colours in the centre, lighter ones at the edges.','Introduce me to people whose wedding preparations have started.'],
+ gu:['એક ફોટામાં 40 લોકો — અને દરેક પરફેક્ટ. રહસ્ય શું છે?','રહસ્ય છે ડિઝાઇનરનું પ્લાન કરેલું કલર પેલેટ — જે અમે દરેક પરિવાર માટે બનાવીએ છીએ.','આજનું ગિવ: ગ્રુપ ફોટામાં સૌથી બ્રાઇટ રંગ વચ્ચે, હળવા રંગ કિનારે.','મને એવા લોકો સાથે મળાવો જેમના ઘરે લગ્નની તૈયારી ચાલે છે.']},
+{c:'family',t:'trust',
+ hi:['Family ke liye designer chunna matlab bharosa — 30-40 logon ka look ek haath mein.','Hum har member ka naap, trial aur fitting khud sambhalte hain.','Aaj ka give: family ke har member ka naap ek hi din, ek hi jagah lijiye — galti kam hoti hai.','Mujhe samaj ke shaadi coordinators aur family elders se milwaiye.'],
+ en:['Choosing a designer for the family means trust — 30–40 looks in one pair of hands.','We personally handle every member\'s measurements, trials and fittings.','Today\'s give: take every member\'s measurements on one day, in one place — fewer mistakes.','Introduce me to community wedding coordinators and family elders.'],
+ gu:['પરિવાર માટે ડિઝાઇનર પસંદ કરવો એટલે ભરોસો — 30-40 લોકોનો લુક એક હાથમાં.','અમે દરેક સભ્યનું માપ, ટ્રાયલ અને ફિટિંગ જાતે સંભાળીએ છીએ.','આજનું ગિવ: પરિવારના દરેક સભ્યનું માપ એક જ દિવસે, એક જ જગ્યાએ લો — ભૂલ ઓછી થાય છે.','મને સમાજના લગ્ન કોઓર્ડિનેટર અને પરિવારના વડીલો સાથે મળાવો.']},
+{c:'family',t:'aspire',
+ hi:['Bollywood shaadiyon jaisi family photo — ab Navsari mein bhi.','Hum aapki family ke liye wahi coordinated royal look banate hain.','Aaj ka give: ivory aur gold ka combination har umar par royal lagta hai.','Mujhe un families se milwaiye jo shaadi ko grand banana chahti hain.'],
+ en:['A family photo like a Bollywood wedding — now in Navsari too.','We create that same coordinated royal look for your family.','Today\'s give: ivory and gold looks royal on every age.','Introduce me to families who want a grand wedding.'],
+ gu:['બૉલિવૂડ લગ્ન જેવો ફેમિલી ફોટો — હવે નવસારીમાં પણ.','અમે તમારા પરિવાર માટે એવો જ કોઓર્ડિનેટેડ રૉયલ લુક બનાવીએ છીએ.','આજનું ગિવ: આઇવરી અને ગોલ્ડનું કૉમ્બિનેશન દરેક ઉંમર પર રૉયલ લાગે છે.','મને એવા પરિવારો સાથે મળાવો જે લગ્નને ગ્રાન્ડ બનાવવા માંગે છે.']},
+{c:'family',t:'convenience',
+ hi:['40 logon ke kapde, 40 alag dukaanein? Nahi — ek designer, ek theme.','Hum poori family ka kaam ek jagah sambhalte hain — design se delivery tak.','Aaj ka give: har member ka outfit naam ke tag ke saath deliver karwaiye — mix-up nahi hota.','Mujhe un families se milwaiye jo shaadi ki bhaag-daud se bachna chahti hain.'],
+ en:['Clothes for 40 people from 40 shops? No — one designer, one theme.','We handle the whole family in one place — from design to delivery.','Today\'s give: get each member\'s outfit delivered with a name tag — no mix-ups.','Introduce me to families who want to avoid the wedding running around.'],
+ gu:['40 લોકોનાં કપડાં, 40 અલગ દુકાન? ના — એક ડિઝાઇનર, એક થીમ.','અમે આખા પરિવારનું કામ એક જગ્યાએ સંભાળીએ છીએ — ડિઝાઇનથી ડિલિવરી સુધી.','આજનું ગિવ: દરેક સભ્યનો આઉટફિટ નામના ટૅગ સાથે ડિલિવર કરાવો — ગોટાળો નથી થતો.','મને એવા પરિવારો સાથે મળાવો જે લગ્નની દોડધામથી બચવા માંગે છે.']},
+{c:'family',t:'question',
+ hi:['Aapke ghar ki pichhli shaadi ki photo mein kitne log matching the?','Agli shaadi mein sab honge — kyunki hum poori family ka theme design karte hain.','Aaj ka give: groom side aur bride side ka ek common colour rakhiye — photo jud jaati hai.','Mujhe un families se milwaiye jinke ghar agli shaadi aa rahi hai.'],
+ en:['In your family\'s last wedding photo, how many people were matching?','At the next one, everyone will be — because we design the whole family\'s theme.','Today\'s give: keep one common colour for both sides — the photos connect.','Introduce me to families with the next wedding coming up.'],
+ gu:['તમારા ઘરનાં છેલ્લાં લગ્નના ફોટામાં કેટલા લોકો મેચિંગ હતા?','આવતાં લગ્નમાં બધા હશે — કારણ કે અમે આખા પરિવારની થીમ ડિઝાઇન કરીએ છીએ.','આજનું ગિવ: વર પક્ષ અને કન્યા પક્ષનો એક કૉમન રંગ રાખો — ફોટો જોડાઈ જાય છે.','મને એવા પરિવારો સાથે મળાવો જેમના ઘરે હવે પછીનાં લગ્ન આવે છે.']},
+{c:'family',t:'exclusive',
+ hi:['Aapki family ka colour palette sirf aapka — kisi aur shaadi mein repeat nahi hoga.','Har family ke liye naya palette, naya theme, naya design.','Aaj ka give: theme ka ek naam rakhiye — jaise "Royal Rani" — sab ko yaad rehta hai.','Mujhe un families se milwaiye jo apni shaadi ki alag pehchaan chahti hain.'],
+ en:['Your family\'s colour palette is yours alone — it won\'t repeat at any other wedding.','A new palette, a new theme and a new design for every family.','Today\'s give: give your theme a name — like "Royal Rani" — everyone remembers it.','Introduce me to families who want their wedding to have its own identity.'],
+ gu:['તમારા પરિવારનું કલર પેલેટ ફક્ત તમારું — બીજા કોઈ લગ્નમાં રિપીટ નહીં થાય.','દરેક પરિવાર માટે નવું પેલેટ, નવી થીમ, નવી ડિઝાઇન.','આજનું ગિવ: થીમનું એક નામ રાખો — જેમ કે "રૉયલ રાણી" — સૌને યાદ રહે છે.','મને એવા પરિવારો સાથે મળાવો જે પોતાનાં લગ્નની અલગ ઓળખ ઇચ્છે છે.']},
+{c:'functions',t:'fomo',
+ hi:['Shaadi ke paanch function, paanch look — aur sabki taiyari ek saath.','Hum haldi, mehendi, sangeet aur reception ke outfits ek theme mein plan karte hain.','Aaj ka give: haldi ke liye cotton ya mul fabric — daag aasani se nikal jaata hai.','Mujhe un families se milwaiye jinke ghar functions wali shaadi hai.'],
+ en:['Five wedding functions, five looks — and all prepared at once.','We plan haldi, mehendi, sangeet and reception outfits in one theme.','Today\'s give: wear cotton or mul for haldi — stains come out easily.','Introduce me to families with a multi-function wedding.'],
+ gu:['લગ્નના પાંચ પ્રસંગ, પાંચ લુક — અને બધાની તૈયારી એક સાથે.','અમે હલદી, મહેંદી, સંગીત અને રિસેપ્શનના આઉટફિટ એક થીમમાં પ્લાન કરીએ છીએ.','આજનું ગિવ: હલદી માટે કૉટન કે મલ ફેબ્રિક — ડાઘ સહેલાઈથી નીકળી જાય છે.','મને એવા પરિવારો સાથે મળાવો જેમના ઘરે પ્રસંગો વાળાં લગ્ન છે.']},
+{c:'functions',t:'humor',
+ hi:['Sangeet mein nachna bhi hai aur lehenga bhi sambhalna hai — ye toh olympic sport hai!','Hum dance-friendly outfits banate hain — halke, flowy, aur photo mein shaandaar.','Aaj ka give: sangeet ke liye ankle-length lehenga — pair mein nahi phansta.','Mujhe sangeet choreographers aur DJ organisers se milwaiye.'],
+ en:['Dancing at the sangeet while managing a heavy lehenga — that\'s an Olympic sport!','We make dance-friendly outfits — light, flowy and stunning in photos.','Today\'s give: an ankle-length lehenga for the sangeet — it never trips you.','Introduce me to sangeet choreographers and DJ organisers.'],
+ gu:['સંગીતમાં નાચવું પણ છે અને લહેંગો પણ સંભાળવો છે — આ તો ઓલિમ્પિક સ્પોર્ટ છે!','અમે ડાન્સ-ફ્રેન્ડલી આઉટફિટ બનાવીએ છીએ — હળવા, ફ્લોઈ, અને ફોટામાં શાનદાર.','આજનું ગિવ: સંગીત માટે ઍન્કલ-લેન્થ લહેંગો — પગમાં ભરાતો નથી.','મને સંગીત કોરિયોગ્રાફર અને DJ ઓર્ગેનાઇઝર સાથે મળાવો.']},
+{c:'functions',t:'value',
+ hi:['Paanch function ke liye paanch alag dukaan — matlab paanch guna tension.','Hum ek designer, ek theme mein saare functions ke outfits banate hain.','Aaj ka give: ek outfit ko do function mein pehniye — dupatta aur jewellery badal ke.','Mujhe event planners aur banquet owners se milwaiye.'],
+ en:['Five functions from five shops — that\'s five times the tension.','We make every function\'s outfit — one designer, one theme.','Today\'s give: wear one outfit to two functions — just change the dupatta and jewellery.','Introduce me to event planners and banquet owners.'],
+ gu:['પાંચ પ્રસંગ માટે પાંચ અલગ દુકાન — એટલે પાંચ ગણું ટેન્શન.','અમે એક ડિઝાઇનર, એક થીમમાં બધા પ્રસંગોના આઉટફિટ બનાવીએ છીએ.','આજનું ગિવ: એક આઉટફિટ બે પ્રસંગમાં પહેરો — દુપટ્ટો અને જ્વેલરી બદલીને.','મને ઇવેન્ટ પ્લાનર અને બેન્ક્વેટ માલિકો સાથે મળાવો.']},
+{c:'functions',t:'story',
+ hi:['Sochiye — haldi ki subah peeli roshni, mehendi ki shaam hara rang, sangeet ki raat chamak.','Har function ka mood hum outfit mein utaarte hain.','Aaj ka give: mehendi function mein sleeves chhoti rakhiye — mehendi kharab nahi hoti.','Mujhe mehendi artists aur decorators se milwaiye.'],
+ en:['Imagine — a yellow haldi morning, a green mehendi evening, a sparkling sangeet night.','We bring each function\'s mood into the outfit.','Today\'s give: keep sleeves short at the mehendi — the design stays perfect.','Introduce me to mehendi artists and decorators.'],
+ gu:['વિચારો — હલદીની પીળી સવાર, મહેંદીની લીલી સાંજ, સંગીતની ચમકતી રાત.','દરેક પ્રસંગનો મૂડ અમે આઉટફિટમાં ઉતારીએ છીએ.','આજનું ગિવ: મહેંદીના પ્રસંગમાં સ્લીવ ટૂંકી રાખો — મહેંદી બગડતી નથી.','મને મહેંદી આર્ટિસ્ટ અને ડેકોરેટર સાથે મળાવો.']},
+{c:'functions',t:'urgency',
+ hi:['Shaadi ki date fix hote hi sabse pehle kya book hota hai? Hall. Aur doosra — designer.','Hum saare functions ke outfits time par, ek theme mein ready karte hain.','Aaj ka give: functions ki list date ke saath bana lijiye — outfit planning aasaan ho jaati hai.','Mujhe un families se milwaiye jinhone abhi-abhi hall book kiya hai.'],
+ en:['When the wedding date is fixed, what\'s booked first? The hall. And second — the designer.','We get every function\'s outfit ready on time, in one theme.','Today\'s give: list all functions with dates — outfit planning becomes easy.','Introduce me to families who have just booked their venue.'],
+ gu:['લગ્નની તારીખ નક્કી થતાં જ સૌથી પહેલાં શું બુક થાય? હૉલ. અને બીજું — ડિઝાઇનર.','અમે બધા પ્રસંગોના આઉટફિટ સમયસર, એક થીમમાં તૈયાર કરીએ છીએ.','આજનું ગિવ: પ્રસંગોની યાદી તારીખ સાથે બનાવો — આઉટફિટ પ્લાનિંગ સહેલું થઈ જાય છે.','મને એવા પરિવારો સાથે મળાવો જેમણે હમણાં જ હૉલ બુક કર્યો છે.']},
+{c:'functions',t:'authority',
+ hi:['Har function ka fabric alag hona chahiye — ye main apne students ko pehle din sikhati hoon.','Haldi ke liye light, sangeet ke liye flowy, reception ke liye structured.','Aaj ka give: reception ke liye velvet ya heavy silk — photo mein sabse rich dikhta hai.','Mujhe banquet aur farmhouse owners se milwaiye.'],
+ en:['Every function needs a different fabric — I teach my students this on day one.','Light for haldi, flowy for sangeet, structured for the reception.','Today\'s give: velvet or heavy silk for the reception — it looks richest in photos.','Introduce me to banquet and farmhouse owners.'],
+ gu:['દરેક પ્રસંગનું ફેબ્રિક અલગ હોવું જોઈએ — આ હું મારા સ્ટુડન્ટ્સને પહેલા દિવસે શીખવું છું.','હલદી માટે હળવું, સંગીત માટે ફ્લોઈ, રિસેપ્શન માટે સ્ટ્રક્ચર્ડ.','આજનું ગિવ: રિસેપ્શન માટે વેલ્વેટ કે હેવી સિલ્ક — ફોટામાં સૌથી રિચ દેખાય છે.','મને બેન્ક્વેટ અને ફાર્મહાઉસ માલિકો સાથે મળાવો.']},
+{c:'functions',t:'contrast',
+ hi:['Ek hi lehenga har function mein — ya har function ka apna look? Fark photo mein dikhta hai.','Hum har function ke liye alag, par ek theme se jude outfits banate hain.','Aaj ka give: functions ke rang halke se gehre kijiye — haldi sabse light, reception sabse rich.','Mujhe un families se milwaiye jo har function yaadgaar banana chahti hain.'],
+ en:['One lehenga for every function — or a look for each? The difference shows in photos.','We make a different outfit for each function, all linked by one theme.','Today\'s give: go light to rich — haldi lightest, reception richest.','Introduce me to families who want every function to be memorable.'],
+ gu:['દરેક પ્રસંગમાં એક જ લહેંગો — કે દરેક પ્રસંગનો પોતાનો લુક? ફરક ફોટામાં દેખાય છે.','અમે દરેક પ્રસંગ માટે અલગ, પણ એક થીમથી જોડાયેલા આઉટફિટ બનાવીએ છીએ.','આજનું ગિવ: પ્રસંગોના રંગ હળવાથી ગાઢ કરો — હલદી સૌથી હળવી, રિસેપ્શન સૌથી રિચ.','મને એવા પરિવારો સાથે મળાવો જે દરેક પ્રસંગ યાદગાર બનાવવા માંગે છે.']},
+{c:'functions',t:'social',
+ hi:['Aaj kal mehmaan photos sabse zyada sangeet aur haldi ki share karte hain — main shaadi se bhi zyada.','Isliye hum har function ka look camera-ready banate hain.','Aaj ka give: haldi mein white ya pastel outfit — peela rang photo mein khil uthta hai.','Mujhe wedding photographers aur videographers se milwaiye.'],
+ en:['Guests now share more sangeet and haldi photos than wedding-day ones.','So we make every function\'s look camera-ready.','Today\'s give: wear white or pastel at the haldi — the yellow pops in photos.','Introduce me to wedding photographers and videographers.'],
+ gu:['આજકાલ મહેમાનો સૌથી વધુ ફોટા સંગીત અને હલદીના શેર કરે છે — લગ્નના દિવસથી પણ વધુ.','એટલે અમે દરેક પ્રસંગનો લુક કેમેરા-રેડી બનાવીએ છીએ.','આજનું ગિવ: હલદીમાં વ્હાઇટ કે પેસ્ટલ આઉટફિટ — પીળો રંગ ફોટામાં ખીલી ઊઠે છે.','મને વેડિંગ ફોટોગ્રાફર અને વીડિયોગ્રાફર સાથે મળાવો.']},
+{c:'festival',t:'fomo',
+ hi:['Navratri aate hi sab ek hi sawaal poochhte hain — "is baar kya pehnenge?"','Hum garba groups ke liye matching designer chaniya choli banate hain.','Aaj ka give: garba ke liye 8 se 10 kali wali chaniya — ghoomne mein sabse sundar.','Mujhe garba groups aur societies ke organisers se milwaiye.'],
+ en:['As Navratri approaches, everyone asks — "what will we wear this time?"','We make matching designer chaniya cholis for garba groups.','Today\'s give: a chaniya with 8 to 10 panels looks best while twirling.','Introduce me to garba group and society organisers.'],
+ gu:['નવરાત્રિ આવતાં જ સૌ એક જ સવાલ પૂછે — "આ વખતે શું પહેરીશું?"','અમે ગરબા ગ્રુપ માટે મેચિંગ ડિઝાઇનર ચણિયાચોળી બનાવીએ છીએ.','આજનું ગિવ: ગરબા માટે 8 થી 10 કળીવાળી ચણિયા — ઘૂમવામાં સૌથી સુંદર.','મને ગરબા ગ્રુપ અને સોસાયટીના આયોજકો સાથે મળાવો.']},
+{c:'festival',t:'pride',
+ hi:['Garba ground par jab poora group ek look mein utarta hai — sabki nazar wahin rukti hai.','Hum groups ke liye matching sets aur families ke liye festive theme banate hain.','Aaj ka give: group mein sabka design same, par har ek ka dupatta colour alag — sundar lagta hai.','Mujhe ladies clubs aur garba classes se milwaiye.'],
+ en:['When a whole group steps onto the garba ground in one look — every eye stops there.','We make matching sets for groups and festive themes for families.','Today\'s give: same design for all, but a different dupatta colour for each — looks lovely.','Introduce me to ladies clubs and garba classes.'],
+ gu:['ગરબા ગ્રાઉન્ડ પર જ્યારે આખું ગ્રુપ એક લુકમાં ઉતરે — સૌની નજર ત્યાં જ અટકે છે.','અમે ગ્રુપ માટે મેચિંગ સેટ અને પરિવાર માટે ફેસ્ટિવ થીમ બનાવીએ છીએ.','આજનું ગિવ: ગ્રુપમાં બધાની ડિઝાઇન સરખી, પણ દરેકના દુપટ્ટાનો રંગ અલગ — સુંદર લાગે છે.','મને લેડીઝ ક્લબ અને ગરબા ક્લાસ સાથે મળાવો.']},
+{c:'festival',t:'urgency',
+ hi:['Tyohar ki taiyari ek mahina pehle — warna last week mein har darzi busy.','Hum festive outfits time par deliver karte hain — groups aur families dono ke liye.','Aaj ka give: festive order par hamesha "trial date" bhi fix kijiye.','Mujhe un societies se milwaiye jo festival events plan kar rahi hain.'],
+ en:['Start festival prep a month early — or every tailor is busy in the last week.','We deliver festive outfits on time — for groups and families.','Today\'s give: with any festive order, also fix a trial date.','Introduce me to societies planning festival events.'],
+ gu:['તહેવારની તૈયારી એક મહિનો પહેલાં — નહીં તો છેલ્લા અઠવાડિયે દરેક દરજી બિઝી.','અમે ફેસ્ટિવ આઉટફિટ સમયસર ડિલિવર કરીએ છીએ — ગ્રુપ અને પરિવાર બંને માટે.','આજનું ગિવ: ફેસ્ટિવ ઓર્ડર સાથે હંમેશા "ટ્રાયલ તારીખ" પણ નક્કી કરો.','મને એવી સોસાયટી સાથે મળાવો જે ફેસ્ટિવલ ઇવેન્ટ પ્લાન કરી રહી છે.']},
+{c:'festival',t:'value',
+ hi:['Ek festive outfit, teen tyohar — agar design smart ho.','Hum aise festive outfits banate hain jo Navratri, Diwali aur shaadi teeno mein chalein.','Aaj ka give: festive kurti ko dupatta badal ke teen alag look mein pehniye.','Mujhe corporate HR aur Diwali event organisers se milwaiye.'],
+ en:['One festive outfit, three festivals — if the design is smart.','We design festive outfits that work for Navratri, Diwali and weddings.','Today\'s give: change the dupatta to wear one festive kurti three different ways.','Introduce me to corporate HR teams and Diwali event organisers.'],
+ gu:['એક ફેસ્ટિવ આઉટફિટ, ત્રણ તહેવાર — જો ડિઝાઇન સ્માર્ટ હોય.','અમે એવા ફેસ્ટિવ આઉટફિટ બનાવીએ છીએ જે નવરાત્રિ, દિવાળી અને લગ્ન ત્રણેયમાં ચાલે.','આજનું ગિવ: ફેસ્ટિવ કુર્તીને દુપટ્ટો બદલીને ત્રણ અલગ લુકમાં પહેરો.','મને કૉર્પોરેટ HR અને દિવાળી ઇવેન્ટ આયોજકો સાથે મળાવો.']}
+);
+/* batch 3: festival 2, twinning 6, special 6, surprise 6 */
+LIB.push(
+{c:'festival',t:'emotion',
+ hi:['Diwali ki photo mein jab poora parivaar ek rang mein hota hai — woh photo saalon tak chalti hai.','Hum families ke liye festive theme outfits banate hain.','Aaj ka give: Diwali photo ke liye deep red, maroon ya gold — diyon ki roshni mein khilte hain.','Mujhe un families se milwaiye jo festival photoshoot plan karti hain.'],
+ en:['When the whole family is in one colour in the Diwali photo — that photo lasts for years.','We make festive theme outfits for families.','Today\'s give: for Diwali photos choose deep red, maroon or gold — they glow in diya light.','Introduce me to families who plan festival photoshoots.'],
+ gu:['દિવાળીના ફોટામાં જ્યારે આખો પરિવાર એક રંગમાં હોય — એ ફોટો વર્ષો સુધી ચાલે છે.','અમે પરિવારો માટે ફેસ્ટિવ થીમ આઉટફિટ બનાવીએ છીએ.','આજનું ગિવ: દિવાળીના ફોટા માટે ડીપ રેડ, મરૂન કે ગોલ્ડ — દીવાની રોશનીમાં ખીલે છે.','મને એવા પરિવારો સાથે મળાવો જે તહેવારનું ફોટોશૂટ પ્લાન કરે છે.']},
+{c:'festival',t:'contrast',
+ hi:['Market ki chaniya choli — 50 log wahi pehnenge. Designer chaniya choli — sirf aap.','Hum aapke naap aur pasand se festive outfit banate hain.','Aaj ka give: chaniya choli ka blouse thoda fitted rakhiye — garba mein khulta nahi.','Mujhe garba competitions ke organisers se milwaiye.'],
+ en:['A market chaniya choli — 50 people will wear the same. A designer one — only you.','We make festive outfits to your size and taste.','Today\'s give: keep the choli slightly fitted — it stays in place while you dance.','Introduce me to garba competition organisers.'],
+ gu:['બજારની ચણિયાચોળી — 50 લોકો એ જ પહેરશે. ડિઝાઇનર ચણિયાચોળી — ફક્ત તમે.','અમે તમારા માપ અને પસંદ મુજબ ફેસ્ટિવ આઉટફિટ બનાવીએ છીએ.','આજનું ગિવ: ચોળી થોડી ફિટેડ રાખો — ગરબામાં ખૂલતી નથી.','મને ગરબા કૉમ્પિટિશનના આયોજકો સાથે મળાવો.']},
+{c:'twinning',t:'emotion',
+ hi:['Beti jab kehti hai "mummy jaisa chahiye" — us pal se pyaara kuch nahi.','Hum mother-daughter twinning outfits banate hain — ek design, do size.','Aaj ka give: bachchi ke outfit mein halka fabric rakhiye — design same, aaram zyada.','Mujhe young mothers aur kids photographers se milwaiye.'],
+ en:['When a daughter says "I want what mummy wears" — nothing is sweeter.','We make mother-daughter twinning outfits — one design, two sizes.','Today\'s give: use a lighter fabric for the little one — same design, more comfort.','Introduce me to young mothers and kids photographers.'],
+ gu:['દીકરી જ્યારે કહે "મમ્મી જેવું જોઈએ" — એ પળથી વહાલું કંઈ નથી.','અમે મા-દીકરી ટ્વિનિંગ આઉટફિટ બનાવીએ છીએ — એક ડિઝાઇન, બે સાઇઝ.','આજનું ગિવ: બાળકીના આઉટફિટમાં હળવું ફેબ્રિક રાખો — ડિઝાઇન સરખી, આરામ વધુ.','મને યુવા માતાઓ અને કિડ્સ ફોટોગ્રાફર સાથે મળાવો.']},
+{c:'twinning',t:'social',
+ hi:['Instagram par sabse zyada likes kis photo par aate hain? Family twinning par.','Hum maa-beti, papa-beta aur poori family ke twinning outfits banate hain.','Aaj ka give: twinning mein same print, par alag cut — zyada stylish lagta hai.','Mujhe mom bloggers aur kids boutiques se milwaiye.'],
+ en:['Which photos get the most likes on Instagram? Family twinning.','We make twinning outfits for mom-daughter, dad-son and the whole family.','Today\'s give: in twinning, same print but different cuts looks more stylish.','Introduce me to mom bloggers and kids boutiques.'],
+ gu:['Instagram પર સૌથી વધુ લાઇક કયા ફોટા પર આવે છે? ફેમિલી ટ્વિનિંગ પર.','અમે મા-દીકરી, પપ્પા-દીકરો અને આખા પરિવારના ટ્વિનિંગ આઉટફિટ બનાવીએ છીએ.','આજનું ગિવ: ટ્વિનિંગમાં પ્રિન્ટ સરખી, પણ કટ અલગ — વધુ સ્ટાઇલિશ લાગે છે.','મને મૉમ બ્લૉગર અને કિડ્સ બુટિક સાથે મળાવો.']},
+{c:'twinning',t:'urgency',
+ hi:['Bachche bahut jaldi bade ho jaate hain — maa-beti ki twinning photo ka sahi time abhi hai.','Hum family twinning outfits banate hain — photoshoot, birthday ya shaadi ke liye.','Aaj ka give: twinning photoshoot golden hour mein kijiye — shaam 5 se 6.','Mujhe un families se milwaiye jinke chhote bachche hain.'],
+ en:['Kids grow up so fast — the right time for a mother-daughter twinning photo is now.','We make family twinning outfits for photoshoots, birthdays or weddings.','Today\'s give: shoot twinning photos at golden hour — 5 to 6 in the evening.','Introduce me to families with young children.'],
+ gu:['બાળકો બહુ જલ્દી મોટાં થઈ જાય છે — મા-દીકરીના ટ્વિનિંગ ફોટાનો સાચો સમય અત્યારે છે.','અમે ફેમિલી ટ્વિનિંગ આઉટફિટ બનાવીએ છીએ — ફોટોશૂટ, બર્થડે કે લગ્ન માટે.','આજનું ગિવ: ટ્વિનિંગ ફોટોશૂટ ગોલ્ડન અવરમાં કરો — સાંજે 5 થી 6.','મને એવા પરિવારો સાથે મળાવો જેમનાં નાનાં બાળકો છે.']},
+{c:'twinning',t:'curiosity',
+ hi:['Ek saree se teen outfit — maa ki kurti, beti ka lehenga, aur papa ka jacket. Possible hai?','Haan — hum family twinning aise hi design karte hain.','Aaj ka give: family twinning ke liye ek bada print wala fabric chuniye — sab mein accha lagta hai.','Mujhe young couples aur play schools se milwaiye.'],
+ en:['Three outfits from one fabric — mom\'s kurti, daughter\'s lehenga and dad\'s jacket. Possible?','Yes — that\'s exactly how we design family twinning.','Today\'s give: pick one bold-print fabric for family twinning — it suits everyone.','Introduce me to young couples and play schools.'],
+ gu:['એક ફેબ્રિકમાંથી ત્રણ આઉટફિટ — માની કુર્તી, દીકરીનો લહેંગો અને પપ્પાનું જૅકેટ. શક્ય છે?','હા — અમે ફેમિલી ટ્વિનિંગ આ રીતે જ ડિઝાઇન કરીએ છીએ.','આજનું ગિવ: ફેમિલી ટ્વિનિંગ માટે એક મોટી પ્રિન્ટવાળું ફેબ્રિક પસંદ કરો — સૌ પર સારું લાગે છે.','મને યુવા કપલ અને પ્લે સ્કૂલ સાથે મળાવો.']},
+{c:'twinning',t:'pride',
+ hi:['Shaadi mein jab maa-beti ek jaisi dress mein aati hain — sab poochhte hain, "kahan se banwaya?"','Hum family twinning outfits har size mein banate hain.','Aaj ka give: twinning mein dupatta ya jacket ka colour hi match kijiye — subtle aur classy.','Mujhe un families se milwaiye jinke ghar shaadi ya function aa raha hai.'],
+ en:['When mother and daughter arrive in matching outfits — everyone asks, "where did you get these?"','We make family twinning outfits in every size.','Today\'s give: match just the dupatta or jacket colour — subtle and classy.','Introduce me to families with a wedding or function coming up.'],
+ gu:['લગ્નમાં જ્યારે મા-દીકરી એક જેવા ડ્રેસમાં આવે — સૌ પૂછે, "ક્યાંથી બનાવડાવ્યું?"','અમે ફેમિલી ટ્વિનિંગ આઉટફિટ દરેક સાઇઝમાં બનાવીએ છીએ.','આજનું ગિવ: ટ્વિનિંગમાં ફક્ત દુપટ્ટા કે જૅકેટનો રંગ મેચ કરો — સબ્ટલ અને ક્લાસી.','મને એવા પરિવારો સાથે મળાવો જેમના ઘરે લગ્ન કે પ્રસંગ આવે છે.']},
+{c:'twinning',t:'aspire',
+ hi:['Celebrity families jaisi twinning — ab aapki family ke liye bhi.','Couple, siblings ya poori family — ek design, har size.','Aaj ka give: couple twinning mein ladke ki pocket square ladki ki saree se match kijiye.','Mujhe pre-wedding couples aur photographers se milwaiye.'],
+ en:['Twinning like celebrity families — now for your family too.','Couples, siblings or the whole family — one design, every size.','Today\'s give: in couple twinning, match his pocket square to her saree.','Introduce me to pre-wedding couples and photographers.'],
+ gu:['સેલિબ્રિટી પરિવાર જેવું ટ્વિનિંગ — હવે તમારા પરિવાર માટે પણ.','કપલ, ભાઈ-બહેન કે આખો પરિવાર — એક ડિઝાઇન, દરેક સાઇઝ.','આજનું ગિવ: કપલ ટ્વિનિંગમાં છોકરાનો પૉકેટ સ્ક્વેર છોકરીની સાડી સાથે મેચ કરો.','મને પ્રી-વેડિંગ કપલ અને ફોટોગ્રાફર સાથે મળાવો.']},
+{c:'special',t:'emotion',
+ hi:['25 saal baad bhi wife ko phir se dulhan jaisa mehsoos ho — isse sundar gift kya?','Hum anniversary, birthday aur engagement ke liye theme-based designer look banate hain.','Aaj ka give: anniversary par shaadi ke lehenge ka rang dobara pehniye — yaadein laut aati hain.','Mujhe un couples se milwaiye jinki silver ya golden anniversary aa rahi hai.'],
+ en:['Feeling like a bride again after 25 years — what could be a lovelier gift?','We design theme-based looks for anniversaries, birthdays and engagements.','Today\'s give: wear your wedding-day colour again on your anniversary — the memories come back.','Introduce me to couples with a silver or golden anniversary coming up.'],
+ gu:['25 વર્ષ પછી પણ પત્નીને ફરી દુલ્હન જેવું લાગે — આનાથી સુંદર ગિફ્ટ શું?','અમે એનિવર્સરી, બર્થડે અને સગાઈ માટે થીમ-બેસ્ડ ડિઝાઇનર લુક બનાવીએ છીએ.','આજનું ગિવ: એનિવર્સરીએ લગ્નના લહેંગાનો રંગ ફરી પહેરો — યાદો પાછી આવે છે.','મને એવા કપલ સાથે મળાવો જેમની સિલ્વર કે ગોલ્ડન એનિવર્સરી આવે છે.']},
+{c:'special',t:'urgency',
+ hi:['Party ki date nazdeek hai aur outfit abhi socha hi nahi? Ye sabse common galti hai.','Hum birthday, anniversary aur pre-wedding shoot ke outfits time par banate hain.','Aaj ka give: kisi bhi party ke outfit ka order 3 hafte pehle kijiye.','Mujhe party planners aur cake studios se milwaiye.'],
+ en:['The party date is close and the outfit isn\'t even planned? It\'s the most common mistake.','We make outfits for birthdays, anniversaries and pre-wedding shoots — on time.','Today\'s give: order any party outfit at least 3 weeks ahead.','Introduce me to party planners and cake studios.'],
+ gu:['પાર્ટીની તારીખ નજીક છે અને આઉટફિટ હજી વિચાર્યો પણ નથી? આ સૌથી કૉમન ભૂલ છે.','અમે બર્થડે, એનિવર્સરી અને પ્રી-વેડિંગ શૂટના આઉટફિટ સમયસર બનાવીએ છીએ.','આજનું ગિવ: કોઈ પણ પાર્ટીના આઉટફિટનો ઓર્ડર 3 અઠવાડિયા પહેલાં કરો.','મને પાર્ટી પ્લાનર અને કેક સ્ટુડિયો સાથે મળાવો.']},
+{c:'special',t:'story',
+ hi:['Sochiye — pre-wedding shoot, pahaad ka background, hawa mein udta lehenga.','Woh shot hum design karte hain — flowy fabric, sahi colour, perfect fit.','Aaj ka give: outdoor shoot ke liye lamba, halka dupatta — hawa mein sabse sundar udta hai.','Mujhe pre-wedding photographers aur shoot planners se milwaiye.'],
+ en:['Imagine — a pre-wedding shoot, hills behind, the lehenga flowing in the wind.','We design that shot — flowy fabric, the right colour, a perfect fit.','Today\'s give: for outdoor shoots, a long light dupatta flies most beautifully.','Introduce me to pre-wedding photographers and shoot planners.'],
+ gu:['વિચારો — પ્રી-વેડિંગ શૂટ, પાછળ પહાડ, હવામાં ઊડતો લહેંગો.','એ શૉટ અમે ડિઝાઇન કરીએ છીએ — ફ્લોઈ ફેબ્રિક, સાચો રંગ, પરફેક્ટ ફિટ.','આજનું ગિવ: આઉટડોર શૂટ માટે લાંબો, હળવો દુપટ્ટો — હવામાં સૌથી સુંદર ઊડે છે.','મને પ્રી-વેડિંગ ફોટોગ્રાફર અને શૂટ પ્લાનર સાથે મળાવો.']},
+{c:'special',t:'exclusive',
+ hi:['Birthday girl ka outfit party mein kisi aur ke paas nahi hona chahiye.','Hum har special day ke liye ek-of-a-kind designer outfit banate hain.','Aaj ka give: party theme ka ek colour outfit mein zaroor rakhiye — photos mein sab jud jaata hai.','Mujhe un logon se milwaiye jinke ghar milestone birthday aa raha hai.'],
+ en:['The birthday girl\'s outfit shouldn\'t be seen on anyone else at the party.','We make a one-of-a-kind designer outfit for every special day.','Today\'s give: include one colour from the party theme in your outfit — the photos tie together.','Introduce me to people with a milestone birthday coming up.'],
+ gu:['બર્થડે ગર્લનો આઉટફિટ પાર્ટીમાં બીજા કોઈ પાસે ન હોવો જોઈએ.','અમે દરેક ખાસ દિવસ માટે એક-જ-પ્રકારનો ડિઝાઇનર આઉટફિટ બનાવીએ છીએ.','આજનું ગિવ: પાર્ટી થીમનો એક રંગ આઉટફિટમાં જરૂર રાખો — ફોટામાં બધું જોડાઈ જાય છે.','મને એવા લોકો સાથે મળાવો જેમના ઘરે ખાસ બર્થડે આવે છે.']},
+{c:'special',t:'question',
+ hi:['Aapki pichhli anniversary ki photo kab dekhi thi? Kya aapne usme kuch khaas pehna tha?','Is baar banaiye — hum har special day ka theme-based look design karte hain.','Aaj ka give: godh bharai ke liye flowy anarkali — aaram bhi aur sundar bhi.','Mujhe un families se milwaiye jinke ghar godh bharai ya naming ceremony hai.'],
+ en:['When did you last look at your anniversary photo? Did you wear something special?','Make this one count — we design a theme-based look for every special day.','Today\'s give: a flowy anarkali for a baby shower — comfortable and beautiful.','Introduce me to families with a baby shower or naming ceremony coming up.'],
+ gu:['છેલ્લે તમારી એનિવર્સરીનો ફોટો ક્યારે જોયો હતો? શું તેમાં કંઈ ખાસ પહેર્યું હતું?','આ વખતે બનાવો — અમે દરેક ખાસ દિવસનો થીમ-બેસ્ડ લુક ડિઝાઇન કરીએ છીએ.','આજનું ગિવ: સીમંત માટે ફ્લોઈ અનારકલી — આરામ પણ અને સુંદર પણ.','મને એવા પરિવારો સાથે મળાવો જેમના ઘરે સીમંત કે નામકરણ છે.']},
+{c:'special',t:'value',
+ hi:['Ek accha party outfit saal mein paanch baar pehna ja sakta hai — agar design sahi ho.','Hum aise outfits banate hain jo birthday, anniversary aur shaadi — sab mein chal jaayein.','Aaj ka give: party wear mein ek neutral base rakhiye — accessories badal ke naya look.','Mujhe un logon se milwaiye jo saal bhar parties attend karte hain.'],
+ en:['A good party outfit can be worn five times a year — if it\'s designed right.','We make outfits that work for birthdays, anniversaries and weddings alike.','Today\'s give: keep a neutral base in party wear — change accessories for a new look.','Introduce me to people who attend parties all year round.'],
+ gu:['એક સારો પાર્ટી આઉટફિટ વર્ષમાં પાંચ વાર પહેરી શકાય — જો ડિઝાઇન સાચી હોય.','અમે એવા આઉટફિટ બનાવીએ છીએ જે બર્થડે, એનિવર્સરી અને લગ્ન — બધામાં ચાલે.','આજનું ગિવ: પાર્ટી વેરમાં ન્યુટ્રલ બેઝ રાખો — એક્સેસરી બદલીને નવો લુક.','મને એવા લોકો સાથે મળાવો જે આખું વર્ષ પાર્ટીમાં જાય છે.']},
+{c:'surprise',t:'emotion',
+ hi:['Phool murjha jaate hain, chocolate khatam ho jaati hai — designer outfit hamesha yaad rehta hai.','Hum wife, girlfriend, beti ya maa ke liye surprise designer outfit banate hain — gift box mein.','Aaj ka give: gift ke saath ek handwritten note rakhiye — outfit se bhi zyada yaad rehta hai.','Mujhe un logon se milwaiye jo kisi khaas ko surprise dena chahte hain.'],
+ en:['Flowers fade, chocolates finish — a designer outfit is remembered forever.','We create surprise designer outfits for a wife, girlfriend, daughter or mother — in a gift box.','Today\'s give: add a handwritten note to the gift — it\'s remembered even more than the outfit.','Introduce me to anyone who wants to surprise someone special.'],
+ gu:['ફૂલ કરમાઈ જાય, ચૉકલેટ ખતમ થઈ જાય — ડિઝાઇનર આઉટફિટ હંમેશા યાદ રહે છે.','અમે પત્ની, ગર્લફ્રેન્ડ, દીકરી કે મા માટે સરપ્રાઇઝ ડિઝાઇનર આઉટફિટ બનાવીએ છીએ — ગિફ્ટ બૉક્સમાં.','આજનું ગિવ: ગિફ્ટ સાથે હાથે લખેલી ચિઠ્ઠી રાખો — આઉટફિટથી પણ વધુ યાદ રહે છે.','મને એવા લોકો સાથે મળાવો જે કોઈ ખાસને સરપ્રાઇઝ આપવા માંગે છે.']},
+{c:'surprise',t:'humor',
+ hi:['Bhaiyon, wife ka birthday yaad rakhna mushkil hai — gift choose karna usse bhi mushkil!','Aap bas date bataiye — design, size aur gift box hum sambhal lenge.','Aaj ka give: wife ka size chahiye? Uski sabse favourite kurti chupke se le aaiye — hum naap le lenge.','Mujhe un husbands se milwaiye jinki wife ka birthday ya anniversary aa rahi hai.'],
+ en:['Gentlemen, remembering your wife\'s birthday is hard — choosing the gift is even harder!','Just tell us the date — we\'ll handle the design, size and gift box.','Today\'s give: need her size? Quietly borrow her favourite kurti — we\'ll measure from it.','Introduce me to husbands whose wife\'s birthday or anniversary is coming.'],
+ gu:['ભાઈઓ, પત્નીનો બર્થડે યાદ રાખવો અઘરો — ગિફ્ટ પસંદ કરવી તો એનાથી પણ અઘરી!','તમે બસ તારીખ કહો — ડિઝાઇન, સાઇઝ અને ગિફ્ટ બૉક્સ અમે સંભાળી લઈશું.','આજનું ગિવ: પત્નીની સાઇઝ જોઈએ? તેની ફેવરિટ કુર્તી ચૂપચાપ લઈ આવો — અમે માપ લઈ લઈશું.','મને એવા પતિઓ સાથે મળાવો જેમની પત્નીનો બર્થડે કે એનિવર્સરી આવે છે.']},
+{c:'surprise',t:'urgency',
+ hi:['Valentine\'s, birthday ya anniversary — surprise ki planning last week mein nahi hoti.','Hum 2–3 hafte mein surprise designer outfit gift box mein ready karte hain.','Aaj ka give: surprise ke liye uske favourite colour ka ek outfit — kabhi galat nahi hota.','Mujhe un logon se milwaiye jinka koi special din agle mahine hai.'],
+ en:['Valentine\'s, birthdays or anniversaries — a surprise can\'t be planned in the last week.','We prepare a surprise designer outfit in a gift box in 2–3 weeks.','Today\'s give: an outfit in her favourite colour is never the wrong surprise.','Introduce me to people with a special day next month.'],
+ gu:['વેલેન્ટાઇન, બર્થડે કે એનિવર્સરી — સરપ્રાઇઝનું પ્લાનિંગ છેલ્લા અઠવાડિયે નથી થતું.','અમે 2–3 અઠવાડિયામાં સરપ્રાઇઝ ડિઝાઇનર આઉટફિટ ગિફ્ટ બૉક્સમાં તૈયાર કરીએ છીએ.','આજનું ગિવ: સરપ્રાઇઝ માટે તેના ફેવરિટ રંગનો આઉટફિટ — ક્યારેય ખોટો નથી પડતો.','મને એવા લોકો સાથે મળાવો જેમનો કોઈ ખાસ દિવસ આવતા મહિને છે.']},
+{c:'surprise',t:'trust',
+ hi:['Surprise ka sabse bada darr — size galat na ho jaaye.','Hum purane outfit se naap lete hain, aur fitting ki guarantee dete hain.','Aaj ka give: gift outfit ke saath "free alteration" ka note rakhiye — bharosa badhta hai.','Mujhe gift shops aur corporate gifting walon se milwaiye.'],
+ en:['The biggest fear with a surprise outfit — getting the size wrong.','We measure from an old outfit and stand behind the fit.','Today\'s give: add a "free alteration" note with any gift outfit — it builds trust.','Introduce me to gift shops and corporate gifting teams.'],
+ gu:['સરપ્રાઇઝનો સૌથી મોટો ડર — સાઇઝ ખોટી ન થઈ જાય.','અમે જૂના કપડાંમાંથી માપ લઈએ છીએ, અને ફિટિંગની જવાબદારી લઈએ છીએ.','આજનું ગિવ: ગિફ્ટ આઉટફિટ સાથે "ફ્રી ઑલ્ટરેશન"ની નોંધ રાખો — ભરોસો વધે છે.','મને ગિફ્ટ શૉપ અને કૉર્પોરેટ ગિફ્ટિંગ વાળા સાથે મળાવો.']},
+{c:'surprise',t:'contrast',
+ hi:['Ek gift jo almari mein pada rehta hai — aur ek jo woh har function mein pehenti hai.','Hum doosra wala gift banate hain — designer outfit, uske naap ka.','Aaj ka give: gift dene se pehle uski almari ke rang dekhiye — usi mein naya twist dijiye.','Mujhe un logon se milwaiye jo maa ya beti ko gift dena chahte hain.'],
+ en:['A gift that sits in the cupboard — or one she wears to every function.','We make the second kind — a designer outfit in her size.','Today\'s give: look at the colours in her wardrobe first — then gift a fresh twist on them.','Introduce me to people who want to gift their mother or daughter.'],
+ gu:['એક ગિફ્ટ જે કબાટમાં પડી રહે — અને એક જે તે દરેક પ્રસંગમાં પહેરે.','અમે બીજા પ્રકારની ગિફ્ટ બનાવીએ છીએ — તેના માપનો ડિઝાઇનર આઉટફિટ.','આજનું ગિવ: ગિફ્ટ આપતાં પહેલાં તેના કબાટના રંગ જુઓ — એમાં જ નવો ટ્વિસ્ટ આપો.','મને એવા લોકો સાથે મળાવો જે મા કે દીકરીને ગિફ્ટ આપવા માંગે છે.']},
+{c:'surprise',t:'curiosity',
+ hi:['Kya aap bina naap liye kisi ke liye perfect outfit bana sakte hain? Hum bana sakte hain.','Purane outfit se size, aapse pasand — aur surprise poora secret.','Aaj ka give: uski kisi purani photo mein jo look sabse achha laga — wahi reference dijiye.','Mujhe un logon se milwaiye jo kisi ko surprise dene ki soch rahe hain.'],
+ en:['Can you make a perfect outfit for someone without measuring them? We can.','Size from an old outfit, taste from you — and the surprise stays secret.','Today\'s give: share an old photo where she looked her best — that\'s the perfect reference.','Introduce me to anyone thinking of surprising someone.'],
+ gu:['માપ લીધા વગર કોઈ માટે પરફેક્ટ આઉટફિટ બની શકે? અમે બનાવી શકીએ છીએ.','જૂના કપડાંમાંથી સાઇઝ, તમારી પાસેથી પસંદ — અને સરપ્રાઇઝ પૂરું સિક્રેટ.','આજનું ગિવ: તેનો કોઈ જૂનો ફોટો જેમાં તે સૌથી સુંદર લાગી હોય — એ જ રેફરન્સ આપો.','મને એવા લોકો સાથે મળાવો જે કોઈને સરપ્રાઇઝ આપવાનું વિચારે છે.']}
+);
+/* batch 4: redesign 7, course 10, college 3 */
+LIB.push(
+{c:'redesign',t:'emotion',
+ hi:['Maa ki shaadi ki saree — pehni nahi jaati, par phenki bhi nahi jaati.','Hum usse beti ka lehenga, kurti ya gown bana dete hain — yaadein wahi, look naya.','Aaj ka give: purani silk saree ko saal mein ek baar dhoop dikhaiye — kapda kharab nahi hota.','Mujhe un families se milwaiye jinke ghar purani sarees rakhi hain.'],
+ en:['A mother\'s wedding saree — never worn again, never thrown away.','We turn it into her daughter\'s lehenga, kurti or gown — same memories, new look.','Today\'s give: air old silk sarees in the sun once a year — the fabric stays healthy.','Introduce me to families with old sarees stored at home.'],
+ gu:['માના લગ્નની સાડી — પહેરાતી નથી, પણ ફેંકાતી પણ નથી.','અમે તેમાંથી દીકરીનો લહેંગો, કુર્તી કે ગાઉન બનાવી દઈએ છીએ — યાદો એ જ, લુક નવો.','આજનું ગિવ: જૂની સિલ્ક સાડીને વર્ષમાં એક વાર તડકો બતાવો — કપડું બગડતું નથી.','મને એવા પરિવારો સાથે મળાવો જેમના ઘરે જૂની સાડીઓ રાખેલી છે.']},
+{c:'redesign',t:'trust',
+ hi:['Purani saree se kuch naya banwana — darr lagta hai na, kharab na ho jaaye?','Isliye hamara vaada — pasand aaye tabhi payment.','Aaj ka give: redesign se pehle saree ki photo le lijiye — before-after yaadgaar banta hai.','Mujhe ladies groups aur kitty clubs se milwaiye.'],
+ en:['Remaking an old saree into something new — scary, isn\'t it? What if it gets ruined?','That\'s why our promise is simple — pay only if you love it.','Today\'s give: photograph the saree before redesign — the before-after becomes a keepsake.','Introduce me to ladies groups and kitty clubs.'],
+ gu:['જૂની સાડીમાંથી કંઈ નવું બનાવડાવવું — ડર લાગે છે ને, બગડી ન જાય?','એટલે અમારું વચન — પસંદ આવે તો જ પેમેન્ટ.','આજનું ગિવ: રી-ડિઝાઇન પહેલાં સાડીનો ફોટો લઈ લો — બિફોર-આફ્ટર યાદગાર બને છે.','મને લેડીઝ ગ્રુપ અને કિટી ક્લબ સાથે મળાવો.']},
+{c:'redesign',t:'value',
+ hi:['Ek naya designer lehenga mehenga — purani Banarasi saree se banwaya hua, aadhe kharche mein.','Hum purane kapdon se naye designer outfits banate hain.','Aaj ka give: Banarasi aur Kanjeevaram sarees redesign ke liye sabse best hoti hain.','Mujhe un logon se milwaiye jo smart kharcha karna pasand karte hain.'],
+ en:['A new designer lehenga is expensive — one made from an old Banarasi saree costs far less.','We create new designer outfits from old clothes.','Today\'s give: Banarasi and Kanjeevaram sarees are the best for redesign.','Introduce me to people who love smart spending.'],
+ gu:['નવો ડિઝાઇનર લહેંગો મોંઘો — જૂની બનારસી સાડીમાંથી બનાવેલો, ઘણા ઓછા ખર્ચમાં.','અમે જૂનાં કપડાંમાંથી નવા ડિઝાઇનર આઉટફિટ બનાવીએ છીએ.','આજનું ગિવ: બનારસી અને કાંજીવરમ સાડી રી-ડિઝાઇન માટે સૌથી બેસ્ટ હોય છે.','મને એવા લોકો સાથે મળાવો જે સ્માર્ટ ખર્ચ કરવાનું પસંદ કરે છે.']},
+{c:'redesign',t:'curiosity',
+ hi:['Aapki almari mein ek lehenga chhupa hai — bas abhi woh saree ki shakal mein hai.','Hum purani saree, kurti ya dress ko naye outfit mein badalte hain.','Aaj ka give: heavy border wali saree se lehenga ka hem sabse sundar banta hai.','Mujhe saree showrooms aur ladies clubs se milwaiye.'],
+ en:['There\'s a lehenga hiding in your cupboard — it just looks like a saree right now.','We turn old sarees, kurtis and dresses into new outfits.','Today\'s give: a saree with a heavy border makes the most beautiful lehenga hem.','Introduce me to saree showrooms and ladies clubs.'],
+ gu:['તમારા કબાટમાં એક લહેંગો છુપાયેલો છે — બસ અત્યારે તે સાડીના રૂપમાં છે.','અમે જૂની સાડી, કુર્તી કે ડ્રેસને નવા આઉટફિટમાં બદલીએ છીએ.','આજનું ગિવ: ભારે બૉર્ડરવાળી સાડીમાંથી લહેંગાની કિનારી સૌથી સુંદર બને છે.','મને સાડી શોરૂમ અને લેડીઝ ક્લબ સાથે મળાવો.']},
+{c:'redesign',t:'social',
+ hi:['Aaj kal sustainable fashion sabse bada trend hai — purane ko naya banana.','Hum purani sarees aur dresses ko designer outfits mein redesign karte hain.','Aaj ka give: chhoti ho chuki dress ko jacket ya kurti mein badla ja sakta hai.','Mujhe eco-conscious groups aur college clubs se milwaiye.'],
+ en:['Sustainable fashion is the biggest trend today — making the old new again.','We redesign old sarees and dresses into designer outfits.','Today\'s give: a dress that no longer fits can become a jacket or a kurti.','Introduce me to eco-conscious groups and college clubs.'],
+ gu:['આજકાલ સસ્ટેનેબલ ફેશન સૌથી મોટો ટ્રેન્ડ છે — જૂનાને નવું બનાવવું.','અમે જૂની સાડી અને ડ્રેસને ડિઝાઇનર આઉટફિટમાં રી-ડિઝાઇન કરીએ છીએ.','આજનું ગિવ: નાનો થઈ ગયેલો ડ્રેસ જૅકેટ કે કુર્તીમાં બદલી શકાય છે.','મને ઇકો-ફ્રેન્ડલી ગ્રુપ અને કૉલેજ ક્લબ સાથે મળાવો.']},
+{c:'redesign',t:'regret',
+ hi:['Saalon baad almari kholte hain — aur saree mein keede lag chuke hote hain.','Usse pehle use naya roop dijiye — hum redesign karte hain, pasand aaye tabhi payment.','Aaj ka give: silk sarees ko plastic mein nahi, cotton ke kapde mein lapet ke rakhiye.','Mujhe un families se milwaiye jinke ghar dadi-nani ki sarees rakhi hain.'],
+ en:['Years later you open the cupboard — and the saree has been eaten by moths.','Before that happens, give it a new life — we redesign, and you pay only if you love it.','Today\'s give: store silk sarees in cotton cloth, never in plastic.','Introduce me to families keeping their grandmothers\' sarees.'],
+ gu:['વર્ષો પછી કબાટ ખોલીએ — અને સાડીમાં જીવાત લાગી ગઈ હોય.','એ પહેલાં તેને નવું રૂપ આપો — અમે રી-ડિઝાઇન કરીએ છીએ, પસંદ આવે તો જ પેમેન્ટ.','આજનું ગિવ: સિલ્ક સાડી પ્લાસ્ટિકમાં નહીં, કૉટનના કપડામાં લપેટીને રાખો.','મને એવા પરિવારો સાથે મળાવો જેમના ઘરે દાદી-નાનીની સાડીઓ રાખેલી છે.']},
+{c:'redesign',t:'story',
+ hi:['Sochiye — dadi ki saree se poti ka engagement lehenga. Teen peedhiyan, ek kapda.','Aisi kahaniyan hum redesign mein banate hain.','Aaj ka give: redesign mein original saree ka ek tukda dupatte mein rakhiye — pehchaan bani rehti hai.','Mujhe un families se milwaiye jinke ghar engagement ya shaadi aa rahi hai.'],
+ en:['Imagine — a granddaughter\'s engagement lehenga made from her grandmother\'s saree. Three generations, one fabric.','We create stories like that through redesign.','Today\'s give: keep one piece of the original saree in the dupatta — the identity stays.','Introduce me to families with an engagement or wedding coming up.'],
+ gu:['વિચારો — દાદીની સાડીમાંથી પૌત્રીનો સગાઈનો લહેંગો. ત્રણ પેઢી, એક કપડું.','આવી વાર્તાઓ અમે રી-ડિઝાઇનમાં બનાવીએ છીએ.','આજનું ગિવ: રી-ડિઝાઇનમાં મૂળ સાડીનો એક ટુકડો દુપટ્ટામાં રાખો — ઓળખ જળવાઈ રહે છે.','મને એવા પરિવારો સાથે મળાવો જેમના ઘરે સગાઈ કે લગ્ન આવે છે.']},
+{c:'course',t:'aspire',
+ hi:['Apna boutique, apna naam, apna label — ye sapna nahi, ek plan ho sakta hai.','Graphikians Academy mein Fashion Designing ka full course — sketch se stitching tak, poora practical.','Aaj ka give: fashion seekhna hai toh roz 10 minute sketch kijiye — haath khul jaata hai.','Mujhe 12th ke creative students aur unke parents se milwaiye.'],
+ en:['Your own boutique, your own name, your own label — that can be a plan, not just a dream.','A full Fashion Designing course at Graphikians Academy — sketch to stitching, fully practical.','Today\'s give: if you want to learn fashion, sketch for 10 minutes every day.','Introduce me to creative students after 12th and their parents.'],
+ gu:['પોતાનું બુટિક, પોતાનું નામ, પોતાનું લેબલ — આ સપનું નહીં, એક પ્લાન બની શકે છે.','ગ્રાફિકિયન્સ એકેડમીમાં ફેશન ડિઝાઇનિંગનો ફુલ કોર્સ — સ્કેચથી સ્ટિચિંગ સુધી, આખું પ્રેક્ટિકલ.','આજનું ગિવ: ફેશન શીખવી હોય તો રોજ 10 મિનિટ સ્કેચ કરો — હાથ ખૂલી જાય છે.','મને 12મા પછીના ક્રિએટિવ સ્ટુડન્ટ્સ અને તેમના માતા-પિતા સાથે મળાવો.']},
+{c:'course',t:'fomo',
+ hi:['Wedding season mein designers ki demand sabse zyada hai — aur trained designers sabse kam.','Hamara Fashion Designing full course aapko ye mauka deta hai — practical, portfolio ke saath.','Aaj ka give: fashion career ke liye degree se zyada portfolio kaam aata hai.','Mujhe career counsellors aur schools se milwaiye.'],
+ en:['Demand for designers peaks in wedding season — and trained designers are few.','Our full Fashion Designing course gives you that chance — practical, with a portfolio.','Today\'s give: in a fashion career, a portfolio matters more than a degree.','Introduce me to career counsellors and schools.'],
+ gu:['લગ્નસીઝનમાં ડિઝાઇનર્સની માંગ સૌથી વધુ — અને ટ્રેઇન્ડ ડિઝાઇનર્સ સૌથી ઓછા.','અમારો ફેશન ડિઝાઇનિંગ ફુલ કોર્સ તમને આ તક આપે છે — પ્રેક્ટિકલ, પોર્ટફોલિયો સાથે.','આજનું ગિવ: ફેશન કરિયરમાં ડિગ્રી કરતાં પોર્ટફોલિયો વધુ કામ આવે છે.','મને કરિયર કાઉન્સેલર અને સ્કૂલ સાથે મળાવો.']},
+{c:'course',t:'question',
+ hi:['Aapke ghar mein koi hai jo har waqt drawing karti rehti hai?','Us talent ko career banaiye — Graphikians Academy mein Fashion Designing full course.','Aaj ka give: bachche ki drawings ek file mein sambhal ke rakhiye — wahi pehla portfolio hai.','Mujhe un parents se milwaiye jinke bachche creative hain.'],
+ en:['Is there someone in your home who\'s always drawing?','Turn that talent into a career — the full Fashion Designing course at Graphikians Academy.','Today\'s give: keep your child\'s drawings in one file — that\'s the first portfolio.','Introduce me to parents with creative children.'],
+ gu:['તમારા ઘરમાં કોઈ છે જે હંમેશા ડ્રોઇંગ કરતું રહે છે?','એ ટેલેન્ટને કરિયર બનાવો — ગ્રાફિકિયન્સ એકેડમીમાં ફેશન ડિઝાઇનિંગ ફુલ કોર્સ.','આજનું ગિવ: બાળકનાં ડ્રોઇંગ એક ફાઇલમાં સાચવીને રાખો — એ જ પહેલો પોર્ટફોલિયો છે.','મને એવા માતા-પિતા સાથે મળાવો જેમનાં બાળકો ક્રિએટિવ છે.']},
+{c:'course',t:'authority',
+ hi:['Main roz designer ka kaam bhi karti hoon aur class bhi leti hoon — jo market mein chal raha hai, wahi sikhati hoon.','Fashion Designing full course — illustration, pattern, stitching, CAD aur boutique guidance.','Aaj ka give: fashion seekhne ke liye pehle body proportions seekhiye — sab usi se shuru hota hai.','Mujhe 12th aur graduation ke students se milwaiye.'],
+ en:['I work as a designer and teach every day — so I teach what the market actually wants.','Full Fashion Designing course — illustration, pattern, stitching, CAD and boutique guidance.','Today\'s give: learn body proportions first — everything in fashion starts there.','Introduce me to students after 12th and graduation.'],
+ gu:['હું રોજ ડિઝાઇનરનું કામ પણ કરું છું અને ક્લાસ પણ લઉં છું — બજારમાં જે ચાલે છે, એ જ શીખવું છું.','ફેશન ડિઝાઇનિંગ ફુલ કોર્સ — ઇલસ્ટ્રેશન, પેટર્ન, સ્ટિચિંગ, CAD અને બુટિક માર્ગદર્શન.','આજનું ગિવ: ફેશન શીખવા પહેલાં બૉડી પ્રપોર્શન શીખો — બધું ત્યાંથી જ શરૂ થાય છે.','મને 12મા અને ગ્રેજ્યુએશનના સ્ટુડન્ટ્સ સાથે મળાવો.']},
+{c:'course',t:'value',
+ hi:['Ek hunar jo zindagi bhar kamai de — kisi naukri ki zaroorat nahi.','Fashion Designing full course — seekhiye, banaiye aur becheiye.','Aaj ka give: pehle 10 orders family aur friends se lijiye — confidence aur portfolio dono bante hain.','Mujhe un logon se milwaiye jo apna business shuru karna chahte hain.'],
+ en:['A skill that earns for life — no job needed.','The full Fashion Designing course — learn, create and sell.','Today\'s give: take your first 10 orders from family and friends — you build confidence and a portfolio.','Introduce me to people who want to start their own business.'],
+ gu:['એક હુનર જે આખી જિંદગી કમાણી આપે — કોઈ નોકરીની જરૂર નહીં.','ફેશન ડિઝાઇનિંગ ફુલ કોર્સ — શીખો, બનાવો અને વેચો.','આજનું ગિવ: પહેલા 10 ઓર્ડર પરિવાર અને મિત્રો પાસેથી લો — કૉન્ફિડન્સ અને પોર્ટફોલિયો બંને બને છે.','મને એવા લોકો સાથે મળાવો જે પોતાનો બિઝનેસ શરૂ કરવા માંગે છે.']},
+{c:'course',t:'regret',
+ hi:['Kitni ladkiyan kehti hain — "kaash maine fashion seekha hota."','Ye "kaash" aaj khatam kijiye — Fashion Designing full course, admissions open.','Aaj ka give: Pinterest par roz 5 designs save kijiye — design sense badhta hai.','Mujhe un logon se milwaiye jo career badalna chahte hain.'],
+ en:['How many women say — "I wish I had learned fashion."','End that "I wish" today — Fashion Designing full course, admissions open.','Today\'s give: save 5 designs on Pinterest every day — your design sense grows.','Introduce me to people who want to change their career.'],
+ gu:['કેટલી છોકરીઓ કહે છે — "કાશ મેં ફેશન શીખી હોત."','એ "કાશ" આજે ખતમ કરો — ફેશન ડિઝાઇનિંગ ફુલ કોર્સ, એડમિશન શરૂ.','આજનું ગિવ: Pinterest પર રોજ 5 ડિઝાઇન સેવ કરો — ડિઝાઇન સેન્સ વધે છે.','મને એવા લોકો સાથે મળાવો જે કરિયર બદલવા માંગે છે.']},
+{c:'course',t:'scarcity',
+ hi:['Hamari batches chhoti hoti hain — taaki har student ko personal attention mile.','Fashion Designing full course ki agli batch ki seats limited hain.','Aaj ka give: course chunte waqt poochiye — "practical kitna hai?" wahi asli seekh hai.','Mujhe creative students aur unke parents se milwaiye.'],
+ en:['Our batches are small — so every student gets personal attention.','Seats in the next Fashion Designing batch are limited.','Today\'s give: when choosing a course, ask "how much is practical?" — that\'s the real learning.','Introduce me to creative students and their parents.'],
+ gu:['અમારી બેચ નાની હોય છે — જેથી દરેક સ્ટુડન્ટને પર્સનલ ધ્યાન મળે.','ફેશન ડિઝાઇનિંગ ફુલ કોર્સની આવતી બેચમાં સીટ મર્યાદિત છે.','આજનું ગિવ: કોર્સ પસંદ કરો ત્યારે પૂછો — "પ્રેક્ટિકલ કેટલું છે?" એ જ સાચું શીખવું છે.','મને ક્રિએટિવ સ્ટુડન્ટ્સ અને તેમના માતા-પિતા સાથે મળાવો.']},
+{c:'course',t:'story',
+ hi:['Sochiye — aaj jo ladki sketch book mein dress banati hai, kal uski dress koi dulhan pehne.','Graphikians Academy mein hum wahi raasta sikhate hain — sketch se boutique tak.','Aaj ka give: shuru mein ek hi category chuniye — kurti, lehenga ya kidswear — expert baniye.','Mujhe un logon se milwaiye jinke ghar creative beti hai.'],
+ en:['Imagine — the girl drawing dresses in her sketchbook today has a bride wearing her design tomorrow.','At Graphikians Academy we teach that path — from sketch to boutique.','Today\'s give: start with one category — kurtis, lehengas or kidswear — and become the expert.','Introduce me to families with a creative daughter.'],
+ gu:['વિચારો — આજે જે છોકરી સ્કેચબુકમાં ડ્રેસ બનાવે છે, કાલે તેનો ડ્રેસ કોઈ દુલ્હન પહેરે.','ગ્રાફિકિયન્સ એકેડમીમાં અમે એ જ રસ્તો શીખવીએ છીએ — સ્કેચથી બુટિક સુધી.','આજનું ગિવ: શરૂઆતમાં એક જ કેટેગરી પસંદ કરો — કુર્તી, લહેંગો કે કિડ્સવેર — એક્સપર્ટ બનો.','મને એવા પરિવારો સાથે મળાવો જેમની દીકરી ક્રિએટિવ છે.']},
+{c:'course',t:'contrast',
+ hi:['Sirf YouTube se seekhna — ya ek teacher ke saath haath pakad kar seekhna? Fark result mein dikhta hai.','Hamara full course practical hai — galti wahin sudharti hai.','Aaj ka give: YouTube se seekho toh bhi har design ko khud cut aur stitch karke dekho.','Mujhe un students se milwaiye jo online seekh kar atak gaye hain.'],
+ en:['Learning only from YouTube — or learning hands-on with a teacher? The difference shows in results.','Our full course is practical — mistakes get corrected on the spot.','Today\'s give: even if you learn on YouTube, cut and stitch every design yourself.','Introduce me to students who got stuck learning online.'],
+ gu:['ફક્ત YouTubeમાંથી શીખવું — કે ટીચર સાથે હાથ પકડીને શીખવું? ફરક પરિણામમાં દેખાય છે.','અમારો ફુલ કોર્સ પ્રેક્ટિકલ છે — ભૂલ ત્યાં જ સુધરે છે.','આજનું ગિવ: YouTubeમાંથી શીખો તો પણ દરેક ડિઝાઇન જાતે કાપીને અને સીવીને જુઓ.','મને એવા સ્ટુડન્ટ્સ સાથે મળાવો જે ઓનલાઇન શીખીને અટકી ગયા છે.']},
+{c:'course',t:'pride',
+ hi:['Jab beti ka pehla design koi customer pehen ke aata hai — maa-baap ka sir garv se ooncha hota hai.','Graphikians Academy ka Fashion Designing full course — wahi pal banata hai.','Aaj ka give: apne har design ki photo lo — Instagram portfolio free mein ban jaata hai.','Mujhe un parents se milwaiye jo beti ke career ke liye soch rahe hain.'],
+ en:['When a customer wears a daughter\'s first design — her parents\' heads rise with pride.','The full Fashion Designing course at Graphikians Academy creates that moment.','Today\'s give: photograph every design you make — your Instagram portfolio builds itself for free.','Introduce me to parents thinking about their daughter\'s career.'],
+ gu:['જ્યારે દીકરીની પહેલી ડિઝાઇન કોઈ ગ્રાહક પહેરીને આવે — મા-બાપનું માથું ગર્વથી ઊંચું થાય છે.','ગ્રાફિકિયન્સ એકેડમીનો ફેશન ડિઝાઇનિંગ ફુલ કોર્સ — એ જ પળ બનાવે છે.','આજનું ગિવ: તમારી દરેક ડિઝાઇનનો ફોટો લો — Instagram પોર્ટફોલિયો મફતમાં બની જાય છે.','મને એવા માતા-પિતા સાથે મળાવો જે દીકરીના કરિયર માટે વિચારે છે.']},
+{c:'college',t:'fomo',
+ hi:['College ki ladkiyan reels dekhti hain — kuch ladkiyan reels ke outfits khud banati hain.','College girls ke liye short fashion course — apne outfits design karo, chaho toh side income bhi.','Aaj ka give: college fest ke liye ek outfit ko 3 tarah style karna seekho — dupatta, belt, jacket.','Mujhe college girls aur girls hostels se milwaiye.'],
+ en:['College girls watch reels — some girls make the outfits in those reels themselves.','A short fashion course for college girls — design your own outfits, and earn on the side if you like.','Today\'s give: learn to style one outfit 3 ways for fests — dupatta, belt, jacket.','Introduce me to college girls and girls\' hostels.'],
+ gu:['કૉલેજની છોકરીઓ રીલ્સ જુએ છે — અમુક છોકરીઓ રીલ્સના આઉટફિટ જાતે બનાવે છે.','કૉલેજ ગર્લ્સ માટે શોર્ટ ફેશન કોર્સ — પોતાના આઉટફિટ ડિઝાઇન કરો, ઇચ્છો તો સાઇડ ઇન્કમ પણ.','આજનું ગિવ: ફેસ્ટ માટે એક આઉટફિટને 3 રીતે સ્ટાઇલ કરતાં શીખો — દુપટ્ટો, બેલ્ટ, જૅકેટ.','મને કૉલેજ ગર્લ્સ અને ગર્લ્સ હૉસ્ટેલ સાથે મળાવો.']},
+{c:'college',t:'value',
+ hi:['Pocket money khud kamao — wo bhi apne shauk se.','Short fashion course — friends ke liye outfits design karo aur kamaai shuru karo.','Aaj ka give: shuru mein dupatta aur kurti customization se kamaai sabse aasaan hai.','Mujhe college committees aur coaching classes se milwaiye.'],
+ en:['Earn your own pocket money — from your own passion.','A short fashion course — design outfits for friends and start earning.','Today\'s give: dupatta and kurti customisation is the easiest way to start earning.','Introduce me to college committees and coaching classes.'],
+ gu:['પૉકેટ મની જાતે કમાઓ — એ પણ પોતાના શોખથી.','શોર્ટ ફેશન કોર્સ — ફ્રેન્ડ્સ માટે આઉટફિટ ડિઝાઇન કરો અને કમાણી શરૂ કરો.','આજનું ગિવ: શરૂઆતમાં દુપટ્ટા અને કુર્તી કસ્ટમાઇઝેશનથી કમાણી સૌથી સહેલી છે.','મને કૉલેજ કમિટી અને કોચિંગ ક્લાસ સાથે મળાવો.']},
+{c:'college',t:'pride',
+ hi:['Friends poochhenge — "ye kahan se liya?" Aur aap kahogi — "khud design kiya!"','College girls ke liye short fashion course — weekend batches mein.','Aaj ka give: apne outfit par chhota sa handmade detail jodo — sab notice karte hain.','Mujhe college girls aur unke parents se milwaiye.'],
+ en:['Friends will ask — "where\'s this from?" And you\'ll say — "I designed it!"','A short fashion course for college girls — in weekend batches.','Today\'s give: add one small handmade detail to your outfit — everyone notices.','Introduce me to college girls and their parents.'],
+ gu:['ફ્રેન્ડ્સ પૂછશે — "આ ક્યાંથી લીધું?" અને તમે કહેશો — "જાતે ડિઝાઇન કર્યું!"','કૉલેજ ગર્લ્સ માટે શોર્ટ ફેશન કોર્સ — વીકએન્ડ બેચમાં.','આજનું ગિવ: પોતાના આઉટફિટમાં એક નાની હૅન્ડમેડ ડિટેલ ઉમેરો — સૌ નોટિસ કરે છે.','મને કૉલેજ ગર્લ્સ અને તેમના માતા-પિતા સાથે મળાવો.']}
+);
+/* batch 5: college 3, housewives 6, men 5, kids 6 */
+LIB.push(
+{c:'college',t:'aspire',
+ hi:['Aaj ki college girl kal ki fashion entrepreneur ho sakti hai.','Short fashion course — design ka basic, styling aur apna chhota brand shuru karne ka idea.','Aaj ka give: Instagram par apna design page aaj hi banao — har design daalo.','Mujhe college girls aur youth groups se milwaiye.'],
+ en:['Today\'s college girl can be tomorrow\'s fashion entrepreneur.','A short fashion course — design basics, styling and how to start a small brand.','Today\'s give: start an Instagram design page today — post every design.','Introduce me to college girls and youth groups.'],
+ gu:['આજની કૉલેજ ગર્લ કાલની ફેશન એન્ટ્રપ્રેન્યોર બની શકે છે.','શોર્ટ ફેશન કોર્સ — ડિઝાઇનનું બેઝિક, સ્ટાઇલિંગ અને પોતાની નાની બ્રાન્ડ શરૂ કરવાનો આઇડિયા.','આજનું ગિવ: Instagram પર પોતાનું ડિઝાઇન પેજ આજે જ બનાવો — દરેક ડિઝાઇન મૂકો.','મને કૉલેજ ગર્લ્સ અને યુથ ગ્રુપ સાથે મળાવો.']},
+{c:'college',t:'question',
+ hi:['Degree ke saath kaunsa hunar hai aapki beti ke paas?','Short fashion course — college ke saath, weekend mein, practical.','Aaj ka give: college ke saath ek creative skill zaroor seekhiye — confidence alag hi aata hai.','Mujhe un parents se milwaiye jinki beti college mein hai.'],
+ en:['Along with her degree, what skill does your daughter have?','A short fashion course — alongside college, on weekends, fully practical.','Today\'s give: learn one creative skill alongside college — the confidence is different.','Introduce me to parents whose daughter is in college.'],
+ gu:['ડિગ્રી સાથે તમારી દીકરી પાસે કયો હુનર છે?','શોર્ટ ફેશન કોર્સ — કૉલેજ સાથે, વીકએન્ડમાં, પ્રેક્ટિકલ.','આજનું ગિવ: કૉલેજ સાથે એક ક્રિએટિવ સ્કિલ જરૂર શીખો — કૉન્ફિડન્સ અલગ જ આવે છે.','મને એવા માતા-પિતા સાથે મળાવો જેમની દીકરી કૉલેજમાં છે.']},
+{c:'college',t:'convenience',
+ hi:['Padhai bhi, fest bhi, exams bhi — fashion course ke liye time kahan?','Isliye hamari short course weekend batches mein hai — college ke saath aaram se.','Aaj ka give: weekend ke 2 ghante ek skill ko dijiye — saal bhar mein expert ban jaate ho.','Mujhe college girls aur girls PG owners se milwaiye.'],
+ en:['Studies, fests, exams — where\'s the time for a fashion course?','That\'s why our short course runs on weekends — easy alongside college.','Today\'s give: give a skill 2 hours every weekend — in a year you\'re an expert.','Introduce me to college girls and girls\' PG owners.'],
+ gu:['ભણતર, ફેસ્ટ, પરીક્ષા — ફેશન કોર્સ માટે સમય ક્યાં?','એટલે અમારો શોર્ટ કોર્સ વીકએન્ડ બેચમાં છે — કૉલેજ સાથે આરામથી.','આજનું ગિવ: વીકએન્ડના 2 કલાક એક સ્કિલને આપો — એક વર્ષમાં એક્સપર્ટ બની જશો.','મને કૉલેજ ગર્લ્સ અને ગર્લ્સ PG માલિકો સાથે મળાવો.']},
+{c:'housewives',t:'emotion',
+ hi:['Ghar sambhalte-sambhalte kitni mahilaon ke apne sapne peeche reh jaate hain?','Housewives ke liye short fashion course — ghar ke kaam ke saath, apni pehchaan.','Aaj ka give: din ka ek ghanta sirf apne liye rakhiye — wahi sabse badi investment hai.','Mujhe kitty groups aur mahila mandals se milwaiye.'],
+ en:['How many women leave their own dreams behind while running the home?','A short fashion course for homemakers — alongside home duties, an identity of your own.','Today\'s give: keep one hour a day only for yourself — it\'s your biggest investment.','Introduce me to kitty groups and women\'s associations.'],
+ gu:['ઘર સંભાળતાં-સંભાળતાં કેટલી મહિલાઓનાં પોતાનાં સપનાં પાછળ રહી જાય છે?','ગૃહિણીઓ માટે શોર્ટ ફેશન કોર્સ — ઘરકામની સાથે, પોતાની ઓળખ.','આજનું ગિવ: દિવસનો એક કલાક ફક્ત પોતાના માટે રાખો — એ જ સૌથી મોટું રોકાણ છે.','મને કિટી ગ્રુપ અને મહિલા મંડળ સાથે મળાવો.']},
+{c:'housewives',t:'value',
+ hi:['Ghar baithe kamaai ka sabse sundar tareeka — apna chhota boutique.','Short fashion course — blouse, kurti aur kidswear design, aur pehle customers tak guidance.','Aaj ka give: pehle apni society ke 5 customers banaiye — word of mouth sabse tez chalta hai.','Mujhe society women\'s clubs aur ladies groups se milwaiye.'],
+ en:['The most beautiful way to earn from home — your own small boutique.','A short fashion course — blouse, kurti and kidswear design, with guidance to your first customers.','Today\'s give: win your first 5 customers in your own society — word of mouth travels fastest.','Introduce me to society women\'s clubs and ladies groups.'],
+ gu:['ઘરે બેઠાં કમાણીનો સૌથી સુંદર રસ્તો — પોતાનું નાનું બુટિક.','શોર્ટ ફેશન કોર્સ — બ્લાઉઝ, કુર્તી અને કિડ્સવેર ડિઝાઇન, અને પહેલા ગ્રાહક સુધી માર્ગદર્શન.','આજનું ગિવ: પહેલાં પોતાની સોસાયટીના 5 ગ્રાહક બનાવો — મોઢેથી વાત સૌથી ઝડપથી ફેલાય છે.','મને સોસાયટી વિમેન્સ ક્લબ અને લેડીઝ ગ્રુપ સાથે મળાવો.']},
+{c:'housewives',t:'aspire',
+ hi:['Seekhne ki koi umar nahi hoti — 40 ki umar mein bhi naya career shuru hota hai.','Housewives ke liye short fashion course — afternoon batch, aaram se, apni speed mein.','Aaj ka give: shuruaat blouse design se kijiye — sabse zyada demand wahi hai.','Mujhe un mahilaon se milwaiye jo kuch naya seekhna chahti hain.'],
+ en:['There\'s no age to learn — even at 40, a new career can begin.','A short fashion course for homemakers — afternoon batch, relaxed, at your own pace.','Today\'s give: start with blouse design — it has the highest demand.','Introduce me to women who want to learn something new.'],
+ gu:['શીખવાની કોઈ ઉંમર નથી — 40 વર્ષે પણ નવું કરિયર શરૂ થાય છે.','ગૃહિણીઓ માટે શોર્ટ ફેશન કોર્સ — બપોરની બેચ, આરામથી, પોતાની સ્પીડમાં.','આજનું ગિવ: શરૂઆત બ્લાઉઝ ડિઝાઇનથી કરો — સૌથી વધુ માંગ એની જ છે.','મને એવી મહિલાઓ સાથે મળાવો જે કંઈક નવું શીખવા માંગે છે.']},
+{c:'housewives',t:'pride',
+ hi:['Jab beti kehti hai — "mummy ne mera lehenga khud banaya" — us garv ka koi mol nahi.','Short fashion course — family ke kapde khud design karna seekhiye.','Aaj ka give: bachchon ke purane kapdon se practice kijiye — darr nikal jaata hai.','Mujhe un mothers se milwaiye jo creative kaam pasand karti hain.'],
+ en:['When a daughter says — "mummy made my lehenga herself" — that pride is priceless.','A short fashion course — learn to design your family\'s clothes yourself.','Today\'s give: practise on the kids\' old clothes — the fear goes away.','Introduce me to mothers who love creative work.'],
+ gu:['જ્યારે દીકરી કહે — "મમ્મીએ મારો લહેંગો જાતે બનાવ્યો" — એ ગર્વનું કોઈ મૂલ્ય નથી.','શોર્ટ ફેશન કોર્સ — પરિવારનાં કપડાં જાતે ડિઝાઇન કરતાં શીખો.','આજનું ગિવ: બાળકોનાં જૂનાં કપડાં પર પ્રેક્ટિસ કરો — ડર નીકળી જાય છે.','મને એવી માતાઓ સાથે મળાવો જેમને ક્રિએટિવ કામ ગમે છે.']},
+{c:'housewives',t:'social',
+ hi:['Aaj kal kai mahilaayein ghar se boutique chala rahi hain — Instagram aur WhatsApp par orders le kar.','Hum wahi skill sikhate hain — design se le kar pehle orders tak.','Aaj ka give: WhatsApp Business par apna catalogue banaiye — free hai aur bahut kaam ka.','Mujhe women entrepreneur groups aur mahila mandals se milwaiye.'],
+ en:['Many women today run boutiques from home — taking orders on Instagram and WhatsApp.','We teach exactly that skill — from design to the first orders.','Today\'s give: set up a catalogue on WhatsApp Business — it\'s free and very useful.','Introduce me to women entrepreneur groups and women\'s associations.'],
+ gu:['આજકાલ ઘણી મહિલાઓ ઘરેથી બુટિક ચલાવે છે — Instagram અને WhatsApp પર ઓર્ડર લઈને.','અમે એ જ સ્કિલ શીખવીએ છીએ — ડિઝાઇનથી પહેલા ઓર્ડર સુધી.','આજનું ગિવ: WhatsApp Business પર પોતાનું કૅટલૉગ બનાવો — મફત છે અને બહુ કામનું છે.','મને વિમેન એન્ટ્રપ્રેન્યોર ગ્રુપ અને મહિલા મંડળ સાથે મળાવો.']},
+{c:'housewives',t:'pas',
+ hi:['Bachche bade ho gaye, ghar set ho gaya — ab din lamba lagta hai?','Us khaali waqt ko hunar mein badliye — short fashion course, afternoon batch.','Aaj ka give: shuruaat mein ek sewing machine aur ek measuring tape kaafi hai — bas.','Mujhe un mahilaon se milwaiye jinke bachche school ya college jaane lage hain.'],
+ en:['The kids have grown, the home is settled — do the days feel long now?','Turn that free time into a skill — short fashion course, afternoon batch.','Today\'s give: to begin, one sewing machine and one measuring tape are enough.','Introduce me to women whose children have started school or college.'],
+ gu:['બાળકો મોટાં થઈ ગયાં, ઘર સેટ થઈ ગયું — હવે દિવસ લાંબો લાગે છે?','એ ખાલી સમયને હુનરમાં બદલો — શોર્ટ ફેશન કોર્સ, બપોરની બેચ.','આજનું ગિવ: શરૂઆતમાં એક સિલાઈ મશીન અને એક માપની ટેપ પૂરતાં છે — બસ.','મને એવી મહિલાઓ સાથે મળાવો જેમનાં બાળકો સ્કૂલ કે કૉલેજ જવા લાગ્યાં છે.']},
+{c:'men',t:'fomo',
+ hi:['Wedding season mein sherwani aur kurte ki demand sabse zyada — designer sabse kam.','Men ke liye short course — kurta, bandhgala aur sherwani design.','Aaj ka give: groom ke liye sherwani ki length ghutne se 2 inch neeche — sabse royal fall.','Mujhe tailors aur menswear shop owners se milwaiye.'],
+ en:['In wedding season, demand for sherwanis and kurtas is highest — designers are fewest.','A short course for men — kurta, bandhgala and sherwani design.','Today\'s give: a groom\'s sherwani 2 inches below the knee has the most royal fall.','Introduce me to tailors and menswear shop owners.'],
+ gu:['લગ્નસીઝનમાં શેરવાની અને કુર્તાની માંગ સૌથી વધુ — ડિઝાઇનર સૌથી ઓછા.','પુરુષો માટે શોર્ટ કોર્સ — કુર્તા, બંધગળા અને શેરવાની ડિઝાઇન.','આજનું ગિવ: વરરાજા માટે શેરવાનીની લંબાઈ ઘૂંટણથી 2 ઇંચ નીચે — સૌથી રૉયલ ફૉલ.','મને દરજી અને મેન્સવેર શૉપ માલિકો સાથે મળાવો.']},
+{c:'men',t:'value',
+ hi:['Jo tailor design samajhta hai, uska rate bhi zyada aur orders bhi zyada.','Menswear short course — modern fits, groom styling aur naye trends.','Aaj ka give: customer ko 2 design option dikhaiye — order value apne aap badh jaati hai.','Mujhe tailoring shops aur garment business families se milwaiye.'],
+ en:['A tailor who understands design earns better rates and more orders.','Menswear short course — modern fits, groom styling and new trends.','Today\'s give: show the customer 2 design options — the order value grows on its own.','Introduce me to tailoring shops and garment business families.'],
+ gu:['જે દરજી ડિઝાઇન સમજે છે, તેનો ભાવ પણ વધુ અને ઓર્ડર પણ વધુ.','મેન્સવેર શોર્ટ કોર્સ — મૉડર્ન ફિટ, ગ્રૂમ સ્ટાઇલિંગ અને નવા ટ્રેન્ડ.','આજનું ગિવ: ગ્રાહકને 2 ડિઝાઇન ઑપ્શન બતાવો — ઓર્ડરની કિંમત આપોઆપ વધે છે.','મને ટેલરિંગ શૉપ અને ગાર્મેન્ટ બિઝનેસ પરિવારો સાથે મળાવો.']},
+{c:'men',t:'aspire',
+ hi:['Dukaan wahi, board naya — "Tailor" se "Designer".','Men ke liye short fashion course — kurta, bandhgala aur sherwani design ka hunar.','Aaj ka give: apne best 10 kaam ki photos ek album mein rakhiye — customer bharosa karta hai.','Mujhe young men aur family garment business wale beton se milwaiye.'],
+ en:['Same shop, new signboard — from "Tailor" to "Designer".','A short fashion course for men — the skill of kurta, bandhgala and sherwani design.','Today\'s give: keep photos of your best 10 works in one album — customers trust it.','Introduce me to young men and sons in family garment businesses.'],
+ gu:['દુકાન એ જ, બોર્ડ નવું — "ટેલર"માંથી "ડિઝાઇનર".','પુરુષો માટે શોર્ટ ફેશન કોર્સ — કુર્તા, બંધગળા અને શેરવાની ડિઝાઇનનો હુનર.','આજનું ગિવ: તમારાં બેસ્ટ 10 કામના ફોટા એક આલ્બમમાં રાખો — ગ્રાહકને ભરોસો આવે છે.','મને યુવાનો અને ગાર્મેન્ટ બિઝનેસ પરિવારના દીકરાઓ સાથે મળાવો.']},
+{c:'men',t:'contrast',
+ hi:['Ek kurta jo sirf silai hai — aur ek kurta jo statement hai. Fark design ka hai.','Menswear short course — cut, fabric aur detailing ka asli hunar.','Aaj ka give: kurte ka collar aur button badalne se hi look premium ho jaata hai.','Mujhe menswear shops aur cloth merchants se milwaiye.'],
+ en:['A kurta that\'s just stitched — and a kurta that\'s a statement. The difference is design.','Menswear short course — the real skill of cut, fabric and detailing.','Today\'s give: just changing the collar and buttons makes a kurta look premium.','Introduce me to menswear shops and cloth merchants.'],
+ gu:['એક કુર્તો જે ફક્ત સિલાઈ છે — અને એક કુર્તો જે સ્ટેટમેન્ટ છે. ફરક ડિઝાઇનનો છે.','મેન્સવેર શોર્ટ કોર્સ — કટ, ફેબ્રિક અને ડિટેલિંગનો સાચો હુનર.','આજનું ગિવ: કુર્તાનો કૉલર અને બટન બદલવાથી જ લુક પ્રીમિયમ થઈ જાય છે.','મને મેન્સવેર શૉપ અને કાપડના વેપારીઓ સાથે મળાવો.']},
+{c:'men',t:'question',
+ hi:['Groom collection banane wale kitne tailors ko aap jaante hain? Bahut kam na?','Wahi gap hum bharte hain — men ke liye sherwani aur bandhgala design course.','Aaj ka give: groom ke outfit mein dulhan ke lehenge ka ek colour zaroor rakhiye.','Mujhe tailors aur unke bachchon se milwaiye jo business mein aana chahte hain.'],
+ en:['How many tailors do you know who make a groom collection? Very few, right?','We fill that gap — a sherwani and bandhgala design course for men.','Today\'s give: always include one colour from the bride\'s lehenga in the groom\'s outfit.','Introduce me to tailors and their children who want to join the business.'],
+ gu:['ગ્રૂમ કલેક્શન બનાવતા કેટલા દરજીને તમે ઓળખો છો? બહુ ઓછા ને?','એ જ ગેપ અમે ભરીએ છીએ — પુરુષો માટે શેરવાની અને બંધગળા ડિઝાઇન કોર્સ.','આજનું ગિવ: વરરાજાના આઉટફિટમાં દુલ્હનના લહેંગાનો એક રંગ જરૂર રાખો.','મને દરજીઓ અને તેમનાં બાળકો સાથે મળાવો જે બિઝનેસમાં આવવા માંગે છે.']},
+{c:'kids',t:'pas',
+ hi:['Aaj ke bachche din bhar phone mein — aur maa-baap pareshan.','Unke haath mein colours dijiye — 5 se 10 saal ke bachchon ke liye fashion class.','Aaj ka give: bachche ke room mein ek drawing wall banaiye — screen time apne aap ghatta hai.','Mujhe parents aur play schools se milwaiye.'],
+ en:['Kids today are on their phones all day — and parents are worried.','Put colours in their hands — a fashion class for kids aged 5 to 10.','Today\'s give: make a drawing wall in your child\'s room — screen time drops on its own.','Introduce me to parents and play schools.'],
+ gu:['આજનાં બાળકો આખો દિવસ ફોનમાં — અને મા-બાપ પરેશાન.','તેમના હાથમાં રંગ આપો — 5 થી 10 વર્ષનાં બાળકો માટે ફેશન ક્લાસ.','આજનું ગિવ: બાળકના રૂમમાં એક ડ્રોઇંગ વૉલ બનાવો — સ્ક્રીન ટાઇમ આપોઆપ ઘટે છે.','મને માતા-પિતા અને પ્લે સ્કૂલ સાથે મળાવો.']},
+{c:'kids',t:'curiosity',
+ hi:['Kya aapka bachcha apni doll ke liye khud dress bana sakta hai? Ek mahine mein bana lega.','Kids fashion class — drawing, colours aur creativity, khel-khel mein.','Aaj ka give: bachche ko 3 rang dijiye aur kahiye "isse ek dress banao" — creativity khul jaati hai.','Mujhe hobby class centres aur summer camp organisers se milwaiye.'],
+ en:['Can your child make a dress for her own doll? In a month, she will.','Kids fashion class — drawing, colours and creativity, through play.','Today\'s give: give your child 3 colours and say "make a dress with these" — creativity opens up.','Introduce me to hobby class centres and summer camp organisers.'],
+ gu:['શું તમારું બાળક પોતાની ઢીંગલી માટે જાતે ડ્રેસ બનાવી શકે? એક મહિનામાં બનાવી લેશે.','કિડ્સ ફેશન ક્લાસ — ડ્રોઇંગ, રંગો અને ક્રિએટિવિટી, રમતાં-રમતાં.','આજનું ગિવ: બાળકને 3 રંગ આપો અને કહો "આમાંથી એક ડ્રેસ બનાવ" — ક્રિએટિવિટી ખૂલી જાય છે.','મને હૉબી ક્લાસ સેન્ટર અને સમર કૅમ્પ આયોજકો સાથે મળાવો.']},
+{c:'kids',t:'urgency',
+ hi:['Vacation aane wala hai — bachche phir se poora din screen par?','Is vacation kids fashion class — 5 se 10 saal, chhoti batch, mazedaar.','Aaj ka give: vacation ka time-table bachche ke saath milke banaiye — woh khud follow karega.','Mujhe un parents se milwaiye jo vacation activity dhoondh rahe hain.'],
+ en:['Vacations are coming — will the kids be on screens all day again?','This vacation, the kids fashion class — ages 5 to 10, small batch, lots of fun.','Today\'s give: make the vacation timetable together with your child — they\'ll follow it.','Introduce me to parents looking for a vacation activity.'],
+ gu:['વેકેશન આવવાનું છે — બાળકો ફરી આખો દિવસ સ્ક્રીન પર?','આ વેકેશન કિડ્સ ફેશન ક્લાસ — 5 થી 10 વર્ષ, નાની બેચ, મજેદાર.','આજનું ગિવ: વેકેશનનું ટાઇમટેબલ બાળક સાથે મળીને બનાવો — તે જાતે ફૉલો કરશે.','મને એવા માતા-પિતા સાથે મળાવો જે વેકેશન એક્ટિવિટી શોધે છે.']},
+{c:'kids',t:'aspire',
+ hi:['Har bada designer kabhi ek chhota bachcha tha jo colours se khelta tha.','Kids fashion class — aapke bachche ki creativity ko sahi disha.','Aaj ka give: bachche ki har drawing ki tareef kijiye — confidence wahin se banta hai.','Mujhe primary schools aur kids clubs se milwaiye.'],
+ en:['Every great designer was once a little child playing with colours.','Kids fashion class — the right direction for your child\'s creativity.','Today\'s give: praise every drawing your child makes — that\'s where confidence begins.','Introduce me to primary schools and kids clubs.'],
+ gu:['દરેક મોટો ડિઝાઇનર ક્યારેક એક નાનું બાળક હતું જે રંગો સાથે રમતું હતું.','કિડ્સ ફેશન ક્લાસ — તમારા બાળકની ક્રિએટિવિટીને સાચી દિશા.','આજનું ગિવ: બાળકના દરેક ડ્રોઇંગની પ્રશંસા કરો — કૉન્ફિડન્સ ત્યાંથી જ બને છે.','મને પ્રાઇમરી સ્કૂલ અને કિડ્સ ક્લબ સાથે મળાવો.']},
+{c:'kids',t:'humor',
+ hi:['Bachche ghar ki deewar par drawing karte hain? Badhai ho — aapke ghar ek designer hai!','Ab us talent ko sahi jagah dijiye — kids fashion class, 5 se 10 saal.','Aaj ka give: deewar ke bajay ek bada chart paper lagaiye — deewar bhi bachegi, talent bhi.','Mujhe un parents se milwaiye jinke bachche hamesha kuch banate rehte hain.'],
+ en:['Do your kids draw on the walls? Congratulations — you have a designer at home!','Now give that talent the right place — kids fashion class, ages 5 to 10.','Today\'s give: stick a big chart paper on the wall instead — save the wall and the talent.','Introduce me to parents whose kids are always making something.'],
+ gu:['બાળકો ઘરની દીવાલ પર ડ્રોઇંગ કરે છે? અભિનંદન — તમારા ઘરમાં એક ડિઝાઇનર છે!','હવે એ ટેલેન્ટને સાચી જગ્યા આપો — કિડ્સ ફેશન ક્લાસ, 5 થી 10 વર્ષ.','આજનું ગિવ: દીવાલને બદલે એક મોટો ચાર્ટ પેપર લગાવો — દીવાલ પણ બચશે, ટેલેન્ટ પણ.','મને એવા માતા-પિતા સાથે મળાવો જેમનાં બાળકો હંમેશા કંઈક બનાવતાં રહે છે.']},
+{c:'kids',t:'social',
+ hi:['Aaj kal parents screen ke bajay creative classes chun rahe hain — aur bachche khush hain.','Kids fashion class — drawing, colours, paper dolls aur apni dress design.','Aaj ka give: hafte mein ek din "no screen evening" rakhiye — poori family ke saath.','Mujhe society kids clubs aur play schools se milwaiye.'],
+ en:['Parents today are choosing creative classes over screens — and kids are happier.','Kids fashion class — drawing, colours, paper dolls and designing their own dress.','Today\'s give: keep one "no screen evening" every week — with the whole family.','Introduce me to society kids clubs and play schools.'],
+ gu:['આજકાલ મા-બાપ સ્ક્રીનને બદલે ક્રિએટિવ ક્લાસ પસંદ કરે છે — અને બાળકો ખુશ છે.','કિડ્સ ફેશન ક્લાસ — ડ્રોઇંગ, રંગો, પેપર ડૉલ અને પોતાનો ડ્રેસ ડિઝાઇન.','આજનું ગિવ: અઠવાડિયામાં એક દિવસ "નો સ્ક્રીન સાંજ" રાખો — આખા પરિવાર સાથે.','મને સોસાયટી કિડ્સ ક્લબ અને પ્લે સ્કૂલ સાથે મળાવો.']}
+);
+
 (function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const COURSES=['course','college','housewives','men','kids'];
 const GUN={bridal:'બ્રાઇડલ',family:'વેડિંગ ફેમિલી',functions:'દરેક પ્રસંગ',festival:'તહેવાર',twinning:'ટ્વિનિંગ',special:'ખાસ દિવસ',surprise:'સરપ્રાઇઝ ગિફ્ટ',redesign:'રી-ડિઝાઇન',course:'ફુલ કોર્સ',college:'કૉલેજ ગર્લ્સ',housewives:'ગૃહિણીઓ',men:'પુરુષો',kids:'બાળકો 5–10'};
-const LBL={h:'HOOK',i:'INTRO',s:'STORY',o:'OFFER',m:'DETAIL',w:'WHY ME',a:'ASK',t:'MEMORY HOOK'};
-const RATE={hi:2.45,en:2.45,gu:1.95};
-const KEY='vibhu_elevator_v1';let SV={};try{SV=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const TR={fomo:['FOMO','Fear of missing out — others are already booking'],urgency:['URGENCY','Time pressure — dates and deadlines'],scarcity:['SCARCITY','Limited slots or seats'],value:['PROFESSIONAL VALUE','Clear practical benefit and smart value'],authority:['AUTHORITY','Expertise — designer and teacher'],social:['SOCIAL PROOF','Trend — what people around are doing'],emotion:['EMOTION','Love, family, memories'],regret:['FEAR OF REGRET','Avoid a mistake you\'ll regret later'],curiosity:['CURIOSITY','Open loop or surprising fact'],story:['STORY · IMAGINE','A vivid "imagine this" picture'],contrast:['CONTRAST','Before vs after, ordinary vs designer'],pride:['PRIDE & STATUS','How people will see you'],question:['QUESTION HOOK','A direct question that makes them think'],exclusive:['EXCLUSIVITY','One of a kind, only for you'],convenience:['CONVENIENCE','Everything in one place, no hassle'],humor:['HUMOUR','Light, friendly joke that opens hearts'],pas:['PROBLEM → SOLUTION','Name the pain, then solve it'],trust:['TRUST · RISK-FREE','Remove the fear — guarantee or promise'],aspire:['ASPIRATION','The dream they want to become']};
+const TKEYS=Object.keys(TR);
+const LBL={h:'HOOK',i:'INTRO',s:'STORY',o:'OFFER',m:'DETAIL',w:'WHY ME',g:'GIVE',a:'ASK',t:'MEMORY HOOK'};
+const RATE={hi:2.45,en:2.45,gu:1.95};const LN={hi:'Hinglish',en:'English',gu:'Gujarati'};
+const KEY='vibhu_elevator_v2';let SV={};try{SV=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+SV.my=SV.my||[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}};
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
-/* same weekly rotation as Ask Studio */
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2000)}
+LIB.forEach((s,i)=>{s.id='L'+(i+1);s.n=i+1});
 function weekIdx(){const d=new Date();const dn=(d.getDay()+6)%7;const m=new Date(d);m.setDate(d.getDate()-dn);return Math.floor(m.getTime()/6048e5)}
 const autoCat=()=>((weekIdx()%CATS.length)+CATS.length)%CATS.length;
-let S={cat:autoCat(),lang:SV._lang||'hi',len:SV._len||'30',labels:SV._lab!==false};
+let S={cat:SV._cat!=null?SV._cat:autoCat(),trig:'all',lang:SV._lang||'hi',len:SV._len||'30',labels:SV._lab!==false,id:null};
 const C=()=>CATS[S.cat];const isC=()=>COURSES.includes(C().id);
-function order(){return S.len==='30'?['h','i','o','a','t']:['h','i','s','o','m','w','a','t']}
-function base(k){const p=EV[C().id][S.lang],c=EV_COMMON;return k==='i'?c.intro[S.lang]:k==='w'?c.why[S.lang]:k==='t'?(isC()?c.tagC:c.tagP)[S.lang]:p[k]}
-const ek=k=>`${C().id}_${S.lang}_${k}`;
+/* speech pool for current selection */
+function allFor(cid){const a=LIB.filter(s=>s.c===cid).map(s=>({id:s.id,c:s.c,t:s.t,p:s[S.lang],n:s.n,my:false}));const m=SV.my.filter(s=>s.c===cid&&s.L===S.lang).map((s,k)=>({id:s.id,c:s.c,t:s.t,p:s.p,n:'AI'+(k+1),my:true}));return a.concat(m)}
+function pool(){const a=allFor(C().id);return S.trig==='all'?a:a.filter(s=>s.t===S.trig)}
+function cur(){const p=pool();let s=p.find(x=>x.id===S.id);if(!s){s=p.length?p[((weekIdx()%p.length)+p.length)%p.length]:null;S.id=s&&s.id}return s}
+function order(){return S.len==='30'?['h','i','o','g','a','t']:['h','i','s','o','m','w','g','a','t']}
+function base(k){const s=cur();const c=EV_COMMON;if(!s)return '';const idx={h:0,o:1,g:2,a:3}[k];if(idx!=null)return s.p[idx];
+ if(k==='i')return c.intro[S.lang];if(k==='w')return c.why[S.lang];if(k==='t')return (isC()?c.tagC:c.tagP)[S.lang];const e=EV[C().id][S.lang];return k==='s'?e.s:e.m}
+const ek=k=>{const shared=['i','w','t'].includes(k);return shared?`_${S.lang}_${k}`:`${S.id}_${S.lang}_${k}`};
 const part=k=>SV[ek(k)]!=null?SV[ek(k)]:base(k);
 const fullText=()=>order().map(part).join(' ');
 const words=t=>t.trim().split(/\s+/).filter(Boolean).length;
 const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-function catName(c){return S.lang==='gu'?GUN[c.id]:c.name}
-function buildCats(){const a=autoCat();let h='<div class="grp">FASHION PROJECTS</div>';CATS.forEach((c,i)=>{if(c.id==='course')h+='<div class="grp">COURSES</div>';h+=`<button class="cat${i===S.cat?' on':''}" data-i="${i}"><img src="../assets/img/${c.img}.jpg" alt=""><span>${esc(catName(c))}${i===a?'<br><span class="tw">THIS WEEK</span>':''}</span></button>`});
- $('#cats').innerHTML=h;$$('.cat').forEach(b=>b.onclick=()=>{S.cat=+b.dataset.i;render()});$('#cn').textContent=`${S.cat+1} / ${CATS.length}`}
-function stats(){const t=fullText();const w=words(t);const sec=w/RATE[S.lang];const tgt=+S.len;
- $('#est').textContent=`≈ ${fmt(sec)} BOLNE MEIN`;$('#est').className=Math.abs(sec-tgt)<=tgt*.2||sec<tgt?'ok':'';$('#wc').textContent=`${w} WORDS`}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const catName=c=>S.lang==='gu'?GUN[c.id]:c.name;
+function buildCats(){const a=autoCat();let h='<div class="grp">FASHION PROJECTS</div>';CATS.forEach((c,i)=>{if(c.id==='course')h+='<div class="grp">COURSES</div>';const n=allFor(c.id).length;h+=`<button class="cat${i===S.cat?' on':''}" data-i="${i}"><img src="../assets/img/${c.img}.jpg" alt=""><span>${esc(catName(c))}<br><em>${n} SPEECHES</em>${i===a?' <span class="tw">THIS WEEK</span>':''}</span></button>`});
+ $('#cats').innerHTML=h;$$('.cat').forEach(b=>b.onclick=()=>{S.cat=+b.dataset.i;S.trig='all';S.id=null;render()});$('#cn').textContent=`${S.cat+1} / ${CATS.length}`}
+function buildTrg(){const a=allFor(C().id);let h=`<button class="tg2${S.trig==='all'?' on':''}" data-t="all">ALL<i>${a.length}</i></button>`;
+ TKEYS.forEach(k=>{const n=a.filter(s=>s.t===k).length;h+=`<button class="tg2${S.trig===k?' on':''}" data-t="${k}" ${n?'':'disabled'}>${TR[k][0]}<i>${n}</i></button>`});
+ $('#trg').innerHTML=h;$$('.tg2').forEach(b=>b.onclick=()=>{S.trig=b.dataset.t;S.id=null;render()});$('#tn').textContent=(S.trig==='all'?'ALL':TR[S.trig][0])}
+function stats(){const t=fullText();const w=words(t);const sec=w/RATE[S.lang];const tgt=+S.len;$('#est').textContent=`≈ ${fmt(sec)} BOLNE MEIN`;$('#est').className=sec<=tgt*1.12?'ok':'';$('#wc').textContent=`${w} WORDS`}
 function render(){
- SV._lang=S.lang;SV._len=S.len;SV._lab=S.labels;save();
+ SV._lang=S.lang;SV._len=S.len;SV._lab=S.labels;SV._cat=S.cat;save();
  $$('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.lang));$$('#len button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.len));$('#stS').classList.toggle('on',S.labels);
- buildCats();
+ buildCats();buildTrg();
+ $('#sAll').textContent=LIB.length;$('#sMy').textContent=SV.my.length;
  $('#wk').textContent='THIS WEEK · '+CATS[autoCat()].name.split('·')[0].trim().toUpperCase();
- $('#kk').textContent=`${S.len}-SECOND ELEVATOR SPEECH · ${S.lang==='gu'?'GUJARATI':S.lang==='en'?'ENGLISH':'HINGLISH'}`;
- $('#ttl').textContent=catName(C()).toUpperCase();
- $('#fm').textContent=S.len==='30'?'HOOK → INTRO → OFFER → ASK → MEMORY HOOK':'HOOK → INTRO → STORY → OFFER → WHY ME → ASK → MEMORY HOOK';
+ const p=pool(),s=cur();
+ $('#kk').textContent=`${S.len}-SECOND SPEECH · ${LN[S.lang].toUpperCase()}`;$('#ttl').textContent=catName(C()).toUpperCase();
+ $('#sel').innerHTML=p.map((x,i)=>`<option value="${x.id}"${s&&x.id===s.id?' selected':''}>${x.my?'★ AI':'#'+x.n} · ${TR[x.t]?TR[x.t][0]:x.t} · ${esc(x.p[0].slice(0,48))}…</option>`).join('');
+ if(!s){$('#sp').innerHTML='<div class="part"><div>Is filter mein speech nahi hai.</div></div>';$('#tgc').textContent='—';stats();hooks();tips();return}
+ $('#tgc').textContent=`${s.my?'★ AI · ':'#'+s.n+' · '}${TR[s.t]?TR[s.t][0]:s.t}`;
  $('#sp').className='speech'+(S.labels?'':' plain');
- $('#sp').innerHTML=order().map((k,n)=>`<div class="part${SV[ek(k)]!=null?' edited':''}" data-k="${k}"><div class="pl"><i>${n+1}</i>${LBL[k]}</div><div contenteditable="true" spellcheck="false">${esc(part(k))}</div></div>`).join('');
- $$('#sp .part').forEach(p=>{const ed=p.querySelector('[contenteditable]');ed.addEventListener('input',()=>{const k=p.dataset.k;const v=ed.innerText.replace(/\s+/g,' ').trim();if(v===base(k))delete SV[ek(k)];else SV[ek(k)]=v;p.classList.toggle('edited',SV[ek(k)]!=null);save();stats()})});
+ $('#sp').innerHTML=order().map((k,n)=>`<div class="part${k==='g'?' give':k==='a'?' ask':''}${SV[ek(k)]!=null?' edited':''}" data-k="${k}"><div class="pl"><i>${n+1}</i>${LBL[k]}</div><div contenteditable="true" spellcheck="false">${esc(part(k))}</div></div>`).join('');
+ $$('#sp .part').forEach(pe=>{const ed=pe.querySelector('[contenteditable]');ed.addEventListener('input',()=>{const k=pe.dataset.k;const v=ed.innerText.replace(/\s+/g,' ').trim();if(v===base(k))delete SV[ek(k)];else SV[ek(k)]=v;pe.classList.toggle('edited',SV[ek(k)]!=null);save();stats()})});
  stats();hooks();tips()}
-function hooks(){const L=S.lang,c=EV_COMMON;const H={hi:['Aapki shaadi, hamari zimmedaari.','Shauk ko career banaiye.','Ek parivaar, ek theme — The Classic Curves.','Dulhan ka sapna, designer ka hunar.','Purani saree, naya avatar.','Shaadi ka look? Vibhuti Patel ko yaad kijiye.'],en:['Your wedding, our responsibility.','Turn your passion into a career.','One family, one theme — The Classic Curves.','A bride\'s dream, a designer\'s craft.','Old saree, new avatar.','Wedding look? Think Vibhuti Patel.'],gu:['તમારાં લગ્ન, અમારી જવાબદારી.','શોખને કરિયર બનાવો.','એક પરિવાર, એક થીમ — The Classic Curves.','દુલ્હનનું સપનું, ડિઝાઇનરનો હુનર.','જૂની સાડી, નવો અવતાર.','લગ્નનો લુક? વિભૂતિ પટેલને યાદ કરો.']}[L];
+function step(d){const p=pool();if(!p.length)return;const i=p.findIndex(x=>x.id===S.id);S.id=p[((i+d)%p.length+p.length)%p.length].id;render()}
+$('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);$('#sel').onchange=()=>{S.id=$('#sel').value;render()};
+$('#shf').onclick=()=>{const p=pool();if(p.length>1){let n;do{n=p[Math.floor(Math.random()*p.length)].id}while(n===S.id);S.id=n;render()}};
+function hooks(){const L=S.lang;const H={hi:['Aapki shaadi, hamari zimmedaari.','Shauk ko career banaiye.','Ek parivaar, ek theme — The Classic Curves.','Dulhan ka sapna, designer ka hunar.','Purani saree, naya avatar.','Shaadi ka look? Vibhuti Patel ko yaad kijiye.'],en:['Your wedding, our responsibility.','Turn your passion into a career.','One family, one theme — The Classic Curves.','A bride\'s dream, a designer\'s craft.','Old saree, new avatar.','Wedding look? Think Vibhuti Patel.'],gu:['તમારાં લગ્ન, અમારી જવાબદારી.','શોખને કરિયર બનાવો.','એક પરિવાર, એક થીમ — The Classic Curves.','દુલ્હનનું સપનું, ડિઝાઇનરનો હુનર.','જૂની સાડી, નવો અવતાર.','લગ્નનો લુક? વિભૂતિ પટેલને યાદ કરો.']}[L];
  $('#hooks').innerHTML=H.map(h=>`<div class="hk"><span>${esc(h)}</span><button>USE</button></div>`).join('');
- $$('#hooks .hk').forEach((d,i)=>d.querySelector('button').onclick=()=>{const v=(L==='en'?'Remember — Vibhuti Patel: ':L==='gu'?'યાદ રાખજો — વિભૂતિ પટેલ: ':'Yaad rakhiye — Vibhuti Patel: ')+H[i];SV[ek('t')]=v;save();render();toast('Memory hook set ✓')})}
-function tips(){const T={hi:['Pehle 3 second mein hook — seedha sawaal ya chaunkane wali baat.','Apna naam shuru mein aur end mein — do baar.','Sirf ek category, sirf ek ask — har hafte alag.','Ask mein naam ya profession bolein — "shaadi wale ghar", "wedding planners".','Smile, aankh se aankh, aur memory hook dheere bolein.'],en:['Hook in the first 3 seconds — a question or a surprising line.','Say your name at the start and at the end — twice.','One category, one ask — a different one every week.','Make the ask specific — "families with a wedding", "wedding planners".','Smile, keep eye contact, and say the memory hook slowly.'],gu:['પહેલી 3 સેકન્ડમાં હૂક — સીધો સવાલ કે ચોંકાવનારી વાત.','પોતાનું નામ શરૂઆતમાં અને અંતમાં — બે વાર.','ફક્ત એક કેટેગરી, ફક્ત એક આસ્ક — દર અઠવાડિયે અલગ.','આસ્કમાં સ્પષ્ટ કહો — "લગ્ન વાળા ઘર", "વેડિંગ પ્લાનર".','સ્માઇલ, આંખમાં આંખ, અને મેમરી હૂક ધીમેથી બોલો.']}[S.lang];
+ $$('#hooks .hk').forEach((d,i)=>d.querySelector('button').onclick=()=>{SV[ek('t')]=(L==='en'?'Remember — Vibhuti Patel: ':L==='gu'?'યાદ રાખજો — વિભૂતિ પટેલ: ':'Yaad rakhiye — Vibhuti Patel: ')+H[i];save();render();toast('Memory hook set ✓')})}
+function tips(){const T={hi:['Pehle 3 second mein hook — trigger wahi kaam karta hai.','Naam shuru mein aur end mein — do baar.','GIVE pehle, ASK baad mein — pehle value, phir request.','Ask hamesha specific — profession ya situation ka naam lijiye.','Smile, aankh se aankh, aur memory hook dheere bolein.'],en:['Hook in the first 3 seconds — that\'s where the trigger works.','Say your name at the start and at the end — twice.','GIVE first, ASK after — value first, then the request.','Keep the ask specific — name a profession or situation.','Smile, keep eye contact, and say the memory hook slowly.'],gu:['પહેલી 3 સેકન્ડમાં હૂક — ટ્રિગર ત્યાં જ કામ કરે છે.','નામ શરૂઆતમાં અને અંતમાં — બે વાર.','પહેલાં GIVE, પછી ASK — પહેલાં વેલ્યુ, પછી વિનંતી.','આસ્ક હંમેશા સ્પષ્ટ — પ્રોફેશન કે પરિસ્થિતિનું નામ લો.','સ્માઇલ, આંખમાં આંખ, અને મેમરી હૂક ધીમેથી બોલો.']}[S.lang];
  $('#tips').innerHTML=T.map(t=>`<li>${esc(t)}</li>`).join('')}
-$$('#lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.v;render()});
+$$('#lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.v;const s=cur();if(s&&s.my)S.id=null;render()});
 $$('#len button').forEach(b=>b.onclick=()=>{S.len=b.dataset.v;render()});
 $('#stS').onclick=()=>{S.labels=!S.labels;render()};
-$('#rs').onclick=()=>{Object.keys(SV).filter(k=>k.startsWith(C().id+'_'+S.lang+'_')).forEach(k=>delete SV[k]);save();render();toast('Reset ✓')};
+$('#rs').onclick=()=>{Object.keys(SV).filter(k=>k.startsWith(S.id+'_'+S.lang+'_')).forEach(k=>delete SV[k]);save();render();toast('Reset ✓')};
 const copy=t=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied ✓'),()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Copied ✓')}catch(e){}a.remove()})};
 $('#cp').onclick=()=>copy(fullText());$('#wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(fullText()),'_blank');
+/* ---------- FULL PROMPT · NEXT 5 ---------- */
+function buildPrompt(){const s=cur();const c=C();const tk=S.trig!=='all'?S.trig:(s?s.t:'fomo');const L=S.lang;const ex=allFor(c.id).filter(x=>x.t===tk||S.trig==='all').slice(0,12).map(x=>'- '+x.p[0]).join('\n');
+ const langRule={hi:'Hinglish — Hindi words written in Roman (English) letters, mixed naturally with simple English words. Never use Devanagari script.',en:'Simple, warm Indian English. Short sentences. No difficult words.',gu:'Gujarati script (ગુજરાતી), simple spoken Gujarati of South Gujarat. Common English words like design, look, theme, boutique may stay in Gujarati script.'}[L];
+ const wc={hi:'45–55',en:'45–55',gu:'40–48'}[L];
+ const offer=(P_HI[c.id]||{pts:[]}).pts.join('; ');
+ return `You are an expert networking-speech writer for BNI / LVB style business meetings (weekly 30-second "elevator" round where every member gives one GIVE and one ASK).
+
+=== BUSINESS ===
+Speaker: Vibhuti Patel — fashion designer & fashion teacher, Navsari (Gujarat, India).
+Brand 1: The Classic Curves — designer fashion projects. USP: Bridal + Wedding Family (whole family in one colour theme).
+Brand 2: Graphikians Academy — Fashion Designing full course + short courses (college girls, housewives, men, kids 5–10).
+Address: 142-145, Central Bazaar, Opp. Vidyakunj School, Navsari. Phone: 98259 79135. Prices are never mentioned — "call for details".
+
+=== THIS REQUEST ===
+Category: ${c.name}
+What we offer here: ${offer}
+Psychological trigger: ${TR[tk][0]} — ${TR[tk][1]}
+Language: ${LN[L]} — ${langRule}
+Length: 30-second speech. YOU write only 4 parts (${wc} words total for the 4 parts). The app adds these automatically, so do NOT write them:
+  • INTRO (fixed): "${EV_COMMON.intro[L]}"
+  • MEMORY HOOK (fixed, at the end): "${(isC()?EV_COMMON.tagC:EV_COMMON.tagP)[L]}"
+
+=== STRUCTURE OF EACH SPEECH ===
+HOOK  — first line, 1 sentence, uses the trigger above strongly (this is where the trigger works).
+OFFER — 1 sentence: what we do for this category, benefit-first.
+GIVE  — 1 sentence: a genuinely useful, practical fashion / wedding / learning tip for the room. Start it with "${L==='gu'?'આજનું ગિવ:':L==='en'?'Today\'s give:':'Aaj ka give:'}". No discount, no free service, no promise.
+ASK   — 1 sentence: a SPECIFIC introduction request (name the profession, group or situation — e.g. wedding planners, families with a wedding in Jan–Feb, kitty groups).
+
+=== RULES ===
+1. Write 5 NEW speeches. Each must have a different hook idea and a different GIVE tip.
+2. Do NOT repeat or rephrase these existing hooks:
+${ex||'- (none)'}
+3. Never invent numbers, client stories, testimonials, awards, years of experience or prices. Use "imagine…", questions, trends or general truths instead.
+4. Very simple words for a local audience. Warm, confident, professional. No hashtags, no emojis.
+5. Every speech must work when spoken aloud in 30 seconds with the fixed intro and memory hook added.
+
+=== OUTPUT FORMAT (exactly this, nothing else before or after) ===
+### SPEECH 1
+TRIGGER: ${TR[tk][0]}
+HOOK: ...
+OFFER: ...
+GIVE: ...
+ASK: ...
+
+### SPEECH 2
+...(same format up to SPEECH 5)`}
+$('#aiGo').onclick=()=>{const t=buildPrompt();$('#pTxt').textContent=t;const s=cur();$('#aiTag').textContent=`${C().name.split('·')[0].trim().toUpperCase()} · ${TR[S.trig!=='all'?S.trig:(s?s.t:'fomo')][0]} · ${LN[S.lang].toUpperCase()}`;
+ $('#pGpt').href='https://chatgpt.com/?q='+encodeURIComponent(t);$('#pCl').href='https://claude.ai/new?q='+encodeURIComponent(t);$('#aiS').classList.add('on')};
+$('#pCopy').onclick=()=>copy($('#pTxt').textContent);
+$('#pGpt').addEventListener('click',()=>copy($('#pTxt').textContent));$('#pCl').addEventListener('click',()=>copy($('#pTxt').textContent));
+$('#aiX').onclick=()=>$('#aiS').classList.remove('on');
+$('#imGo').onclick=()=>{$('#imTag').textContent=`${C().name.split('·')[0].trim().toUpperCase()} · ${LN[S.lang].toUpperCase()}`;$('#imS').classList.add('on')};
+$('#imX').onclick=()=>$('#imS').classList.remove('on');
+$$('.sheet').forEach(sh=>sh.addEventListener('click',e=>{if(e.target===sh)sh.classList.remove('on')}));
+function trigKey(txt,fb){const t=(txt||'').toUpperCase();const k=TKEYS.find(k=>t.includes(TR[k][0].split(' ')[0])||t.includes(k.toUpperCase()));return k||fb}
+function parseAI(txt){const blocks=txt.split(/#{2,}\s*SPEECH\s*\d*/i).map(b=>b.trim()).filter(Boolean);const out=[];const fb=S.trig!=='all'?S.trig:((cur()||{}).t||'fomo');
+ const get=(b,key)=>{const m=b.match(new RegExp('^\\s*\\**\\s*'+key+'\\s*\\**\\s*[:：-]\\s*(.+)$','im'));return m?m[1].replace(/\*\*/g,'').trim():''};
+ blocks.forEach(b=>{const h=get(b,'HOOK'),o=get(b,'OFFER'),g=get(b,'GIVE'),a=get(b,'ASK');if(h&&o&&a)out.push({t:trigKey(get(b,'TRIGGER'),fb),p:[h,o,g||'',a]})});return out}
+$('#imAdd').onclick=()=>{const r=parseAI($('#imT').value);if(!r.length){toast('Format nahi mila — ### SPEECH wala jawab paste kijiye');return}
+ r.forEach(x=>SV.my.push({id:'M'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),c:C().id,L:S.lang,t:x.t,p:x.p}));save();S.trig='all';S.id=SV.my[SV.my.length-r.length].id;$('#imT').value='';$('#imS').classList.remove('on');render();toast(`${r.length} nayi speeches add ho gayi ✓`)};
+$('#imClr').onclick=()=>{if(!SV.my.length){toast('Koi AI speech nahi hai');return}if(confirm('Saari AI speeches delete karein? Ye wapas nahi aayengi.')){SV.my=[];S.id=null;save();render();toast('Deleted')}};
 /* ---------- teleprompter ---------- */
 let tp={run:false,y:0,t:0,last:0,speed:1,fs:+(SV._tpf||0)||0,mir:false,raf:0,wl:null};
 async function lock(on){try{if(on&&'wakeLock' in navigator)tp.wl=await navigator.wakeLock.request('screen');else if(tp.wl){tp.wl.release();tp.wl=null}}catch(e){}}
-function tpLayout(){const el=$('#tpt');if(tp.fs)el.style.setProperty('--tpf',tp.fs+'px');el.innerHTML=order().map(k=>`<p>${k==='t'?'<em>':''}${esc(part(k))}${k==='t'?'</em>':''}</p>`).join('');el.classList.toggle('mir',tp.mir);tp.y=0;place()}
+function tpLayout(){const el=$('#tpt');if(tp.fs)el.style.setProperty('--tpf',tp.fs+'px');el.innerHTML=order().map(k=>`<p class="${k==='g'?'gv':''}">${k==='t'?'<em>':''}${esc(part(k))}${k==='t'?'</em>':''}</p>`).join('');tp.y=0;place()}
 function dist(){const v=$('#tpv'),el=$('#tpt');return Math.max(1,el.offsetHeight-v.clientHeight*.30)}
-function place(){const v=$('#tpv');$('#tpt').style.top=(v.clientHeight*.34-$('#tpt').offsetHeight*0)+'px';$('#tpt').style.transform=`translateY(${-tp.y}px)${tp.mir?' scaleX(-1)':''}`}
+function place(){const v=$('#tpv');$('#tpt').style.top=(v.clientHeight*.34)+'px';$('#tpt').style.transform=`translateY(${-tp.y}px)${tp.mir?' scaleX(-1)':''}`}
 function tpTick(ts){if(!tp.run)return;const d=(ts-tp.last)/1000;tp.last=ts;tp.t+=d;const tgt=+S.len;const D=dist();tp.y+=D/tgt*d*tp.speed;if(tp.y>D)tp.y=D;place();
  $('#tpT').textContent=fmt(tp.t);$('#tpPr').style.width=Math.min(100,tp.t/tgt*100)+'%';$('#tpT').style.color=tp.t>tgt?'#FF9C9C':'';
  if(tp.y>=D&&tp.t>=tgt-1){stopTp(true);return}tp.raf=requestAnimationFrame(tpTick)}
@@ -340,8 +925,7 @@ function stopTp(done){tp.run=false;cancelAnimationFrame(tp.raf);$('#tpP').textCo
 function startTp(){if(tp.y>=dist()-2){tp.y=0;tp.t=0;place()}const cd=$('#cd');let n=3;cd.textContent=n;cd.classList.add('on');lock(true);const iv=setInterval(()=>{n--;if(n>0)cd.textContent=n;else{clearInterval(iv);cd.classList.remove('on');tp.run=true;tp.last=performance.now();$('#tpP').textContent='❚❚ PAUSE';tp.raf=requestAnimationFrame(tpTick)}},800)}
 $('#tpGo').onclick=()=>{$('#tp').classList.add('on');$('#tpG').textContent='TARGET '+fmt(+S.len);tp.t=0;$('#tpT').textContent='0:00';$('#tpPr').style.width='0';$('#tpP').textContent='▶ START';requestAnimationFrame(tpLayout)};
 $('#tpX').onclick=()=>{stopTp(false);$('#tp').classList.remove('on')};
-$('#tpP').onclick=()=>{if(tp.run){stopTp(false)}else startTp()};
-$('#tpv').onclick=()=>$('#tpP').click();
+$('#tpP').onclick=()=>{if(tp.run)stopTp(false);else startTp()};$('#tpv').onclick=()=>$('#tpP').click();
 $('#spM').onclick=()=>{tp.speed=Math.max(.6,+(tp.speed-.1).toFixed(1));toast('Speed '+Math.round(tp.speed*100)+'%')};
 $('#spP').onclick=()=>{tp.speed=Math.min(1.6,+(tp.speed+.1).toFixed(1));toast('Speed '+Math.round(tp.speed*100)+'%')};
 const curFs=()=>tp.fs||parseFloat(getComputedStyle($('#tpt')).fontSize);
