@@ -1,5 +1,5 @@
 /* Mann Sports app service worker */
-const SHELL='ms-shell-v1.0.0', CONTENT='ms-content-v1';
+const SHELL='ms-shell-v1.0.1', CONTENT='ms-content-v2';
 const CORE=['./','index.html','manifest.webmanifest','app/msx.js','app/img/founder.webp','app/img/logo.webp',
  'app/fonts/Anton-Regular.woff2','app/fonts/BarlowCondensed-SemiBold.woff2','app/fonts/Barlow-Medium.woff2','app/fonts/Barlow-SemiBold.woff2',
  'icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];

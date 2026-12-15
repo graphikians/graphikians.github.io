@@ -225,7 +225,7 @@ button{font:inherit;cursor:pointer}
 
 <script>
 (function(){
-const VER='1.0.0';
+const VER='1.0.1';
 const $=s=>document.querySelector(s);
 const I={
  deck:'<path d="M3 4h18v12H3z"/><path d="M8 20h8M12 16v4"/><path d="m10 8 4 2-4 2z"/>',
@@ -418,11 +418,11 @@ $('#sPin').onclick=()=>{$('#sheet').classList.remove('on');
 $('#sOff').onclick=async()=>{
   if(!('caches' in window)){toast('Is phone par offline save support nahi hai');return}
   const p=$('#offP'),bar=p.firstElementChild,t=$('#offT');p.style.display='block';let n=0;
-  const c=await caches.open('ms-content-v1');
+  const c=await caches.open('ms-content-v2');
   for(const u of ALL){try{if(!(await c.match(u))){const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r)}}catch(e){}n++;bar.style.width=(n/ALL.length*100)+'%';t.textContent=`Download ho raha hai… ${n}/${ALL.length}`}
   t.textContent='✓ Sab offline ready — internet ke bina bhi chalega';store.s('ms-offline',VER);
 };
-if(store.g('ms-offline'))$('#offT').textContent='✓ Offline ready';
+if(store.g('ms-offline')===VER)$('#offT').textContent='✓ Offline ready';
 
 /* ---------- install ---------- */
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;installUI()});

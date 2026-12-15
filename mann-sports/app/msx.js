@@ -74,11 +74,10 @@
     // ---- email preview: shrink the 600px mail to fit the phone ----
     if (M.kind === 'email') {
       var fit = function () {
-        document.querySelectorAll('.mail').forEach(function (m) {
-          m.style.zoom = '';
-          var w = m.parentElement ? m.parentElement.clientWidth : innerWidth;
-          if (m.offsetWidth > w && w > 0) m.style.zoom = (w / m.offsetWidth).toFixed(3);
-        });
+        var R = document.documentElement, ml = document.getElementById('mail'); if (!ml) return;
+        R.style.setProperty('--mmz', '1');
+        var p = ml.parentElement, w = p ? p.clientWidth : innerWidth; if (w > R.clientWidth - 16) w = R.clientWidth - 16;
+        var k = w / ml.offsetWidth; R.style.setProperty('--mmz', k < 1 ? k.toFixed(3) : '1');
       };
       new MutationObserver(function () { clearTimeout(fit.t); fit.t = setTimeout(fit, 60); }).observe(document.body, { childList: true, subtree: true });
       addEventListener('resize', fit); setTimeout(fit, 300);
