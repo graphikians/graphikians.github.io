@@ -1,0 +1,16 @@
+name: SANX Power 10 daily notification
+on:
+  schedule:
+    - cron: '30 3 * * *'   # 09:00 IST every day
+  workflow_dispatch:
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node p10/notify/send.mjs
+        env:
+          ONESIGNAL_REST_KEY: ${{ secrets.ONESIGNAL_REST_KEY }}
