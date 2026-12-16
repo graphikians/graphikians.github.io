@@ -2,6 +2,11 @@
 import fs from 'node:fs';
 const KEY = process.env.ONESIGNAL_REST_KEY, APP = '68535f18-299e-4f15-8dc2-cfd8c5e388cd';
 if (!KEY) { console.log('ONESIGNAL_REST_KEY secret missing — skipping'); process.exit(0); }
+if (process.env.P10_TEST === 'true') { // key check: sends to a tag nobody has
+  const r = await fetch('https://api.onesignal.com/notifications?c=push', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Key ' + KEY },
+    body: JSON.stringify({ app_id: APP, target_channel: 'push', filters: [{ field: 'tag', key: 'client', relation: '=', value: '__key_test__' }], contents: { en: 'test' } }) });
+  console.log('KEY TEST →', r.status, await r.text()); process.exit(r.status < 300 ? 0 : 1);
+}
 const clients = JSON.parse(fs.readFileSync('p10/clients.json', 'utf8'));
 const ist = new Date(Date.now() + 5.5 * 3600e3); // today in India
 const todayUTC = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate());

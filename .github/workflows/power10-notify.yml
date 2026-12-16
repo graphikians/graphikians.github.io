@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '30 3 * * *'   # 09:00 IST every day
   workflow_dispatch:
+    inputs:
+      test:
+        description: 'Sirf key check karo (koi notification nahi jayega)'
+        type: boolean
+        default: false
 jobs:
   send:
     runs-on: ubuntu-latest
@@ -14,3 +19,4 @@ jobs:
       - run: node p10/notify/send.mjs
         env:
           ONESIGNAL_REST_KEY: ${{ secrets.ONESIGNAL_REST_KEY }}
+          P10_TEST: ${{ inputs.test }}
