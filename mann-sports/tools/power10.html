@@ -131,18 +131,19 @@ function drawPost(g,cur,P,th,o){
  g.textBaseline='middle';g.font='600 30px "Barlow Condensed"';const ct='SPECIFIC ASK · '+String(P.network||'LVB').toUpperCase(),cw=g.measureText(ct).width+44;
  rr(M,64,cw,54,12);g.fillStyle=gr(M,0,M+cw,0);g.fill();g.fillStyle='#fff';g.fillText(ct,M+22,92);
  g.textAlign='right';g.fillStyle='#8a83a0';g.font='600 26px "Barlow Condensed"';g.fillText(String(cur.category||'').toUpperCase().slice(0,42),W-M,92);g.textAlign='left';
- g.textBaseline='alphabetic';g.fillStyle='#191427';g.font='400 96px Anton';g.fillText('I WANT TO CONNECT',M,236);
- g.fillStyle=gr(M,0,M+700,0);g.fillText('WITH THIS PERSON.',M,342);
+ const named0=!!cur.person;g.textBaseline='alphabetic';g.fillStyle='#191427';g.font='400 96px Anton';g.fillText('I WANT TO CONNECT',M,236);
+ g.fillStyle=gr(M,0,M+700,0);g.fillText(named0?'WITH THIS PERSON.':'WITH THIS BUSINESS.',M,342);
  const bx=M,by=384,bw=W-2*M;
- const nm=fit(String(cur.person||'').toUpperCase(),bw-80,[78,68,58,50],'400 Spx Anton',2);
- const sub=wrap(`${cur.designation||''}  ·  ${cur.company||''}`,bw-80,'600 34px Barlow').slice(0,2);
- const locL=wrap(cur.location,bw-120,'500 28px Barlow')[0]||'';
- const bh=48+nm.L.length*nm.s*1.08+10+sub.length*44+90;
+ const named=!!cur.person;
+ const nm=fit(String(named?cur.person:cur.company||'').toUpperCase(),bw-80,[78,68,58,50],'400 Spx Anton',2);
+ const sub=wrap(named?`${cur.designation||''}  ·  ${cur.company||''}`:`Milna hai: ${cur.designation||''}`,bw-80,'600 34px Barlow').slice(0,2);
+ const locL=wrap(cur.location,bw-120,'500 28px Barlow').slice(0,2);
+ const bh=48+nm.L.length*nm.s*1.08+10+sub.length*44+90+(locL.length>1?38:0);
  g.save();g.shadowColor=vd+'88';g.shadowBlur=50;g.shadowOffsetY=24;rr(bx,by,bw,bh,30);g.fillStyle=gr(bx,by,bx+bw,by+bh);g.fill();g.restore();
  g.save();rr(bx,by,bw,bh,30);g.clip();g.globalAlpha=.12;g.fillStyle='#fff';g.beginPath();g.arc(bx+bw-60,by+30,190,0,7);g.fill();g.beginPath();g.arc(bx+bw-10,by+bh,120,0,7);g.fill();g.restore();
  let y=by+48+nm.s*.88;g.fillStyle='#fff';g.font=`400 ${nm.s}px Anton`;nm.L.forEach((l,i)=>{g.fillText(l,bx+40,y);if(i<nm.L.length-1)y+=nm.s*1.08});
  y+=56;g.font='600 34px Barlow';sub.forEach(l=>{g.fillText(l,bx+40,y);y+=44});
- y+=10;g.globalAlpha=.92;g.font='500 28px Barlow';const pin=new Path2D('M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z');g.save();g.translate(bx+38,y-26);g.scale(1.25,1.25);g.fill(pin);g.restore();g.fillText(locL,bx+76,y);g.globalAlpha=1;
+ y+=10;g.globalAlpha=.92;g.font='500 28px Barlow';const pin=new Path2D('M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z');g.save();g.translate(bx+38,y-26);g.scale(1.25,1.25);g.fill(pin);g.restore();locL.forEach((l,i)=>g.fillText(l,bx+76,y+i*38));g.globalAlpha=1;
  let dy=by+bh+40;const foot=sx?250:120,dMaxY=H-foot-150;
  let fs=31,lh=44,D=wrap(cur.description,W-2*M-60,'500 31px Barlow');
  while(dy+D.length*lh+60>dMaxY&&fs>24){fs-=1;lh=Math.round(fs*1.42);D=wrap(cur.description,W-2*M-60,`500 ${fs}px Barlow`)}
@@ -205,7 +206,7 @@ function counts(){
 }
 function card(x,k){
  const isNew=x.day===today&&D.newDay,dn=done.has(x.i);
- return `<article class="k ${dn?'done':''}" style="animation-delay:${Math.min(k,8)*45}ms" data-i="${x.i}"><div class="h"><div class="no">${dn?ICO.ok:x.i%D.per+1}</div><div><div class="tg">${isNew?'<span class="nw">NEW</span>':''}<span>${e(String(x.c).toUpperCase())}</span>${x.ar?`<span class="ar">${e(String(x.ar).toUpperCase())}</span>`:''}</div><div class="co an">${e(x.co)}</div><div class="wh">${e(x.p)} · ${e(x.d)}</div></div></div>
+ return `<article class="k ${dn?'done':''}" style="animation-delay:${Math.min(k,8)*45}ms" data-i="${x.i}"><div class="h"><div class="no">${dn?ICO.ok:x.i%D.per+1}</div><div><div class="tg">${isNew?'<span class="nw">NEW</span>':''}<span>${e(String(x.c).toUpperCase())}</span>${x.ar?`<span class="ar">${e(String(x.ar).toUpperCase())}</span>`:''}</div><div class="co an">${e(x.co)}</div><div class="wh">${x.p?e(x.p)+' · '+e(x.d):'Milna hai: <b>'+e(x.d)+'</b>'}</div></div></div>
  <div class="lo">${ICO.pin}<span>${e(x.l)}</span></div><p>${e(x.t)}</p>
  <div class="ac"><button class="b bp" data-a="c">${ICO.copy}COPY</button><button class="b bs" data-a="p">${ICO.post}POST</button><button class="b bd" data-a="d">${ICO.ok}${dn?'DONE':'DONE?'}</button></div></article>`;
 }
@@ -230,7 +231,7 @@ function render(){
 }
 $('#tabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;limit=30;render();scrollTo({top:$('.tabs').offsetTop-4,behavior:'smooth'})});
 $('#q').addEventListener('input',()=>{limit=30;render()});$('#fc').addEventListener('change',()=>{limit=30;render()});
-const txt=x=>`CATEGORY: ${x.c}\nPERSON NAME: ${x.p}\nDESIGNATION: ${x.d}\nCOMPANY NAME: ${x.co}\nLOCATION: ${x.l}\nDESCRIPTION: ${x.t}`;
+const txt=x=>`CATEGORY: ${x.c}\nCOMPANY NAME: ${x.co}\nKIS SE MILNA HAI: ${x.p?x.p+' ('+x.d+')':x.d}\nLOCATION: ${x.l}\nDESCRIPTION: ${x.t}`;
 async function cp(t){try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy')}catch(__){}a.remove()}}
 function mark(i,on){
  if(on)done.add(i);else done.delete(i);LS.s('done',[...done]);
