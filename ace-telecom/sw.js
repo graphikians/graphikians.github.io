@@ -14,7 +14,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(r.url); if(u.origin!==location.origin)return;
   if(!u.pathname.includes('/ace-telecom/'))return;
   const path=u.pathname;
-  if((r.mode==='navigate'&&(!/\/tools\//.test(path)||/power10/.test(path))) || /\/app\/acx\.js$/.test(path) || /power10/.test(path)){
+  if((r.mode==='navigate'&&(!/\/tools\//.test(path)||/power10|connectors/.test(path))) || /\/app\/acx\.js$/.test(path) || /power10|connectors|\/p10\/faces\//.test(path)){
     e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(SHELL).then(c=>c.put(r,cp))}return res})
       .catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match(r.mode==='navigate'&&!/\/tools\//.test(path)?'index.html':r.url)).then(m=>m||(r.mode==='navigate'?RETRY():Response.error()))));return;
   }

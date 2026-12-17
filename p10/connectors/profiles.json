@@ -1,0 +1,91 @@
+{
+ "note": "SANX Connectors — profiles of SANX package clients only. Source: SANX Client Command Center (clients/* + vault/*.core). Edit here or in the Command Center, then build.py rebuilds every client's connectors.json. Group wall: a client only ever sees people of the same group. 'trade' = what the business sells; any shared trade tag = competitor = never matched.",
+ "sectors": {
+  "education": {"label": "Schools & Colleges", "re": "school|college|universit|education|institute|academ(y|ies) of|classes|coaching"},
+  "health": {"label": "Hospitals & Clinics", "re": "hospital|nursing|clinic|health|medical|doctor"},
+  "pharma": {"label": "Pharma Companies", "re": "pharma|laborator|life science|biotech"},
+  "hotels": {"label": "Hotels & Resorts", "re": "hotel|resort|banquet|guest ?house"},
+  "food": {"label": "Restaurants & Cafes", "re": "restaurant|cafe|caf\u00e9|food|dhaba|bakery|caterer"},
+  "corporate": {"label": "Corporate Offices", "re": "corporate|office|bank|insurance|finance|it compan|software"},
+  "industry": {"label": "Factories & Industries", "re": "factor|manufactur|industr|plant|mill|gidc"},
+  "events": {"label": "Events & Weddings", "re": "event|wedding|decor|planner"},
+  "community": {"label": "Samaj & Social Organisations", "re": "politic|social|samaj|mandal|ngo|trust|community|association"},
+  "fitness": {"label": "Gyms, Clubs & Academies", "re": "gym|fitness|sport|club|yoga"},
+  "societies": {"label": "Housing Societies", "re": "societ|apartment|residen|builder|real estate"},
+  "retail": {"label": "Showrooms & Retail", "re": "showroom|retail|store|shop|mall"},
+  "government": {"label": "Government & Police", "re": "government|govt|police|municipal|collector|panchayat"},
+  "agencies": {"label": "Agencies", "re": "agenc|marketing|advertis"}
+ },
+ "people": [
+  {
+   "id": "mann", "app": "mann-sports",
+   "company": "Mann Sports Wear", "cat": "Customized Sports & Festival Wear", "color": "#D51213",
+   "trade": ["apparel-uniforms", "printing-embroidery"],
+   "members": [{"group": "LVB", "name": "Yogesh Chapaneri", "call": "Yogeshbhai", "phone": "9574050550", "face": "mann"}],
+   "reach": {
+    "education": "50+ schools ki uniforms banate hain — principals, trustees aur PT teachers se roz ka rishta.",
+    "health": "Nirali Hospital jaise hospitals ke staff uniforms banate hain — hospital admin tak seedhi pahunch.",
+    "corporate": "Mahindra Brothers, HL Engineering jaise corporates ke uniforms — HR aur admin teams se pehchaan.",
+    "industry": "Factories ke safety wear aur uniforms supply karte hain — plant heads aur HR tak pahunch.",
+    "events": "Event organisers ke T-shirts, kits aur merchandise banate hain.",
+    "community": "Ganpati mandals ke flags aur T-shirts — mandal committees se purana rishta.",
+    "fitness": "Sports clubs aur academies ke team kits — coaches aur owners se roz baat."
+   }
+  },
+  {
+   "id": "ace", "app": "ace-telecom",
+   "company": "ACE Telecom", "cat": "CCTV · EPABX · Security Systems", "color": "#5F9416",
+   "trade": ["security-cctv", "telecom-epabx", "access-control"],
+   "members": [{"group": "LVB", "name": "Bhupesh Patel", "call": "Bhupeshbhai", "phone": "9727222517", "face": "ace"}],
+   "reach": {
+    "education": "Schools aur colleges mein CCTV, fire alarm aur attendance systems lagate hain — admin aur trustees se contact.",
+    "health": "Hospitals ke CCTV, EPABX aur fire alarm sambhalte hain — hospital management tak pahunch.",
+    "hotels": "Hotels ki security aur telecom systems lagate hain — owners aur GMs se pehchaan.",
+    "corporate": "Multi-branch corporates (Blue Dart, SBI General) ke CCTV aur access control — admin aur IT heads se rishta.",
+    "industry": "Factories mein CCTV, boom barriers aur attendance systems — plant aur admin heads tak pahunch.",
+    "societies": "Housing societies ke CCTV aur boom barriers — committees aur secretaries se contact.",
+    "retail": "Showrooms ki security lagate hain — showroom owners se seedha rishta.",
+    "government": "Gujarat Police ke number-plate camera projects — government officers tak pahunch."
+   }
+  },
+  {
+   "id": "acee", "app": "",
+   "company": "Ace Electronics", "cat": "Digital Copiers & Printers", "color": "#0A2090",
+   "trade": ["copiers-printers", "print-management"],
+   "members": [
+    {"group": "LVB", "name": "Vipul Verma", "call": "Vipulbhai", "phone": "9879112791", "face": "acee"},
+    {"group": "BNI", "name": "Vrushant Verma", "call": "Vrushantbhai", "phone": "9879112791", "face": ""}
+   ],
+   "reach": {
+    "education": "Schools aur colleges ke copiers aur printers sambhalte hain — administrators se seedha contact.",
+    "pharma": "Pharma companies ke printing partner (600+ installations) — admin aur purchase teams se pehchaan.",
+    "corporate": "Corporate offices ke printers aur MY-Q print system — office aur IT managers se rishta.",
+    "industry": "Industries ke office printing setup — admin aur purchase teams tak pahunch.",
+    "government": "Government offices ke copiers — office heads se contact."
+   }
+  },
+  {
+   "id": "vibhu", "app": "classic-curves",
+   "company": "The Classic Curves · Graphikians Academy", "cat": "Fashion Designer & Design Courses", "color": "#C2185B",
+   "trade": ["fashion-design", "skill-courses", "ai-training"],
+   "members": [{"group": "LVB", "name": "Vibhuti Patel", "call": "Vibhutiben", "phone": "9825979135", "face": "vibhu"}],
+   "reach": {
+    "education": "Schools aur colleges ke career days mein fashion design sikhati hain — principals aur teachers se rishta.",
+    "events": "Weddings ke designer outfits banati hain — wedding planners aur families se roz milna.",
+    "community": "Mahila mandals aur women's groups se seedha judaav."
+   }
+  },
+  {
+   "id": "sanx", "app": "",
+   "company": "SANX Graphikians", "cat": "AI Training & Education", "color": "#743AE8",
+   "trade": ["ai-training", "skill-courses", "business-packages"],
+   "members": [{"group": "LVB", "name": "Sanx", "call": "Sanx ji", "phone": "9824503600", "face": "sanx"}],
+   "reach": {
+    "education": "School principals, trustees aur college management ke saath AI trainings karte hain.",
+    "corporate": "Business teams ko AI Master Training dete hain — owners aur HR se seedha contact.",
+    "community": "Samaj aur social organisations ke saath AI Awareness aur Scam Free India programs.",
+    "government": "Cyber department aur district programs ke saath kaam — officers tak pahunch."
+   }
+  }
+ ]
+}

@@ -9,7 +9,7 @@ self.addEventListener('fetch',e=>{
  const req=e.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==location.origin||!url.pathname.includes('/classic-curves/'))return;
  if(url.pathname.includes('/presentations/m/')){ /* deck photos/music: fixed names, cache first */
   e.respondWith(caches.open('cc-media').then(c=>c.match(req).then(hit=>hit||fetch(req).then(r=>{if(r.ok)c.put(req,r.clone());return r}))));return}
- if(url.pathname.includes('/power10')){ /* Power 10: always newest, saved copy offline */
+ if(url.pathname.includes('/power10')||url.pathname.includes('/connectors')){ /* Power 10: always newest, saved copy offline */
   e.respondWith(timeout(fetch(req,{cache:'no-store'}),8000).then(r=>{if(r.ok){const cp=r.clone();caches.open(VER).then(c=>c.put(req,cp))}return r}).catch(()=>caches.match(req,{ignoreSearch:true})));return}
  if(url.pathname.includes('/presentations/')||req.mode==='navigate'){ /* pages: newest from net, saved copy when offline / slow */
   const store=url.pathname.includes('/presentations/')?'cc-decks':VER;

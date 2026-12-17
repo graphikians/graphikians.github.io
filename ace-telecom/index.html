@@ -144,6 +144,7 @@ button{font:inherit;cursor:pointer}
 @keyframes p10b{50%{transform:scale(1.12)}}
 .p10 b{font:400 21px/1.05 Anton;letter-spacing:.5px}
 .p10 .pt>span{font-size:13px;color:#c9ccc2}
+.p10.cx{margin-top:10px}.p10.cx .pz svg{width:30px;height:30px}
 .p10 .pa{font:400 34px Anton;color:var(--li)}
 .sec{margin-top:26px}
 .sec h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:400 20px Anton;letter-spacing:1px}
@@ -461,6 +462,7 @@ function unlockScreen(){
 let built=false;
 function enterHome(){
   if(goTo==='power10'){location.replace('tools/power10.html'+location.hash);return}
+  if(goTo==='connectors'){location.replace('tools/connectors.html');return}
   if(goTo&&TOOL[goTo]){location.replace('tools/'+goTo+'.html');return}
   if(!built)buildHome();
   show('home');history.replaceState(null,'',location.pathname+'#home');
@@ -472,7 +474,7 @@ function buildHome(){
   const h=new Date().getHours();$('#greet').textContent=h<12?'GOOD MORNING':h<17?'GOOD AFTERNOON':'GOOD EVENING';
   const nT=SECTIONS.reduce((a,s)=>a+s.tools.filter(t=>!t.p).length,0);
   $('#chips').innerHTML=`<span>${nT} TOOLS</span><span>${DOCS.length} PDFs</span><span>${IMGS.length} IMAGES</span>`;
-  let html=`<a class="p10" href="tools/power10.html" data-go="power10"><span class="pz">10</span><span class="pt"><small>SANX POWER 10 <i id="p10New" hidden>NEW</i></small><b>AAJ KE 10 SPECIFIC ASKS</b><span id="p10Sub">Roz naye asks · copy karo, LVB mein daalo</span></span><span class="pa">›</span></a>`;
+  let html=`<a class="p10" href="tools/power10.html" data-go="power10"><span class="pz">10</span><span class="pt"><small>SANX POWER 10 <i id="p10New" hidden>NEW</i></small><b>AAJ KE 10 SPECIFIC ASKS</b><span id="p10Sub">Roz naye asks · copy karo, LVB mein daalo</span></span><span class="pa">›</span></a><a class="p10 cx" href="tools/connectors.html" data-go="connectors"><span class="pz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span class="pt"><small>SANX CONNECTORS <i>NEW</i></small><b>AAJ KE 10 CONNECTORS</b><span>Kaunsa SANX client aapka darwaza kholega</span></span><span class="pa">›</span></a>`;
   SECTIONS.forEach(s=>{
     html+=`<div class="sec"><h3>${s.t}<em>${s.tools.filter(t=>!t.p).length}</em></h3><div class="grid">`;
     s.tools.forEach(t=>{html+=t.p?
@@ -502,7 +504,7 @@ function buildHome(){
 }
 /* CCTV "connecting" screen while a heavy tool loads (the link itself still navigates) */
 function opening(id){
-  const t=TOOL[id]||{n:'SANX Power 10',i:'ten'};
+  const t=TOOL[id]||{n:id==='connectors'?'SANX Connectors':'SANX Power 10',i:'ten'};
   $('#goI').innerHTML=ico(t.i,1.8);$('#goT').textContent=t.n.toUpperCase();
   $('#goS').textContent=t.big?'Badi presentation hai — pehli baar thoda samay lagega':'Ek second…';
   show('go');

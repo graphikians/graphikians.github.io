@@ -1,0 +1,31 @@
+name: SANX Connectors auto-build
+# Whenever any client's Power 10 asks or the Connectors profiles/template change,
+# rebuild every client's connectors.json + Connectors page. No manual step.
+on:
+  push:
+    paths:
+      - '*/power10.json'
+      - 'p10/connectors/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: connectors-build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 p10/connectors/build.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "SANX Connectors bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A '*/connectors.json' '*/tools/connectors.html' '*/connectors/index.html'
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Connectors: auto-rebuild after Power 10 / profile update"
+          git push
