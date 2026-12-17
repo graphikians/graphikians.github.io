@@ -1,4 +1,23 @@
 [
- {"id": "mann-sports", "name": "Mann Sports", "data": "mann-sports/power10.json", "url": "https://graphikians.github.io/mann-sports/tools/power10.html", "icon": "https://graphikians.github.io/mann-sports/icons/icon-192.png"},
- {"id": "ace-telecom", "name": "ACE Telecom", "data": "ace-telecom/power10.json", "url": "https://graphikians.github.io/ace-telecom/tools/power10.html", "icon": "https://graphikians.github.io/ace-telecom/icons/icon-192.png"}
+ {
+  "id": "mann-sports",
+  "name": "Mann Sports",
+  "data": "mann-sports/power10.json",
+  "url": "https://graphikians.github.io/mann-sports/tools/power10.html",
+  "icon": "https://graphikians.github.io/mann-sports/icons/icon-192.png"
+ },
+ {
+  "id": "ace-telecom",
+  "name": "ACE Telecom",
+  "data": "ace-telecom/power10.json",
+  "url": "https://graphikians.github.io/ace-telecom/tools/power10.html",
+  "icon": "https://graphikians.github.io/ace-telecom/icons/icon-192.png"
+ },
+ {
+  "id": "vibhuti",
+  "name": "The Classic Curves",
+  "data": "classic-curves/power10.json",
+  "url": "https://graphikians.github.io/classic-curves/power10/",
+  "icon": "https://graphikians.github.io/classic-curves/icons/icon-192.png"
+ }
 ]
