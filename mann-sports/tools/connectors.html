@@ -218,7 +218,7 @@ function gcard(x,k){
 function person(p,key,k){
  const hits=new Set((D.cards||[]).filter(c=>c.to===key).map(c=>c.s));
  return `<div class="pp" style="animation-delay:${Math.min(k,8)*60}ms">${face(p)}<div><div class="nm an">${e(String(p.n).toUpperCase())}</div><div class="cp">${e(p.co)}<br>${e(p.cat)}</div></div>
- <div class="lb" style="color:var(--mut);align-self:start">${e(p.g)}${(()=>{const n=(D.cards||[]).filter(c=>c.to===key).length;return n?` · ${n} ASKS MEIN MADAD`:` · ${(p.op||[]).length} SECTORS`})()}</div>
+ <div class="lb" style="color:var(--mut);align-self:start">${e(p.ch||p.g)}${(()=>{const n=(D.cards||[]).filter(c=>c.to===key).length;return n?` · ${n} ASKS MEIN MADAD`:` · ${(p.op||[]).length} SECTORS`})()}</div>
  <div class="chips">${(p.op||[]).map(s=>`<span class="${hits.has(s)?'hit':''}">${e(sec(s))}</span>`).join('')}</div>
  <div class="ac"><a class="b bw" href="https://wa.me/91${e(p.ph)}" target="_blank" rel="noopener">${I.wa}WHATSAPP</a><a class="b bs" href="tel:+91${e(p.ph)}">${I.call}CALL</a></div></div>`;
 }

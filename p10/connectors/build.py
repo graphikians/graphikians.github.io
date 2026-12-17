@@ -105,7 +105,7 @@ def main():
                     continue
                 key = B['id'] + '.' + m['group']
                 peers[key] = {
-                    'id': B['id'], 'g': m['group'], 'n': m['name'], 'call': m['call'], 'co': B['company'],
+                    'id': B['id'], 'g': m['group'], 'ch': m.get('chapter', m['group']), 'n': m['name'], 'call': m['call'], 'co': B['company'],
                     'cat': B['cat'], 'ph': m['phone'], 'col': B['color'],
                     'f': ('/p10/faces/' + m['face'] + '.webp') if m.get('face') else '',
                     'op': [s for s in B['reach'] if s in SEC], 'why': B['reach'],

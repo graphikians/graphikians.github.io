@@ -1,27 +1,84 @@
 {
- "note": "SANX Connectors — profiles of SANX package clients only. Source: SANX Client Command Center (clients/* + vault/*.core). Edit here or in the Command Center, then build.py rebuilds every client's connectors.json. Group wall: a client only ever sees people of the same group. 'trade' = what the business sells; any shared trade tag = competitor = never matched.",
+ "note": "SANX Connectors — profiles of SANX package clients only. Source: SANX Client Command Center (clients/* + vault/*.core). Edit here or in the Command Center, then build.py rebuilds every client's connectors.json. Group wall: a client only ever sees people of the same group. 'trade' = what the business sells; any shared trade tag = competitor = never matched. Vibhu and Sanx are husband and wife running one place (Graphikians): Vibhu = fashion, Sanx = AI — partners, never competitors.",
  "sectors": {
-  "education": {"label": "Schools & Colleges", "re": "school|college|universit|education|institute|academ(y|ies) of|classes|coaching"},
-  "health": {"label": "Hospitals & Clinics", "re": "hospital|nursing|clinic|health|medical|doctor"},
-  "pharma": {"label": "Pharma Companies", "re": "pharma|laborator|life science|biotech"},
-  "hotels": {"label": "Hotels & Resorts", "re": "hotel|resort|banquet|guest ?house"},
-  "food": {"label": "Restaurants & Cafes", "re": "restaurant|cafe|caf\u00e9|food|dhaba|bakery|caterer"},
-  "corporate": {"label": "Corporate Offices", "re": "corporate|office|bank|insurance|finance|it compan|software"},
-  "industry": {"label": "Factories & Industries", "re": "factor|manufactur|industr|plant|mill|gidc"},
-  "events": {"label": "Events & Weddings", "re": "event|wedding|decor|planner"},
-  "community": {"label": "Samaj & Social Organisations", "re": "politic|social|samaj|mandal|ngo|trust|community|association"},
-  "fitness": {"label": "Gyms, Clubs & Academies", "re": "gym|fitness|sport|club|yoga"},
-  "societies": {"label": "Housing Societies", "re": "societ|apartment|residen|builder|real estate"},
-  "retail": {"label": "Showrooms & Retail", "re": "showroom|retail|store|shop|mall"},
-  "government": {"label": "Government & Police", "re": "government|govt|police|municipal|collector|panchayat"},
-  "agencies": {"label": "Agencies", "re": "agenc|marketing|advertis"}
+  "education": {
+   "label": "Schools & Colleges",
+   "re": "school|college|universit|education|institute|academ(y|ies) of|classes|coaching"
+  },
+  "health": {
+   "label": "Hospitals & Clinics",
+   "re": "hospital|nursing|clinic|health|medical|doctor"
+  },
+  "pharma": {
+   "label": "Pharma Companies",
+   "re": "pharma|laborator|life science|biotech"
+  },
+  "hotels": {
+   "label": "Hotels & Resorts",
+   "re": "hotel|resort|banquet|guest ?house"
+  },
+  "food": {
+   "label": "Restaurants & Cafes",
+   "re": "restaurant|cafe|café|food|dhaba|bakery|caterer"
+  },
+  "corporate": {
+   "label": "Corporate Offices",
+   "re": "corporate|office|bank|insurance|finance|it compan|software"
+  },
+  "industry": {
+   "label": "Factories & Industries",
+   "re": "factor|manufactur|industr|plant|mill|gidc"
+  },
+  "events": {
+   "label": "Events & Weddings",
+   "re": "event|wedding|decor|planner"
+  },
+  "community": {
+   "label": "Samaj & Social Organisations",
+   "re": "politic|social|samaj|mandal|ngo|trust|community|association"
+  },
+  "fitness": {
+   "label": "Gyms, Clubs & Academies",
+   "re": "gym|fitness|sport|club|yoga"
+  },
+  "societies": {
+   "label": "Housing Societies",
+   "re": "societ|apartment|residen|builder|real estate"
+  },
+  "retail": {
+   "label": "Showrooms & Retail",
+   "re": "showroom|retail|store|shop|mall"
+  },
+  "government": {
+   "label": "Government & Police",
+   "re": "government|govt|police|municipal|collector|panchayat"
+  },
+  "agencies": {
+   "label": "Agencies",
+   "re": "agenc|marketing|advertis"
+  }
  },
  "people": [
   {
-   "id": "mann", "app": "mann-sports",
-   "company": "Mann Sports Wear", "cat": "Customized Sports & Festival Wear", "color": "#D51213",
-   "trade": ["apparel-uniforms", "printing-embroidery"],
-   "members": [{"group": "LVB", "name": "Yogesh Chapaneri", "call": "Yogeshbhai", "phone": "9574050550", "face": "mann"}],
+   "id": "mann",
+   "app": "mann-sports",
+   "company": "Mann Sports Wear",
+   "cat": "Customized Sports & Festival Wear",
+   "color": "#D51213",
+   "trade": [
+    "apparel-uniforms",
+    "printing-embroidery"
+   ],
+   "members": [
+    {
+     "group": "LVB",
+     "name": "Yogesh Chapaneri",
+     "call": "Yogeshbhai",
+     "phone": "9574050550",
+     "face": "mann",
+     "chapter": "LVB Gandhi Chapter"
+    }
+   ],
    "reach": {
     "education": "50+ schools ki uniforms banate hain — principals, trustees aur PT teachers se roz ka rishta.",
     "health": "Nirali Hospital jaise hospitals ke staff uniforms banate hain — hospital admin tak seedhi pahunch.",
@@ -33,10 +90,26 @@
    }
   },
   {
-   "id": "ace", "app": "ace-telecom",
-   "company": "ACE Telecom", "cat": "CCTV · EPABX · Security Systems", "color": "#5F9416",
-   "trade": ["security-cctv", "telecom-epabx", "access-control"],
-   "members": [{"group": "LVB", "name": "Bhupesh Patel", "call": "Bhupeshbhai", "phone": "9727222517", "face": "ace"}],
+   "id": "ace",
+   "app": "ace-telecom",
+   "company": "ACE Telecom",
+   "cat": "CCTV · EPABX · Security Systems",
+   "color": "#5F9416",
+   "trade": [
+    "security-cctv",
+    "telecom-epabx",
+    "access-control"
+   ],
+   "members": [
+    {
+     "group": "LVB",
+     "name": "Bhupesh Patel",
+     "call": "Bhupeshbhai",
+     "phone": "9727222517",
+     "face": "ace",
+     "chapter": "LVB Gandhi Chapter"
+    }
+   ],
    "reach": {
     "education": "Schools aur colleges mein CCTV, fire alarm aur attendance systems lagate hain — admin aur trustees se contact.",
     "health": "Hospitals ke CCTV, EPABX aur fire alarm sambhalte hain — hospital management tak pahunch.",
@@ -49,12 +122,32 @@
    }
   },
   {
-   "id": "acee", "app": "",
-   "company": "Ace Electronics", "cat": "Digital Copiers & Printers", "color": "#0A2090",
-   "trade": ["copiers-printers", "print-management"],
+   "id": "acee",
+   "app": "",
+   "company": "Ace Electronics",
+   "cat": "Digital Copiers & Printers",
+   "color": "#0A2090",
+   "trade": [
+    "copiers-printers",
+    "print-management"
+   ],
    "members": [
-    {"group": "LVB", "name": "Vipul Verma", "call": "Vipulbhai", "phone": "9879112791", "face": "acee"},
-    {"group": "BNI", "name": "Vrushant Verma", "call": "Vrushantbhai", "phone": "9879112791", "face": ""}
+    {
+     "group": "LVB",
+     "name": "Vipul Verma",
+     "call": "Vipulbhai",
+     "phone": "9879112791",
+     "face": "acee",
+     "chapter": "LVB Gandhi Chapter"
+    },
+    {
+     "group": "BNI",
+     "name": "Vrushant Verma",
+     "call": "Vrushantbhai",
+     "phone": "9879112791",
+     "face": "",
+     "chapter": "BNI Vapi–Valsad"
+    }
    ],
    "reach": {
     "education": "Schools aur colleges ke copiers aur printers sambhalte hain — administrators se seedha contact.",
@@ -65,27 +158,59 @@
    }
   },
   {
-   "id": "vibhu", "app": "classic-curves",
-   "company": "The Classic Curves · Graphikians Academy", "cat": "Fashion Designer & Design Courses", "color": "#C2185B",
-   "trade": ["fashion-design", "skill-courses", "ai-training"],
-   "members": [{"group": "LVB", "name": "Vibhuti Patel", "call": "Vibhutiben", "phone": "9825979135", "face": "vibhu"}],
+   "id": "vibhu",
+   "app": "classic-curves",
+   "company": "The Classic Curves · Graphikians Academy",
+   "cat": "Fashion Designer & Design Courses",
+   "color": "#C2185B",
+   "trade": [
+    "fashion-design",
+    "fashion-courses"
+   ],
+   "members": [
+    {
+     "group": "LVB",
+     "name": "Vibhuti Patel",
+     "call": "Vibhutiben",
+     "phone": "9825979135",
+     "face": "vibhu",
+     "chapter": "LVB Satyam Chapter"
+    }
+   ],
    "reach": {
     "education": "Schools aur colleges ke career days mein fashion design sikhati hain — principals aur teachers se rishta.",
     "events": "Weddings ke designer outfits banati hain — wedding planners aur families se roz milna.",
     "community": "Mahila mandals aur women's groups se seedha judaav."
-   }
+   },
+   "partner": "sanx"
   },
   {
-   "id": "sanx", "app": "",
-   "company": "SANX Graphikians", "cat": "AI Training & Education", "color": "#743AE8",
-   "trade": ["ai-training", "skill-courses", "business-packages"],
-   "members": [{"group": "LVB", "name": "Sanx", "call": "Sanx ji", "phone": "9824503600", "face": "sanx"}],
+   "id": "sanx",
+   "app": "",
+   "company": "SANX Graphikians",
+   "cat": "AI Training & Education",
+   "color": "#743AE8",
+   "trade": [
+    "ai-training",
+    "business-packages"
+   ],
+   "members": [
+    {
+     "group": "LVB",
+     "name": "Sanx",
+     "call": "Sanx ji",
+     "phone": "9824503600",
+     "face": "sanx",
+     "chapter": "LVB Gandhi Chapter"
+    }
+   ],
    "reach": {
     "education": "School principals, trustees aur college management ke saath AI trainings karte hain.",
     "corporate": "Business teams ko AI Master Training dete hain — owners aur HR se seedha contact.",
     "community": "Samaj aur social organisations ke saath AI Awareness aur Scam Free India programs.",
     "government": "Cyber department aur district programs ke saath kaam — officers tak pahunch."
-   }
+   },
+   "partner": "vibhu"
   }
  ]
 }
