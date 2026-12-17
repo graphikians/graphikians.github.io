@@ -357,6 +357,7 @@ let built=false;
 function enterHome(){
   if(goTo==='power10'){location.replace('tools/power10.html');return}
   if(goTo==='connectors'){location.replace('tools/connectors.html');return}
+  if(goTo==='revenue'){location.replace('tools/revenue.html');return}
   if(goTo&&SECTIONS.some(s=>s.tools.some(t=>t.id===goTo))){location.replace('tools/'+goTo+'.html');return}
   if(!built)buildHome();
   show('home');history.replaceState(null,'',location.pathname+'#home');
@@ -368,7 +369,7 @@ function buildHome(){
   const h=new Date().getHours();$('#greet').textContent=h<12?'GOOD MORNING':h<17?'GOOD AFTERNOON':'GOOD EVENING';
   const nT=SECTIONS.reduce((a,s)=>a+s.tools.length,0);
   $('#chips').innerHTML=`<span>${nT} TOOLS</span><span>${DOCS.length} PDFs</span><span>${IMGS.length} IMAGES</span>`;
-  let html=`<a class="p10" href="tools/power10.html"><span class="pz">10</span><span class="pt"><small>SANX POWER 10 <i id="p10New" hidden>NEW</i></small><b>AAJ KE 10 SPECIFIC ASKS</b><span id="p10Sub">Roz naye asks · copy karo, LVB mein daalo</span></span><span class="pa">›</span></a><a class="p10 cx" href="tools/connectors.html"><span class="pz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span class="pt"><small>SANX CONNECTORS <i>NEW</i></small><b>AAJ KE 10 CONNECTORS</b><span>Kaunsa SANX client aapka darwaza kholega</span></span><span class="pa">›</span></a>`;
+  let html=`<a class="p10" href="tools/power10.html"><span class="pz">10</span><span class="pt"><small>SANX POWER 10 <i id="p10New" hidden>NEW</i></small><b>AAJ KE 10 SPECIFIC ASKS</b><span id="p10Sub">Roz naye asks · copy karo, LVB mein daalo</span></span><span class="pa">›</span></a><a class="p10 cx" href="tools/connectors.html"><span class="pz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span class="pt"><small>SANX CONNECTORS <i>NEW</i></small><b>AAJ KE 10 CONNECTORS</b><span>Kaunsa SANX client aapka darwaza kholega</span></span><span class="pa">›</span></a><a class="p10 cx" href="tools/revenue.html"><span class="pz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span class="pt"><small>SANX REVENUE PARTNERS <i>NEW</i></small><b>PARTNER BANAO, PAISA BANAO</b><span>Kaun aapko clients bhejega · har partner se kitna ₹</span></span><span class="pa">›</span></a>`;
   SECTIONS.forEach(s=>{
     html+=`<div class="sec"><h3>${s.t}<em>${s.tools.length}</em></h3><div class="grid">`;
     s.tools.forEach(t=>{html+=t.w?

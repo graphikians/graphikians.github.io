@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SANX Revenue Partners</title>
+<meta name="theme-color" content="#4A0A1C">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../icons/icon-192.png">
+<!-- Built by p10/revenue/build.py — edit template.html there, never this copy -->
+<style>
+@font-face{font-family:H;src:url(../assets/fonts/archivo-black-latin-400-normal.woff2) format("woff2");font-display:block}@font-face{font-family:L;src:url(../assets/fonts/archivo-latin-700-normal.woff2) format("woff2");font-weight:600}@font-face{font-family:B;src:url(../assets/fonts/archivo-latin-500-normal.woff2) format("woff2");font-weight:400 500}@font-face{font-family:B;src:url(../assets/fonts/archivo-latin-700-normal.woff2) format("woff2");font-weight:600 800}
+:root{--c:#C2185B;--cd:color-mix(in srgb,var(--c) 62%,#000);--c2:color-mix(in srgb,var(--c) 72%,#fff);--cl:color-mix(in srgb,var(--c) 7%,#fff);--cm:color-mix(in srgb,var(--c) 14%,#fff);--ln:color-mix(in srgb,var(--c) 14%,#ece7e1);--ink:#3A0A18;--mut:#6b6b6b;--ok:#1f9d63;--wa:#1faa59;
+--tex:#FFF9F4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--tex);color:var(--ink);font:500 15.5px/1.5 B,system-ui,sans-serif;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+button,a{font:inherit;cursor:pointer}
+.an{font-family:H,Impact,sans-serif;font-weight:400;letter-spacing:.4px;line-height:1.02}
+.lb{font:600 12px L,B,sans-serif;letter-spacing:1.4px;text-transform:uppercase}
+.w{max-width:760px;margin:0 auto;padding:0 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+/* hero */
+.hero{position:relative;margin-top:calc(14px + env(safe-area-inset-top));border-radius:26px;overflow:hidden;color:#fff;padding:20px 18px 18px;background:linear-gradient(140deg,#2A0510,#4A0A1C 40%,#C2185B);box-shadow:0 26px 44px -28px var(--cd)}
+.hero::before{content:"₹";position:absolute;right:-6px;top:-40px;font:400 230px/1 H;color:#ffffff14}
+.home{position:absolute;right:14px;top:14px;z-index:3;color:#fff;text-decoration:none;font:700 13px B;background:#ffffff26;border:1px solid #ffffff40;border-radius:20px;padding:6px 12px}
+.brand{position:relative;z-index:1;display:flex;align-items:center;gap:8px;opacity:.95}
+.brand i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffffff40}
+.hero h1{position:relative;z-index:1;font-size:calc(clamp(40px,12vw,64px) * .64);margin:8px 0 4px}
+.hero h1 em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--c);border-radius:12px;padding:.1em .28em .06em;line-height:1;margin-top:6px}
+.hero p{position:relative;z-index:1;margin:0;opacity:.95;font-size:15px}
+.card{position:relative;z-index:1;margin-top:16px;background:#fff;color:var(--ink);border-radius:20px;padding:14px 16px;box-shadow:0 20px 34px -24px #0008}
+.card .lb{color:var(--c)}
+.big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:4px}
+.big b{font:400 clamp(38px,11vw,54px)/1 H;color:var(--c)}
+.big span{color:var(--mut);font-weight:600}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.row3 div{background:var(--cl);border-radius:14px;padding:9px 10px}
+.row3 b{display:block;font:400 19px/1.1 H;color:var(--cd);white-space:nowrap}
+.row3 span{font:600 10.5px L,B;letter-spacing:.6px;color:var(--mut);text-transform:uppercase}
+/* calculator */
+.calc{margin-top:14px;background:#fff;border:1.5px solid var(--ln);border-radius:22px;padding:14px 16px}
+.sl{display:grid;gap:4px;margin-top:12px}
+.sl label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:14px}
+.sl label b{font:400 22px H;color:var(--c)}
+.sl input[type=range]{width:100%;accent-color:var(--c);height:32px}
+.sl small{color:var(--mut);font-size:12px}
+.note{margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--cl);font-size:13px;color:#555;line-height:1.45}
+.note b{color:var(--ink)}
+/* filters */
+.tabs{position:sticky;top:0;z-index:5;margin:14px -14px 0;padding:10px 14px;background:color-mix(in srgb,#FFF9F4 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1.5px solid var(--ln);background:#fff;border-radius:999px;padding:8px 13px;font:600 12.5px L,B;letter-spacing:.6px;color:#555;min-height:40px}
+.chips button.on{background:var(--c);border-color:var(--c);color:#fff}
+.head{display:flex;align-items:baseline;gap:10px;margin:16px 2px 2px}
+.head h2{font-size:24px;margin:0;flex:1}
+.head span{color:var(--mut)}
+.sub{margin:0 2px 8px;color:var(--mut);font-size:14px}
+/* category cards */
+.list{display:grid;gap:12px}
+.k{background:#fff;border:1.5px solid var(--ln);border-radius:22px;overflow:hidden;animation:up .45s both;box-shadow:0 16px 28px -26px #0004}
+.kh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px;width:100%;border:0;background:none;text-align:left;color:inherit}
+.ring{width:54px;height:54px;position:relative;flex:none}
+.ring svg{width:54px;height:54px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}
+.ring .bg{stroke:var(--cl)}.ring .fg{stroke:var(--c);stroke-linecap:round}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:400 17px H;color:var(--c)}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.tg span{font:600 10.5px L,B;letter-spacing:.8px;padding:2px 8px;border-radius:6px;background:var(--cl);color:var(--c)}
+.tg .gold{background:var(--c);color:#fff}
+.kh .nm{font-size:19px}
+.kh .tr{font-size:13.5px;color:var(--mut);line-height:1.35;margin-top:3px}
+.kh .rs{text-align:right}
+.kh .rs b{display:block;font:400 20px H;color:var(--ok)}
+.kh .rs small{font:600 10px L,B;letter-spacing:.5px;color:var(--mut)}
+.kb{display:none;padding:0 14px 14px}
+.k.open .kb{display:block}
+.k.open{border-color:var(--c2)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.duo div{background:var(--cl);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.4}
+.duo .lb{color:var(--c);display:block;margin-bottom:3px;font-size:10.5px}
+.math{margin-top:8px;padding:10px 12px;border-radius:14px;border:1.5px dashed var(--ln);font-size:13px;color:#444;line-height:1.5}
+.math b{color:var(--ink)}
+.scr{margin-top:10px;border-radius:16px;border:1.5px solid var(--ln);overflow:hidden}
+.scr .sh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 8px 12px;background:var(--cl)}
+.scr .sh .lb{color:var(--cd)}
+.scr p{margin:0;padding:10px 12px;font-size:14px;line-height:1.5;white-space:pre-line}
+.b{border:0;border-radius:11px;min-height:38px;padding:0 12px;font:700 13px B;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.b svg{width:16px;height:16px;flex:none}
+.bp{background:var(--c);color:#fff}.bw{background:var(--wa);color:#fff}.bs{background:#fff;color:var(--cd);border:1.5px solid var(--ln)}
+.bb{display:flex;gap:6px}
+.hm{text-align:center;margin:28px 0 0;font-size:13px;color:var(--mut);font-style:italic}
+.ft{text-align:center;color:var(--mut);margin-top:6px;font:600 12px L,B;letter-spacing:1.4px}.ft b{color:var(--c)}
+.t{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:30;pointer-events:none;white-space:nowrap}
+.t.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:420px){.duo{grid-template-columns:1fr}.kh{grid-template-columns:auto minmax(0,1fr)}.kh .rs{grid-column:2;text-align:left}}
+</style>
+</head>
+<body>
+<div class="w">
+ <header class="hero">
+  <a class="home" id="homeBtn" href="../" hidden>‹ Home</a>
+  <div class="brand lb"><i></i>SANX REVENUE PARTNERS</div>
+  <h1 class="an">PARTNER BANAO,<br><em>PAISA BANAO</em></h1>
+  <p id="hSub">Kaunse business aapko clients bhej sakte hain — aur har partner se kitna paisa aa sakta hai.</p>
+  <div class="card">
+   <div class="lb" id="rcT">REVENUE CARD</div>
+   <div class="big"><b id="rcM">₹0</b><span>/ mahina</span></div>
+   <div class="row3"><div><b id="rcY">₹0</b><span>Saal bhar</span></div><div><b id="rcC">0</b><span>Clients / mahina</span></div><div><b id="rcL">0</b><span>₹1 lakh ke liye partners</span></div></div>
+  </div>
+ </header>
+ <section class="calc">
+  <div class="lb" style="color:var(--c)">APNE NUMBERS DAALO · CARD TURANT BADLEGA</div>
+  <div class="sl"><label>Average order (ticket) <b id="vT">₹0</b></label><input type="range" id="sT" min="2000" max="500000" step="1000"><small id="tNote"></small></div>
+  <div class="sl"><label>10 referred leads mein se kitne client bante hain <b id="vC">0/10</b></label><input type="range" id="sC" min="1" max="8" step="1"></div>
+  <div class="sl"><label>Kitne active partners (top categories mein 1-1) <b id="vP">0</b></label><input type="range" id="sP" min="1" max="30" step="1"></div>
+  <div class="note"><b>Formula (har partner):</b> partner ke clients / mahina × kitno ko aapki zaroorat × partner kitne refer karta hai × aapka conversion × ticket. Saare numbers <b>andaaza</b> hain — kam rakhe hain, taaki asli result isse zyada aaye.</div>
+ </section>
+ <nav class="tabs"><div class="chips" id="lanes"></div></nav>
+ <main id="main"></main>
+ <p class="hm">Sanx is human and can make mistakes.</p>
+ <p class="ft"><b>SANX REVENUE PARTNERS</b> · Designed &amp; Developed by SANX</p>
+</div>
+<div class="t" id="t"></div>
+
+<script>
+{
+const CLIENT='classic-curves',UP='../',HOMEBTN='1';
+const $=s=>document.querySelector(s);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={g(k,d){try{const v=localStorage.getItem('rv.'+CLIENT+'.'+k);return v?JSON.parse(v):d}catch(_){return d}},s(k,v){try{localStorage.setItem('rv.'+CLIENT+'.'+k,JSON.stringify(v))}catch(_){}}};
+const toast=m=>{const t=$('#t');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1900)};
+if(HOMEBTN)$('#homeBtn').hidden=false;
+const I={copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.24-1.37A9.9 9.9 0 1 0 12.04 2zm4.5 11.96c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3c-.22.25-.86.84-.86 2.04 0 1.2.88 2.37 1 2.53.12.16 1.73 2.64 4.2 3.7.58.25 1.04.4 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28z"/></svg>'};
+const LANE={BEF:'Aapse pehle milte hain',AFT:'Aapke baad',SIM:'Saath-saath',TRG:'Life moment',GAT:'Bharose wale salahkar',BLK:'Bulk / sanstha',AUD:'Audience wale'};
+const inr=n=>{n=Math.round(n);if(n>=1e7)return '₹'+(n/1e7).toFixed(2).replace(/\.?0+$/,'')+' Cr';if(n>=1e5)return '₹'+(n/1e5).toFixed(2).replace(/\.?0+$/,'')+' lakh';return '₹'+n.toLocaleString('en-IN')};
+let D=null,lane='TOP',open=-1,S={};
+async function load(){
+ try{const r=await fetch(UP+'revenue.json',{cache:'no-store'});if(!r.ok)throw 0;D=await r.json();LS.s('cache',D)}catch(_){D=LS.g('cache',null)}
+ if(!D){$('#main').innerHTML='<p class="sub">Pehli baar kholne ke liye internet on kijiye.</p>';return}
+ D.rows.forEach((r,i)=>r.i=i);
+ S=Object.assign({t:D.ticket,c:D.conv,p:10},LS.g('s',{}));
+ $('#sT').value=S.t;$('#sC').value=S.c;$('#sP').value=S.p;$('#tNote').textContent=D.note;
+ ['sT','sC','sP'].forEach(id=>$('#'+id).addEventListener('input',()=>{S={t:+$('#sT').value,c:+$('#sC').value,p:+$('#sP').value};LS.s('s',S);calc();render()}));
+ const L=[['TOP','TOP 10'],['ALL','SAB '+D.rows.length],...Object.keys(LANE).filter(k=>D.rows.some(r=>r.l===k)).map(k=>[k,LANE[k].toUpperCase()])];
+ $('#lanes').innerHTML=L.map(([k,t])=>`<button data-l="${k}" class="${k===lane?'on':''}">${t}</button>`).join('');
+ calc();render();
+}
+const ticket=r=>r.t&&D.ticket&&S.t===D.ticket?r.t:(r.t?Math.round(r.t*S.t/D.ticket):S.t);
+const perPartner=r=>{const leads=r.pc*r.nd/100*r.ps/100;const won=leads*S.c/10;return {leads,won,rev:won*ticket(r)}};
+function calc(){
+ $('#vT').textContent=inr(S.t);$('#vC').textContent=S.c+'/10';$('#vP').textContent=S.p;
+ const top=[...D.rows].sort((a,b)=>b.cps-a.cps).slice(0,S.p);
+ let m=0,c=0;top.forEach(r=>{const x=perPartner(r);m+=x.rev;c+=x.won});
+ const avg=m/Math.max(1,top.length);
+ $('#rcT').textContent=`REVENUE CARD · ${S.p} PARTNERS`;
+ $('#rcM').textContent=inr(m);$('#rcY').textContent=inr(m*12);$('#rcC').textContent=c<10?c.toFixed(1):Math.round(c);$('#rcL').textContent=avg>0?Math.ceil(100000/avg):'–';
+}
+function ring(v){const r=24,C=2*Math.PI*r;return `<div class="ring"><svg viewBox="0 0 54 54"><circle class="bg" cx="27" cy="27" r="${r}"/><circle class="fg" cx="27" cy="27" r="${r}" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-v/100)}"/></svg><b>${v}</b></div>`}
+const ask=r=>`Is hafte mera Specific Ask: mujhe 2–3 ${r.who} se milna hai.\n${r.tr}.\nUnke clients ke liye hamara kaam: ${r.of}.\nHamari pehchaan: ${D.proof}.\nKya aap kisi ek ko jaante ho? Ek intro chahiye. 🙏`;
+const wa=r=>`Namaste ji 🙏\nMain ${D.me}, ${D.co} se.\n${r.tr} — us waqt aapke clients ko ${r.of} chahiye hota hai.\nHamari pehchaan: ${D.proof}.\nBadle mein: ${r.gv}.\nEk baar 10 minute chai par mil sakte hain?`;
+const line=r=>`${D.call} (${D.co}) ${r.of} ka kaam bahut achha karte hain.\nUnki pehchaan: ${D.proof}.\nAap ek baar unse baat kar lijiye: ${String(D.ph).replace(/^(\d{5})(\d{5})$/,'$1 $2')}`;
+function card(r,k){
+ const x=perPartner(r),isOpen=open===r.i,rank=D.rank[r.i];
+ return `<article class="k ${isOpen?'open':''}" style="animation-delay:${Math.min(k,8)*40}ms" data-i="${r.i}">
+ <button class="kh" data-t="1">${ring(r.cps)}<div><div class="tg">${rank<=10?`<span class="gold">#${rank} GOLDEN</span>`:`<span>#${rank}</span>`}<span>${e(LANE[r.l].toUpperCase())}</span></div><div class="nm an">${e(r.n.toUpperCase())}</div><div class="tr">${e(r.tr)}</div></div><div class="rs"><b>${inr(x.rev)}</b><small>/ MAHINA · 1 PARTNER</small></div></button>
+ <div class="kb">
+  <div class="duo"><div><span class="lb">UNHE KYA FAYDA</span>${e(r.wy)}</div><div><span class="lb">AAP KYA DOGE (PEHLE)</span>${e(r.gv)}</div></div>
+  <div class="math"><b>Hisaab:</b> ${r.pc} clients/mahina × ${r.nd}% ko zaroorat × ${r.ps}% refer × ${S.c}/10 conversion × ${inr(ticket(r))} = <b>${inr(x.rev)} / mahina</b> · saal bhar <b>${inr(x.rev*12)}</b> · 5 partners = <b>${inr(x.rev*5)} / mahina</b></div>
+  ${[['POWER ASK · MEETING MEIN BOLO',ask(r),'a'],['WHATSAPP · PARTNER KO PEHLA MESSAGE',wa(r),'w'],['REFERRAL LINE · PARTNER APNE CLIENT KO BOLEGA',line(r),'l']].map(([h,t,c])=>`<div class="scr"><div class="sh"><span class="lb">${h}</span><div class="bb">${c==='w'?`<a class="b bw" data-s="${c}" href="#">${I.wa}BHEJO</a>`:''}<button class="b bs" data-c="${c}">${I.copy}COPY</button></div></div><p>${e(t)}</p></div>`).join('')}
+ </div></article>`}
+function render(){
+ [...$('#lanes').children].forEach(b=>b.classList.toggle('on',b.dataset.l===lane));
+ let L=[...D.rows].sort((a,b)=>b.cps-a.cps);
+ if(lane==='TOP')L=L.slice(0,10);else if(lane!=='ALL')L=L.filter(r=>r.l===lane);
+ const sum=L.reduce((a,r)=>a+perPartner(r).rev,0);
+ $('#main').innerHTML=`<div class="head"><h2 class="an">${lane==='TOP'?'TOP 10 GOLDEN PARTNERS':lane==='ALL'?'SAARE PARTNER CATEGORIES':e(LANE[lane].toUpperCase())}</h2><span class="lb">${L.length} · ${inr(sum)}/MAHINA</span></div><p class="sub">Card dabao — hisaab, Power Ask, WhatsApp message aur partner ki Referral Line.</p><div class="list">${L.map(card).join('')}</div>`;
+}
+async function cp(t){try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy')}catch(__){}a.remove()}}
+$('#lanes').addEventListener('click',ev=>{const b=ev.target.closest('[data-l]');if(!b)return;lane=b.dataset.l;open=-1;render();scrollTo({top:$('.tabs').offsetTop-4,behavior:'smooth'})});
+$('#main').addEventListener('click',async ev=>{
+ const k=ev.target.closest('.k');if(!k)return;const r=D.rows[+k.dataset.i];
+ if(ev.target.closest('[data-t]')){open=open===r.i?-1:r.i;render();if(open>=0)document.querySelector(`.k[data-i="${r.i}"]`).scrollIntoView({block:'nearest',behavior:'smooth'});return}
+ const c=ev.target.closest('[data-c]');if(c){const t={a:ask,w:wa,l:line}[c.dataset.c](r);await cp(t);toast('Copy ho gaya ✓');if(navigator.vibrate)navigator.vibrate(10);return}
+ const s=ev.target.closest('[data-s]');if(s){ev.preventDefault();const u='https://wa.me/?text='+encodeURIComponent(wa(r));if(/Android/i.test(navigator.userAgent))location.href=`intent://send/?text=${encodeURIComponent(wa(r))}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url=${encodeURIComponent(u)};end`;else open_(u)}
+});
+const open_=u=>window.open(u,'_blank','noopener');
+load();
+}
+</script>
+</body>
+</html>
