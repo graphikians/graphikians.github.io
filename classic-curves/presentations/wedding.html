@@ -481,7 +481,7 @@ $$('img[data-img]').forEach(i=>{if(IMG[i.dataset.img])i.src=IMG[i.dataset.img];e
 $$('[data-bg]').forEach(b=>{if(IMG[b.dataset.bg])b.style.backgroundImage=`url(${IMG[b.dataset.bg]})`});
 $$('.ph[data-img]').forEach(e=>{const u=IMG[e.dataset.img];if(u){e.classList.add('im');e.insertAdjacentHTML('afterbegin',`<div class="phx" style="background-image:url(${u})"></div>`)}});
 const stage=$('#stage');
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);window.BAR=Math.max(0,Math.round((innerHeight/s-1080)/2));stage.style.setProperty('--bar',BAR+'px');try{CON.resize(BAR)}catch(e){}stage.style.setProperty('--sc',`scale(${s})`);if(window.ZM){stage.style.transform='none';stage.style.zoom=s;stage.style.left=(innerWidth-1920*s)/2/s+'px';stage.style.top=(innerHeight-1080*s)/2/s+'px'}else{stage.style.transform=`scale(${s})`;stage.style.left=(innerWidth-1920*s)/2+'px';stage.style.top=(innerHeight-1080*s)/2+'px'}}
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);window.BAR=Math.max(0,Math.round((innerHeight/s-1080)/2));stage.style.setProperty('--bar',BAR+'px');try{CON.resize(BAR)}catch(e){}stage.style.setProperty('--sc',`scale(${s})`);if(window.ZM){stage.style.transform='none';stage.style.zoom=s;const _x=(innerWidth-1920*s)/2,_y=(innerHeight-1080*s)/2;stage.style.left=_x/s+'px';stage.style.top=_y/s+'px';const _r=stage.getBoundingClientRect();if(Math.abs(_r.left-_x)>3)stage.style.left=_x+'px';if(Math.abs(_r.top-_y)>3)stage.style.top=_y+'px';const _r2=stage.getBoundingClientRect();if(Math.abs(_r2.width-1920*s)>4||Math.abs(_r2.left-_x)>3||Math.abs(_r2.top-_y)>3){window.ZM=false;stage.style.zoom='';stage.style.left='0px';stage.style.top='0px';fit();return}}else{stage.style.transform=`scale(${s})`;stage.style.left=(innerWidth-1920*s)/2+'px';stage.style.top=(innerHeight-1080*s)/2+'px'}}
 addEventListener('resize',fit);fit();
 const S=$$('.slide');
 function splitWords(root){let i=0;(function walk(el){[...el.childNodes].forEach(n=>{if(n.nodeType==3){if(!n.textContent.trim())return;const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p))f.appendChild(document.createTextNode(p));else{const sp=document.createElement('span');sp.className='wd';sp.style.setProperty('--w',i++);sp.textContent=p;f.appendChild(sp)}});n.replaceWith(f)}
@@ -754,7 +754,7 @@ const b=document.createElement('a');b.id='bk';b.href='../';b.textContent='‹';b
 
 
 /* phone / tablet: lighter rendering so iPhone Safari never runs out of memory */
-if(matchMedia('(pointer:coarse)').matches){const st=document.createElement('style');st.textContent='.slide:not(.act):not(.vis){display:none!important}*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.glass,.card{background:rgba(255,255,255,.93)!important}';document.head.appendChild(st);
+if(matchMedia('(pointer:coarse)').matches){const st=document.createElement('style');document.body.onclick=function(){};st.textContent='html,body,#stage,#start{cursor:pointer;-webkit-tap-highlight-color:transparent}.slide:not(.act):not(.vis){display:none!important}*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.glass,.card{background:rgba(255,255,255,.93)!important}';document.head.appendChild(st);
  const iv=document.getElementById('intro');if(iv)new MutationObserver(()=>{const c0=document.getElementById('icv');if(iv.classList.contains('run')&&c0&&c0.width<10){c0.width=1920;c0.height=1080+2*(window.BAR||0)}if(!iv.classList.contains('run')){const c=document.getElementById('icv');setTimeout(()=>{if(!iv.classList.contains('run')&&c){c.width=1;c.height=1}},1200)}}).observe(iv,{attributes:true,attributeFilter:['class']})}
 /* load all photos + music first (with %), block start until ready */
 (function(){const L=window.__MEDIA||[];if(!L.length)return;const pk=document.querySelector('#start .pk0');const touch=matchMedia('(pointer:coarse)').matches;
@@ -762,7 +762,7 @@ if(matchMedia('(pointer:coarse)').matches){const st=document.createElement('styl
  const show=()=>{if(pk)pk.innerHTML='LOADING <b>'+Math.round(done/L.length*100)+'%</b>'};show();
  const one=u=>fetch(u).then(r=>r.ok?r.blob():null).catch(()=>null).then(()=>{done++;show()});
  let i=0;const worker=()=>i<L.length?one(L[i++]).then(worker):null;
- Promise.all([worker(),worker(),worker(),worker()]).then(()=>{ready=true;if(pk)pk.innerHTML=(touch?'TAP':'PRESS ANY KEY')+' TO <b>BEGIN</b>'});
+ const fin=()=>{if(ready)return;ready=true;if(pk)pk.innerHTML=(touch?'TAP':'PRESS ANY KEY')+' TO <b>BEGIN</b>'};Promise.all([worker(),worker(),worker(),worker()]).then(fin);setTimeout(fin,20000);
 })();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{scope:'../'});
 })();
