@@ -92,6 +92,8 @@ canvas#cv{max-width:100%;height:auto}
  .top{flex-wrap:wrap;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
  .top .lg{padding:4px 10px 4px 6px;gap:8px}.top .lg img{height:24px}.top .lg i{height:20px}
  .top h1{font-size:17px;flex:1;min-width:0}.top h1 small{display:none}
+ .top{overflow:hidden}.top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ @media (max-width:360px){.top h1{font-size:14px}.top .lg img{height:20px}}
  .top .wk{margin-left:0;width:100%;justify-content:space-between;gap:6px;font-size:10px;letter-spacing:.08em}
  .top .wk b{font-size:15px}.top .wk button{width:32px;height:32px}.top .wk .today{padding:0 10px;font-size:10px}
  .wrap{display:flex;flex-direction:column;gap:14px;padding:12px 12px calc(36px + env(safe-area-inset-bottom))}
@@ -101,13 +103,13 @@ canvas#cv{max-width:100%;height:auto}
  .wrap>div:first-child>.pan:nth-last-child(-n+2){order:6}
  .prev{order:2}
  .side>.pan{order:5;margin-top:0!important}
- .pan{padding:16px 14px;border-radius:18px}
+ .pan{padding:16px 14px;border-radius:18px;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
  .pan+.pan{margin-top:0}
  .prev{align-items:stretch}
  .cvw{padding:8px;border-radius:16px;display:flex;justify-content:center}
  .dl{gap:8px;margin-top:12px}.dl .btn{flex:1 1 calc(50% - 8px);padding:14px 8px;font-size:11px;letter-spacing:.08em}
  .dl .btn.w{flex-basis:100%}
- .cats{display:flex;overflow-x:auto;max-height:none;gap:8px;padding-bottom:6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+ .cats{max-width:100%;min-width:0;display:flex;overflow-x:auto;max-height:none;gap:8px;padding-bottom:6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
  .cat{flex:0 0 152px;scroll-snap-align:start}
  .grp{display:none}
  .sty{gap:5px}.sty button{font-size:7px;padding:3px;border-radius:9px}
