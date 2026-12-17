@@ -102,6 +102,24 @@ button,a{font:inherit;cursor:pointer}
 .lock small{font:600 10.5px L,B;letter-spacing:.6px;color:var(--mut)}
 .full{margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--cl);font-size:13px;color:#444;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .full b{font:400 18px H;color:var(--c);white-space:nowrap}
+.lad{margin-top:10px;border-radius:18px;background:linear-gradient(135deg,var(--cd),var(--c));color:#fff;padding:14px}
+.lad .lb{color:#ffffffd9}
+.lad h4{margin:4px 0 2px;font:400 24px/1.05 H}
+.lad p{margin:0 0 10px;font-size:12.5px;opacity:.9}
+.lr{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid #ffffff2b}
+.lr b{font:400 20px/1 H;white-space:nowrap}
+.lr .tk{height:8px;border-radius:5px;background:#ffffff2b;overflow:hidden;margin-bottom:5px}.lr .tk i{display:block;height:100%;border-radius:5px;background:#fff}
+.lr small{display:block;font-size:12px;line-height:1.35;opacity:.95}
+.lr small em{font-style:normal;font-weight:700}
+.blk{margin-top:10px;border-radius:16px;border:1.5px solid var(--ln);overflow:hidden}
+.blk .bh{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--cl)}
+.blk .bh .lb{color:var(--cd);flex:1}
+.blk .bh b{font:400 15px H;color:var(--c)}
+.blk ol{margin:0;padding:8px 12px 10px 34px;display:grid;gap:5px;font-size:14px;line-height:1.42}
+.blk ol li::marker{font:400 13px H;color:var(--c)}
+.today{margin:14px 0 4px;display:flex;align-items:center;gap:8px}
+.today .lb{color:var(--ok)}
+.today i{flex:1;height:2px;background:linear-gradient(90deg,var(--ok),transparent)}
 .hm{text-align:center;margin:28px 0 0;font-size:13px;color:var(--mut);font-style:italic}
 .ft{text-align:center;color:var(--mut);margin-top:6px;font:600 12px L,B;letter-spacing:1.4px}.ft b{color:var(--c)}
 .t{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:30;pointer-events:none;white-space:nowrap}
@@ -165,6 +183,7 @@ async function load(){
  ['sT','sC','sP'].forEach(id=>$('#'+id).addEventListener('input',()=>{S={t:+$('#sT').value,c:+$('#sC').value,p:+$('#sP').value};LS.s('s',S);calc();render()}));
  const L=[['TOP','AAJ TAK KHULE '+U+'/'+ORD.length],...Object.keys(LANE).filter(k=>ORD.some(r=>r.u&&r.l===k)).map(k=>[k,LANE[k].toUpperCase()])];
  $('#lanes').innerHTML=L.map(([k,t])=>`<button data-l="${k}" class="${k===lane?'on':''}">${t}</button>`).join('');
+ const t=ORD.find(r=>r.fresh);if(t&&!LS.g('seen'+DAY,0)){open=t.i;LS.s('seen'+DAY,1)}
  calc();render();
 }
 const ticket=r=>r.t&&D.ticket&&S.t===D.ticket?r.t:(r.t?Math.round(r.t*S.t/D.ticket):S.t);
@@ -182,23 +201,32 @@ function ring(v){const r=24,C=2*Math.PI*r;return `<div class="ring"><svg viewBox
 const ask=r=>`Is hafte mera Specific Ask: mujhe 2–3 ${r.who} se milna hai.\n${r.tr}.\nUnke clients ke liye hamara kaam: ${r.of}.\nHamari pehchaan: ${D.proof}.\nKya aap kisi ek ko jaante ho? Ek intro chahiye. 🙏`;
 const wa=r=>`Namaste ji 🙏\nMain ${D.me}, ${D.co} se.\n${r.tr} — us waqt aapke clients ko ${r.of} chahiye hota hai.\nHamari pehchaan: ${D.proof}.\nBadle mein: ${r.gv}.\nEk baar 10 minute chai par mil sakte hain?`;
 const line=r=>`${D.call} (${D.co}) ${r.of} ka kaam bahut achha karte hain.\nUnki pehchaan: ${D.proof}.\nAap ek baar unse baat kar lijiye: ${String(D.ph).replace(/^(\d{5})(\d{5})$/,'$1 $2')}`;
+const GOALS=[100000,1000000,2500000,5000000,10000000];
+function ladder(r){
+ const x=perPartner(r),yr=x.rev*12,pro=x.rev*3*Math.min(10,S.c+2)/S.c*12,tk=ticket(r);
+ if(yr<=0)return '';
+ const mx=Math.log10(GOALS[GOALS.length-1]);
+ return `<div class="lad"><span class="lb">GOAL LADDER · SIRF IS EK CATEGORY SE</span><h4>${inr(yr)} / saal se ${inr(GOALS[GOALS.length-1])} / saal tak</h4><p>Hisaab: ${r.pc} clients/mahina × ${r.nd}% ko zaroorat × ${r.ps}% refer × ${S.c}/10 conversion × ${inr(tk)} = <b>${inr(x.rev)}/mahina</b> ek partner se. Pro route = bade partners (3x clients) + behtar conversion (${Math.min(10,S.c+2)}/10).</p>`+
+ GOALS.map(G=>{const n=Math.ceil(G/yr),np=Math.ceil(G/pro),cl=Math.ceil(G/12/tk);return `<div class="lr"><b>${inr(G)}</b><div><div class="tk"><i style="width:${Math.round(Math.log10(G)/mx*100)}%"></i></div><small><em>${n} partner${n>1?'s':''}</em> aaj ke hisaab se · <em>${np} partner${np>1?'s':''}</em> pro route se · har mahine ~${cl} naye clients</small></div></div>`}).join('')+
+ `<p style="margin:10px 0 0">Sab andaaza hai — numbers upar calculator se badlo. Pehla goal: <b>${inr(GOALS[0])}</b> = sirf ${Math.ceil(GOALS[0]/yr)} partner${Math.ceil(GOALS[0]/yr)>1?'s':''}.</p></div>`}
 function card(r,k){
  const x=perPartner(r),isOpen=open===r.i,rank=D.rank[r.i];
  return `<article class="k ${isOpen?'open':''} ${r.fresh?'fresh':''}" style="animation-delay:${Math.min(k,8)*40}ms" data-i="${r.i}">
- <button class="kh" data-t="1">${ring(r.cps)}<div><div class="tg">${r.fresh?'<span class="nw">NAYA · AAJ KHULA</span>':''}${rank<=10?`<span class="gold">#${rank} GOLDEN</span>`:`<span>#${rank}</span>`}<span>${e(LANE[r.l].toUpperCase())}</span></div><div class="nm an">${e(r.n.toUpperCase())}</div><div class="tr">${e(r.tr)}</div></div><div class="rs"><b>${inr(x.rev)}</b><small>/ MAHINA · 1 PARTNER</small></div></button>
+ <button class="kh" data-t="1">${ring(r.cps)}<div><div class="tg">${r.fresh?'<span class="nw">AAJ KA PARTNER</span>':''}${rank<=10?`<span class="gold">#${rank} GOLDEN</span>`:`<span>#${rank}</span>`}<span>${e(LANE[r.l].toUpperCase())}</span></div><div class="nm an">${e(r.n.toUpperCase())}</div><div class="tr">${e(r.tr)}</div></div><div class="rs"><b>${inr(x.rev)}</b><small>/ MAHINA · 1 PARTNER</small></div></button>
  <div class="kb">
-  <div class="duo"><div><span class="lb">UNHE KYA FAYDA</span>${e(r.wy)}</div><div><span class="lb">AAP KYA DOGE (PEHLE)</span>${e(r.gv)}</div></div>
-  <div class="math"><b>Hisaab:</b> ${r.pc} clients/mahina × ${r.nd}% ko zaroorat × ${r.ps}% refer × ${S.c}/10 conversion × ${inr(ticket(r))} = <b>${inr(x.rev)} / mahina</b> · saal bhar <b>${inr(x.rev*12)}</b> · 5 partners = <b>${inr(x.rev*5)} / mahina</b></div>
-  ${[['POWER ASK · MEETING MEIN BOLO',ask(r),'a'],['WHATSAPP · PARTNER KO PEHLA MESSAGE',wa(r),'w'],['REFERRAL LINE · PARTNER APNE CLIENT KO BOLEGA',line(r),'l']].map(([h,t,c])=>`<div class="scr"><div class="sh"><span class="lb">${h}</span><div class="bb">${c==='w'?`<a class="b bw" data-s="${c}" href="#">${I.wa}BHEJO</a>`:''}<button class="b bs" data-c="${c}">${I.copy}COPY</button></div></div><p>${e(t)}</p></div>`).join('')}
+  <div class="duo"><div><span class="lb">UNHE KYA FAYDA HOGA</span>${e(r.wy)}</div><div><span class="lb">AAP UNHE KYA DENGE</span>${e(r.gv)}</div></div>
+  ${ladder(r)}
+  ${r.d?[['10 IDEAS · ISSE PAISA KAISE BANE',r.d.i],['10 SUGGESTIONS · KAISE KAREIN',r.d.s],['10 CONNECTIONS · INKE PAAS KAUN PAHUNCHAYEGA',r.d.c],['KAHAN MILENGE',r.d.f]].map(([h,L])=>`<div class="blk"><div class="bh"><span class="lb">${h}</span><b>${L.length}</b></div><ol>${L.map(x=>`<li>${e(x)}</li>`).join('')}</ol></div>`).join(''):`<div class="note">Is partner ke 10 ideas, suggestions aur connections jald judenge.</div>`}
+  ${[['POWER ASK · MEETING MEIN BOLIYE',ask(r),'a'],['WHATSAPP · PARTNER KO PEHLA MESSAGE',wa(r),'w'],['REFERRAL LINE · PARTNER APNE CLIENT KO BOLENGE',line(r),'l']].map(([h,t,c])=>`<div class="scr"><div class="sh"><span class="lb">${h}</span><div class="bb">${c==='w'?`<a class="b bw" data-s="${c}" href="#">${I.wa}BHEJO</a>`:''}<button class="b bs" data-c="${c}">${I.copy}COPY</button></div></div><p>${e(t)}</p></div>`).join('')}
  </div></article>`}
 function render(){
  [...$('#lanes').children].forEach(b=>b.classList.toggle('on',b.dataset.l===lane));
- let L=ORD.filter(r=>r.u);
+ let L=ORD.filter(r=>r.u);L=[...L.filter(r=>r.fresh),...L.filter(r=>!r.fresh)];
  if(lane!=='TOP')L=L.filter(r=>r.l===lane);
  const sum=L.reduce((a,r)=>a+perPartner(r).rev,0),locked=ORD.filter(r=>!r.u);
  const lockIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
  const when=k=>k===0?'KAL KHULEGA':`${k+1} DIN MEIN`;
- $('#main').innerHTML=`<div class="head"><h2 class="an">${lane==='TOP'?'AAPKE PARTNERS':e(LANE[lane].toUpperCase())}</h2><span class="lb">${L.length} · ${inr(sum)}/MAHINA</span></div><p class="sub">Card dabao — hisaab, Power Ask, WhatsApp message aur partner ki Referral Line.</p><div class="list">${L.map(card).join('')}</div>`+
+ $('#main').innerHTML=`<div class="head"><h2 class="an">${lane==='TOP'?'AAPKE PARTNERS':e(LANE[lane].toUpperCase())}</h2><span class="lb">${L.length} · ${inr(sum)}/MAHINA</span></div><p class="sub">Card dabao — hisaab, Power Ask, WhatsApp message aur partner ki Referral Line.</p><div class="list">${L.map((r,k)=>(r.fresh&&lane==='TOP'?'<div class="today"><span class="lb">AAJ KA PARTNER</span><i></i></div>':'')+card(r,k)+(r.fresh&&lane==='TOP'&&L.length>1?'<div class="today"><span class="lb" style="color:var(--mut)">PEHLE KHULE PARTNERS</span><i style="background:linear-gradient(90deg,var(--ln),transparent)"></i></div>':'')).join('')}</div>`+
   (locked.length&&lane==='TOP'?`<div class="head"><h2 class="an">AGLE DARWAZE</h2><span class="lb">${locked.length} BAAKI</span></div><p class="sub">Roz ek naya partner khulega. Naam tab dikhega — kamaai abhi dekh lo.</p><div class="list">${locked.slice(0,5).map((r,k)=>`<div class="lock"><div class="lk">${lockIco}</div><div><small>#${D.rank[r.i]} · ${e(LANE[r.l].toUpperCase())} · CPS ${r.cps}</small><div class="bl"></div></div><div style="text-align:right"><b>${inr(perPartner(r).rev)}</b><br><small>${when(k)}</small></div></div>`).join('')}</div>`:'');
 }
 async function cp(t){try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy')}catch(__){}a.remove()}}
