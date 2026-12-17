@@ -15,7 +15,13 @@ for app, C in P.items():
     order = sorted(range(len(rows)), key=lambda x: -rows[x]['cps'])
     rank = {i: n + 1 for n, i in enumerate(order)}
     data = {k: C[k] for k in ('me', 'call', 'co', 'ph', 'proof', 'ticket', 'conv', 'repeat', 'note')}
-    data.update(rows=rows, rank=rank)
+    out_json = os.path.join(ROOT, app, 'revenue.json'); start = None
+    if os.path.exists(out_json):
+        try: start = json.load(open(out_json, encoding='utf-8')).get('start')
+        except Exception: start = None
+    import datetime
+    start = start or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).date().isoformat()
+    data.update(rows=rows, rank=rank, start=start, first=3, perDay=1)
     json.dump(data, open(os.path.join(ROOT, app, 'revenue.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     page = cfg['page'].replace('connectors', 'revenue')
     html = (tpl.replace('%%FONTS%%', cfg['fonts']).replace('%%COLOR%%', cfg['color']).replace('%%INK%%', cfg['ink'])

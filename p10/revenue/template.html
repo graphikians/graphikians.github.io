@@ -91,6 +91,17 @@ button,a{font:inherit;cursor:pointer}
 .b svg{width:16px;height:16px;flex:none}
 .bp{background:var(--c);color:#fff}.bw{background:var(--wa);color:#fff}.bs{background:#fff;color:var(--cd);border:1.5px solid var(--ln)}
 .bb{display:flex;gap:6px}
+.nw{background:var(--ok)!important;color:#fff!important;animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.6}}
+.k.fresh{border-color:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 18%,transparent),0 16px 28px -26px #0004}
+.lock{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px;border-radius:20px;border:1.5px dashed var(--ln);background:#fff;opacity:.92}
+.lock .lk{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--cl);color:var(--c)}
+.lock .lk svg{width:22px;height:22px}
+.lock .bl{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--cm),var(--cl));width:70%;margin-top:6px}
+.lock b{font:400 18px H;color:var(--mut)}
+.lock small{font:600 10.5px L,B;letter-spacing:.6px;color:var(--mut)}
+.full{margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--cl);font-size:13px;color:#444;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.full b{font:400 18px H;color:var(--c);white-space:nowrap}
 .hm{text-align:center;margin:28px 0 0;font-size:13px;color:var(--mut);font-style:italic}
 .ft{text-align:center;color:var(--mut);margin-top:6px;font:600 12px L,B;letter-spacing:1.4px}.ft b{color:var(--c)}
 .t{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:30;pointer-events:none;white-space:nowrap}
@@ -109,6 +120,7 @@ button,a{font:inherit;cursor:pointer}
    <div class="lb" id="rcT">REVENUE CARD</div>
    <div class="big"><b id="rcM">₹0</b><span>/ mahina</span></div>
    <div class="row3"><div><b id="rcY">₹0</b><span>Saal bhar</span></div><div><b id="rcC">0</b><span>Clients / mahina</span></div><div><b id="rcL">0</b><span>₹1 lakh ke liye partners</span></div></div>
+   <div class="full"><span id="fullT">Poora map khulne par</span><b id="fullV">₹0/mahina</b></div>
   </div>
  </header>
  <section class="calc">
@@ -137,15 +149,20 @@ const I={copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
  wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.24-1.37A9.9 9.9 0 1 0 12.04 2zm4.5 11.96c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3c-.22.25-.86.84-.86 2.04 0 1.2.88 2.37 1 2.53.12.16 1.73 2.64 4.2 3.7.58.25 1.04.4 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28z"/></svg>'};
 const LANE={BEF:'Aapse pehle milte hain',AFT:'Aapke baad',SIM:'Saath-saath',TRG:'Life moment',GAT:'Bharose wale salahkar',BLK:'Bulk / sanstha',AUD:'Audience wale'};
 const inr=n=>{n=Math.round(n);if(n>=1e7)return '₹'+(n/1e7).toFixed(2).replace(/\.?0+$/,'')+' Cr';if(n>=1e5)return '₹'+(n/1e5).toFixed(2).replace(/\.?0+$/,'')+' lakh';return '₹'+n.toLocaleString('en-IN')};
-let D=null,lane='TOP',open=-1,S={};
+let D=null,lane='TOP',open=-1,S={},U=0,DAY=0,ORD=[];
+const pd=x=>{const [y,m,d]=String(x).split('-').map(Number);return new Date(y,m-1,d)};
 async function load(){
  try{const r=await fetch(UP+'revenue.json',{cache:'no-store'});if(!r.ok)throw 0;D=await r.json();LS.s('cache',D)}catch(_){D=LS.g('cache',null)}
  if(!D){$('#main').innerHTML='<p class="sub">Pehli baar kholne ke liye internet on kijiye.</p>';return}
  D.rows.forEach((r,i)=>r.i=i);
- S=Object.assign({t:D.ticket,c:D.conv,p:10},LS.g('s',{}));
+ const now=new Date();now.setHours(0,0,0,0);DAY=Math.max(0,Math.round((now-pd(D.start||'2026-12-18'))/864e5));
+ ORD=[...D.rows].sort((a,b)=>b.cps-a.cps);U=Math.min(ORD.length,(D.first||3)+DAY*(D.perDay||1));
+ ORD.forEach((r,k)=>{r.u=k<U;r.fresh=DAY===0?k<U:k===U-1});
+ $('#hSub').textContent=U<ORD.length?`Roz ek naya partner khulta hai — aaj ${U} khule, ${ORD.length-U} baaki. Kal phir aana.`:`Saare ${ORD.length} partner khul gaye — ab har din ek pe kaam karo.`;
+ S=Object.assign({t:D.ticket,c:D.conv,p:10},LS.g('s',{}));S.p=Math.min(S.p,U);$('#sP').max=U;
  $('#sT').value=S.t;$('#sC').value=S.c;$('#sP').value=S.p;$('#tNote').textContent=D.note;
  ['sT','sC','sP'].forEach(id=>$('#'+id).addEventListener('input',()=>{S={t:+$('#sT').value,c:+$('#sC').value,p:+$('#sP').value};LS.s('s',S);calc();render()}));
- const L=[['TOP','TOP 10'],['ALL','SAB '+D.rows.length],...Object.keys(LANE).filter(k=>D.rows.some(r=>r.l===k)).map(k=>[k,LANE[k].toUpperCase()])];
+ const L=[['TOP','AAJ TAK KHULE '+U+'/'+ORD.length],...Object.keys(LANE).filter(k=>ORD.some(r=>r.u&&r.l===k)).map(k=>[k,LANE[k].toUpperCase()])];
  $('#lanes').innerHTML=L.map(([k,t])=>`<button data-l="${k}" class="${k===lane?'on':''}">${t}</button>`).join('');
  calc();render();
 }
@@ -153,10 +170,11 @@ const ticket=r=>r.t&&D.ticket&&S.t===D.ticket?r.t:(r.t?Math.round(r.t*S.t/D.tick
 const perPartner=r=>{const leads=r.pc*r.nd/100*r.ps/100;const won=leads*S.c/10;return {leads,won,rev:won*ticket(r)}};
 function calc(){
  $('#vT').textContent=inr(S.t);$('#vC').textContent=S.c+'/10';$('#vP').textContent=S.p;
- const top=[...D.rows].sort((a,b)=>b.cps-a.cps).slice(0,S.p);
+ const top=ORD.filter(r=>r.u).slice(0,S.p);
  let m=0,c=0;top.forEach(r=>{const x=perPartner(r);m+=x.rev;c+=x.won});
  const avg=m/Math.max(1,top.length);
  $('#rcT').textContent=`REVENUE CARD · ${S.p} PARTNERS`;
+ const full=ORD.reduce((a,r)=>a+perPartner(r).rev,0);$('#fullT').textContent=`Poore ${ORD.length} partner (1-1) khulne par`;$('#fullV').textContent=inr(full)+'/mahina';
  $('#rcM').textContent=inr(m);$('#rcY').textContent=inr(m*12);$('#rcC').textContent=c<10?c.toFixed(1):Math.round(c);$('#rcL').textContent=avg>0?Math.ceil(100000/avg):'–';
 }
 function ring(v){const r=24,C=2*Math.PI*r;return `<div class="ring"><svg viewBox="0 0 54 54"><circle class="bg" cx="27" cy="27" r="${r}"/><circle class="fg" cx="27" cy="27" r="${r}" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-v/100)}"/></svg><b>${v}</b></div>`}
@@ -165,8 +183,8 @@ const wa=r=>`Namaste ji 🙏\nMain ${D.me}, ${D.co} se.\n${r.tr} — us waqt aap
 const line=r=>`${D.call} (${D.co}) ${r.of} ka kaam bahut achha karte hain.\nUnki pehchaan: ${D.proof}.\nAap ek baar unse baat kar lijiye: ${String(D.ph).replace(/^(\d{5})(\d{5})$/,'$1 $2')}`;
 function card(r,k){
  const x=perPartner(r),isOpen=open===r.i,rank=D.rank[r.i];
- return `<article class="k ${isOpen?'open':''}" style="animation-delay:${Math.min(k,8)*40}ms" data-i="${r.i}">
- <button class="kh" data-t="1">${ring(r.cps)}<div><div class="tg">${rank<=10?`<span class="gold">#${rank} GOLDEN</span>`:`<span>#${rank}</span>`}<span>${e(LANE[r.l].toUpperCase())}</span></div><div class="nm an">${e(r.n.toUpperCase())}</div><div class="tr">${e(r.tr)}</div></div><div class="rs"><b>${inr(x.rev)}</b><small>/ MAHINA · 1 PARTNER</small></div></button>
+ return `<article class="k ${isOpen?'open':''} ${r.fresh?'fresh':''}" style="animation-delay:${Math.min(k,8)*40}ms" data-i="${r.i}">
+ <button class="kh" data-t="1">${ring(r.cps)}<div><div class="tg">${r.fresh?'<span class="nw">NAYA · AAJ KHULA</span>':''}${rank<=10?`<span class="gold">#${rank} GOLDEN</span>`:`<span>#${rank}</span>`}<span>${e(LANE[r.l].toUpperCase())}</span></div><div class="nm an">${e(r.n.toUpperCase())}</div><div class="tr">${e(r.tr)}</div></div><div class="rs"><b>${inr(x.rev)}</b><small>/ MAHINA · 1 PARTNER</small></div></button>
  <div class="kb">
   <div class="duo"><div><span class="lb">UNHE KYA FAYDA</span>${e(r.wy)}</div><div><span class="lb">AAP KYA DOGE (PEHLE)</span>${e(r.gv)}</div></div>
   <div class="math"><b>Hisaab:</b> ${r.pc} clients/mahina × ${r.nd}% ko zaroorat × ${r.ps}% refer × ${S.c}/10 conversion × ${inr(ticket(r))} = <b>${inr(x.rev)} / mahina</b> · saal bhar <b>${inr(x.rev*12)}</b> · 5 partners = <b>${inr(x.rev*5)} / mahina</b></div>
@@ -174,10 +192,13 @@ function card(r,k){
  </div></article>`}
 function render(){
  [...$('#lanes').children].forEach(b=>b.classList.toggle('on',b.dataset.l===lane));
- let L=[...D.rows].sort((a,b)=>b.cps-a.cps);
- if(lane==='TOP')L=L.slice(0,10);else if(lane!=='ALL')L=L.filter(r=>r.l===lane);
- const sum=L.reduce((a,r)=>a+perPartner(r).rev,0);
- $('#main').innerHTML=`<div class="head"><h2 class="an">${lane==='TOP'?'TOP 10 GOLDEN PARTNERS':lane==='ALL'?'SAARE PARTNER CATEGORIES':e(LANE[lane].toUpperCase())}</h2><span class="lb">${L.length} · ${inr(sum)}/MAHINA</span></div><p class="sub">Card dabao — hisaab, Power Ask, WhatsApp message aur partner ki Referral Line.</p><div class="list">${L.map(card).join('')}</div>`;
+ let L=ORD.filter(r=>r.u);
+ if(lane!=='TOP')L=L.filter(r=>r.l===lane);
+ const sum=L.reduce((a,r)=>a+perPartner(r).rev,0),locked=ORD.filter(r=>!r.u);
+ const lockIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+ const when=k=>k===0?'KAL KHULEGA':`${k+1} DIN MEIN`;
+ $('#main').innerHTML=`<div class="head"><h2 class="an">${lane==='TOP'?'AAPKE PARTNERS':e(LANE[lane].toUpperCase())}</h2><span class="lb">${L.length} · ${inr(sum)}/MAHINA</span></div><p class="sub">Card dabao — hisaab, Power Ask, WhatsApp message aur partner ki Referral Line.</p><div class="list">${L.map(card).join('')}</div>`+
+  (locked.length&&lane==='TOP'?`<div class="head"><h2 class="an">AGLE DARWAZE</h2><span class="lb">${locked.length} BAAKI</span></div><p class="sub">Roz ek naya partner khulega. Naam tab dikhega — kamaai abhi dekh lo.</p><div class="list">${locked.slice(0,5).map((r,k)=>`<div class="lock"><div class="lk">${lockIco}</div><div><small>#${D.rank[r.i]} · ${e(LANE[r.l].toUpperCase())} · CPS ${r.cps}</small><div class="bl"></div></div><div style="text-align:right"><b>${inr(perPartner(r).rev)}</b><br><small>${when(k)}</small></div></div>`).join('')}</div>`:'');
 }
 async function cp(t){try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy')}catch(__){}a.remove()}}
 $('#lanes').addEventListener('click',ev=>{const b=ev.target.closest('[data-l]');if(!b)return;lane=b.dataset.l;open=-1;render();scrollTo({top:$('.tabs').offsetTop-4,behavior:'smooth'})});
