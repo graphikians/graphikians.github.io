@@ -1,5 +1,5 @@
 {
- "note": "SANX Connectors — profiles of SANX package clients only. Source: SANX Client Command Center (clients/* + vault/*.core). Edit here or in the Command Center, then build.py rebuilds every client's connectors.json. Group wall: a client only ever sees people of the same group. 'trade' = what the business sells; any shared trade tag = competitor = never matched. Vibhu and Sanx are husband and wife running one place (Graphikians): Vibhu = fashion, Sanx = AI — partners, never competitors.",
+ "note": "SANX Connectors — profiles of SANX package clients only. Source: SANX Client Command Center (clients/* + vault/*.core). Edit here or in the Command Center, then build.py rebuilds every client's connectors.json. Group wall: a client only ever sees people of the same group. 'trade' = what the business sells; any shared trade tag = competitor = never matched. Vibhu and Sanx are husband and wife running one place (Graphikians): Vibhu = fashion, Sanx = AI — partners, never competitors. founder:true (Sanx, Vibhuti) = founders of SANX Connectors — never shown to anyone as a connector or in Give; they still receive connectors in their own app.",
  "sectors": {
   "education": {
    "label": "Schools & Colleges",
@@ -182,7 +182,8 @@
     "events": "Weddings ke designer outfits banati hain — wedding planners aur families se roz milna.",
     "community": "Mahila mandals aur women's groups se seedha judaav."
    },
-   "partner": "sanx"
+   "partner": "sanx",
+   "founder": true
   },
   {
    "id": "sanx",
@@ -210,7 +211,8 @@
     "community": "Samaj aur social organisations ke saath AI Awareness aur Scam Free India programs.",
     "government": "Cyber department aur district programs ke saath kaam — officers tak pahunch."
    },
-   "partner": "vibhu"
+   "partner": "vibhu",
+   "founder": true
   }
  ]
 }

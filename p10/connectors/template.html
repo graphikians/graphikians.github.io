@@ -30,7 +30,7 @@ button,a{font:inherit;cursor:pointer}
 .brand i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffffff40;animation:pl 1.8s infinite}
 @keyframes pl{50%{box-shadow:0 0 0 8px #ffffff10}}
 .hero h1{position:relative;z-index:1;font-size:calc(clamp(42px,12.5vw,68px) * %%H1%%);margin:8px 0 4px}
-.hero h1 em{font-style:normal;display:inline-block;background:#fff;color:var(--c);border-radius:10px;padding:0 10px;transform:rotate(-2.5deg);margin-top:4px}
+.hero h1 em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;text-align:center;background:#fff;color:var(--c);border-radius:12px;padding:.1em .28em .06em;line-height:1;margin-top:6px;box-shadow:0 10px 22px -12px #0006}
 .hero p{position:relative;z-index:1;margin:0;font-size:15px;opacity:.95;max-width:440px}
 .stack{position:relative;z-index:1;display:flex;align-items:center;margin-top:14px;min-height:52px}
 .stack img,.stack span.av{width:50px;height:50px;border-radius:50%;border:3px solid #fff;object-fit:cover;background:#fff;margin-left:-12px;box-shadow:0 8px 16px -8px #0007;animation:pop .5s both}
@@ -116,7 +116,8 @@ button,a{font:inherit;cursor:pointer}
 .empty{text-align:center;padding:40px 16px;color:var(--mut);background:#fff;border:1.5px dashed var(--ln);border-radius:22px;margin-top:12px}
 .empty .an{font-size:26px;color:var(--ink);margin-bottom:6px}
 .empty .b{display:inline-flex;margin-top:14px;min-width:220px}
-.ft{text-align:center;color:var(--mut);margin-top:28px;font:600 12px L,B;letter-spacing:1.4px}
+.hm{text-align:center;margin:26px 0 0;font-size:13px;color:var(--mut);font-style:italic}
+.ft{text-align:center;color:var(--mut);margin-top:6px;font:600 12px L,B;letter-spacing:1.4px}
 .ft b{color:var(--c)}
 .t{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:30;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .t.on{opacity:1;transform:translate(-50%,0)}
@@ -138,6 +139,7 @@ button,a{font:inherit;cursor:pointer}
  <div class="wall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span id="wallT">Sirf SANX clients · sirf aapka group · competitor kabhi nahi.</span></div>
  <nav class="tabs"><div class="seg" id="tabs"><button data-t="today" class="on">AAJ <b id="nT">10</b></button><button data-t="give">GIVE <b id="nG">10</b></button><button data-t="net">NETWORK <b id="nN">0</b></button></div></nav>
  <main id="main"></main>
+ <p class="hm">Sanx is human and can make mistakes.</p>
  <p class="ft"><b>SANX CONNECTORS</b> · Designed &amp; Developed by SANX</p>
 </div>
 <div class="t" id="t"></div>

@@ -98,7 +98,7 @@ def main():
         # ---- peers: same group, never a competitor, never yourself ----
         peers = {}
         for B in people:
-            if B['id'] == A['id'] or rivals(A, B):
+            if B['id'] == A['id'] or rivals(A, B) or B.get('founder'):   # founders are never shown as connectors
                 continue
             for m in B['members']:
                 if m['group'] not in groups:
