@@ -19,6 +19,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAX_CARDS = 1200   # 120 days of 10 — rebuilt automatically whenever asks are added
 MAX_GIVE = 1200
+MAX_TEAMS = 360    # 3 a day for 120 days
 
 # per-app page settings (fonts, colours, helper script) — matches each app's Power 10 page
 APPS = {
@@ -50,7 +51,7 @@ APPS = {
            '@font-face{font-family:B;src:url(../assets/fonts/archivo-latin-500-normal.woff2) format("woff2");font-weight:400 500}'
            '@font-face{font-family:B;src:url(../assets/fonts/archivo-latin-700-normal.woff2) format("woff2");font-weight:600 800}',
   'helper': '',
-  'homeBtn': True, 'h1': '.64',
+  'homeBtn': True, 'h1': '.64', 'tabs': '.86',
  },
 }
 
@@ -150,6 +151,54 @@ def main():
                 if not st:
                     streams.remove(st)
 
+        # ---- team pitch: one organisation, 3 SANX clients together (always includes me) ----
+        # lead = whoever owns the ask (me or a fellow client); partners never compete with each other
+        tused = {k: 0 for k in peers}
+        teams, seen_org = [], set()
+        leads = [('me', A)] + [(k, byid[v['id']]) for k, v in peers.items()]
+        streams = []
+        for lk, L in leads:
+            st = []
+            for i, it in enumerate(asks_of(L)):
+                s = sector(it)
+                org = (it.get('co', '') or '').strip().lower()
+                if not s or not org:
+                    continue
+                if lk != 'me' and s not in A['reach']:
+                    continue                      # I must be able to add value in this team
+                pool = [k for k, v in peers.items() if k != lk and s in v['why'] and not rivals(byid[v['id']], L)]
+                st.append((lk, L, i, it, s, org, pool))
+            if st:
+                streams.append(st)
+        order = []
+        while streams:
+            for st in list(streams):
+                if st:
+                    order.append(st.pop(0))
+                if not st:
+                    streams.remove(st)
+        for lk, L, i, it, s, org, pool in order:
+            if org in seen_org:
+                continue
+            pool = sorted(pool, key=lambda x: (tused[x], list(peers).index(x)))
+            team = []
+            for k in pool:
+                B = byid[peers[k]['id']]
+                if all(not rivals(B, byid[peers[t]['id']]) for t in team):
+                    team.append(k)
+                if (lk == 'me' and len(team) == 2) or (lk != 'me' and len(team) == 1):
+                    break
+            need = 2 if lk == 'me' else 1
+            if len(team) < need:
+                continue
+            for k in team:
+                tused[k] += 1
+            seen_org.add(org)
+            teams.append({'i': i, 's': s, 'lead': lk, 'with': team, 'co': it.get('co', ''), 'p': it.get('p', ''),
+                          'd': it.get('d', ''), 'l': it.get('l', ''), 'ar': it.get('ar', '')})
+            if len(teams) >= MAX_TEAMS:
+                break
+
         out_f = os.path.join(ROOT, app, 'connectors.json')
         start = today_ist()
         if os.path.exists(out_f):
@@ -162,21 +211,22 @@ def main():
         data = {
             'v': 1, 'app': 'SANX Connectors', 'client': app, 'start': start, 'per': 10, 'built': today_ist(),
             'me': {'n': me['name'], 'call': me['call'], 'co': A['company'], 'cat': A['cat'], 'ph': me['phone'],
-                   'g': sorted(groups), 'op': [s for s in A['reach'] if s in SEC]},
+                   'g': sorted(groups), 'op': [s for s in A['reach'] if s in SEC], 'why': A['reach'], 'col': A['color'],
+                   'f': ('/p10/faces/' + me['face'] + '.webp') if me.get('face') else ''},
             'sec': {k: v['label'] for k, v in SEC.items()},
-            'people': peers, 'cards': cards, 'give': give,
+            'people': peers, 'cards': cards, 'give': give, 'teams': teams,
         }
         json.dump(data, open(out_f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
         html = (tpl.replace('%%FONTS%%', cfg['fonts']).replace('%%COLOR%%', cfg['color']).replace('%%INK%%', cfg['ink'])
                 .replace('%%PAPER%%', cfg['paper']).replace('%%HERO%%', cfg['hero']).replace('%%THEME%%', cfg['theme'])
                 .replace('%%HELPER%%', cfg['helper']).replace('%%UP%%', cfg['up']).replace('%%HOME%%', cfg['home'])
-                .replace('%%HOMEBTN%%', '1' if cfg['homeBtn'] else '').replace('%%CLIENT%%', app).replace('%%H1%%', cfg.get('h1', '1')))
+                .replace('%%HOMEBTN%%', '1' if cfg['homeBtn'] else '').replace('%%CLIENT%%', app).replace('%%H1%%', cfg.get('h1', '1')).replace('%%TABS%%', cfg.get('tabs', '1')))
         page = os.path.join(ROOT, app, cfg['page'])
         os.makedirs(os.path.dirname(page), exist_ok=True)
         open(page, 'w', encoding='utf-8').write(html)
         report.append(f"{app}: {len(peers)} connectors ({', '.join(v['n'] for v in peers.values())}) · "
-                      f"{len(cards)} connector cards · {len(give)} give cards · blocked as competitor: {', '.join(blocked) or '-'}")
+                      f"{len(cards)} connector cards · {len(give)} give cards · {len(teams)} team pitches · blocked as competitor: {', '.join(blocked) or '-'}")
     print('\n'.join(report))
 
 
