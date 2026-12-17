@@ -168,7 +168,7 @@ button,a{font:inherit;cursor:pointer}
 
 <script>
 {
-const CLIENT='classic-curves',UP='../',HOMEBTN='1';
+const SCORE='',CLIENT='classic-curves',UP='../',HOMEBTN='1';
 const $=s=>document.querySelector(s);
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={g(k,d){try{const v=localStorage.getItem('cx.'+CLIENT+'.'+k);return v?JSON.parse(v):d}catch(_){return d}},s(k,v){try{localStorage.setItem('cx.'+CLIENT+'.'+k,JSON.stringify(v))}catch(_){}}};
@@ -209,6 +209,7 @@ async function load(){
  const g=(D.me.g||[]).join(' + ');
  $('#kDay').textContent=day+1;$('#dTop').textContent=fmt(new Date());$('#kPeople').textContent=P.length;
  $('#stack').innerHTML=P.slice(0,5).map((p,i)=>p.f?`<img src="${e(p.f)}" alt="" style="animation-delay:${i*90}ms">`:`<span class="av" style="animation-delay:${i*90}ms">${e(first(p.n).charAt(0))}</span>`).join('')+`<small><b>${P.length} DOOR OPENERS</b>aapke ${e(g)} group mein</small>`;
+ report();
  $('#wallT').innerHTML=`<b>Sirf SANX clients</b> · sirf aapka <b>${e(g)}</b> group · competitor kabhi nahi.`;
  render();
 }
@@ -270,7 +271,7 @@ function person(p,key,k){
 }
 function tracker(){
  const v=Object.values(st),n=j=>v.filter(x=>x>=j).length;
- return `<div class="trk"><div class="trh"><span class="lb">MERA INTRO TRACKER</span><small>🔒 Sirf aapke phone par · koi ₹ nahi</small></div><div class="trg">${STEPS.map((l,j)=>`<div><b class="an">${n(j+1)}</b><span>${l}</span></div>`).join('')}</div></div>`;
+ return `<div class="trk"><div class="trh"><span class="lb">MERA INTRO TRACKER</span><small>${SCORE?'🔒 Sirf ginti SANX Network Score mein judti hai · naam aur ₹ kabhi nahi':'🔒 Sirf aapke phone par · koi ₹ nahi'}</small></div><div class="trg">${STEPS.map((l,j)=>`<div><b class="an">${n(j+1)}</b><span>${l}</span></div>`).join('')}</div></div>`;
 }
 function render(){
  counts();
@@ -317,7 +318,8 @@ const pitchT=x=>{const M=team(x);return `Namaste 🙏\n${x.co} ke liye ${M.lengt
 const msgT=(x,m)=>{const M=team(x);return `Namaste ${m.call||first(m.n)} 🙏\nMain ${D.me.n}, ${D.me.co} — SANX Connectors.\n\n🏢 ${x.co}\n👤 ${who(x)}${x.l?'\n📍 '+x.l:''}\n\nIs jagah ke liye TEAM PITCH banta hai: ${M.map(t=>t.me?D.me.n:t.n).join(' + ')}. Sabka kaam ${sec(x.s)} se juda hai — ek saath jayenge to darwaza jaldi khulega.\nReady pitch niche hai, aap OK ho to bhej dete hain 👇\n\n━━━━━━━━━━\n${pitchT(x)}\n━━━━━━━━━━`};
 async function cp(t){try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy')}catch(__){}a.remove()}}
 function burst(){const c=document.createElement('canvas');c.className='cel';c.width=innerWidth;c.height=innerHeight;document.body.append(c);const g=c.getContext('2d'),col=getComputedStyle(document.body).getPropertyValue('--c').trim()||'#888';const P=[...Array(90)].map(()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,r:Math.random()*5+3,c:Math.random()<.5?col:'#1f9d63',a:Math.random()*6}));let f=0;(function s(){g.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.r,-p.r/2,p.r*2,p.r);g.restore()});if(++f<110)requestAnimationFrame(s);else c.remove()})()}
-function saveAll(){LS.s('st',st);LS.s('gdone',[...gdone]);LS.s('tm',tm);const h=LS.g('hist',{});h[ymd(new Date())]=1;LS.s('hist',h)}
+function report(){if(!SCORE)return;clearTimeout(report.t);report.t=setTimeout(()=>{try{const v=Object.values(st),n=j=>v.filter(x=>x>=j).length;fetch(SCORE.replace(/\/$/,'')+'/r',{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify({c:CLIENT,s:[n(1),n(2),n(3),n(4)],g:gdone.size,t:Object.keys(tm).length})}).catch(()=>{})}catch(_){}} ,2500)}
+function saveAll(){LS.s('st',st);LS.s('gdone',[...gdone]);LS.s('tm',tm);const h=LS.g('hist',{});h[ymd(new Date())]=1;LS.s('hist',h);report()}
 function allDone(){const a=[...myCards().map(x=>stepOf(x.k)>0),...myGive().map(x=>gdone.has(x.k)),...myTeams().map(x=>!!tm[x.k])];return a.length&&a.every(Boolean)}
 $('#tabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;render();scrollTo({top:$('.tabs').offsetTop-4,behavior:'smooth'})});
 const wa=(ph,msg)=>open(`https://wa.me/91${ph}?text=${encodeURIComponent(msg)}`,'_blank','noopener');

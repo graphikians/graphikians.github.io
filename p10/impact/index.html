@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SANX Impact Studio · Connectors</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#743ae8">
+<link rel="icon" href="img/logo.webp">
+<style>
+@font-face{font-family:A;src:url(fonts/anton-latin-400-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:J;src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2");font-weight:400 500}
+@font-face{font-family:J;src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:J;src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:J;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2");font-weight:800 900}
+:root{--v:#743ae8;--l:#9a6df5;--vl:#f3edff;--ln:#e6dcfb;--ink:#1a1224;--mut:#6c6480;
+--tex:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--tex);color:var(--ink);font:500 15px/1.5 J,system-ui,sans-serif;padding-bottom:40px}
+button{font:inherit;cursor:pointer}
+.an{font-family:A,Impact,sans-serif;font-weight:400;letter-spacing:.5px;line-height:1.02}
+.w{max-width:1180px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* hero */
+.hero{position:relative;margin-top:16px;border-radius:28px;overflow:hidden;color:#fff;padding:26px 24px;background:linear-gradient(130deg,#5b25cf,var(--v) 45%,var(--l));box-shadow:0 30px 50px -32px var(--v);display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end}
+.hero::before{content:"";position:absolute;right:-90px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,#ffffff40,transparent 70%)}
+.hero .k{font:700 12px J;letter-spacing:3px;opacity:.95;position:relative}
+.hero h1{position:relative;font-size:clamp(40px,7vw,76px);margin:6px 0 4px}
+.hero h1 em{font-style:normal;display:inline-flex;align-items:center;background:#fff;color:var(--v);border-radius:12px;padding:.08em .26em .04em;line-height:1}
+.hero p{position:relative;margin:0;max-width:560px;opacity:.95}
+.hero .lg{position:relative;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 14px 30px -16px #0006}
+.hero .lg img{display:block;height:64px}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.hero .lg{justify-self:start}}
+/* numbers */
+.sec{margin-top:22px}
+.sh{display:flex;align-items:baseline;gap:10px;margin:0 2px 10px}
+.sh h2{margin:0;font-size:26px;flex:1}
+.sh small{color:var(--mut);font:600 12px J;letter-spacing:1px}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.n{background:#fff;border:1.5px solid var(--ln);border-radius:20px;padding:14px 16px;position:relative;overflow:hidden;animation:up .5s both}
+.n b{display:block;font:400 40px/1 A;color:var(--v)}
+.n span{display:block;margin-top:6px;font:700 12px J;letter-spacing:.8px;color:var(--mut);text-transform:uppercase}
+.n.live b{background:linear-gradient(90deg,var(--v),var(--l));-webkit-background-clip:text;background-clip:text;color:transparent}
+.n.off b{color:#c9bdeb}
+.n i{position:absolute;right:12px;top:12px;font:800 10px J;letter-spacing:1px;padding:2px 7px;border-radius:6px;background:var(--vl);color:var(--v);font-style:normal}
+.n.live i{background:var(--v);color:#fff;animation:bl 1.6s infinite}
+@keyframes bl{50%{opacity:.55}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.note{margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--vl);border:1.5px dashed var(--ln);font-size:13.5px;color:#4b3f66}
+/* builder */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;margin-top:22px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1.5px solid var(--ln);border-radius:24px;padding:16px}
+.lab{font:800 11.5px J;letter-spacing:1.6px;color:var(--v);margin:4px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1.5px solid var(--ln);background:#fff;border-radius:999px;padding:8px 14px;font:700 13px J;color:#4b3f66}
+.chips button.on{background:var(--v);border-color:var(--v);color:#fff;box-shadow:0 8px 18px -10px var(--v)}
+.stories{display:grid;gap:8px;margin-top:4px}
+.st{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;text-align:left;border:1.5px solid var(--ln);background:#fff;border-radius:18px;padding:12px 14px;transition:.2s}
+.st:hover{border-color:var(--l)}
+.st.on{border-color:var(--v);background:linear-gradient(135deg,var(--vl),#fff);box-shadow:0 14px 24px -18px var(--v)}
+.st .f{grid-row:span 2;font:800 10.5px J;letter-spacing:1px;color:#fff;background:linear-gradient(135deg,var(--v),var(--l));border-radius:10px;padding:8px 8px;width:76px;text-align:center}
+.st b{font:400 19px/1.1 A;letter-spacing:.4px}
+.st small{color:var(--mut);font-size:12.5px;line-height:1.35}
+.tabs{display:flex;gap:6px;background:var(--vl);border-radius:14px;padding:4px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:11px;min-height:42px;font:800 12.5px J;letter-spacing:1.2px;color:var(--mut)}
+.tabs button.on{background:#fff;color:var(--v);box-shadow:0 4px 12px -6px #0003}
+.pv{margin-top:12px;display:grid;place-items:center;background:repeating-conic-gradient(#f6f3fb 0 25%,#fff 0 50%) 0 0/22px 22px;border-radius:18px;padding:14px}
+.pv canvas{display:block;width:100%;max-width:380px;height:auto;border-radius:14px;box-shadow:0 26px 46px -28px #2a1458}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.b{border:0;border-radius:14px;min-height:50px;font:800 14px J;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px}
+.bp{background:linear-gradient(135deg,var(--v),var(--l));color:#fff;box-shadow:0 14px 26px -16px var(--v)}
+.bs{background:#fff;border:1.5px solid var(--ln);color:var(--v)}
+.b:disabled{opacity:.6}
+.bar{height:6px;border-radius:6px;background:var(--vl);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--v),var(--l));transition:width .2s}
+.hint{font-size:12.5px;color:var(--mut);margin-top:6px;min-height:18px}
+textarea{width:100%;min-height:170px;border:1.5px solid var(--ln);border-radius:14px;padding:12px;font:500 14px/1.5 J;color:var(--ink);resize:vertical;background:#fff}
+.hm{text-align:center;margin:30px 0 0;font-size:13px;color:var(--mut);font-style:italic}
+.ft{text-align:center;margin-top:6px;font:700 11.5px J;letter-spacing:1.4px;color:var(--mut)}.ft b{color:var(--v)}
+.t{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;opacity:0;transition:.25s;z-index:30;pointer-events:none}
+.t.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="w">
+ <header class="hero">
+  <div>
+   <div class="k">SANX IMPACT STUDIO · CONNECTORS</div>
+   <h1 class="an">NUMBERS JO<br><em>BOLTE HAIN</em></h1>
+   <p>Connectors ke live numbers se ek click mein pro Post, Status aur Animated Reel — networking members ko attract karne ke liye.</p>
+  </div>
+  <div class="lg"><img src="img/logo.webp" alt="SANX"></div>
+ </header>
+
+ <section class="sec">
+  <div class="sh"><h2 class="an">PRODUCT NUMBERS</h2><small id="upd">…</small></div>
+  <div class="nums" id="nP"></div>
+  <div class="sh" style="margin-top:18px"><h2 class="an">RESULT NUMBERS</h2><small id="upd2">CLIENTS KE TRACKER SE</small></div>
+  <div class="nums" id="nR"></div>
+  <div class="note" id="rNote" hidden></div>
+ </section>
+
+ <div class="grid">
+  <div class="card">
+   <div class="lab">KIS NETWORK KE MEMBERS KE LIYE?</div>
+   <div class="chips" id="net"></div>
+   <div class="lab" style="margin-top:16px">STORY · AD FORMULA</div>
+   <div class="stories" id="stories"></div>
+  </div>
+  <div class="card">
+   <div class="tabs" id="fmt"><button data-f="post" class="on">POST 4:5</button><button data-f="status">STATUS 9:16</button><button data-f="reel">REEL 9:16</button></div>
+   <div class="pv"><canvas id="cv" width="1080" height="1350"></canvas></div>
+   <div class="acts" id="acts"></div>
+   <div class="bar"><i id="bar"></i></div><div class="hint" id="hint"></div>
+   <div class="lab" style="margin-top:14px">CAPTION · INSTAGRAM / WHATSAPP</div>
+   <textarea id="cap"></textarea>
+   <div class="acts" style="grid-template-columns:1fr"><button class="b bs" id="cpCap">CAPTION COPY</button></div>
+  </div>
+ </div>
+ <p class="hm">Sanx is human and can make mistakes.</p>
+ <p class="ft"><b>SANX IMPACT STUDIO</b> · Designed &amp; Developed by SANX</p>
+</div>
+<div class="t" id="t"></div>
+<audio id="mus" src="music.mp3" preload="auto"></audio>
+<script src="mp4-muxer.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const toast=m=>{const t=$('#t');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2000)};
+const F=n=>Number(n||0).toLocaleString('en-IN');
+const V='#743ae8',L='#9a6df5',INK='#1a1224',PH='98245 03600';
+const IMG={};['logo','sanx'].forEach(k=>{const i=new Image();i.src=`img/${k}.webp`;IMG[k]=i});
+let S={},R=null,net='ALL',story=0,fmt='post';
+
+/* ---------------- data ---------------- */
+async function load(){
+ try{S=await (await fetch('../stats.json',{cache:'no-store'})).json()}catch(e){S={}}
+ if(S.scoreUrl){try{R=await (await fetch(S.scoreUrl.replace(/\/$/,'')+'/score',{cache:'no-store'})).json()}catch(e){R=null}}
+ $('#upd').textContent='UPDATED '+(S.built||'').split('-').reverse().join('.');
+ const P=[[S.asks,'Named Specific Asks'],[S.connectorCards,'Ready Intros'],[S.teamPitches,'Team Pitches'],[S.giveCards,'Give Cards'],[S.sectors,'Sectors Covered'],[S.daily,'Ready actions / din / client']];
+ $('#nP').innerHTML=P.map(([v,l],i)=>`<div class="n" style="animation-delay:${i*60}ms"><b>${F(v)}</b><span>${l}</span></div>`).join('');
+ const on=!!R;const RR=[[R&&R.maanga,'Intro maange'],[R&&R.mila,'Intro mile'],[R&&R.meeting,'Meetings hui'],[R&&R.kaam,'Kaam mila'],[R&&R.give,'Give intros'],[R&&R.teams,'Team pitches bheje']];
+ $('#nR').innerHTML=RR.map(([v,l],i)=>`<div class="n ${on?'live':'off'}" style="animation-delay:${i*60}ms"><i>${on?'LIVE':'OFF'}</i><b>${on?F(v):'—'}</b><span>${l}</span></div>`).join('');
+ const nt=$('#rNote');nt.hidden=on;nt.innerHTML='Result numbers abhi OFF hain — Network Score server chalu hote hi clients ke tracker ki ginti (bina naam, bina ₹) yahan live aayegi. Tab tak posts product numbers se bante hain.';
+ renderNet();renderStories();draw();
+}
+/* ---------------- stories (ad formulas) ---------------- */
+const NETS=[['ALL','SAB NETWORKS'],['LVB','LVB'],['BNI','BNI'],['JITO','JITO'],['CHAMBER','CHAMBER']];
+const who=()=>net==='ALL'?'NETWORKING MEMBERS':net==='CHAMBER'?'CHAMBER MEMBERS':net+' MEMBERS';
+const grp=()=>net==='ALL'?'group':net==='CHAMBER'?'chamber':net==='BNI'?'chapter':net==='JITO'?'chapter':'chapter';
+function stories(){
+ const A=F(S.asks),C=F(S.connectorCards),T=F(S.teamPitches),r=R&&R.mila>0;
+ const nums=[[S.asks,'NAMED SPECIFIC ASKS'],[S.connectorCards,'READY INTROS'],[S.teamPitches,'TEAM PITCHES']];
+ const res=r?[[R.mila,'INTROS MILE'],[R.meeting,'MEETINGS HUI'],[R.kaam,'BAAR KAAM MILA']]:nums;
+ return [
+  {f:'FOMO',h:[`${A} DARWAZE`,'PEHLE SE TAIYAAR'],s:`Aapke ${grp()} ke SANX clients roz naye darwaze khol rahe hain. Aapka number kab aayega?`,n:nums,hook:'Doosre aage nikal rahe hain'},
+  {f:'PAS',h:['MEETING MEIN ASK BOLA…','PHIR KUCH HUA?'],s:`Ab aisa nahi hoga. SANX Connectors roz batata hai — aapke ${grp()} mein kaun aapke liye darwaza kholega.`,n:nums,hook:'Problem → Solution'},
+  {f:'NUMBER HERO',h:[C,'READY INTROS'],s:'Har intro ke saath ready message — connector ko bas forward karna hai. Likhna kuch nahi.',n:nums,hook:'Ek bada number'},
+  {f:'CURIOSITY',h:[`AAPKE ${grp().toUpperCase()} MEIN`,'KAUN AAPKA DARWAZA KHOLEGA?'],s:'Humein pata hai. Roz 10 naam — sirf aapke group se, competitor kabhi nahi.',n:nums,hook:'Sawaal jo rok de'},
+  {f:'SOCIAL PROOF',h:r?[`${F(R.mila)} INTROS MILE`,`${F(R.kaam)} BAAR KAAM MILA`]:['ROZ 23 READY ACTIONS','HAR CLIENT KE PHONE PAR'],s:r?'Ye sirf shuruaat hai — SANX clients ke tracker se live numbers.':'Specific Asks, Connectors, Team Pitch aur Give — sab ek private app mein, roz naya.',n:res,hook:r?'Live results':'Roz ka system'},
+  {f:'BEFORE · AFTER',h:['PEHLE: 30 SECOND KA ASK','AB: ROZ 10 CONNECTORS'],s:'Ask bolna kaafi nahi. Sahi insaan tak pahunchna zaroori hai — wahi kaam ab roz hota hai.',n:nums,hook:'Pehle vs ab'},
+  {f:'TEAM PITCH',h:['EK DARWAZA.','3 BUSINESS. 1 MEETING.'],s:'Ek school, ek factory, ek hospital — 3 SANX clients ek saath pitch karte hain. Akele se teen guna wazan.',n:[[S.teamPitches,'TEAM PITCHES'],[S.connectorCards,'READY INTROS'],[S.sectors,'SECTORS']],hook:'Sirf SANX kar sakta hai'},
+  {f:'AUTHORITY',h:['NETWORKING KA','NEXT LEVEL — 2027'],s:'Advanced AI technology se bana private system. Sirf SANX clients ke liye, sirf aapke group ke andar.',n:nums,hook:'Future of networking'},
+ ];
+}
+function renderNet(){$('#net').innerHTML=NETS.map(([k,l])=>`<button data-n="${k}" class="${k===net?'on':''}">${l}</button>`).join('')}
+function renderStories(){const L=stories();$('#stories').innerHTML=L.map((x,i)=>`<button class="st ${i===story?'on':''}" data-s="${i}"><span class="f">${x.f}</span><b>${x.h.join(' ')}</b><small>${x.hook}</small></button>`).join('');caption()}
+$('#net').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;net=b.dataset.n;renderNet();renderStories();draw()};
+$('#stories').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;story=+b.dataset.s;renderStories();draw()};
+$('#fmt').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;fmt=b.dataset.f;[...$('#fmt').children].forEach(x=>x.classList.toggle('on',x===b));stopPlay();draw()};
+function caption(){const x=stories()[story];const tags=['#SANXConnectors','#Networking','#BusinessNetworking','#LVB','#BNI','#JITO','#Referrals','#BusinessGrowth','#AIforBusiness','#SANX'];
+ $('#cap').value=`${x.h.join(' ')} 🔑\n\n${x.s}\n\n${x.n.map(([v,l])=>`✅ ${F(v)} ${l.toLowerCase()}`).join('\n')}\n\nSANX Connectors — roz 10 log jo aapke liye darwaza kholein. Sirf SANX clients ke liye, sirf aapke ${grp()} ke andar, competitor kabhi nahi.\n\n${who()} — apne ${grp()} mein pehle aap baniye.\n📞 Sanx: ${PH}\n\n${tags.join(' ')}`}
+$('#cpCap').onclick=async()=>{try{await navigator.clipboard.writeText($('#cap').value)}catch(e){$('#cap').select();document.execCommand('copy')}toast('Caption copy ✓')};
+
+/* ---------------- drawing helpers ---------------- */
+let TEX=null;function tex(){if(TEX)return TEX;const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),d=g.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=Math.random()*13}g.putImageData(d,0,0);return TEX=c}
+const ease=t=>t<=0?0:t>=1?1:1-Math.pow(1-t,3);
+const eb=t=>{t=Math.max(0,Math.min(1,t));const c1=1.4,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+function bg(x,W,H){x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle=x.createPattern(tex(),'repeat');x.fillRect(0,0,W,H)}
+function vg(x,x0,y0,x1,y1){const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,V);g.addColorStop(1,L);return g}
+function rr(x,X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r)}
+function fitFont(x,txt,maxW,big,small,fam){for(let s=big;s>=small;s-=2){x.font=`${s}px ${fam}`;if(x.measureText(txt).width<=maxW)return s}return small}
+function wrap(x,t,max){const w=String(t).split(/\s+/),L=[];let l='';for(const q of w){const y=l?l+' '+q:q;if(x.measureText(y).width>max&&l){L.push(l);l=q}else l=y}if(l)L.push(l);return L}
+function logo(x,X,Y,h){const i=IMG.logo;if(!i.naturalWidth)return 0;const w=i.naturalWidth*h/i.naturalHeight;x.drawImage(i,X,Y,w,h);return w}
+function photo(x,cx,bottom,h){const i=IMG.sanx;if(!i.naturalWidth)return;const w=i.naturalWidth*h/i.naturalHeight;x.drawImage(i,cx-w/2,bottom-h,w,h)}
+function chip(x,txt,X,Y,size,fill,col){x.font=`800 ${size}px J`;x.letterSpacing=(size*.14)+'px';const w=x.measureText(txt).width+size*1.6;rr(x,X,Y,w,size*2.1,size*.5);x.fillStyle=fill;x.fill();x.fillStyle=col;x.textBaseline='middle';x.fillText(txt,X+size*.8,Y+size*1.07);x.textBaseline='alphabetic';x.letterSpacing='0px';return w}
+function headline(x,lines,X,Y,maxW,big,small,reveal){ // line 1 ink, line 2 violet gradient; returns bottom y
+ let y=Y;lines.forEach((t,i)=>{const s=fitFont(x,t,maxW,big,small,'A');const p=reveal?ease(reveal[i]):1;if(p<=0){y+=s*1.04;return}
+  x.save();x.beginPath();x.rect(X-10,y-s*.02,maxW+40,s*1.05);x.clip();x.font=`${s}px A`;x.fillStyle=i===lines.length-1?vg(x,X,0,X+Math.min(maxW,x.measureText(t).width),0):INK;
+  x.fillText(t,X,y+s*.9+(1-p)*s*1.05);x.restore();y+=s*1.04});return y}
+function bodyText(x,t,X,Y,maxW,size,col,alpha){x.font=`600 ${size}px J`;x.fillStyle=col;x.globalAlpha=alpha??1;const L=wrap(x,t,maxW);L.forEach((l,i)=>x.fillText(l,X,Y+size+i*size*1.42));x.globalAlpha=1;return Y+L.length*size*1.42+size*.4}
+function numCard(x,X,Y,w,h,v,lab,solid,p){p=p??1;const r=Math.round(28*(w/440));
+ x.save();x.globalAlpha=ease(p);x.translate(0,(1-ease(p))*30);
+ if(solid){x.shadowColor='#743ae866';x.shadowBlur=40;x.shadowOffsetY=18;rr(x,X,Y,w,h,r);x.fillStyle=vg(x,X,Y,X+w,Y+h);x.fill();x.shadowColor='transparent'}
+ else{rr(x,X,Y,w,h,r);x.fillStyle='#f3edff';x.fill();x.strokeStyle='#e2d5fb';x.lineWidth=3;x.stroke()}
+ const ns=Math.round(h*.5);x.font=`${ns}px A`;x.fillStyle=solid?'#fff':V;x.fillText(F(Math.round(v)),X+w*.07,Y+h*.56);
+ x.font=`800 ${Math.round(Math.max(18,h*.15))}px J`;x.letterSpacing='2px';x.fillStyle=solid?'#efe7ff':'#5b4a86';x.fillText(lab,X+w*.07,Y+h*.84);x.letterSpacing='0px';x.restore()}
+function band(x,W,H,top,name){ // violet base band — photo stands on it, never cut
+ const g=x.createLinearGradient(0,top,W,H);g.addColorStop(0,'#5b25cf');g.addColorStop(.5,V);g.addColorStop(1,L);x.fillStyle=g;rr(x,0,top,W,H-top+40,[44,44,0,0]);x.fill()}
+function footer(x,W,H,top,cx,showPhoto){
+ const ph=Math.round((H===1920?760:560));if(showPhoto)photo(x,W-300,top+90,ph);
+ band(x,W,H,top);
+ x.fillStyle='#fff';x.font=`${H===1920?86:66}px A`;x.fillText('SANX',64,top+(H===1920?116:92));
+ x.font=`700 ${H===1920?28:23}px J`;x.globalAlpha=.95;x.fillText("India's AIpreneur Mentor · Founder & CEO, SANX Graphikians",64,top+(H===1920?162:128));x.globalAlpha=1;
+ const pw=H===1920?520:440,ph2=H===1920?108:88,py=top+(H===1920?196:150);rr(x,64,py,pw,ph2,ph2/2);x.fillStyle='#fff';x.fill();
+ x.fillStyle=V;x.font=`800 ${H===1920?20:17}px J`;x.letterSpacing='3px';x.fillText('CALL / WHATSAPP',64+ph2*.45,py+ph2*.36);x.letterSpacing='0px';x.font=`${H===1920?44:36}px A`;x.fillStyle=INK;x.fillText(PH,64+ph2*.45,py+ph2*.84)}
+
+/* ---------------- POST 1080×1350 ---------------- */
+function drawPost(x){const W=1080,H=1350,st=stories()[story];bg(x,W,H);
+ // soft violet glow top-right
+ const rg=x.createRadialGradient(W-120,120,0,W-120,120,520);rg.addColorStop(0,'#9a6df522');rg.addColorStop(1,'#9a6df500');x.fillStyle=rg;x.fillRect(0,0,W,H);
+ logo(x,64,60,92);chip(x,'SANX CONNECTORS',W-64-330,78,22,vg(x,W-400,0,W,0),'#fff');
+ x.font='800 22px J';x.letterSpacing='5px';x.fillStyle=V;x.fillText('FOR '+who(),64,222);x.letterSpacing='0px';
+ let y=headline(x,st.h,64,240,W-128,132,64);
+ y=bodyText(x,st.s,64,y+4,W-128,30,'#4b3f66');
+ const top=1080,cw=560,ch=Math.min(150,(top-y-60)/3-14);let cy=y+18;
+ st.n.forEach(([v,l],i)=>{numCard(x,64,cy,cw,ch,v,l,i===0);cy+=ch+14});
+ footer(x,W,H,top,W-300,true);
+ x.fillStyle='#ffffffcc';x.font='700 18px J';x.textAlign='right';x.fillText('Sirf SANX clients · sirf aapka group · competitor kabhi nahi',W-40,H-28);x.textAlign='left'}
+/* ---------------- STATUS 1080×1920 ---------------- */
+function drawStatus(x){const W=1080,H=1920,st=stories()[story];bg(x,W,H);
+ const rg=x.createRadialGradient(W-100,160,0,W-100,160,700);rg.addColorStop(0,'#9a6df526');rg.addColorStop(1,'#9a6df500');x.fillStyle=rg;x.fillRect(0,0,W,H);
+ logo(x,64,90,110);chip(x,'SANX CONNECTORS',W-64-340,118,23,vg(x,W-420,0,W,0),'#fff');
+ x.font='800 26px J';x.letterSpacing='6px';x.fillStyle=V;x.fillText('FOR '+who(),64,300);x.letterSpacing='0px';
+ let y=headline(x,st.h,64,322,W-128,170,80);
+ y=bodyText(x,st.s,64,y+8,W-128,38,'#4b3f66');
+ const top=1500,cw=600,ch=Math.min(190,(top-y-80)/3-18);let cy=y+28;
+ st.n.forEach(([v,l],i)=>{numCard(x,64,cy,cw,ch,v,l,i===0);cy+=ch+18});
+ footer(x,W,H,top,W-300,true);
+ x.fillStyle='#ffffffcc';x.font='700 22px J';x.textAlign='center';x.fillText('Sirf SANX clients · sirf aapka group · competitor kabhi nahi',W/2,H-40);x.textAlign='left'}
+/* ---------------- REEL 1080×1920 · 22.5 s ---------------- */
+const RD=22.5;
+const ICON={
+ link:'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7',
+ msg:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+ team:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0 .01M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+ shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'};
+function icon(x,k,X,Y,s,col){x.save();x.translate(X,Y);x.scale(s/24,s/24);x.strokeStyle=col;x.lineWidth=2.2;x.lineCap='round';x.lineJoin='round';x.stroke(new Path2D(ICON[k]));x.restore()}
+function sc1(x,W,H,t,st){bg(x,W,H);const rg=x.createRadialGradient(W/2,H*.35,0,W/2,H*.35,900);rg.addColorStop(0,'#9a6df522');rg.addColorStop(1,'#9a6df500');x.fillStyle=rg;x.fillRect(0,0,W,H);
+ x.globalAlpha=ease(t/.6);logo(x,64,110,104);x.globalAlpha=1;
+ const cp=ease((t-.3)/.6);x.save();x.translate((1-cp)*-300,0);chip(x,'FOR '+who(),64,330,26,vg(x,0,0,700,0),'#fff');x.restore();
+ const y=headline(x,st.h,64,470,W-128,180,84,[(t-.7)/.7,(t-1.5)/.7]);
+ x.globalAlpha=ease((t-2.4)/.8);bodyText(x,st.s,64,y+14,W-128,42,'#4b3f66');x.globalAlpha=1;
+ // teaser chips of the numbers
+ st.n.forEach(([v,l],k)=>{const p=ease((t-3-k*.3)/.5);if(p<=0)return;const cw=(W-128-40)/3,X=64+k*(cw+20),Y=1250;x.save();x.globalAlpha=p;x.translate(0,(1-p)*40);rr(x,X,Y,cw,230,30);x.fillStyle=k===0?vg(x,X,Y,X+cw,Y+230):'#f3edff';x.fill();
+  x.font=`${fitFont(x,F(v),cw-40,110,50,'A')}px A`;x.fillStyle=k===0?'#fff':V;x.fillText(F(v),X+22,Y+130);x.font='800 22px J';x.fillStyle=k===0?'#efe7ff':'#5b4a86';wrap(x,l,cw-40).slice(0,2).forEach((q,j)=>x.fillText(q,X+22,Y+172+j*28));x.restore()});
+ // scroll hint bar
+ const p=Math.min(1,t/5);rr(x,64,H-140,W-128,10,5);x.fillStyle='#efe7ff';x.fill();rr(x,64,H-140,(W-128)*p,10,5);x.fillStyle=vg(x,64,0,W-64,0);x.fill()}
+function sc2(x,W,H,t,st){bg(x,W,H);const N=st.n,seg=2.8,i=Math.min(N.length-1,Math.floor(t/seg)),lt=t-i*seg;
+ // pulsing rings
+ for(let k=0;k<3;k++){const r=(((t*.35)+k/3)%1);x.beginPath();x.arc(W/2,H*.44,180+r*520,0,7);x.strokeStyle=`rgba(116,58,232,${.16*(1-r)})`;x.lineWidth=6;x.stroke()}
+ x.font='800 26px J';x.letterSpacing='8px';x.textAlign='center';x.fillStyle=V;x.fillText('SANX CONNECTORS · NUMBERS',W/2,260);x.letterSpacing='0px';
+ const [v,l]=N[i],p=ease(lt/1.4),val=v*p;const s=fitFont(x,F(Math.round(v)),W-140,320,150,'A');x.font=`${s}px A`;
+ x.save();const sp=eb(lt/.6);x.translate(W/2,H*.47);x.scale(.6+.4*sp,.6+.4*sp);x.fillStyle=vg(x,-400,0,400,0);x.fillText(F(Math.round(val)),0,s*.33);x.restore();
+ x.globalAlpha=ease((lt-.4)/.5);x.font='800 46px J';x.letterSpacing='5px';x.fillStyle=INK;x.fillText(l,W/2,H*.47+s*.33+110);x.letterSpacing='0px';x.globalAlpha=1;
+ // dots
+ N.forEach((_,k)=>{x.beginPath();x.arc(W/2+(k-1)*46,H-260,k===i?13:9,0,7);x.fillStyle=k===i?V:'#e2d5fb';x.fill()});x.textAlign='left'}
+function sc3(x,W,H,t){bg(x,W,H);x.font='800 26px J';x.letterSpacing='8px';x.fillStyle=V;x.fillText('ROZ AAPKE PHONE PAR',64,300);x.letterSpacing='0px';
+ headline(x,['KAISE KAAM','KARTA HAI?'],64,330,W-128,170,90,[t/.6,(t-.4)/.6]);
+ const rows=[['link','ROZ 10 CONNECTORS','Kaun aapke liye darwaza kholega'],['msg','READY INTRO','Connector ko bas forward karna hai'],['team','TEAM PITCH','3 SANX clients · 1 meeting'],['shield','SIRF AAPKA GROUP','Competitor kabhi nahi']];
+ rows.forEach(([ic,a,b],k)=>{const p=ease((t-1-k*.45)/.6);if(p<=0)return;const Y=800+k*230;x.save();x.globalAlpha=p;x.translate((1-p)*160,0);
+  rr(x,64,Y,W-128,196,34);x.fillStyle=k===0?vg(x,64,Y,W-64,Y+196):'#f3edff';x.fill();
+  rr(x,100,Y+38,120,120,28);x.fillStyle=k===0?'#ffffff2e':'#fff';x.fill();icon(x,ic,124,Y+62,72,k===0?'#fff':V);
+  x.font='64px A';x.fillStyle=k===0?'#fff':INK;x.fillText(a,256,Y+100);x.font='600 30px J';x.fillStyle=k===0?'#efe7ff':'#5b4a86';x.fillText(b,256,Y+148);x.restore()})}
+function sc4(x,W,H,t){bg(x,W,H);
+ const fl=Math.max(0,1-t/.5);
+ const rg=x.createRadialGradient(W/2,H*.3,0,W/2,H*.3,900);rg.addColorStop(0,'#9a6df530');rg.addColorStop(1,'#9a6df500');x.fillStyle=rg;x.fillRect(0,0,W,H);
+ x.globalAlpha=ease(t/.6);logo(x,(W-logoW(120))/2,120,120);x.globalAlpha=1;
+ x.textAlign='center';const p1=ease((t-.3)/.6);x.globalAlpha=p1;x.font='150px A';x.fillStyle=INK;x.fillText('SANX',W/2,470+(1-p1)*40);x.fillStyle=vg(x,W/2-420,0,W/2+420,0);x.font='118px A';x.fillText('CONNECTORS',W/2,600+(1-p1)*40);x.globalAlpha=1;
+ x.globalAlpha=ease((t-.8)/.6);x.font='700 36px J';x.fillStyle='#4b3f66';x.fillText('Sirf SANX clients ke liye · aapke group ke andar',W/2,680);x.globalAlpha=1;x.textAlign='left';
+ const pp=ease((t-.5)/.9);x.save();x.translate(0,(1-pp)*120);x.globalAlpha=pp;photo(x,W/2,1440,780);x.restore();x.globalAlpha=1;
+ band(x,W,H,1400);
+ x.textAlign='center';x.fillStyle='#fff';x.font='800 28px J';x.letterSpacing='6px';x.fillText('APNE CHAPTER MEIN PEHLE AAP',W/2,1490);x.letterSpacing='0px';
+ const pulse=1+Math.sin(t*4)*.02;x.save();x.translate(W/2,1600);x.scale(pulse,pulse);rr(x,-330,-62,660,124,62);x.fillStyle='#fff';x.fill();x.fillStyle=V;x.font='800 24px J';x.letterSpacing='4px';x.fillText('CALL / WHATSAPP SANX',0,-14);x.letterSpacing='0px';x.font='56px A';x.fillStyle=INK;x.fillText(PH,0,44);x.restore();
+ x.font='700 26px J';x.fillStyle='#efe7ff';x.fillText("India's AIpreneur Mentor · Founder & CEO, SANX Graphikians",W/2,1760);x.textAlign='left';
+ if(fl>0){x.fillStyle=`rgba(154,109,245,${fl*.85})`;x.fillRect(0,0,W,H)}}
+function logoW(h){const i=IMG.logo;return i.naturalWidth?i.naturalWidth*h/i.naturalHeight:0}
+const SCN=[[0,5,sc1],[5,13.4,sc2],[13.4,17,sc3],[17,RD,sc4]];
+const OFF=document.createElement('canvas');OFF.width=1080;OFF.height=1920;
+function reelFrame(x,t){const W=1080,H=1920,st=stories()[story];x.save();x.textAlign='left';x.textBaseline='alphabetic';x.letterSpacing='0px';
+ for(let i=0;i<SCN.length;i++){const[a,b,fn]=SCN[i];if(t>=a&&(t<b||i===SCN.length-1)){fn(x,W,H,Math.min(t,RD)-a,st);
+  const Fd=.55;if(i<SCN.length-1&&t>b-Fd&&i!==2){const o=OFF.getContext('2d');o.save();SCN[i+1][2](o,W,H,0,st);o.restore();const q=ease((t-(b-Fd))/Fd);
+   x.save();x.beginPath();x.rect(0,H*(1-q),W,H*q);x.clip();x.drawImage(OFF,0,0);x.restore();x.fillStyle=vg(x,0,0,W,0);x.fillRect(0,H*(1-q)-14,W,14)}break}}
+ x.restore()}
+
+/* ---------------- render / actions ---------------- */
+const cv=$('#cv');let playing=null;
+function draw(){const x=cv.getContext('2d');
+ if(fmt==='post'){cv.width=1080;cv.height=1350;drawPost(x)}else{cv.width=1080;cv.height=1920;fmt==='status'?drawStatus(x):reelFrame(x,9.6)}
+ $('#acts').innerHTML=fmt==='reel'?'<button class="b bs" id="play">▶ PLAY PREVIEW</button><button class="b bp" id="mp4">MP4 BANAO</button>':'<button class="b bp" id="png">⬇ PNG DOWNLOAD</button><button class="b bs" id="both">POST + STATUS</button>';
+ $('#hint').textContent=fmt==='reel'?'22 second reel · har scene padhne laayak slow · music ke saath':'';caption()}
+function stopPlay(){if(playing){cancelAnimationFrame(playing.r);const m=$('#mus');m.pause();playing=null;$('#bar').style.width='0'}}
+function play(){stopPlay();const m=$('#mus');m.currentTime=0;m.volume=.9;m.play().catch(()=>{});const t0=performance.now();const x=cv.getContext('2d');
+ playing={};const loop=()=>{const t=(performance.now()-t0)/1000;reelFrame(x,Math.min(t,RD));$('#bar').style.width=Math.min(100,t/RD*100)+'%';if(t<RD+.2)playing.r=requestAnimationFrame(loop);else stopPlay()};playing.r=requestAnimationFrame(loop)}
+const fname=k=>`SANX_Connectors_${stories()[story].f.replace(/[^A-Z]+/g,'_')}_${net}_${k}`;
+function pngBlob(kind){const c=document.createElement('canvas');const x=c.getContext('2d');if(kind==='post'){c.width=1080;c.height=1350;drawPost(x)}else{c.width=1080;c.height=1920;drawStatus(x)}return new Promise(r=>c.toBlob(r,'image/png'))}
+function save(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+async function mp4(){stopPlay();const btn=$('#mp4'),hint=$('#hint'),bar=$('#bar');
+ if(!window.VideoEncoder||!window.Mp4Muxer){hint.textContent='Is browser mein MP4 nahi ban sakti — Chrome ka naya version use kijiye.';return}
+ btn.disabled=true;btn.textContent='⏳ BAN RAHI HAI…';
+ try{const W=1080,H=1920,FPS=30,N=Math.round(RD*FPS);
+  let vcfg=null;for(const codec of ['avc1.640028','avc1.4d0028','avc1.42002a']){const c={codec,width:W,height:H,bitrate:6e6,framerate:FPS,avc:{format:'avc'}};try{if((await VideoEncoder.isConfigSupported(c)).supported){vcfg=c;break}}catch(e){}}
+  if(!vcfg)throw new Error('H.264 encoder nahi mila');
+  let aac=null;try{const u=new Uint8Array(await (await fetch('music.aac')).arrayBuffer());const FR=[96000,88200,64000,48000,44100,32000,24000,22050,16000,12000,11025,8000];
+   const fi=(u[2]>>2)&15,sr=FR[fi],ch=((u[2]&1)<<2)|(u[3]>>6),ot=(u[2]>>6)+1;const frames=[];let off=0;
+   while(off+7<=u.length&&u[off]===0xFF&&(u[off+1]&0xF6)===0xF0){const len=((u[off+3]&3)<<11)|(u[off+4]<<3)|(u[off+5]>>5);const hdr=(u[off+1]&1)?7:9;frames.push(u.slice(off+hdr,off+len));off+=len;if(frames.length*1024/sr>RD)break}
+   if(frames.length)aac={sr,ch,frames,asc:new Uint8Array([(ot<<3)|(fi>>1),((fi&1)<<7)|(ch<<3)])}}catch(e){aac=null}
+  const mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H,frameRate:FPS},audio:aac?{codec:'aac',sampleRate:aac.sr,numberOfChannels:aac.ch}:undefined,fastStart:'in-memory',firstTimestampBehavior:'offset'});
+  let err=null;const enc=new VideoEncoder({output:(c,m)=>mux.addVideoChunk(c,m),error:e=>err=e});enc.configure(vcfg);
+  const c2=document.createElement('canvas');c2.width=W;c2.height=H;const x=c2.getContext('2d');
+  for(let i=0;i<N;i++){if(err)throw err;reelFrame(x,i/FPS);const f=new VideoFrame(c2,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(f,{keyFrame:i%60===0});f.close();
+   while(enc.encodeQueueSize>4)await new Promise(r=>setTimeout(r,5));if(i%6===0){bar.style.width=(i/N*95)+'%';hint.textContent=`Reel ban rahi hai… ${Math.round(i/N*100)}%`;await new Promise(r=>setTimeout(r,0))}}
+  await enc.flush();enc.close();if(err)throw err;
+  if(aac){const d=Math.round(1024/aac.sr*1e6);aac.frames.forEach((f,k)=>mux.addAudioChunkRaw(f,'key',Math.round(k*1024/aac.sr*1e6),d,k===0?{decoderConfig:{codec:'mp4a.40.2',sampleRate:aac.sr,numberOfChannels:aac.ch,description:aac.asc}}:undefined))}
+  mux.finalize();const blob=new Blob([mux.target.buffer],{type:'video/mp4'});bar.style.width='100%';hint.textContent=`Reel ready ✓ MP4 · ${(blob.size/1048576).toFixed(1)} MB · music ke saath`;save(blob,fname('Reel')+'.mp4');
+ }catch(e){console.error(e);hint.textContent='Reel nahi bani: '+(e&&e.message||e)}finally{btn.disabled=false;btn.textContent='MP4 BANAO'}}
+$('#acts').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='png'){save(await pngBlob(fmt),fname(fmt==='post'?'Post':'Status')+'.png');toast('PNG ✓')}
+ if(b.id==='both'){save(await pngBlob('post'),fname('Post')+'.png');setTimeout(async()=>save(await pngBlob('status'),fname('Status')+'.png'),500);toast('Post + Status ✓')}
+ if(b.id==='play')play();if(b.id==='mp4')mp4()};
+window.__impact={draw,reelFrame,set:(o)=>{if('story'in o)story=o.story;if('fmt'in o)fmt=o.fmt;if('net'in o)net=o.net;draw()}};
+Promise.all([document.fonts.load('80px A'),document.fonts.load('600 30px J'),document.fonts.load('800 30px J'),...Object.values(IMG).map(i=>i.decode().catch(()=>0))]).then(load);
+}
+</script>
+</body>
+</html>

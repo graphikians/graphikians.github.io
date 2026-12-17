@@ -1,0 +1,16 @@
+{
+ "built": "2026-12-17",
+ "clients": 5,
+ "apps": 3,
+ "asks": 2841,
+ "connectorCards": 1200,
+ "giveCards": 1699,
+ "teamPitches": 360,
+ "sectors": 12,
+ "groups": [
+  "BNI",
+  "LVB"
+ ],
+ "daily": 23,
+ "scoreUrl": ""
+}

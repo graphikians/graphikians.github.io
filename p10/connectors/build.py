@@ -87,6 +87,10 @@ def main():
 
     tpl = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
     report = []
+    score_url = P.get('scoreUrl', '')
+    ST = {'asks': 0, 'cards': 0, 'give': 0, 'teamOrgs': set(), 'apps': 0}
+    for X in people:
+        ST['asks'] += len(asks_of(X))
 
     for A in people:
         app = A.get('app')
@@ -221,12 +225,21 @@ def main():
         html = (tpl.replace('%%FONTS%%', cfg['fonts']).replace('%%COLOR%%', cfg['color']).replace('%%INK%%', cfg['ink'])
                 .replace('%%PAPER%%', cfg['paper']).replace('%%HERO%%', cfg['hero']).replace('%%THEME%%', cfg['theme'])
                 .replace('%%HELPER%%', cfg['helper']).replace('%%UP%%', cfg['up']).replace('%%HOME%%', cfg['home'])
-                .replace('%%HOMEBTN%%', '1' if cfg['homeBtn'] else '').replace('%%CLIENT%%', app).replace('%%H1%%', cfg.get('h1', '1')).replace('%%TABS%%', cfg.get('tabs', '1')))
+                .replace('%%HOMEBTN%%', '1' if cfg['homeBtn'] else '').replace('%%CLIENT%%', app).replace('%%H1%%', cfg.get('h1', '1')).replace('%%TABS%%', cfg.get('tabs', '1')).replace('%%SCORE%%', score_url))
         page = os.path.join(ROOT, app, cfg['page'])
         os.makedirs(os.path.dirname(page), exist_ok=True)
         open(page, 'w', encoding='utf-8').write(html)
+        ST['apps'] += 1; ST['cards'] += len(cards); ST['give'] += len(give)
+        ST['teamOrgs'] |= {t['co'].strip().lower() for t in teams}
         report.append(f"{app}: {len(peers)} connectors ({', '.join(v['n'] for v in peers.values())}) · "
                       f"{len(cards)} connector cards · {len(give)} give cards · {len(teams)} team pitches · blocked as competitor: {', '.join(blocked) or '-'}")
+    sec_used = sorted({s for p in people for s in p['reach'] if s in SEC})
+    stats = {'built': today_ist(), 'clients': len(people), 'apps': ST['apps'], 'asks': ST['asks'],
+             'connectorCards': ST['cards'], 'giveCards': ST['give'], 'teamPitches': len(ST['teamOrgs']),
+             'sectors': len(sec_used), 'groups': sorted({m['group'] for p in people for m in p['members']}),
+             'daily': 23, 'scoreUrl': score_url}
+    json.dump(stats, open(os.path.join(ROOT, 'p10', 'stats.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    report.append('stats: ' + json.dumps(stats))
     print('\n'.join(report))
 
 
