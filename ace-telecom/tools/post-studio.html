@@ -265,7 +265,7 @@ function hm(x,lines,X,yTop,fs,maxW,t,t0,o){const B=bal(x,lines,fs,maxW);lines=B.
 function hmH(x,lines,fs,maxW){const B=bal(x,lines,fs,maxW);return B.lines.length*(B.f*.94+10)-10}
 function bgL(x){x.fillStyle=BG;x.fillRect(0,0,W,H);const g=x.createRadialGradient(W*.3,H*.25,0,W*.3,H*.25,W*.9);g.addColorStop(0,'rgba(255,255,255,.75)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H);x.save();x.strokeStyle='rgba(42,43,41,.06)';x.lineWidth=2;for(let i=0;i<3;i++){x.beginPath();x.arc(W*1.05,H*.5,W*(.35+i*.16),0,7);x.stroke()}x.restore()}
 function foot(x,y,dark,lg){const fg=dark?'#fff':DK,sub=dark?'#a9aca3':'#55564f',ac=dark?LI:LT;noLS(x);const lh=ST?64:56,lw=lg?lg.width*lh/lg.height:150;
- const s1=ST?19:17,s2=ST?25:22,ic=ST?32:28,g=ST?14:12;const cols=[['pin','Office No. 520, The World, Opp Pantaloons','Jamalpore, Navsari 396445'],['phone','Call / WhatsApp','+91 97272 22517']];
+ const s1=ST?19:17,s2=ST?25:22,ic=ST?32:28,g=ST?14:12;const cols=[['pin','520, The World, Opp Pantaloons','Jamalpore, Navsari 396445'],['phone','Call / WhatsApp','+91 97272 22517']];
  const cw=cols.map(c=>{x.font=`500 ${s1}px BX`;const a=x.measureText(c[1]).width;x.font=`800 ${s2}px BX`;return ic+g+Math.max(a,x.measureText(c[2]).width)});
  const gap=(W-2*M-lw-cw[0]-cw[1])/2,cy=y+lh/2-6;logo(x,lg,M,cy-lh/2,lh);const xs=[M+lw+gap,W-M-cw[1]];
  [M+lw+gap/2,xs[0]+cw[0]+gap/2].forEach(dx=>{x.fillStyle=dark?'#ffffff30':'#c3c5be';x.fillRect(dx-1,cy-lh*.42,2,lh*.84)});
