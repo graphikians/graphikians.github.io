@@ -180,7 +180,7 @@ button,a{font:inherit;cursor:pointer}
  <section class="calc">
   <div class="lb" style="color:var(--c)">APNE PARTNERS BADHAO · AMOUNT TURANT BADHEGA</div>
   <div class="sl"><label>Kitne partners <b id="vP">10</b></label><input type="range" id="sP" min="1" max="100" step="1"><small>10 se shuru karo, 100 tak le ja sakte ho.</small></div>
-  <div class="sl"><label>Har partner har mahine kitne client bheje <b id="vK">2</b></label><input type="range" id="sK" min="1" max="10" step="1"><small>Minimum 2 maana hai. Zyada client = goal jaldi poora.</small></div>
+  <div class="sl"><label>Har partner saal mein kitne client bheje <b id="vK">2</b></label><input type="range" id="sK" min="1" max="10" step="1"><small>Minimum 2 maana hai. Zyada client = goal jaldi poora.</small></div>
   <div class="note" id="avgN"></div>
  </section>
  <nav class="tabs"><div class="chips" id="lanes"></div></nav>
@@ -227,14 +227,14 @@ async function load(){
  calc();render();animCU();
 }
 const ticket=r=>r.t||D.ticket;
-const yrP=r=>S.k*12*ticket(r);
+const yrP=r=>S.k*ticket(r);
 function calc(){
  $('#vP').textContent=S.p;$('#vK').textContent=S.k;
- const y=S.p*S.k*12*D.ticket;
+ const y=S.p*S.k*D.ticket;
  $('#rcT').textContent=`REVENUE CARD · ${S.p} PARTNERS · SAAL BHAR`;
  odo($('#odo'),y);
- $('#eq').innerHTML=`<b>${S.p} partners</b> × <b>${S.k} clients</b> har mahine × <b>12 mahine</b> × <b>${inr(D.ticket)}</b> average order = <b>${inr(y)}</b> / saal`;
- countUp($('#rcM'),y/12,inr);countUp($('#rcC'),S.p*S.k*12,n=>Math.round(n).toLocaleString('en-IN'));countUp($('#rcL'),Math.ceil(1e7/(S.k*12*D.ticket)),n=>Math.round(n));
+ $('#eq').innerHTML=`<b>${S.p} partners</b> × <b>${S.k} clients</b> har saal × <b>${inr(D.ticket)}</b> average order = <b>${inr(y)}</b> / saal`;
+ countUp($('#rcM'),y/12,inr);countUp($('#rcC'),S.p*S.k,n=>Math.round(n).toLocaleString('en-IN'));countUp($('#rcL'),Math.ceil(1e7/(S.k*D.ticket)),n=>Math.round(n));
 }
 function ring(v){const r=24,C=2*Math.PI*r;return `<div class="ring"><svg viewBox="0 0 54 54"><circle class="bg" cx="27" cy="27" r="${r}"/><circle class="fg" cx="27" cy="27" r="${r}" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-v/100)}"/></svg><b>${v}</b></div>`}
 const ask=r=>`Is hafte mera Specific Ask: mujhe 2–3 ${r.who} se milna hai.\n${r.tr}.\nUnke clients ke liye hamara kaam: ${r.of}.\nHamari pehchaan: ${D.proof}.\nKya aap kisi ek ko jaante ho? Ek intro chahiye. 🙏`;
@@ -242,10 +242,10 @@ const wa=r=>`Namaste ji 🙏\nMain ${D.me}, ${D.co} se.\n${r.tr} — us waqt aap
 const line=r=>`${D.call} (${D.co}) ${r.of} ka kaam bahut achha karte hain.\nUnki pehchaan: ${D.proof}.\nAap ek baar unse baat kar lijiye: ${String(D.ph).replace(/^(\d{5})(\d{5})$/,'$1 $2')}`;
 const GOALS=[[1e5,'₹1 LAKH'],[1e6,'₹10 LAKH'],[25e5,'₹25 LAKH'],[5e6,'₹50 LAKH'],[1e7,'₹1 CRORE']];
 function ladder(r){
- const tk=ticket(r),per=yrP(r),need=(G,k)=>Math.ceil(Math.ceil(G/tk)/(k*12));
+ const tk=ticket(r),per=yrP(r),need=(G,k)=>Math.ceil(Math.ceil(G/tk)/k);
  return `<div class="gl"><span class="lb">GOAL LADDER · SIRF IS EK CATEGORY SE · SAAL BHAR</span>
  <h4>1 partner = <span class="cu" data-to="${per}">${inr(per)}</span> / saal</h4>
- <p class="base">Hisaab: har partner har mahine <b>${S.k} clients</b> × <b>${inr(tk)}</b> average order. Goal tak pahunchne ke liye kitne partners aur kitne orders chahiye:</p>
+ <p class="base">Hisaab: har partner saal mein <b>${S.k} clients</b> × <b>${inr(tk)}</b> average order. Goal tak pahunchne ke liye kitne partners aur kitne orders chahiye:</p>
  <div class="gs">${GOALS.map(([G,lab],j)=>{const o=Math.ceil(G/tk),p=need(G,S.k);return `<div class="g ${j===GOALS.length-1?'top':''}"><div class="gt">${lab}<small>/ SAAL</small></div><div class="gp"><b class="cu" data-to="${p}">${p}</b><small>PARTNER${p>1?'S':''}</small></div><div class="gx"><span>${o.toLocaleString('en-IN')} orders / saal</span><span>~${Math.ceil(o/12).toLocaleString('en-IN')} orders / mahina</span></div></div>`}).join('')}</div>
  <p class="gn">Ye hisaab <b>${S.k} client per partner</b> par hai. Partner isse zyada client laaye toh goal aur jaldi poora hoga: ${S.k*2} client par <b>₹1 crore</b> ke liye sirf <b>${need(1e7,S.k*2)} partners</b> chahiye. Sab andaaza hai, asli numbers aapke kaam par depend karte hain.</p></div>`}
 const tl=x=>{const [h,...d]=String(x).split('|');return d.length?`<b>${e(h)}</b> — ${e(d.join('|'))}`:e(h)};
