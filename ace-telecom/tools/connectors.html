@@ -195,7 +195,7 @@ const face=(p,cls='')=>`<div class="face ${cls}" style="--pc:${e(p.col||'#888')}
 const first=n=>String(n||'').split(/\s+/)[0];
 const phf=n=>String(n||'').replace(/^(\d{5})(\d{5})$/,'$1 $2');
 const pitch=(why,s)=>String(why&&why[s]||'').split(' — ')[0];
-const dayOf=(arr,per,kf)=>{if(!arr||!arr.length)return[];const days=Math.ceil(arr.length/per),d=day%days;return arr.slice(d*per,d*per+per).map(x=>Object.assign({k:kf(x)},x))};
+const dayOf=(arr,per,kf)=>{if(!arr||!arr.length)return[];const days=Math.ceil(arr.length/per),d=D.rel?0:day%days;return arr.slice(d*per,d*per+per).map(x=>Object.assign({k:kf(x)},x))};
 const kC=x=>x.to+':'+x.i,kG=x=>x.by+':'+x.i,kT=x=>'t:'+x.lead+':'+x.i;
 
 async function load(){

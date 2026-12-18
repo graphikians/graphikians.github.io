@@ -284,7 +284,7 @@ async function load(){
  if(!D){$('#main').innerHTML='<p class="note">Pehli baar kholne ke liye internet on kijiye.</p>';return}
  D.rows.forEach((r,i)=>r.i=i);ORD=[...D.rows].sort((a,b)=>b.cps-a.cps);
  const now=new Date();now.setHours(0,0,0,0);const q=new URLSearchParams(location.search).get('d');
- let d=Math.round((now-pd(D.mission||'2026-12-21'))/864e5);if(q!==null&&q!=='')d=+q;
+ const ref=D.released&&pd(D.released)<now?pd(D.released):now;let d=Math.round((ref-pd(D.mission||'2026-12-21'))/864e5);if(q!==null&&q!=='')d=+q;
  PRE=d<0?-d:0;d=Math.max(0,d);W=Math.min(ORD.length-1,Math.floor(d/7));DOW=d>=ORD.length*7?6:d%7;
  S=Object.assign({p:10,k:2},LS.g('s',{}));$('#sP').value=S.p;$('#sK').value=S.k;
  $('#avgN').innerHTML=`<b>Average order ${inr(D.ticket)}</b> — ${e(D.note)} Har partner ka hisaab uski category ke average order se hota hai.`;

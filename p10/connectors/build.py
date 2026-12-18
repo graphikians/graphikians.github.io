@@ -80,7 +80,7 @@ def main():
     def asks_of(p):
         if not p.get('app'):
             return []
-        f = os.path.join(ROOT, p['app'], 'power10.json')
+        f = os.path.join(os.environ['SANX_SRC'], 'power10', p['app'] + '.json') if os.environ.get('SANX_SRC') else os.path.join(ROOT, p['app'], 'power10.json')
         if not os.path.exists(f):
             return []
         return json.load(open(f, encoding='utf-8')).get('items', [])

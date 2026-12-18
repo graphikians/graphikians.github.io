@@ -4,12 +4,13 @@ Content comes from partners.py (made with Sanx's Collaboration Revenue Generator
 The master prompt itself is never copied into any app.  Run: python3 p10/revenue/build.py"""
 import json, os, sys, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+SRC = os.path.join(os.environ['SANX_SRC'], 'revenue') if os.environ.get('SANX_SRC') else HERE  # private content lives in the encrypted vault
 def load(name, path):
     s = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 APPS = load('cx', os.path.join(ROOT, 'p10', 'connectors', 'build.py')).APPS
-P = load('pt', os.path.join(HERE, 'partners.py')).CLIENTS
-DEEP = load('dp', os.path.join(HERE, 'deep.py')).DEEP
-MQ = load('mq', os.path.join(HERE, 'mq.py')).MQ
+P = load('pt', os.path.join(SRC, 'partners.py')).CLIENTS
+DEEP = load('dp', os.path.join(SRC, 'deep.py')).DEEP
+MQ = load('mq', os.path.join(SRC, 'mq.py')).MQ
 PROF = json.load(open(os.path.join(ROOT, 'p10', 'connectors', 'profiles.json'), encoding='utf-8'))
 import re
 MISSION_START = '2026-12-21'  # first Monday of SANX Partner Mission

@@ -183,9 +183,9 @@ let D=null,today=0,tab='today',done=new Set(LS.g('done',[])),cur=null,limit=30;
 async function load(){
  try{const r=await fetch('../power10.json',{cache:'no-store'});if(!r.ok)throw 0;D=await r.json();LS.s('cache',D)}catch(_){D=LS.g('cache',null)}
  if(!D||!Array.isArray(D.items)||!D.items.length){$('#main').innerHTML='<div class="empty"><div class="an">POWER 10 JALD AA RAHA HAI</div>Aapke Specific Asks taiyaar ho rahe hain. Jaise hi aayenge, yahan roz 10 milenge.</div>';$('#tabs').style.display='none';return}
- const per=D.per||10,days=Math.ceil(D.items.length/per);
+ const per=D.per||10,days=Math.ceil((D.total||D.items.length)/per);
  const now=new Date();now.setHours(0,0,0,0);
- today=Math.max(0,Math.min(days-1,Math.round((now-pd(D.start))/864e5)));
+ today=Math.max(0,Math.min(days-1,Math.ceil(D.items.length/per)-1,Math.round((now-pd(D.start))/864e5)));
  D.days=days;D.per=per;
  const seen=LS.g('seenDay',-1);D.newDay=today>seen;
  $('#kDay').textContent=today+1;$('#dTop').textContent=fmt(new Date());

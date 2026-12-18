@@ -1,0 +1,42 @@
+name: SANX daily release
+# Every night 00:01 IST: unlock today's Power 10 asks, today's Connectors and today's Partner Mission tab.
+# Private content stays encrypted in p10/vault.enc (key = repo secret SANX_VAULT_KEY).
+on:
+  schedule:
+    - cron: '31 18 * * *'   # 00:01 IST
+  push:
+    paths:
+      - 'p10/vault.enc'
+      - 'p10/release.py'
+      - 'p10/connectors/**'
+      - 'p10/revenue/build.py'
+      - 'p10/revenue/template.html'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sanx-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unlock vault
+        env:
+          SANX_VAULT_KEY: ${{ secrets.SANX_VAULT_KEY }}
+        run: bash p10/vault.sh unpack "$RUNNER_TEMP/sanx-src"
+      - name: Build + release today
+        run: SANX_SRC="$RUNNER_TEMP/sanx-src" python3 p10/release.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "SANX release bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A '*/power10.json' '*/connectors.json' '*/revenue.json' '*/tools/*.html' '*/connectors/index.html' '*/revenue/index.html' p10/stats.json
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Daily release $(TZ=Asia/Kolkata date +%F)"
+          git pull --rebase origin main
+          git push
