@@ -27,15 +27,15 @@ jobs:
           python-version: '3.12'
       - name: Check key present
         env:
-          SANX_VAULT_KEY: ${{ secrets.SANX_VAULT_KEY }}
+          SANX_VAULT_KEY: ${{ secrets.SANX_VAULT_KEY || secrets.ANX_VAULT_KEY }}
         run: test -n "$SANX_VAULT_KEY"
       - name: Check key length 48
         env:
-          SANX_VAULT_KEY: ${{ secrets.SANX_VAULT_KEY }}
+          SANX_VAULT_KEY: ${{ secrets.SANX_VAULT_KEY || secrets.ANX_VAULT_KEY }}
         run: test "${#SANX_VAULT_KEY}" -eq 48
       - name: Unlock vault
         env:
-          SANX_VAULT_KEY: ${{ secrets.SANX_VAULT_KEY }}
+          SANX_VAULT_KEY: ${{ secrets.SANX_VAULT_KEY || secrets.ANX_VAULT_KEY }}
         run: bash p10/vault.sh unpack "$RUNNER_TEMP/sanx-src"
       - name: Build + release today
         run: SANX_SRC="$RUNNER_TEMP/sanx-src" python3 p10/release.py
