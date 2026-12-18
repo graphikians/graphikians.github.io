@@ -25,6 +25,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check key present
+        env:
+          SANX_VAULT_KEY: ${{ secrets.SANX_VAULT_KEY }}
+        run: test -n "$SANX_VAULT_KEY"
+      - name: Check key length 49
+        env:
+          SANX_VAULT_KEY: ${{ secrets.SANX_VAULT_KEY }}
+        run: test "${#SANX_VAULT_KEY}" -eq 49
       - name: Unlock vault
         env:
           SANX_VAULT_KEY: ${{ secrets.SANX_VAULT_KEY }}
