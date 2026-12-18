@@ -8,7 +8,7 @@ encrypted in p10/vault.enc. Every night the 'SANX daily release' GitHub Action d
   * Connectors -> today's cards / give / team pitches only (daily set)
   * Partner Mission -> past weeks in full; this week only the tabs open today; future weeks
                        as locked stubs (no name, no text — just the amount shown on the lock)
-Run locally:  SANX_SRC=/path/to/unpacked/vault python3 p10/release.py
+Run locally (key = repo secret SANX_VAULT_KEY):  SANX_SRC=/path/to/unpacked/vault python3 p10/release.py
 """
 import json, os, sys, math, subprocess, datetime
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
