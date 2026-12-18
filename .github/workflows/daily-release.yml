@@ -29,10 +29,10 @@ jobs:
         env:
           SANX_VAULT_KEY: ${{ secrets.SANX_VAULT_KEY }}
         run: test -n "$SANX_VAULT_KEY"
-      - name: Check key length 49
+      - name: Check key length 48
         env:
           SANX_VAULT_KEY: ${{ secrets.SANX_VAULT_KEY }}
-        run: test "${#SANX_VAULT_KEY}" -eq 49
+        run: test "${#SANX_VAULT_KEY}" -eq 48
       - name: Unlock vault
         env:
           SANX_VAULT_KEY: ${{ secrets.SANX_VAULT_KEY }}
