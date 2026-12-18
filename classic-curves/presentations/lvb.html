@@ -357,7 +357,12 @@ body.edit #ebar{display:flex}
 .chap.on .A .ch{animation:chIn .45s cubic-bezier(.2,.85,.2,1) forwards;animation-delay:calc(var(--i)*22ms)}
 @keyframes chIn{to{opacity:1;transform:none;filter:none}}
 
-</style><style>html,body{overflow:hidden!important;width:100%;height:100%;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style></head>
+</style><style id="webcss">.web{display:inline-flex;align-items:center;gap:18px;padding:12px 34px 12px 12px;border-radius:999px;background:var(--g);background-size:200% 100%;color:#fff!important;text-decoration:none;font:700 34px AR;letter-spacing:.01em;box-shadow:0 22px 46px -16px rgba(194,24,91,.7),0 0 0 3px rgba(255,255,255,.55) inset;position:relative;overflow:hidden;animation:webg 5s ease-in-out infinite alternate}
+.web .wi{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}.web .wi svg{width:60%;height:60%}
+.web small{display:block;font:700 13px AR!important;letter-spacing:.3em!important;color:rgba(255,255,255,.85)!important;margin-bottom:4px}
+.web .wa{font:700 30px AR;margin-left:6px;animation:weba 1.6s ease-in-out infinite}
+.web::after{content:'';position:absolute;top:0;bottom:0;width:38%;left:-45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:webh 3.4s ease-in-out 1.2s infinite}
+@keyframes webg{to{background-position:100% 0}}@keyframes webh{0%{left:-45%}55%,100%{left:120%}}@keyframes weba{50%{transform:translateX(6px)}}@keyframes webs{to{transform:rotate(360deg)}}</style><style>html,body{overflow:hidden!important;width:100%;height:100%;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style></head>
 <body class="tx">
 <div id="stage" class="tx">
 <div id="amb"></div>
@@ -460,7 +465,8 @@ body.edit #ebar{display:flex}
 <img class="pp circ" data-img="P" style="right:30px;height:800px;width:660px" alt="">
 <div class="clt"><div class="A split entL" style="--d:.1">Design your style.</div><div class="A split entL" style="--d:.3"><span class="lb">Design your future.</span></div></div>
 <div class="glass" style="position:absolute;left:110px;top:430px;width:820px;padding:34px 36px"><div class="ctc"><div class="row ent" style="--d:.5"><i class="ic" data-i="phone"></i><span><small>CALL / WHATSAPP</small>+91 98259 79135</span></div>
-<div class="row ent" style="--d:.6"><i class="ic" data-i="pin"></i><span><small>ACADEMY</small>142-145, Central Bazaar, Opp. Vidyakunj School, Navsari</span></div></div></div>
+<div class="row ent" style="--d:.6"><i class="ic" data-i="pin"></i><span><small>ACADEMY</small>142-145, Central Bazaar, Opp. Vidyakunj School, Navsari</span></div>
+<div class="row ent" style="--d:.68"><a class="web" href="https://graphikians.com" target="_blank" rel="noopener" onclick="event.stopPropagation()"><span class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></svg></span><span><small>VISIT OUR WEBSITE</small>graphikians.com</span><span class="wa">&rarr;</span></a></div></div></div>
 <div style="position:absolute;left:110px;bottom:100px"><div class="qrb ent" style="--d:.75"><img data-img="QR" alt=""><small>SCAN TO<br>WHATSAPP<br>VIBHUTI</small></div></div>
 <div class="ent" style="position:absolute;left:440px;bottom:150px;--d:.85"><div data-logos="lgrow"></div></div><div class="cred">DESIGNED &amp; DEVELOPED BY <b>SANX</b></div>
 </section>

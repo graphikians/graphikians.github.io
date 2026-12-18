@@ -79,6 +79,15 @@ main{max-width:980px;margin:0 auto;padding:22px 16px calc(40px + env(safe-area-i
 .p10 .pt>span{font-size:13px;color:#F6D9E2}
 .p10.cx{margin-top:4px}.p10.cx .pz svg{width:30px;height:30px}
 .p10 .pa{font:400 30px 'AB';color:#FFD6E4}
+.web{position:relative;margin:6px 0 8px;padding:2px;border-radius:24px;background:linear-gradient(120deg,#EE7A12,#D9301F,#C2185B,#EE7A12);background-size:300% 100%;animation:wbg 6s linear infinite;box-shadow:0 22px 44px -24px rgba(194,24,91,.9)}
+.web .wi{position:relative;overflow:hidden;border-radius:22px;background:#FFF9F4;padding:16px;display:flex;align-items:center;gap:14px}
+.web .gl{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(140deg,#EE7A12,#C2185B)}
+.web .wt{flex:1;min-width:0}.web .wt small{display:flex;align-items:center;gap:6px;font:700 10px 'AR';letter-spacing:.22em;color:#C2185B}.web .wt small i{width:7px;height:7px;border-radius:50%;background:#1DB954;box-shadow:0 0 0 0 rgba(29,185,84,.6);animation:wlv 1.8s infinite}
+.web .wt b{display:block;font:400 25px/1.05 'AB';color:#3A0A18;margin:3px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.web .wt span{font:500 12px 'AR';color:#7A5A62}
+.web .wb{display:flex;gap:8px;margin-top:12px}.web .wb a,.web .wb button{flex:1;border:0;border-radius:14px;padding:11px 8px;font:700 12px 'AR';letter-spacing:.08em;text-align:center;text-decoration:none;cursor:pointer}
+.web .wb .o{background:linear-gradient(120deg,#EE7A12,#D9301F 50%,#C2185B);color:#fff}.web .wb .s{background:#fff;color:#C2185B;box-shadow:0 0 0 1.5px rgba(194,24,91,.35) inset}
+.web .wi::after{content:'';position:absolute;top:0;bottom:0;width:35%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:wsh 4s ease-in-out 1s infinite;pointer-events:none}
+@keyframes wbg{to{background-position:300% 0}}@keyframes wsh{0%{left:-40%}50%,100%{left:120%}}@keyframes wlv{70%{box-shadow:0 0 0 8px rgba(29,185,84,0)}100%{box-shadow:0 0 0 0 rgba(29,185,84,0)}}
 </style></head><body>
 <header class="hero"><div class="in">
  <div class="lg"><img src="assets/img/L.png" alt="Graphikians Academy"><i></i><img src="assets/img/CC.png" alt="The Classic Curves"></div>
@@ -91,6 +100,11 @@ main{max-width:980px;margin:0 auto;padding:22px 16px calc(40px + env(safe-area-i
  <div class="off" id="off">Offline mode · saare tools phir bhi chalenge</div>
  <a class="p10" href="power10/"><span class="pz">10</span><span class="pt"><small>SANX POWER 10 <i id="p10New" hidden>NEW</i></small><b>AAJ KE 10 SPECIFIC ASKS</b><span id="p10Sub">Roz naye asks · copy karo, LVB mein daalo</span></span><span class="pa">›</span></a>
  <a class="p10 cx" href="connectors/"><span class="pz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span class="pt"><small>SANX CONNECTORS <i>NEW</i></small><b>AAJ KE 10 CONNECTORS</b><span>Kaunsa SANX client aapka darwaza kholega</span></span><span class="pa">›</span></a><a class="p10 cx" href="revenue/"><span class="pz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span class="pt"><small>SANX PARTNER MISSION <i>NEW</i></small><b>HAR HAFTE 1 PARTNER</b><span>Monday hisaab · 7 din ka plan · Sanx Moments</span></span><span class="pa">›</span></a>
+
+ <div class="web"><div class="wi" style="flex-wrap:wrap"><div class="gl"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5S14.6 18.7 12 21.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></svg></div>
+ <div class="wt"><small><i></i>MERI WEBSITE · LIVE</small><b>graphikians.com</b><span>Couture · Re-Design · Academy · Wedding Planner</span></div>
+ <div class="wb" style="flex-basis:100%"><a class="o" href="https://graphikians.com" target="_blank" rel="noopener">OPEN WEBSITE ›</a><button class="s" id="webShare">SHARE KARO</button></div></div></div>
+
  <div class="lab">MARKETING TOOLS</div>
  <div class="grid">
   <a class="card" href="promo/"><div class="im" style="background-image:url(assets/img/w04_bride_groom.jpg)"><span class="tag">SOCIAL · WHATSAPP</span></div><div class="bd"><b>PROMO STUDIO</b><small>Posts, status, reels, captions · Family, friends, clients</small></div><span class="go">›</span></a>
@@ -115,7 +129,7 @@ main{max-width:980px;margin:0 auto;padding:22px 16px calc(40px + env(safe-area-i
   <div>Pro Email Signature<span>GMAIL / OUTLOOK</span></div><div>Daily Status Studio<span>STATUS + STORY</span></div>
  </div>
  <div class="fix"><button id="fixBtn">⟳ APP REPAIR</button><span>Koi page na khule ya purana dikhe to ek baar dabaiye — app fresh load hoga, aapka data safe rahega.</span></div>
- <div class="cred">DESIGNED &amp; DEVELOPED BY <b>SANX</b></div><div class="ver">v202612172213</div>
+ <div class="cred">DESIGNED &amp; DEVELOPED BY <b>SANX</b></div><div class="ver">v202612181033</div>
 </main>
 <div class="sheet" id="ios"><div class="bx"><h3>IPHONE PAR INSTALL</h3><ol>
  <li><span>Safari mein neeche <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C2185B" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><rect x="4" y="11" width="16" height="10" rx="2"/></svg> <b>Share</b> button dabaiye</span></li>
@@ -154,4 +168,4 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(
  let seen=-1;try{seen=JSON.parse(localStorage.getItem('p10.vibhuti.seenDay')??'-1')}catch(e){}
  if(day>seen){document.getElementById('p10New').hidden=false;try{navigator.setAppBadge&&navigator.setAppBadge(t.length)}catch(e){}}
 }catch(e){}})();
-</script></body></html>
+</script><script>document.getElementById('webShare').onclick=async()=>{const t='Namaste 🙏\nMeri website dekhiye — couture, wedding family looks, re-design aur fashion courses, sab ek jagah.\n\n🌐 https://graphikians.com\n\n— Vibhuti Patel\nThe Classic Curves × Graphikians Academy, Navsari\n📞 98259 79135';try{if(navigator.share){await navigator.share({text:t});return}}catch(e){return}window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}</script></body></html>
