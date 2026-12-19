@@ -5,6 +5,17 @@
   // ---- PIN guard: tools open only after unlocking the app ----
   try {
     if (inApp && !sessionStorage.getItem('ms-ok')) {
+      // SANX owner pass: links from the SANX Command Center carry #sx=<pass> and open the tool directly
+      var sx = location.hash.match(/^#sx=([A-Za-z0-9]+)$/);
+      if (sx && window.crypto && crypto.subtle && window.TextEncoder) {
+        document.documentElement.style.visibility = 'hidden';
+        crypto.subtle.digest('SHA-256', new TextEncoder().encode(sx[1])).then(function (b) {
+          var h = Array.prototype.map.call(new Uint8Array(b), function (x) { return (x < 16 ? '0' : '') + x.toString(16); }).join('');
+          if (h === '3af128c148b9bb8ee7112200522e80db5be7cbb35b8566939799103216e95798') { sessionStorage.setItem('ms-ok', '1'); history.replaceState(null, '', location.pathname + location.search); location.reload(); }
+          else location.replace('../index.html?to=' + encodeURIComponent(M.tool || ''));
+        }, function () { location.replace('../index.html?to=' + encodeURIComponent(M.tool || '')); });
+        return;
+      }
       location.replace('../index.html?to=' + encodeURIComponent(M.tool || ''));
       return;
     }
