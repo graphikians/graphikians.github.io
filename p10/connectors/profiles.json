@@ -158,6 +158,36 @@
    }
   },
   {
+   "id": "innerspaceinte",
+   "app": "",
+   "company": "Inner Space Interio",
+   "cat": "Interior Design · Consulting to Turnkey",
+   "color": "#282D36",
+   "trade": [
+    "interior-design",
+    "modular-furniture"
+   ],
+   "members": [
+    {
+     "group": "LVB",
+     "name": "Paresh Mewada",
+     "call": "Pareshbhai",
+     "phone": "9909917291",
+     "face": "innerspaceinte",
+     "chapter": "LVB Gandhi Chapter"
+    }
+   ],
+   "reach": {
+    "societies": "Builders aur developers ke sample flats, clubhouses aur lobbies banate hain — naye flat owners aur housing societies tak seedhi pahunch.",
+    "hotels": "Hotels, resorts aur banquet halls ke rooms, lobbies aur reception design karte hain — owners aur GMs se pehchaan.",
+    "food": "Restaurants aur cafés ke fit-outs karte hain — owners se roz ka rishta.",
+    "retail": "Jewellery, optical, garment showrooms aur salons ke interiors — showroom owners se seedha contact.",
+    "health": "Doctors ke clinics, hospitals aur diagnostic centres ke interiors — doctors se pehchaan.",
+    "corporate": "Corporate offices, cabins aur conference rooms banate hain — owners aur admin heads tak pahunch.",
+    "education": "Schools aur coaching institutes ke interiors — trustees aur management se rishta."
+   }
+  },
+  {
    "id": "vibhu",
    "app": "classic-curves",
    "company": "The Classic Curves · Graphikians Academy",
