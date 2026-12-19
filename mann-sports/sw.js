@@ -10,7 +10,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(r.url); if(u.origin!==location.origin)return;
   const path=u.pathname;
   // app shell + helper: network first (gets updates), cache fallback
-  if(r.mode==='navigate'&&(!/\/tools\//.test(path)||/power10|connectors|revenue|darwaze/.test(path)) || /\/app\/msx\.js$/.test(path) || /power10|connectors|revenue|darwaze|\/p10\/faces\//.test(path)){
+  if(r.mode==='navigate'&&(!/\/tools\//.test(path)||/power10|connectors|revenue|darwaze|bazaar/.test(path)) || /\/app\/msx\.js$/.test(path) || /power10|connectors|revenue|darwaze|bazaar|\/p10\/faces\//.test(path)){
     e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(SHELL).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('index.html'))));return;
   }
   // tools, documents, images, fonts: cache first, then network (and keep a copy)

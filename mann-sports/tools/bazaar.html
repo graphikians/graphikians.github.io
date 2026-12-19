@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SANX Naye Bazaar — Coming Soon</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../icons/icon-192.png">
+<!-- Built by p10/bazaar/build.py — edit teaser.html there, never this copy -->
+<style>
+@font-face{font-family:H;src:url(../app/fonts/Anton-Regular.woff2) format("woff2");font-display:block}@font-face{font-family:L;src:url(../app/fonts/BarlowCondensed-SemiBold.woff2) format("woff2");font-weight:600}@font-face{font-family:B;src:url(../app/fonts/Barlow-Medium.woff2) format("woff2");font-weight:400 500}@font-face{font-family:B;src:url(../app/fonts/Barlow-SemiBold.woff2) format("woff2");font-weight:600 800}
+:root{--c:#d51213;--cd:color-mix(in srgb,var(--c) 62%,#000);--c2:color-mix(in srgb,var(--c) 72%,#fff);--cl:color-mix(in srgb,var(--c) 7%,#fff);--ln:color-mix(in srgb,var(--c) 14%,#ece7e1);--ink:#141414;--mut:#6b6b6b;
+--tex:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--tex);color:var(--ink);font:500 15.5px/1.5 B,system-ui,sans-serif;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.an{font-family:H,Impact,sans-serif;font-weight:400;letter-spacing:.4px;line-height:1.02}
+.lb{font:600 12px L,B,sans-serif;letter-spacing:1.4px;text-transform:uppercase}
+.w{max-width:760px;margin:0 auto;padding:0 14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero{position:relative;margin-top:calc(14px + env(safe-area-inset-top));border-radius:26px;overflow:hidden;color:#fff;padding:20px 18px 18px;background:linear-gradient(135deg,var(--cd),var(--c) 55%,var(--c2));box-shadow:0 26px 44px -28px var(--cd)}
+.home{position:absolute;right:14px;top:14px;z-index:3;color:#fff;text-decoration:none;font:700 13px B;background:#ffffff26;border:1px solid #ffffff40;border-radius:20px;padding:6px 12px}
+.soon{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--c);border-radius:10px;padding:5px 11px;font:600 12px L,B;letter-spacing:1.6px}
+.soon i{width:8px;height:8px;border-radius:50%;background:var(--c);animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.2}}
+.hero h1{font-size:calc(clamp(44px,13vw,70px) * 1);margin:12px 0 4px}
+.hero h1 em{font-style:normal;display:inline-flex;background:#fff;color:var(--c);border-radius:12px;padding:.08em .26em .04em;line-height:1;font-size:.62em;margin-top:6px}
+.hero p{margin:0;opacity:.95}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.cd div{background:#fff;color:var(--ink);border-radius:16px;padding:10px 4px;text-align:center;box-shadow:0 14px 24px -18px #000}
+.cd b{display:block;font:400 clamp(30px,9vw,44px)/1 H;color:var(--c);font-variant-numeric:tabular-nums}
+.cd span{font:600 10.5px L,B;letter-spacing:1px;color:var(--mut)}
+.date{margin-top:10px;font:600 13px L,B;letter-spacing:1.6px;text-align:center;opacity:.95}
+.sec{margin-top:16px;background:#fff;border:1.5px solid var(--ln);border-radius:22px;padding:16px}
+.sec>.lb{color:var(--c)}
+.sec h2{margin:6px 0 10px;font-size:clamp(24px,7vw,32px)}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cat{position:relative;border-radius:18px;overflow:hidden;color:#fff;padding:10px 12px 12px;min-height:142px;background:linear-gradient(140deg,var(--cd),var(--c));display:flex;flex-direction:column;justify-content:flex-end}
+.cat .scene{position:absolute;right:6px;top:6px;width:76px;height:62px;opacity:.95}
+.cat .scene svg{width:100%;height:100%;overflow:visible}
+.cat b{font:400 calc(17px * 1 + 3px * (1 - 1))/1.05 H;position:relative}.cat small{font:600 10.5px L,B;letter-spacing:1px;opacity:.85;position:relative}
+.scene .w{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.scene .f{fill:#fff}.scene .f2{fill:#ffffff40}
+@keyframes bob{50%{transform:translateY(-5px)}}@keyframes blk{0%,100%{opacity:.25}50%{opacity:1}}@keyframes drop{0%{transform:translateY(-30px);opacity:0}60%{opacity:1}75%{transform:translateY(3px)}100%{transform:none}}
+@keyframes slide{from{transform:translateX(-40px)}to{transform:translateX(120px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes swayL{50%{transform:rotate(14deg)}}@keyframes swayR{50%{transform:rotate(-14deg)}}@keyframes popn{0%,100%{transform:scale(0)}20%,80%{transform:scale(1)}}@keyframes dash{to{stroke-dashoffset:-20}}
+.bob{animation:bob 2.4s ease-in-out infinite}.blk{animation:blk 1.4s infinite}.drop{animation:drop 1s cubic-bezier(.3,.8,.3,1) both}.slide{animation:slide 3s linear infinite}.spin{transform-origin:60px 50px;animation:spin 14s linear infinite}.swl{transform-origin:30px 8px;animation:swayL 2.6s ease-in-out infinite}.swr{transform-origin:90px 8px;animation:swayR 2.6s ease-in-out infinite}.popn{transform-box:fill-box;transform-origin:center;animation:popn 2.8s infinite}.dsh{stroke-dasharray:4 6;animation:dash 1s linear infinite}
+.feat{display:grid;gap:8px}
+.ft2{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center;padding:11px 12px;border-radius:16px;background:var(--cl);border:1px solid var(--ln)}
+.ft2 .ic{width:42px;height:42px;border-radius:13px;background:var(--c);color:#fff;display:grid;place-items:center}
+.ft2 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ft2 b{display:block;font-size:15px}.ft2 span{font-size:13px;color:#555}
+.doors{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:10px}
+.doors i{aspect-ratio:3/4;border-radius:5px 5px 2px 2px;background:#f1efed;animation:dw 3s infinite}
+@keyframes dw{0%,90%,100%{background:#f1efed}45%{background:var(--c2)}}
+.hm{text-align:center;margin:28px 0 0;font-size:13px;color:var(--mut);font-style:italic}
+.fb{text-align:center;color:var(--mut);margin-top:6px;font:600 12px L,B;letter-spacing:1.4px}.fb b{color:var(--c)}
+
+.radar{position:absolute;right:-30px;top:-20px;width:200px;height:200px;opacity:.85;pointer-events:none}
+.radar .sw{transform-origin:100px 100px;animation:sweep 4s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@keyframes ping{0%{r:4;opacity:1}100%{r:16;opacity:0}}.radar .pg{animation:ping 2s infinite}
+.hero>*:not(.radar){position:relative}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wk div{border-radius:14px;background:var(--cl);padding:8px 2px;text-align:center;animation:pop 3.5s infinite}
+.wk small{display:block;font:600 10px L,B;letter-spacing:.8px;color:var(--c)}.wk b{font:400 20px H;color:var(--c)}
+@keyframes pop{0%,100%{background:var(--cl)}10%,20%{background:var(--c2)}}
+.wk span{display:block;font-size:10.5px;line-height:1.2;color:#555;margin-top:3px;padding:0 2px}
+.gd{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+.gg{position:relative;width:150px;height:92px}.gg svg{width:150px;height:92px}
+.gg .bg{fill:none;stroke:var(--cl);stroke-width:14;stroke-linecap:round}.gg .fg{fill:none;stroke:var(--c);stroke-width:14;stroke-linecap:round;animation:gfill 3s ease-in-out infinite alternate}
+@keyframes gfill{from{stroke-dashoffset:190}to{stroke-dashoffset:36}}
+.gg b{position:absolute;left:0;right:0;bottom:0;text-align:center;font:400 34px/1 H;color:var(--c)}
+.gl{font-size:14px;color:#444}.gl b{display:block;font:400 22px/1.1 H;color:var(--ink);margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="w">
+ <header class="hero">
+  <svg class="radar" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#ffffff40" stroke-width="1.5"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="30"/><path d="M100 10v180M10 100h180"/></g><g class="sw"><path d="M100 100L100 10A90 90 0 0 1 177 55z" fill="url(#rg)"/></g><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="138" cy="62" r="5" fill="#fff"/><circle class="pg" cx="138" cy="62" r="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="66" cy="128" r="4" fill="#ffffffaa"/><circle cx="120" cy="150" r="4" fill="#ffffffaa"/></svg>
+  <a class="home" id="homeBtn" href="../index.html" hidden>‹ Home</a>
+  <span class="soon"><i></i>COMING SOON</span>
+  <h1 class="an">NAYE BAZAAR<br><em>JAHAN KOI NAHI PAHUNCHA</em></h1>
+  <p>Har hafte ek naya market — score, asli buyers aur 7 din ka poora plan.</p>
+  <div class="cd" id="cd"></div>
+  <div class="date">KHULEGA · 7 MARCH 2027</div>
+ </header>
+ <section class="sec"><span class="lb">HAR BAZAAR KA SCORE</span><h2 class="an">PEHLE DEKHO, PHIR KOODO</h2><div class="gd"><div class="gg"><svg viewBox="0 0 150 92"><path class="bg" d="M14 82a61 61 0 0 1 122 0"/><path class="fg" d="M14 82a61 61 0 0 1 122 0" stroke-dasharray="192"/></svg><b>?/100</b></div><div class="gl"><b>6 cheezon par number</b>Kitne log khareedenge, paisa kitna hai, competition kitna kam hai — sab ek score mein.</div></div></section>
+ <section class="sec"><span class="lb">HAR HAFTE · 7 DIN</span><h2 class="an">ROZ EK KADAM BAZAAR KI TARAF</h2><div class="wk" id="wk"></div></section>
+ <section class="sec"><span class="lb">HAR BAZAAR MEIN</span><h2 class="an">SIRF IDEA NAHI, POORA PLAN</h2><div class="feat" id="feat"></div></section>
+ <p class="hm">Sanx is human and can make mistakes.</p>
+ <p class="fb"><b>SANX NAYE BAZAAR</b> · Designed &amp; Developed by SANX</p>
+</div>
+<script>window.MSX={tool:'bazaar'};</script>
+<script src="../app/msx.js"></script>
+<script>
+{
+if('')document.getElementById('homeBtn').hidden=false;
+const D=[['MON','Score'],['TUE','Buyer'],['WED','Kahan'],['THU','Offer'],['FRI','Message'],['SAT','Follow-up'],['SUN','Target']];
+document.getElementById('wk').innerHTML=D.map((d,j)=>`<div style="animation-delay:${j*.45}s"><small>${d[0]}</small><b>${j+1}</b><span>${d[1]}</span></div>`).join('');
+const F=[['<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>','Seedhi Baat','Har din ek line mein saaf matlab'],['<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>','Kaun khareedega','Faisla kaun leta hai, unki takleef kya hai'],['<path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>','Kaun milwayega','SANX network ke saare connectors'],['<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/>','Offer aur daam','Kya bechein, kitne mein'],['<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>','Ready message + pitch','Bas bhejiye aur boliye']];
+document.getElementById('feat').innerHTML=F.map(f=>`<div class="ft2"><div class="ic"><svg viewBox="0 0 24 24">${f[0]}</svg></div><div><b>${f[1]}</b><span>${f[2]}</span></div></div>`).join('');
+const T=Date.parse('2027-03-06T18:30:00Z'),cd=document.getElementById('cd');
+function tick(){const ms=Math.max(0,T-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);cd.innerHTML=[[d,'DIN'],[h,'GHANTE'],[m,'MINUTE'],[s,'SECOND']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('')}
+tick();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
