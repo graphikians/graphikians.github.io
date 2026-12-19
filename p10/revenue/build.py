@@ -18,8 +18,9 @@ KIT = {
  'mann-sports': ['Sample uniform', 'Fabric swatch book', '3 clients ki photos', 'Delivery date likha paper', 'Visiting card + brochure'],
  'ace-telecom': ['Demo camera + mobile live view', 'Police / Blue Dart project photos', 'Partner rate card', 'Free audit form', 'Visiting card + brochure'],
  'classic-curves': ['Bridal lookbook', 'Fabric swatches', 'Re-Design before/after photos', 'Course teaser brochure', 'Visiting card'],
+ 'sanx-graphikians': ['Networth King demo (phone par)', 'Client app live demo', 'Mann Sports / ACE case study', 'Early bird offer card', 'Visiting card + brochure'],
 }
-GIFT = {'mann-sports': 'Unke counter ke liye free standee', 'ace-telecom': 'Unke office ka free security audit', 'classic-curves': 'Unke clients ke liye free style consultation'}
+GIFT = {'mann-sports': 'Unke counter ke liye free standee', 'ace-telecom': 'Unke office ka free security audit', 'classic-curves': 'Unke clients ke liye free style consultation', 'sanx-graphikians': 'Unke clients ke liye free AI awareness session'}
 def connectors(app, r):
     me = next(p for p in PROF['people'] if p.get('app') == app)
     groups = {m['group'] for m in me['members']}; trade = set(me['trade'])
