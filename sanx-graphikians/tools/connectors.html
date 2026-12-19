@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SANX Connectors</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../icons/icon-192.png">
+<!-- Built by p10/connectors/build.py — edit template.html there, never this copy -->
+<style>
+@font-face{font-family:H;src:url(../app/fonts/Anton.woff2) format("woff2");font-display:block}@font-face{font-family:L;src:url(../app/fonts/PJS-800.woff2) format("woff2");font-weight:600}@font-face{font-family:B;src:url(../app/fonts/PJS-500.woff2) format("woff2");font-weight:400 500}@font-face{font-family:B;src:url(../app/fonts/PJS-600.woff2) format("woff2");font-weight:600 800}
+:root{--c:#743ae8;--cd:color-mix(in srgb,var(--c) 62%,#000);--c2:color-mix(in srgb,var(--c) 72%,#fff);--cl:color-mix(in srgb,var(--c) 7%,#fff);--cm:color-mix(in srgb,var(--c) 14%,#fff);--ln:color-mix(in srgb,var(--c) 14%,#ece7e1);--ink:#1d1430;--mut:#6b6b6b;--ok:#1f9d63;--wa:#1faa59;
+--tex:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--tex);color:var(--ink);font:500 15.5px/1.5 B,system-ui,sans-serif;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+button,a{font:inherit;cursor:pointer}
+.an{font-family:H,Impact,sans-serif;font-weight:400;letter-spacing:.4px;line-height:1.02}
+.lb{font:600 12px L,B,sans-serif;letter-spacing:1.6px;text-transform:uppercase}
+.w{max-width:760px;margin:0 auto;padding:0 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;margin-top:calc(14px + env(safe-area-inset-top));border-radius:26px;overflow:hidden;color:#fff;padding:20px 18px 18px;background:linear-gradient(135deg,#743ae8,#9a6df5);box-shadow:0 26px 44px -28px var(--cd)}
+.hero::before{content:"";position:absolute;right:-70px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#ffffff36,transparent 70%)}
+.hero .mesh{position:absolute;inset:0;opacity:.16;pointer-events:none}
+.home{position:absolute;right:14px;top:14px;z-index:3;color:#fff;text-decoration:none;font:700 13px B;background:#ffffff26;border:1px solid #ffffff40;border-radius:20px;padding:6px 12px}
+.brand{position:relative;z-index:1;display:flex;align-items:center;gap:8px;opacity:.95}
+.brand i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffffff40;animation:pl 1.8s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 8px #ffffff10}}
+.hero h1{position:relative;z-index:1;font-size:calc(clamp(42px,12.5vw,68px) * 1);margin:8px 0 4px}
+.hero h1 em{font-style:normal;display:inline-flex;align-items:center;justify-content:center;text-align:center;background:#fff;color:var(--c);border-radius:12px;padding:.1em .28em .06em;line-height:1;margin-top:6px;box-shadow:0 10px 22px -12px #0006}
+.hero p{position:relative;z-index:1;margin:0;font-size:15px;opacity:.95;max-width:440px}
+.stack{position:relative;z-index:1;display:flex;align-items:center;margin-top:14px;min-height:52px}
+.stack img,.stack span.av{width:50px;height:50px;border-radius:50%;border:3px solid #fff;object-fit:cover;background:#fff;margin-left:-12px;box-shadow:0 8px 16px -8px #0007;animation:pop .5s both}
+.stack img:first-child,.stack span.av:first-child{margin-left:0}
+.stack span.av{display:grid;place-items:center;font:400 18px H;color:var(--c)}
+.stack small{margin-left:12px;font-size:13.5px;line-height:1.3;opacity:.95}
+.stack small b{display:block;font:400 20px H;letter-spacing:.5px}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.kp{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.kp div{background:#ffffff22;border:1px solid #ffffff38;border-radius:14px;padding:10px 10px 8px;backdrop-filter:blur(6px)}
+.kp b{display:block;font:400 26px/1 H}
+.kp span{font:600 11px L,B;letter-spacing:1.4px;opacity:.9}
+
+/* wall note */
+.wall{display:flex;gap:10px;align-items:center;margin-top:12px;padding:11px 14px;border-radius:16px;background:#fff;border:1.5px solid var(--ln);font-size:13.5px;line-height:1.35;color:#444}
+.wall svg{flex:none;width:22px;height:22px;color:var(--c)}
+.wall b{color:var(--ink)}
+
+/* ---------- tabs ---------- */
+.tabs{position:sticky;top:0;z-index:5;margin:14px -14px 0;padding:10px 14px;background:color-mix(in srgb,#fff 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.seg{display:flex;gap:6px;background:var(--cl);border-radius:14px;padding:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:11px;min-height:44px;white-space:nowrap;font:600 calc(12px * 1) L,B;letter-spacing:.6px;color:var(--mut);padding:0 4px}
+.seg button.on{background:#fff;color:var(--c);box-shadow:0 4px 12px -6px #0003}
+.seg button b{font:400 14px H;letter-spacing:.5px;margin-left:3px}
+.head{display:flex;align-items:baseline;gap:10px;margin:18px 2px 2px}
+.head h2{font-size:24px;margin:0;flex:1}
+.head span{color:var(--mut)}
+.sub{margin:0 2px 6px;color:var(--mut);font-size:14px}
+
+/* ---------- connector card ---------- */
+.list{display:grid;gap:14px;margin-top:10px}
+.k{background:#fff;border:1.5px solid var(--ln);border-radius:22px;overflow:hidden;animation:up .45s both;position:relative;box-shadow:0 18px 30px -26px #0004}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.k.done{border-color:#bfe7d2}
+.ask{display:flex;gap:12px;align-items:flex-start;padding:14px 14px 4px}
+.no{flex:none;width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--cd),var(--c));color:#fff;display:grid;place-items:center;font:400 20px H}
+.k.done .no{background:var(--ok)}
+.no svg{width:20px;height:20px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:5px}
+.tg span{font:600 11px L,B;letter-spacing:1.1px;padding:2px 8px;border-radius:6px;background:var(--cl);color:var(--c)}
+.tg .nw{background:var(--c);color:#fff}
+.tg .ar{background:#f3f1ee;color:#555}
+.ask .co{font-size:21px;word-break:break-word}
+.ask .wh{font-size:14px;color:var(--mut);margin-top:3px}
+.ask .wh b{color:var(--ink);font-weight:600}
+.lo{display:flex;gap:6px;align-items:flex-start;padding:2px 14px 0 70px;font-size:13.5px;color:var(--mut)}
+.lo svg{flex:none;width:15px;height:15px;margin-top:3px;color:var(--c)}
+/* link band */
+.band{position:relative;display:flex;align-items:center;gap:10px;margin:12px 14px 0;color:var(--c)}
+.band svg.ln{flex:1;height:14px;overflow:visible}
+.band svg.ln path{stroke:var(--c);stroke-width:2.2;fill:none;stroke-dasharray:6 6;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.band .lb{flex:none;color:var(--c);display:flex}.band .lb svg{width:20px;height:20px}
+/* connector person */
+.who{display:flex;gap:12px;align-items:center;margin:10px 14px 0;padding:12px;border-radius:18px;background:linear-gradient(135deg,var(--cl),#fff);border:1.5px solid var(--ln)}
+.face{flex:none;width:62px;height:62px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--pc),color-mix(in srgb,var(--pc) 40%,#fff),var(--pc))}
+.face img,.face span{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top;background:#fff;display:grid;place-items:center;font:400 22px H;color:var(--pc);border:2px solid #fff}
+.who .nm{font-size:19px}
+.who .cp{font-size:13.5px;color:var(--mut);line-height:1.3;margin-top:2px}
+.why{margin:8px 14px 0;padding:11px 14px;border-radius:14px;background:var(--cl);font-size:14.5px;line-height:1.5;display:flex;gap:9px}
+.why svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--c)}
+.ac{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;padding:12px 14px 14px}
+.b{border:0;border-radius:13px;min-height:48px;font:700 14px B;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;padding:0 8px}
+.b svg{width:18px;height:18px;flex:none}
+.bw{background:var(--wa);color:#fff;box-shadow:0 10px 18px -12px var(--wa)}
+.bp{background:var(--c);color:#fff}
+.bs{background:#fff;color:var(--cd);border:1.5px solid var(--ln)}
+.bd{background:#f3f1ee;color:#444}.k.done .bd{background:#e8f7ef;color:var(--ok)}
+
+/* ---------- network ---------- */
+.net{display:grid;gap:12px;margin-top:10px}
+.pp{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;background:#fff;border:1.5px solid var(--ln);border-radius:22px;padding:14px;animation:up .45s both}
+.pp .face{width:76px;height:76px;grid-row:span 2}
+.pp .nm{font-size:21px}
+.pp .cp{font-size:13.5px;color:var(--mut);line-height:1.3}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{font:600 11.5px L,B;letter-spacing:.8px;padding:4px 10px;border-radius:999px;background:var(--cl);color:var(--cd);border:1px solid var(--ln)}
+.chips span.hit{background:var(--c);color:#fff;border-color:var(--c)}
+.pp .ac{grid-column:1/-1;grid-template-columns:1fr 1fr;padding:10px 0 0}
+.gl{display:flex;gap:6px;flex-wrap:wrap;margin:4px 2px 0}
+.gl span{font:600 12px L,B;letter-spacing:1.2px;padding:4px 10px;border-radius:8px;background:var(--c);color:#fff}
+
+.c2{grid-template-columns:1fr 1fr}
+.rdy{display:flex;gap:8px;align-items:flex-start;margin:8px 14px 0;font-size:13px;color:var(--mut);line-height:1.4}.rdy svg{flex:none;width:15px;height:15px;margin-top:2px;color:var(--c)}.rdy b{color:var(--ink);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 14px 14px;padding:10px 6px 8px;border-radius:16px;background:#f7f5f2;position:relative}
+.steps::before{content:"";position:absolute;left:12.5%;right:12.5%;top:24px;height:3px;border-radius:3px;background:#e4dfd8}
+.steps button{position:relative;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0 2px;color:var(--mut)}
+.steps i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #ddd6cd;font:400 14px H;color:#9a9188;transition:.25s;z-index:1}
+.steps i svg{width:15px;height:15px}
+.steps span{font:600 10px L,B;letter-spacing:.6px;line-height:1.15;text-align:center}
+.steps button.on i{background:var(--c);border-color:var(--c);color:#fff}
+.steps button.on span{color:var(--cd)}
+.steps button.cur i{box-shadow:0 0 0 5px var(--cm);transform:scale(1.08)}
+.k.done .steps button.on i{background:var(--ok);border-color:var(--ok)}
+.trk{margin-top:16px;padding:14px;border-radius:20px;background:#fff;border:1.5px solid var(--ln)}
+.trh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.trh .lb{color:var(--c)}.trh small{color:var(--mut);font-size:12px}
+.trg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.trg div{text-align:center;padding:10px 4px 8px;border-radius:14px;background:var(--cl)}
+.trg div:last-child{background:linear-gradient(135deg,var(--cd),var(--c));color:#fff}.trg div:last-child span{color:#ffffffd9}
+.trg b{display:block;font-size:26px;line-height:1}.trg span{font:600 9.5px L,B;letter-spacing:.6px;color:var(--mut)}
+.trio{display:flex;align-items:flex-start;justify-content:center;gap:4px;margin:14px 10px 0;padding:14px 6px;border-radius:18px;background:linear-gradient(135deg,var(--cl),#fff);border:1.5px solid var(--ln)}
+.tmb{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;animation:pop .5s both}
+.tmb .face{width:58px;height:58px}.tmb b{font-size:16px;margin-top:2px}.tmb small{font-size:11.5px;line-height:1.3;color:var(--mut)}
+.plus{flex:none;align-self:center;margin-top:-30px;font:400 22px H;color:var(--c)}
+.empty{text-align:center;padding:40px 16px;color:var(--mut);background:#fff;border:1.5px dashed var(--ln);border-radius:22px;margin-top:12px}
+.empty .an{font-size:26px;color:var(--ink);margin-bottom:6px}
+.empty .b{display:inline-flex;margin-top:14px;min-width:220px}
+.hm{text-align:center;margin:26px 0 0;font-size:13px;color:var(--mut);font-style:italic}
+.ft{text-align:center;color:var(--mut);margin-top:6px;font:600 12px L,B;letter-spacing:1.4px}
+.ft b{color:var(--c)}
+.t{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:30;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.t.on{opacity:1;transform:translate(-50%,0)}
+.cel{position:fixed;inset:0;pointer-events:none;z-index:25}
+@media (max-width:380px){.ac{grid-template-columns:1fr 1fr}.ac .bw{grid-column:1/-1}.seg button{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="w">
+ <header class="hero">
+  <svg class="mesh" viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.2"><path d="M30 200 L120 120 L210 170 L300 70 L380 130"/><path d="M120 120 L150 30 L300 70"/><path d="M210 170 L250 240 L380 130"/></g><g fill="#fff"><circle cx="30" cy="200" r="4"/><circle cx="120" cy="120" r="5"/><circle cx="210" cy="170" r="4"/><circle cx="300" cy="70" r="6"/><circle cx="380" cy="130" r="4"/><circle cx="150" cy="30" r="3"/><circle cx="250" cy="240" r="3"/></g></svg>
+  <a class="home" id="homeBtn" href="../index.html" hidden>‹ Home</a>
+  <div class="brand lb"><i></i>SANX CONNECTORS · <span id="dTop">ROZ KE 10</span></div>
+  <h1 class="an">AAPKA ASK,<br><em>UNKA DARWAZA</em></h1>
+  <p id="hSub">Roz 10 connectors — kaunsa SANX client aapki Specific Ask poori karwa sakta hai.</p>
+  <div class="stack" id="stack"></div>
+  <div class="kp"><div><b id="kDay">–</b><span>DAY</span></div><div><b id="kDone">0/10</b><span>AAJ CONNECT</span></div><div><b id="kPeople">0</b><span>CONNECTORS</span></div></div>
+ </header>
+ <div class="wall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span id="wallT">Sirf SANX clients · sirf aapka group · competitor kabhi nahi.</span></div>
+ <nav class="tabs"><div class="seg" id="tabs"><button data-t="today" class="on">AAJ <b id="nT">10</b></button><button data-t="team">TEAM <b id="nTm">3</b></button><button data-t="give">GIVE <b id="nG">10</b></button><button data-t="net">NETWORK <b id="nN">0</b></button></div></nav>
+ <main id="main"></main>
+ <p class="hm">Sanx is human and can make mistakes.</p>
+ <p class="ft"><b>SANX CONNECTORS</b> · Designed &amp; Developed by SANX</p>
+</div>
+<div class="t" id="t"></div>
+<script>window.SGX={tool:'connectors'};</script>
+<script src="../app/sgx.js"></script>
+<script>
+{
+const SCORE='',CLIENT='sanx-graphikians',UP='../',HOMEBTN='';
+const $=s=>document.querySelector(s);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={g(k,d){try{const v=localStorage.getItem('cx.'+CLIENT+'.'+k);return v?JSON.parse(v):d}catch(_){return d}},s(k,v){try{localStorage.setItem('cx.'+CLIENT+'.'+k,JSON.stringify(v))}catch(_){}}};
+const toast=m=>{const t=$('#t');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2000)};
+const I={
+ wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.24-1.37A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.1.82.83-3.03-.2-.31a8.2 8.2 0 1 1 6.95 3.85zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3c-.22.25-.86.84-.86 2.04 0 1.2.88 2.37 1 2.53.12.16 1.73 2.64 4.2 3.7.58.25 1.04.4 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28z"/></svg>',
+ copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',
+ ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
+ key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M17 6l3 3M14 9l2 2"/></svg>',
+ call:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+ hand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/><path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 13 6 6"/></svg>'
+};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}).toUpperCase();
+const link='<svg class="ln" viewBox="0 0 100 14" preserveAspectRatio="none"><path d="M0 7 H100"/></svg>';
+let D=null,day=0,tab='today',st=LS.g('st',{}),gdone=new Set(LS.g('gdone',[])),tm=LS.g('tm',{});
+if(HOMEBTN)$('#homeBtn').hidden=false;
+const STEPS=['INTRO MAANGA','INTRO MILA','MEETING HUI','KAAM MILA'];
+
+const face=(p,cls='')=>`<div class="face ${cls}" style="--pc:${e(p.col||'#888')}">${p.f?`<img src="${e(p.f)}" alt="" loading="lazy">`:`<span>${e(String(p.n||'?').trim().charAt(0))}</span>`}</div>`;
+const first=n=>String(n||'').split(/\s+/)[0];
+const phf=n=>String(n||'').replace(/^(\d{5})(\d{5})$/,'$1 $2');
+const pitch=(why,s)=>String(why&&why[s]||'').split(' — ')[0];
+const dayOf=(arr,per,kf)=>{if(!arr||!arr.length)return[];const days=Math.ceil(arr.length/per),d=D.rel?0:day%days;return arr.slice(d*per,d*per+per).map(x=>Object.assign({k:kf(x)},x))};
+const kC=x=>x.to+':'+x.i,kG=x=>x.by+':'+x.i,kT=x=>'t:'+x.lead+':'+x.i;
+
+async function load(){
+ try{const r=await fetch(UP+'connectors.json',{cache:'no-store'});if(!r.ok)throw 0;D=await r.json();LS.s('cache',D)}catch(_){D=LS.g('cache',null)}
+ if(!D){$('#main').innerHTML='<div class="empty"><div class="an">THODA INTERNET CHAHIYE</div>Pehli baar Connectors kholne ke liye internet on kijiye. Uske baad offline bhi chalega.</div>';return}
+ D.per=D.per||10;
+ const now=new Date();now.setHours(0,0,0,0);
+ day=Math.max(0,Math.round((now-pd(D.start))/864e5));
+ D.ME={n:D.me.n,co:D.me.co,cat:D.me.cat,f:D.me.f,col:D.me.col,why:D.me.why||{},ph:D.me.ph,call:first(D.me.n),me:1};
+ D.byK={};(D.cards||[]).forEach(c=>D.byK[kC(c)]=c);
+ const P=Object.values(D.people||{});
+ const g=(D.me.g||[]).join(' + ');
+ $('#kDay').textContent=day+1;$('#dTop').textContent=fmt(new Date());$('#kPeople').textContent=P.length;
+ $('#stack').innerHTML=P.slice(0,5).map((p,i)=>p.f?`<img src="${e(p.f)}" alt="" style="animation-delay:${i*90}ms">`:`<span class="av" style="animation-delay:${i*90}ms">${e(first(p.n).charAt(0))}</span>`).join('')+`<small><b>${P.length} DOOR OPENERS</b>aapke ${e(g)} group mein</small>`;
+ report();
+ $('#wallT').innerHTML=`<b>Sirf SANX clients</b> · sirf aapka <b>${e(g)}</b> group · competitor kabhi nahi.`;
+ render();
+}
+const sec=s=>(D.sec||{})[s]||s;
+const myCards=()=>dayOf(D.cards,D.per,kC);
+const myGive=()=>dayOf(D.give,D.per,kG);
+const myTeams=()=>dayOf(D.teams,3,kT);
+const stepOf=k=>st[k]||0;
+const team=t=>{const L=t.lead==='me'?D.ME:Object.assign({key:t.lead},D.people[t.lead]||{});return [L,...t.with.map(k=>Object.assign({key:k},D.people[k]||{})),...(t.lead==='me'?[]:[D.ME])]};
+
+function counts(){
+ const t=myCards(),gv=myGive(),tt=myTeams();
+ $('#nT').textContent=t.length;$('#nTm').textContent=tt.length;$('#nG').textContent=gv.length;$('#nN').textContent=Object.keys(D.people||{}).length;
+ const dn=t.filter(x=>stepOf(x.k)>0).length+gv.filter(x=>gdone.has(x.k)).length+tt.filter(x=>tm[x.k]).length;
+ $('#kDone').textContent=`${dn}/${t.length+gv.length+tt.length||10}`;
+}
+function askBlock(x,n,isDone,tag){
+ return `<div class="ask"><div class="no">${isDone?I.ok:n}</div><div><div class="tg">${tag||''}<span>${e(sec(x.s).toUpperCase())}</span>${x.ar?`<span class="ar">${e(String(x.ar).toUpperCase())}</span>`:''}</div>
+ <div class="co an">${e(x.co)}</div><div class="wh">Milna hai: <b>${e(x.p?x.p+' · '+x.d:x.d)}</b></div></div></div>
+ ${x.l?`<div class="lo">${I.pin}<span>${e(x.l)}</span></div>`:''}`;
+}
+function stepper(k){
+ const c=stepOf(k);
+ return `<div class="steps" data-k="${e(k)}">${STEPS.map((l,j)=>`<button data-a="s" data-s="${j+1}" class="${c>j?'on':''} ${c===j+1?'cur':''}"><i>${c>j?I.ok:j+1}</i><span>${l}</span></button>`).join('')}</div>`;
+}
+function card(x,k,tag){
+ const p=D.people[x.to]||{},c=stepOf(x.k);
+ return `<article class="k ${c>=4?'done':''}" style="animation-delay:${Math.min(k,8)*50}ms" data-k="${e(x.k)}" data-m="c">
+ ${askBlock(x,k+1,c>=4,tag||'<span class="nw">AAPKA ASK</span>')}
+ <div class="band"><span class="lb">${I.key}</span>${link}<span class="lb">DARWAZA KHOLENGE</span></div>
+ <div class="who">${face(p)}<div><div class="nm an">${e(String(p.n).toUpperCase())}</div><div class="cp">${e(p.co)} · ${e(p.cat)}</div></div></div>
+ <div class="why">${I.hand}<span>${e(p.why&&p.why[x.s]||'')}</span></div>
+ <div class="rdy">${I.copy}<span><b>Ready intro saath jayega</b> — ${e(first(p.n))} ko bas forward karna hai, kuch likhna nahi.</span></div>
+ <div class="ac c2"><a class="b bw" data-a="wa" href="#">${I.wa}WHATSAPP</a><button class="b bs" data-a="cp">${I.copy}COPY</button></div>
+ ${stepper(x.k)}</article>`;
+}
+function gcard(x,k){
+ const p=D.people[x.by]||{},dn=gdone.has(x.k);
+ return `<article class="k ${dn?'done':''}" style="animation-delay:${Math.min(k,8)*50}ms" data-k="${e(x.k)}" data-m="g">
+ <div class="who" style="margin-top:14px">${face(p)}<div><div class="lb" style="color:var(--c)">${e(first(p.call||p.n).toUpperCase())} KA SPECIFIC ASK</div><div class="nm an">${e(String(p.n).toUpperCase())}</div><div class="cp">${e(p.co)}</div></div></div>
+ ${askBlock(x,k+1,dn,'')}
+ <div class="why">${I.hand}<span><b>Aap madad kar sakte ho:</b> aapka kaam ${e(sec(x.s))} se juda hai. Ek intro, aur rishta pakka.</span></div>
+ <div class="ac"><a class="b bw" data-a="wa" href="#">${I.wa}${e(first(p.n).toUpperCase())}</a><button class="b bs" data-a="ic">${I.copy}INTRO</button><button class="b bd" data-a="d">${I.ok}${dn?'DONE':'DONE?'}</button></div></article>`;
+}
+function tcard(x,k){
+ const M=team(x),inv=!!tm[x.k];
+ return `<article class="k tm ${inv?'done':''}" style="animation-delay:${Math.min(k,8)*60}ms" data-k="${e(x.k)}" data-m="t">
+ ${askBlock(x,k+1,inv,`<span class="nw">TEAM PITCH · ${M.length}</span>`)}
+ <div class="trio">${M.map((m,i)=>`<div class="tmb" style="animation-delay:${i*120+200}ms">${face(m)}<b class="an">${e(m.me?'AAP':first(m.n).toUpperCase())}</b><small>${e(pitch(m.why,x.s)||m.cat||'')}</small></div>`).join('<span class="plus">+</span>')}</div>
+ <div class="why">${I.key}<span><b>${M.length} SANX clients, ek darwaza.</b> Ek meeting mein ${M.length} solutions — ${x.lead==='me'?'aapka ask hai, aap team lead ho.':e(first((D.people[x.lead]||{}).n))+' ka ask hai, aap team mein ho.'}</span></div>
+ <div class="ac c2">${M.filter(m=>!m.me).map(m=>`<a class="b bw" data-a="tw" data-p="${e(m.key)}" href="#">${I.wa}${e(first(m.n).toUpperCase())}</a>`).join('')}<button class="b bs" data-a="tp" style="${M.filter(m=>!m.me).length%2?'':'grid-column:1/-1'}">${I.copy}PITCH COPY</button></div></article>`;
+}
+function person(p,key,k){
+ const hits=new Set((D.cards||[]).filter(c=>c.to===key).map(c=>c.s));
+ return `<div class="pp" style="animation-delay:${Math.min(k,8)*60}ms">${face(p)}<div><div class="nm an">${e(String(p.n).toUpperCase())}</div><div class="cp">${e(p.co)}<br>${e(p.cat)}</div></div>
+ <div class="lb" style="color:var(--mut);align-self:start">${e(p.ch||p.g)}${(()=>{const n=(D.cards||[]).filter(c=>c.to===key).length;return n?` · ${n} ASKS MEIN MADAD`:` · ${(p.op||[]).length} SECTORS`})()}</div>
+ <div class="chips">${(p.op||[]).map(s=>`<span class="${hits.has(s)?'hit':''}">${e(sec(s))}</span>`).join('')}</div>
+ <div class="ac"><a class="b bw" href="${e(waUrl(p.ph,''))}" target="_blank" rel="noopener">${I.wa}WHATSAPP</a><a class="b bs" href="tel:+91${e(p.ph)}">${I.call}CALL</a></div></div>`;
+}
+function tracker(){
+ const v=Object.values(st),n=j=>v.filter(x=>x>=j).length;
+ return `<div class="trk"><div class="trh"><span class="lb">MERA INTRO TRACKER</span><small>${SCORE?'🔒 Sirf ginti SANX Network Score mein judti hai · naam aur ₹ kabhi nahi':'🔒 Sirf aapke phone par · koi ₹ nahi'}</small></div><div class="trg">${STEPS.map((l,j)=>`<div><b class="an">${n(j+1)}</b><span>${l}</span></div>`).join('')}</div></div>`;
+}
+function render(){
+ counts();
+ [...$('#tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+ let h='';
+ if(tab==='today'){
+  const t=myCards();
+  if(!t.length){
+   const doors=(D.me.op||[]).map(s=>[s,Object.entries(D.people||{}).filter(([,p])=>(p.op||[]).includes(s))]).filter(([,L])=>L.length);
+   h=`<div class="head"><h2 class="an">AAPKE DARWAZE</h2><span class="lb">${doors.length} SECTORS</span></div><p class="sub">Aapke Specific Asks judte hi yahan roz 10 naam-wale connectors aayenge. Tab tak — aapke har sector mein kaun darwaza khol sakta hai:</p><div class="list">`+
+    doors.map(([s,L],i)=>`<article class="k" style="animation-delay:${Math.min(i,8)*50}ms"><div class="ask"><div class="no">${i+1}</div><div><div class="tg"><span class="nw">AAPKA SECTOR</span></div><div class="co an">${e(sec(s).toUpperCase())}</div><div class="wh">${L.length} SANX ${L.length>1?'clients':'client'} yahan darwaza khol sakte hain</div></div></div>
+     <div class="band"><span class="lb">${I.key}</span>${link}<span class="lb">DARWAZA KHOLENGE</span></div>
+     ${L.map(([k,p])=>`<div class="who">${face(p)}<div><div class="nm an">${e(String(p.n).toUpperCase())}</div><div class="cp">${e(p.co)}</div><div class="cp" style="color:var(--ink);margin-top:4px">${e(p.why[s]||'')}</div></div></div>`).join('')}
+     <div class="ac" style="grid-template-columns:1fr"><button class="b bs" data-go="net">${I.call}NETWORK MEIN CONTACT KAREIN</button></div></article>`).join('')+
+    `</div><div class="empty"><div class="an">TAB TAK — PEHLE DO</div>Aapke group ke clients ke asks mein aap madad kar sakte ho.<br><button class="b bp" data-go="give">${I.hand}GIVE DEKHIYE</button></div>`;
+  }else{
+   const left=t.filter(x=>!stepOf(x.k)).length,tk=new Set(t.map(x=>x.k));
+   const run=Object.entries(st).filter(([k,v])=>v>=1&&v<4&&!tk.has(k)&&D.byK[k]).map(([k])=>Object.assign({k},D.byK[k]));
+   h=tracker()+`<div class="head"><h2 class="an">AAJ KE ${t.length} CONNECTORS</h2><span class="lb">DAY ${day+1} · ${left?left+' BAAKI':'SAB BHEJ DIYE ✓'}</span></div><p class="sub">Aapka ask + woh SANX client jo darwaza khol sakta hai. WhatsApp dabao — message aur ready intro dono taiyaar hain.</p><div class="list">${t.map((x,i)=>card(x,i)).join('')}</div>`;
+   if(run.length)h+=`<div class="head"><h2 class="an">CHAL RAHE INTROS</h2><span class="lb">${run.length}</span></div><p class="sub">Pichhle dinon ke intros — meeting ya kaam hua to yahan tick karo.</p><div class="list">${run.map((x,i)=>card(x,i,'<span class="nw">CHAL RAHA</span>')).join('')}</div>`;
+  }
+ }else if(tab==='team'){
+  const t=myTeams();
+  if(!t.length)h=`<div class="empty"><div class="an">TEAM PITCH JALD</div>Jaise hi aapke group mein ek hi jagah ke liye 3 SANX clients ka kaam banega, yahan roz Team Pitch aayenge.</div>`;
+  else h=`<div class="head"><h2 class="an">AAJ KE ${t.length} TEAM PITCH</h2><span class="lb">${t.filter(x=>!tm[x.k]).length} BAAKI</span></div><p class="sub">Ek jagah, ${team(t[0]).length} SANX clients, ek saath pitch. Akele se zyada wazan, aur sabka kaam ek meeting mein.</p><div class="list">${t.map(tcard).join('')}</div>`;
+ }else if(tab==='give'){
+  const t=myGive();
+  if(!t.length)h=`<div class="empty"><div class="an">ABHI KOI ASK NAHI</div>Aapke group ke dusre SANX clients ke asks aate hi yahan dikhenge — jahan aap madad kar sakte ho.</div>`;
+  else h=`<div class="head"><h2 class="an">AAJ AAP KISKO JODOGE?</h2><span class="lb">${t.filter(x=>!gdone.has(x.k)).length} BAAKI</span></div><p class="sub">Aapke group ke SANX clients ke asks. INTRO dabao — ready intro copy ho jayega, apne contact ko forward kar do.</p><div class="list">${t.map(gcard).join('')}</div>`;
+ }else{
+  const E=Object.entries(D.people||{});
+  h=`<div class="head"><h2 class="an">AAPKE DOOR OPENERS</h2></div><div class="gl">${(D.me.g||[]).map(g=>`<span>${e(g)}</span>`).join('')}</div><p class="sub" style="margin-top:8px">Aapke group ke SANX clients, aur kaunse darwaze woh khol sakte hain. Rangeen chip = aapke asks se match.</p>`;
+  h+=E.length?`<div class="net">${E.map(([k,p],i)=>person(p,k,i)).join('')}</div>`:`<div class="empty"><div class="an">JALD AA RAHE HAIN</div>Aapke group mein naye SANX clients judte hi yahan dikhenge.</div>`;
+ }
+ $('#main').innerHTML=h;
+}
+/* ---------- messages ---------- */
+const who=x=>x.p?x.p+' ('+x.d+')':x.d;
+const introC=x=>{const p=D.people[x.to]||{};return `Namaste 🙏\nMain ${p.n}, ${p.co}.\n\nMere ${p.g||'networking'} saathi ${D.me.n} (${D.me.co}) — ${pitch(D.me.why,x.s)||D.me.cat}.\n${x.co} ke liye unka kaam kaafi useful ho sakta hai. Ek baar unse baat kar lijiye 🙏\n\n📞 ${D.me.n}: ${phf(D.me.ph)}`};
+const msgC=x=>{const p=D.people[x.to]||{};return `Namaste ${p.call||first(p.n)} 🙏\nMain ${D.me.n}, ${D.me.co} se — SANX Connectors (${p.g||''}).\n\nMera ek Specific Ask hai:\n🏢 ${x.co}\n👤 Milna hai: ${who(x)}${x.l?'\n📍 '+x.l:''}\n\nAapka kaam ${sec(x.s)} se juda hai, isliye socha aap ek chhota sa introduction karwa sakte hain.\nAapki aasani ke liye intro message niche taiyaar hai — bas copy karke ${x.p||'unhe'} forward kar dijiye 👇\n\n━━━━━━━━━━\n${introC(x)}\n━━━━━━━━━━\n\nAapke liye bhi koi intro chahiye ho to zaroor bataiye. Dhanyavaad!`};
+const introG=x=>{const p=D.people[x.by]||{};return `Namaste 🙏\nMain ${D.me.n}, ${D.me.co}.\n\nMere ${p.g||'networking'} saathi ${p.n} (${p.co}) — ${pitch(p.why,x.s)||p.cat}.\n${x.co} ke liye unka kaam kaafi useful ho sakta hai. Ek baar unse baat kar lijiye 🙏\n\n📞 ${p.n}: ${phf(p.ph)}`};
+const msgG=x=>{const p=D.people[x.by]||{};return `Namaste ${p.call||first(p.n)} 🙏\nMain ${D.me.n}, ${D.me.co} se — SANX Connectors (${p.g||''}).\n\nAapka Specific Ask dekha:\n🏢 ${x.co}\n👤 ${who(x)}${x.l?'\n📍 '+x.l:''}\n\nMera kaam bhi ${sec(x.s)} se juda hai — is intro mein madad karna mujhe accha lagega. Is par baat karte hain 🙏`};
+const pitchT=x=>{const M=team(x);return `Namaste 🙏\n${x.co} ke liye ${M.length} trusted local businesses — ek saath:\n\n${M.map(m=>`✅ ${m.co} — ${pitch(m.why,x.s)||m.cat}`).join('\n')}\n\nEk hi meeting mein ${M.length} solutions. Aapko kab milna theek rahega?\n\n${M.map(m=>`📞 ${m.n}: ${phf(m.ph)}`).join('\n')}`};
+const msgT=(x,m)=>{const M=team(x);return `Namaste ${m.call||first(m.n)} 🙏\nMain ${D.me.n}, ${D.me.co} — SANX Connectors.\n\n🏢 ${x.co}\n👤 ${who(x)}${x.l?'\n📍 '+x.l:''}\n\nIs jagah ke liye TEAM PITCH banta hai: ${M.map(t=>t.me?D.me.n:t.n).join(' + ')}. Sabka kaam ${sec(x.s)} se juda hai — ek saath jayenge to darwaza jaldi khulega.\nReady pitch niche hai, aap OK ho to bhej dete hain 👇\n\n━━━━━━━━━━\n${pitchT(x)}\n━━━━━━━━━━`};
+async function cp(t){try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy')}catch(__){}a.remove()}}
+function burst(){const c=document.createElement('canvas');c.className='cel';c.width=innerWidth;c.height=innerHeight;document.body.append(c);const g=c.getContext('2d'),col=getComputedStyle(document.body).getPropertyValue('--c').trim()||'#888';const P=[...Array(90)].map(()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,r:Math.random()*5+3,c:Math.random()<.5?col:'#1f9d63',a:Math.random()*6}));let f=0;(function s(){g.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.r,-p.r/2,p.r*2,p.r);g.restore()});if(++f<110)requestAnimationFrame(s);else c.remove()})()}
+function report(){if(!SCORE)return;clearTimeout(report.t);report.t=setTimeout(()=>{try{const v=Object.values(st),n=j=>v.filter(x=>x>=j).length;fetch(SCORE.replace(/\/$/,'')+'/r',{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify({c:CLIENT,s:[n(1),n(2),n(3),n(4)],g:gdone.size,t:Object.keys(tm).length})}).catch(()=>{})}catch(_){}} ,2500)}
+function saveAll(){LS.s('st',st);LS.s('gdone',[...gdone]);LS.s('tm',tm);const h=LS.g('hist',{});h[ymd(new Date())]=1;LS.s('hist',h);report()}
+function allDone(){const a=[...myCards().map(x=>stepOf(x.k)>0),...myGive().map(x=>gdone.has(x.k)),...myTeams().map(x=>!!tm[x.k])];return a.length&&a.every(Boolean)}
+$('#tabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;render();scrollTo({top:$('.tabs').offsetTop-4,behavior:'smooth'})});
+/* WhatsApp: Android → WhatsApp Business first, agar Business nahi hai to normal WhatsApp (fallback). iPhone / computer → wa.me */
+const AND=/Android/i.test(navigator.userAgent);
+const waWeb=(ph,msg)=>`https://wa.me/91${ph}${msg?'?text='+encodeURIComponent(msg):''}`;
+const waUrl=(ph,msg)=>AND?`intent://send/?phone=91${ph}${msg?'&text='+encodeURIComponent(msg):''}#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url=${encodeURIComponent(waWeb(ph,msg))};end`:waWeb(ph,msg);
+const wa=(ph,msg)=>{const u=waUrl(ph,msg);if(AND)location.href=u;else open(u,'_blank','noopener')};
+$('#main').addEventListener('click',async ev=>{
+ const go=ev.target.closest('[data-go]');if(go){tab=go.dataset.go;render();return}
+ const b=ev.target.closest('[data-a]');if(!b)return;
+ const art=b.closest('.k'),m=art.dataset.m,k=art.dataset.k,A=b.dataset.a;
+ const pool=m==='c'?[...myCards(),...Object.keys(st).filter(q=>D.byK[q]).map(q=>Object.assign({k:q},D.byK[q]))]:m==='g'?myGive():myTeams();
+ const x=pool.find(y=>y.k===k);if(!x)return;
+ const was=allDone();
+ if(m==='c'){
+  const p=D.people[x.to]||{};
+  if(A==='wa'){ev.preventDefault();wa(p.ph,msgC(x));if(!stepOf(k))st[k]=1}
+  if(A==='cp'){await cp(msgC(x));toast('Message + ready intro copy ho gaya');if(!stepOf(k))st[k]=1}
+  if(A==='s'){const n=+b.dataset.s;st[k]=stepOf(k)===n?n-1:n;if(!st[k])delete st[k];
+   if(st[k]===4){toast(`🎉 Kaam mila! ${first(p.n)} ko Thank You bolna mat bhoolna`);burst()}else if(st[k]===2)toast(`🤝 Intro mila — ab meeting fix karo`)}
+ }else if(m==='g'){
+  const p=D.people[x.by]||{};
+  if(A==='wa'){ev.preventDefault();wa(p.ph,msgG(x));gdone.add(k)}
+  if(A==='ic'){await cp(introG(x));toast('Ready intro copy — apne contact ko forward karo');gdone.add(k)}
+  if(A==='d'){gdone.has(k)?gdone.delete(k):gdone.add(k)}
+ }else{
+  if(A==='tw'){ev.preventDefault();const mm=team(x).find(t=>t.key===b.dataset.p);if(mm){wa(mm.ph,msgT(x,mm));tm[k]=1}}
+  if(A==='tp'){await cp(pitchT(x));toast('Team pitch copy ho gaya');tm[k]=1}
+ }
+ if(navigator.vibrate)navigator.vibrate(10);
+ saveAll();
+ if(!was&&allDone()){toast('🔥 Aaj ka poora kaam DONE! Shabaash');burst()}
+ setTimeout(render,A==='wa'||A==='tw'?600:0);
+});
+load();
+}
+</script>
+</body>
+</html>

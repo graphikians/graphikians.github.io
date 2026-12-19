@@ -53,6 +53,16 @@ APPS = {
   'helper': '',
   'homeBtn': True, 'h1': '.64', 'tabs': '.86',
  },
+ 'sanx-graphikians': {
+  'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
+  'color': '#743ae8', 'ink': '#1d1430', 'paper': '#fff', 'hero': 'linear-gradient(135deg,#743ae8,#9a6df5)', 'theme': '#ffffff',
+  'fonts': '@font-face{font-family:H;src:url(../app/fonts/Anton.woff2) format("woff2");font-display:block}'
+           '@font-face{font-family:L;src:url(../app/fonts/PJS-800.woff2) format("woff2");font-weight:600}'
+           '@font-face{font-family:B;src:url(../app/fonts/PJS-500.woff2) format("woff2");font-weight:400 500}'
+           '@font-face{font-family:B;src:url(../app/fonts/PJS-600.woff2) format("woff2");font-weight:600 800}',
+  'helper': "<script>window.SGX={tool:'connectors'};</script>\n<script src=\"../app/sgx.js\"></script>",
+  'homeBtn': False, 'h1': '1',
+ },
 }
 
 

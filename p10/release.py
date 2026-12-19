@@ -18,7 +18,7 @@ if not SRC or not os.path.isdir(SRC):
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 TODAY = datetime.datetime.now(IST).date()
 if os.environ.get('SANX_TODAY'): TODAY = datetime.date.fromisoformat(os.environ['SANX_TODAY'])
-APPS = ['mann-sports', 'ace-telecom', 'classic-curves']
+APPS = ['mann-sports', 'ace-telecom', 'classic-curves', 'sanx-graphikians']
 d0 = lambda s: datetime.date.fromisoformat(s)
 dump = lambda o, f: json.dump(o, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 

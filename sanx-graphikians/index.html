@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SANX Graphikians</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SANX">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:Anton;src:url(app/fonts/Anton.woff2) format("woff2");font-display:block}
+@font-face{font-family:BC;src:url(app/fonts/PJS-800.woff2) format("woff2");font-display:block}
+@font-face{font-family:Bar;src:url(app/fonts/PJS-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Bar;src:url(app/fonts/PJS-600.woff2) format("woff2");font-weight:600 800}
+:root{--red:#743ae8;--red2:#9a6df5;--dark:#743ae8;--ink:#1d1430;--mut:#6d6585;--line:#EBE4FB;
+--tex:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--tex);color:var(--ink);font:500 15px/1.45 Bar,system-ui,sans-serif;overscroll-behavior-y:contain}
+button{font:inherit;cursor:pointer}
+.scr{position:fixed;inset:0;display:none}.scr.on{display:block}
+
+/* ---------- SPLASH · SANX "Crown Light" ---------- */
+#splash{background:var(--tex);overflow:hidden;z-index:50}
+#splash .beam{position:absolute;left:50%;top:-10%;width:140vmax;height:140vmax;margin-left:-70vmax;background:conic-gradient(from 180deg at 50% 0,transparent 0 160deg,rgba(154,109,245,.16) 172deg,rgba(116,58,232,.22) 180deg,rgba(154,109,245,.16) 188deg,transparent 200deg);opacity:0;animation:fin 1.2s ease .2s forwards;transform-origin:50% 0}
+#splash .arch{position:absolute;left:50%;top:calc(40% - 150px);width:270px;height:290px;margin-left:-135px;border-radius:135px 135px 30px 30px;background:linear-gradient(160deg,var(--red),var(--red2));box-shadow:0 34px 60px -26px rgba(116,58,232,.7);transform:scaleY(0);transform-origin:bottom;animation:arch .8s cubic-bezier(.2,.9,.25,1) .15s forwards;overflow:hidden}
+#splash .arch::before{content:"";position:absolute;inset:14px;border-radius:121px 121px 20px 20px;border:1.5px solid rgba(255,255,255,.35)}
+#splash .arch::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-130%);animation:sweep 1.4s ease 1.2s}
+@keyframes arch{to{transform:scaleY(1)}}
+@keyframes sweep{to{transform:translateX(130%)}}
+#splash .ph{position:absolute;left:50%;top:calc(40% - 170px);width:270px;margin-left:-135px;height:310px;overflow:hidden;border-radius:0 0 30px 30px;pointer-events:none}
+#splash .ph img{position:absolute;left:50%;bottom:0;width:255px;margin-left:-127px;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.9,.25,1) .55s forwards}
+@keyframes rise{to{transform:translateY(0)}}
+#splash .crown{position:absolute;left:50%;top:calc(40% - 205px);width:58px;margin-left:-29px;opacity:0;transform:translateY(-14px);animation:fin .6s ease 1.25s forwards}
+#splash .logo{position:absolute;left:50%;top:calc(40% + 150px);width:170px;margin-left:-85px;opacity:0;transform:translateY(18px) scale(.94);animation:fin .7s ease 1.05s forwards}
+#splash .nm{position:absolute;left:0;right:0;top:calc(40% + 238px);text-align:center;font:400 44px/1 Anton;letter-spacing:4px;color:var(--red);overflow:hidden;height:50px}
+#splash .nm span{display:inline-block;transform:translateY(140%);animation:up .6s cubic-bezier(.2,.9,.25,1) forwards}
+@keyframes up{to{transform:translateY(0)}}
+#splash .rl{position:absolute;left:0;right:0;top:calc(40% + 290px);text-align:center;font:800 12px BC;letter-spacing:4px;color:var(--ink);opacity:0;animation:fin .6s ease 2s forwards}
+#splash .ft{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));text-align:center;font:800 11px BC;letter-spacing:4px;color:var(--mut);opacity:0;animation:fin .6s ease 2.1s forwards}
+#splash .bar{position:absolute;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));width:140px;margin-left:-70px;height:3px;border-radius:3px;background:#eee8fb;overflow:hidden}
+#splash .bar i{position:absolute;inset:0;background:linear-gradient(90deg,var(--red),var(--red2));transform:scaleX(0);transform-origin:left;animation:load 2.7s ease forwards}
+@keyframes load{to{transform:scaleX(1)}}
+@keyframes fin{to{opacity:1;transform:none}}
+#splash.out{animation:sout .5s ease forwards}
+@keyframes sout{to{opacity:0;transform:scale(1.04)}}
+
+/* ---------- PIN ---------- */
+#pin{background:var(--tex);z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom))}
+#pin.on{display:flex}
+#pin .pm{width:84px;height:84px;border-radius:50%;background:linear-gradient(140deg,var(--red),var(--red2));display:flex;align-items:flex-end;justify-content:center;overflow:hidden;box-shadow:0 18px 36px -14px rgba(116,58,232,.45)}
+#pin .pm img{width:80px}
+#pin h2{font:400 30px/1.05 Anton;letter-spacing:1px;margin:18px 0 6px;text-align:center}
+#pin p{margin:0 0 22px;color:var(--mut);text-align:center;font-size:14px;max-width:300px}
+.dots{display:flex;gap:16px;margin-bottom:26px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--red);transition:.15s}
+.dots i.f{background:var(--red);transform:scale(1.1)}
+.dots.sh{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.kp{display:grid;grid-template-columns:repeat(3,76px);gap:14px 22px}
+.kp button{width:76px;height:76px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.25),inset 0 0 0 1.5px var(--line);font:400 30px Anton;color:var(--ink);transition:transform .1s,background .1s}
+.kp button:active{transform:scale(.92);background:#f4effe}
+.kp .e{background:none;box-shadow:none;font:600 14px BC;letter-spacing:2px;color:var(--mut)}
+.pinx{margin-top:20px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.btn{border:0;border-radius:14px;background:var(--red);color:#fff;font:600 16px BC;letter-spacing:2px;padding:14px 24px;box-shadow:0 12px 24px -12px rgba(116,58,232,.6)}
+.btn.g{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.lnk{border:0;background:none;color:var(--red);font:600 13px BC;letter-spacing:2px}
+
+/* ---------- HOME ---------- */
+#home{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.05)}
+.top img{height:34px}
+.ib{width:40px;height:40px;border-radius:12px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);display:flex;align-items:center;justify-content:center}
+.ib svg{width:20px;height:20px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.hero{position:relative;margin:16px 0 8px;border-radius:26px;padding:22px 20px 20px;color:#fff;background:linear-gradient(135deg,var(--red) 0%,var(--red2) 100%);overflow:hidden;min-height:196px;box-shadow:0 22px 40px -22px rgba(116,58,232,.55)}
+.hero::before{content:"";position:absolute;right:-60px;top:-40px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%)}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px)}
+.hero img{position:absolute;right:-6px;bottom:0;height:188px;z-index:1;filter:drop-shadow(-8px 0 18px rgba(0,0,0,.25))}
+.hero .t{position:relative;z-index:2;max-width:62%}
+.hero small{font:600 11.5px BC;letter-spacing:4px;opacity:.85}
+.hero h1{font:400 34px/1 Anton;letter-spacing:.5px;margin:6px 0 8px}
+.hero p{margin:0 0 14px;font-size:13.5px;opacity:.92;line-height:1.35}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 10px;font:600 12px BC;letter-spacing:1.5px}
+.strip{margin:4px 0 0;font:600 11px BC;letter-spacing:3.5px;color:var(--red);text-align:center}
+.p10{position:relative;display:flex;align-items:center;gap:14px;margin-top:22px;padding:16px;border-radius:22px;text-decoration:none;color:#fff;overflow:hidden;background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 20px 34px -22px var(--dark)}
+.p10::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:p10s 3.2s 1s infinite}
+@keyframes p10s{40%,100%{transform:translateX(120%)}}
+.p10 .pz{flex:none;width:58px;height:58px;border-radius:16px;background:#fff;color:var(--red);display:grid;place-items:center;font:400 32px Anton;transform:rotate(-4deg);box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
+.p10 .pt{flex:1;display:flex;flex-direction:column;gap:2px}
+.p10 small{font:600 12px BC;letter-spacing:2.5px;opacity:.95;display:flex;align-items:center;gap:8px}
+.p10 small i{font-style:normal;background:#fff;color:var(--red);border-radius:6px;padding:0 7px;letter-spacing:1px;animation:p10b 1.2s infinite}
+@keyframes p10b{50%{transform:scale(1.12)}}
+.p10 b{font:400 21px/1.05 Anton;letter-spacing:.5px}
+.p10 .pt>span{font-size:13.5px;opacity:.92}
+.p10.cx{margin-top:10px}.p10.cx .pz svg{width:30px;height:30px}
+.p10 .pa{font:400 34px Anton;opacity:.9}
+.sec{margin-top:26px}
+.sec h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:400 20px Anton;letter-spacing:1px}
+.sec h3 em{font:600 12px BC;letter-spacing:2px;color:#fff;background:var(--red);border-radius:20px;padding:2px 9px;font-style:normal}
+.sec h3::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--line),transparent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{position:relative;text-decoration:none;background:#fff;border-radius:20px;padding:14px 14px 13px;box-shadow:0 12px 26px -20px rgba(0,0,0,.35),inset 0 0 0 1.5px var(--line);border:0;text-align:left;color:inherit;display:flex;flex-direction:column;gap:9px;opacity:0;transform:translateY(14px);transition:transform .12s}
+.card.in{animation:cin .5s cubic-bezier(.2,.9,.25,1) forwards}
+@keyframes cin{to{opacity:1;transform:none}}
+.card:active{transform:scale(.97)}
+.ic{width:44px;height:44px;border-radius:14px;background:linear-gradient(140deg,var(--red),var(--red2));display:flex;align-items:center;justify-content:center;box-shadow:0 10px 18px -10px rgba(116,58,232,.6)}
+.ic svg{width:22px;height:22px;stroke:#fff}
+.card b{font:400 17px/1.08 Anton;letter-spacing:.4px}
+.card span{font-size:12.5px;color:var(--mut);line-height:1.3}
+.card .tag{position:absolute;right:12px;top:14px;font:600 10px BC;letter-spacing:1.5px;color:var(--red);background:#f4effe;border-radius:8px;padding:2px 7px}
+.card.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px}
+.card.wide .tx{display:flex;flex-direction:column;gap:3px;flex:1}.card.wide{padding-top:22px}.card.wide .tag{top:8px;right:10px}
+.doc{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:10px;box-shadow:0 12px 26px -20px rgba(0,0,0,.35),inset 0 0 0 1.5px var(--line);margin-bottom:10px;opacity:0;transform:translateY(14px)}
+.doc.in{animation:cin .5s cubic-bezier(.2,.9,.25,1) forwards}
+.doc .th{width:58px;height:74px;border-radius:10px;background:#f4f1ec center/cover;flex:none;box-shadow:0 6px 12px -8px rgba(0,0,0,.4)}
+.doc .tx{flex:1;display:flex;flex-direction:column;gap:2px}
+.doc b{font:400 16px/1.1 Anton;letter-spacing:.3px}.doc span{font-size:12px;color:var(--mut)}
+.doc .ac{display:flex;gap:6px}
+.sb{width:42px;height:42px;border-radius:12px;border:0;display:flex;align-items:center;justify-content:center;background:#f4effe}
+.sb svg{width:20px;height:20px;stroke:var(--red)}
+.sb.wa{background:#e9f9ee}.sb.wa svg{stroke:none;fill:#1fa855}
+.imgs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.im{background:#fff;border-radius:18px;padding:8px;box-shadow:0 12px 26px -20px rgba(0,0,0,.35),inset 0 0 0 1.5px var(--line);opacity:0;transform:translateY(14px)}
+.im.in{animation:cin .5s cubic-bezier(.2,.9,.25,1) forwards}
+.im .th{aspect-ratio:4/5;border-radius:12px;background:#f4f1ec center/cover}
+.im b{display:block;font:400 14px Anton;letter-spacing:.3px;margin:8px 4px 6px}
+.im .ac{display:flex;gap:6px}.im .ac button{flex:1}
+.ft2{text-align:center;color:#a3a3a3;font-size:11.5px;margin:34px 0 0}
+.ft2 b{color:var(--red)}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}.imgs{grid-template-columns:repeat(4,1fr)}}
+
+/* install banner */
+#inst{display:none;margin:14px 0 0;background:linear-gradient(135deg,#743ae8,#9a6df5);color:#fff;border-radius:18px;padding:14px;align-items:center;gap:12px}
+#inst.on{display:flex}#inst img{width:44px;height:44px;border-radius:12px}#inst div{flex:1;font-size:13px;line-height:1.35}#inst b{font:400 16px Anton;letter-spacing:.5px;display:block}
+#inst button{border:0;border-radius:12px;background:#fff;color:var(--red);font:600 14px BC;letter-spacing:1.5px;padding:10px 14px}
+
+/* ---------- VIEWER ---------- */
+#view{background:#1d1430;z-index:30;display:none;flex-direction:column}
+#view.on{display:flex}
+#view .vt{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:#160f26;color:#fff}
+#view .vt b{flex:1;font:400 17px Anton;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view .vt .ib{background:#262626;box-shadow:none}#view .vt .ib svg{stroke:#fff}
+#view .vb{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 10px calc(90px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;align-items:center}
+#view .vb img{width:100%;max-width:900px;border-radius:6px;background:#2a2a2a;box-shadow:0 10px 30px -12px #000}
+#view .vf{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.85) 40%)}
+#view .vf button{flex:1}
+
+/* ---------- SHEET (settings) ---------- */
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .bx{width:100%;max-width:560px;background:#fff;border-radius:26px 26px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));animation:sup .3s ease}
+@keyframes sup{from{transform:translateY(100%)}}
+.sheet h4{font:400 24px Anton;letter-spacing:.5px;margin:0 0 14px}
+.row{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid #f1f1f1;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;color:inherit}
+.row .ic{width:38px;height:38px;border-radius:12px}.row .ic svg{width:18px;height:18px}
+.row div{flex:1;display:flex;flex-direction:column}.row b{font:600 15.5px Bar}.row span{font-size:12.5px;color:var(--mut)}
+.prog{height:6px;border-radius:6px;background:#f2f2f2;overflow:hidden;margin-top:6px;display:none}.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
+#toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#743ae8;color:#fff;border-radius:14px;padding:11px 16px;font-size:13.5px;opacity:0;transition:.25s;z-index:80;pointer-events:none;max-width:88vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* SANX extras */
+.hero::after{background:none;border:2px solid rgba(255,255,255,.22);border-radius:50%;inset:auto;right:-90px;top:-90px;width:300px;height:300px;box-shadow:0 0 0 34px rgba(255,255,255,.05),0 0 0 70px rgba(255,255,255,.035)}
+.hero h1{font-size:40px}
+.top .brand{display:flex;align-items:center;gap:10px}.top .brand b{font:400 20px Anton;letter-spacing:1.5px;color:var(--red)}
+.card.ext .tag{color:#1f9d63;background:#e9f9ee}
+.aud{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 12px 26px -20px rgba(0,0,0,.35),inset 0 0 0 1.5px var(--line);opacity:0;transform:translateY(14px)}
+.aud.in{animation:cin .5s cubic-bezier(.2,.9,.25,1) forwards}
+.aud .pl{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--red),var(--red2));display:grid;place-items:center;box-shadow:0 10px 18px -10px var(--red)}
+.aud .pl svg{width:22px;height:22px;fill:#fff}
+.aud .tx{flex:1;display:flex;flex-direction:column;gap:2px}.aud b{font:400 16px/1.1 Anton;letter-spacing:.3px}.aud span{font-size:12px;color:var(--mut)}
+.aud .tm{height:4px;border-radius:4px;background:#f0ebfb;margin-top:6px;overflow:hidden}.aud .tm i{display:block;height:100%;width:0;background:var(--red)}
+.sub{font:800 10.5px BC;letter-spacing:2.5px;color:var(--mut);margin:16px 2px 8px}
+</style>
+<style>/* SANX locked Coming Soon cards — grey until launch, theme returns automatically */.p10.soon{filter:grayscale(1) contrast(.92) brightness(.95);background:linear-gradient(135deg,#3a3a3a,#6b6b6b 60%,#8a8a8a)!important;box-shadow:0 16px 28px -22px #000!important;transition:filter .6s}.p10.soon::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 10px,transparent 10px 20px);pointer-events:none}.p10.soon .pa{font-size:0}.p10.soon .pa::before{content:"";display:block;width:22px;height:22px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect x=%274%27 y=%2711%27 width=%2716%27 height=%2710%27 rx=%272%27/%3E%3Cpath d=%27M8 11V7a4 4 0 0 1 8 0v4%27/%3E%3C/svg%3E")}</style></head>
+<body>
+
+<!-- SPLASH -->
+<section id="splash" class="scr on" aria-label="SANX Graphikians">
+  <div class="beam"></div>
+  <svg class="crown" viewBox="0 0 64 40" fill="none"><path d="M4 34 8 8l14 14L32 4l10 18L56 8l4 26z" fill="url(#cg)"/><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#743ae8"/><stop offset="1" stop-color="#9a6df5"/></linearGradient></defs></svg>
+  <div class="arch"></div>
+  <div class="ph"><img src="app/img/founder.webp" alt=""></div>
+  <img class="logo" src="app/img/logo.webp" alt="SANX">
+  <div class="nm" id="spName" hidden></div>
+  <div class="rl">NETWORTH KING · 2027</div>
+  <div class="bar"><i></i></div>
+  <div class="ft">FOUNDER &amp; CEO · SANX GRAPHIKIANS</div>
+</section>
+
+<!-- PIN -->
+<section id="pin" class="scr">
+  <div class="pm"><img src="app/img/founder.webp" alt=""></div>
+  <h2 id="pinT">APP UNLOCK</h2>
+  <p id="pinP">Apna 4-digit PIN daaliye</p>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="kp" id="kp"></div>
+  <div class="pinx" id="pinX"></div>
+</section>
+
+<!-- HOME -->
+<section id="home" class="scr">
+  <div class="top">
+    <span class="brand"><img src="app/img/logo.webp" alt="SANX"><b>GRAPHIKIANS</b></span>
+    <button class="ib" id="bSet" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="#743ae8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  </div>
+  <div class="wrap">
+    <div class="hero">
+      <img src="app/img/founder.webp" alt="Sanx">
+      <div class="t">
+        <small id="greet">NAMASTE</small>
+        <h1>SANX</h1>
+        <p>Networth King · 2027 — aapke saare tools, ek hi app mein.</p>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+    <div class="strip">INDIA'S AIPRENEUR MENTOR · FOUNDER &amp; CEO, SANX GRAPHIKIANS</div>
+    <div id="inst"><img src="icons/icon-192.png" alt=""><div><b>APP INSTALL KAREIN</b><span id="instT"></span></div><button id="instB">INSTALL</button></div>
+    <div id="secs"></div>
+    <p class="ft2">SANX Graphikians · 142-145 Central Bazaar, Navsari · 98245 03600<br>Designed &amp; Developed by <b>SANX</b></p>
+  </div>
+</section>
+<!-- VIEWER -->
+<section id="view" class="scr">
+  <div class="vt">
+    <button class="ib" id="vBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <b id="vTitle"></b>
+  </div>
+  <div class="vb" id="vBody"></div>
+  <div class="vf"><button class="btn g" id="vSave">SAVE</button><button class="btn" id="vShare">WHATSAPP / SHARE</button></div>
+</section>
+
+<!-- SETTINGS -->
+<div class="sheet" id="sheet"><div class="bx">
+  <h4>SETTINGS</h4>
+  <button class="row" id="sPin"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>PIN badlein</b><span>Naya 4-digit PIN set karein</span></div></button>
+  <button class="row" id="sOff"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg></span><div><b>Offline ke liye sab download karein</b><span id="offT">Internet ke bina bhi saare tools chalenge</span><div class="prog" id="offP"><i></i></div></div></button>
+  <button class="row" id="sLock"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></span><div><b>App lock karein</b><span>Agli baar PIN maangega</span></div></button>
+  <button class="row" id="sHelp"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><div><b>Madad chahiye?</b><span>WhatsApp · 98245 03600</span></div></button>
+  <p style="text-align:center;color:#aaa;font-size:12px;margin:14px 0 0">SANX Graphikians App · v<span id="ver"></span> · Licence SANX-LVB-2026-0004</p>
+</div></div>
+<div id="toast"></div>
+
+<script>
+(function(){
+const VER='1.0.0';
+const $=s=>document.querySelector(s);
+const I={
+ deck:'<path d="M3 4h18v12H3z"/><path d="M8 20h8M12 16v4"/><path d="m10 8 4 2-4 2z"/>',
+ deck2:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 12l3-3 2 2 4-4M8 20h8"/>',
+ post:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m20 15-4-4-8 8"/>',
+ status:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/><path d="m10 9 3 2-3 2z"/>',
+ card:'<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16c.7-1.5 1.8-2 3-2s2.3.5 3 2M14 9h5M14 13h4"/>',
+ award:'<circle cx="12" cy="9" r="6"/><path d="m8.5 13.5-1.5 8 5-3 5 3-1.5-8"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ sig:'<path d="M3 17c3-4 5-10 7-10s-1 9 1 9 3-5 5-5 1 4 3 4 2-1 2-1"/><path d="M3 21h18"/>',
+ ask:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M12 8v4M12 15.5v.5"/>',
+ mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>',
+ prompt:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/>',
+ desk:'<path d="M20.5 3.5A11 11 0 0 0 3.6 17.7L2 22l4.4-1.5A11 11 0 0 0 20.5 3.5z"/><path d="M8.5 9.5c.5 2 2 3.5 4 4l1.2-1.2 2.3 1v1.8c-4 .5-8.8-4.2-8.4-8.3H9.4l.9 2.3z"/>',
+ sound:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
+ kit:'<path d="M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/>',
+ share:'<path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/>',
+ dl:'<path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/>',
+ eye:'<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>'
+};
+const WA='<svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 24 12c0-3.2-1.2-6.1-3.6-8.4z"/></svg>';
+const ico=(k,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="${w||2}" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+
+const SECTIONS=[
+ {t:'NETWORTH KING · PRESENTATION',tools:[
+  {id:'networth-king-option1',n:'Networth King · Option 1',d:'Bill price · Data Rain · classic intro',i:'deck',tag:'LANDSCAPE',w:1},
+  {id:'networth-king-option2',n:'Networth King · Option 2',d:'Podium price · Warp Depth · Futuristic intro',i:'deck',tag:'LANDSCAPE',w:1},
+  {id:'intro-thriller',n:'Intro · Thriller',d:'Standalone intro option',i:'deck2'},
+  {id:'intro-futuristic',n:'Intro · Futuristic',d:'Standalone intro option',i:'deck2'},
+  {id:'sound-board',n:'Sound Board',d:'Presentation ki har sound',i:'sound',w:1}]},
+ {t:'NETWORKING · ASKS',tools:[
+  {id:'ask-post-generator',n:'Ask Post Generator',d:'Asks + Big Headline posts, post + status',i:'ask',w:1},
+  {x:'https://claude.ai/artifact/SVTLaXinSgq7hv34CBN57Z',n:'WhatsApp Message Studio PRO',d:'6 languages · 17 categories · AI',i:'desk',tag:'ONLINE',w:1}]}
+];
+const DOCS=[
+ {f:'speech-script',n:'Speech Script + Cue Cards',d:'Networth King · Hinglish · 10:50'}
+];
+const AUDIO=[{f:'media/finale-thriller-score.mp3',n:'Finale Thriller Score',d:'Thank You ke baad · drop on "I\'m in"'}];
+const IMGS=[
+ {f:'nk-specific-ask-purple.webp',n:'Networth King · Specific Ask · Purple',g:'NETWORTH KING ASK POSTS'},{f:'nk-specific-ask-white.webp',n:'Networth King · Specific Ask · White',g:'NETWORTH KING ASK POSTS'},
+ {f:'nk-general-ask-purple.webp',n:'Networth King · General Ask · Purple',g:'NETWORTH KING ASK POSTS'},{f:'nk-general-ask-white.webp',n:'Networth King · General Ask · White',g:'NETWORTH KING ASK POSTS'},
+ {f:'general-ask-post.webp',n:'General Ask · Post',g:'GENERAL ASK · PRO SET'},{f:'general-ask-status.webp',n:'General Ask · Status',g:'GENERAL ASK · PRO SET'},
+ {f:'general-ask-1-networking.webp',n:'General Ask 1 · Networking',g:'GENERAL ASK · PRO SET'},{f:'general-ask-2-marketing.webp',n:'General Ask 2 · Marketing',g:'GENERAL ASK · PRO SET'},
+ {f:'general-ask-3-new-beginnings.webp',n:'General Ask 3 · New Beginnings',g:'GENERAL ASK · PRO SET'},{f:'general-ask-4-shops-services.webp',n:'General Ask 4 · Shops & Services',g:'GENERAL ASK · PRO SET'},
+ {f:'general-ask-5-professionals-makers.webp',n:'General Ask 5 · Professionals & Makers',g:'GENERAL ASK · PRO SET'},
+ {f:'specific-ask-lvb-purple.webp',n:'Specific Ask · LVB · Purple',g:'BIG HEADLINE POSTS'},{f:'specific-ask-lvb-white.webp',n:'Specific Ask · LVB · White',g:'BIG HEADLINE POSTS'},
+ {f:'general-ask-big-purple.webp',n:'General Ask · Big · Purple',g:'BIG HEADLINE POSTS'},{f:'general-ask-big-white.webp',n:'General Ask · Big · White',g:'BIG HEADLINE POSTS'}
+];
+const PAGES={"speech-script": ["speech-script-01.webp", "speech-script-02.webp", "speech-script-03.webp", "speech-script-04.webp", "speech-script-05.webp", "speech-script-06.webp", "speech-script-07.webp", "speech-script-08.webp", "speech-script-09.webp", "speech-script-10.webp", "speech-script-11.webp", "speech-script-12.webp", "speech-script-13.webp", "speech-script-14.webp", "speech-script-15.webp", "speech-script-16.webp", "speech-script-17.webp", "speech-script-18.webp", "speech-script-19.webp", "speech-script-20.webp", "speech-script-21.webp", "speech-script-22.webp", "speech-script-23.webp", "speech-script-24.webp", "speech-script-25.webp", "speech-script-26.webp"]};
+const ALL=[...SECTIONS.flatMap(s=>s.tools.filter(t=>!t.x).map(t=>'tools/'+t.id+'.html')),'tools/power10.html','tools/connectors.html','tools/revenue.html','tools/darwaze.html','tools/bazaar.html',...DOCS.map(d=>'docs/'+d.f+'.pdf'),...DOCS.flatMap(d=>(PAGES[d.f]||[]).map(p=>'docs/pages/'+p)),...IMGS.map(i=>'docs/'+i.f),...AUDIO.map(a=>a.f)];
+
+/* ---------- helpers ---------- */
+const store={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
+async function hash(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sanx-graphikians|'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=7;for(const c of 'sanx|'+p)h=(h*31+c.charCodeAt(0))>>>0;return 'x'+h}}
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));if(id!=='splash')document.querySelector('meta[name=theme-color]').content=id==='view'?'#111111':'#ffffff'}
+const params=new URLSearchParams(location.search);const goTo=params.get('to');
+const unlocked=()=>{try{return sessionStorage.getItem('sg-ok')==='1'}catch(e){return false}};
+function setOK(){try{sessionStorage.setItem('sg-ok','1')}catch(e){}}
+
+/* ---------- splash ---------- */
+const nm='SANX';$('#spName').innerHTML=[...nm].map((c,i)=>`<span style="animation-delay:${1.3+i*.09}s">${c===' '?'&nbsp;':c}</span>`).join('');
+const quick=unlocked()||location.hash==='#home';
+setTimeout(()=>{$('#splash').classList.add('out');setTimeout(afterSplash,450)},quick?350:3000);
+if(quick)$('#splash').style.display='none';
+
+function afterSplash(){
+  if(unlocked()){enterHome();return}
+  if(!store.g('sg-pin')){firstRun();return}
+  unlockScreen();
+}
+
+/* ---------- PIN ---------- */
+let buf='',onDone=null;
+function keypad(){
+  const k=$('#kp');k.innerHTML='';
+  ['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(x=>{
+    const b=document.createElement('button');b.type='button';
+    if(!x){b.className='e';b.style.visibility='hidden'}
+    else if(x==='⌫'){b.className='e';b.textContent='DEL';b.onclick=()=>{buf=buf.slice(0,-1);dots()}}
+    else{b.textContent=x;b.onclick=()=>{if(buf.length<4){buf+=x;dots();if(navigator.vibrate)navigator.vibrate(8);if(buf.length===4)setTimeout(()=>{const v=buf;buf='';dots();onDone&&onDone(v)},140)}}}
+    k.appendChild(b)});
+}
+function dots(){[...$('#dots').children].forEach((d,i)=>d.classList.toggle('f',i<buf.length))}
+function shake(){const d=$('#dots');d.classList.remove('sh');void d.offsetWidth;d.classList.add('sh');if(navigator.vibrate)navigator.vibrate([40,40,40])}
+function pinUI(t,p,x){$('#pinT').textContent=t;$('#pinP').innerHTML=p;$('#pinX').innerHTML=x||'';buf='';dots();keypad();show('pin')}
+function firstRun(){
+  pinUI('APNA PIN SET KAREIN','App aapke business tools ko safe rakhta hai.<br>Abhi PIN <b>1234</b> hai. Apna naya PIN chuniye.',
+   '<button class="btn" id="fNew">NAYA PIN BANAYEIN</button><button class="lnk" id="fKeep">1234 HI RAKHEIN</button>');
+  $('#kp').style.display='none';$('#dots').style.display='none';
+  $('#fNew').onclick=()=>{$('#kp').style.display='';$('#dots').style.display='';newPin(()=>{setOK();enterHome();toast('Naya PIN set ho gaya')})};
+  $('#fKeep').onclick=async()=>{store.s('sg-pin',await hash('1234'));setOK();enterHome();toast('PIN 1234 hai — Settings se kabhi bhi badal sakte hain')};
+}
+function newPin(done,back){
+  pinUI('NAYA PIN','4-digit naya PIN daaliye',back?'<button class="lnk" id="pBack">CANCEL</button>':'');
+  if(back)$('#pBack').onclick=back;
+  onDone=v1=>{
+    pinUI('PIN CONFIRM','Wahi PIN dobara daaliye',back?'<button class="lnk" id="pBack">CANCEL</button>':'');
+    if(back)$('#pBack').onclick=back;
+    onDone=async v2=>{if(v1!==v2){shake();toast('PIN match nahi hua, phir se try karein');setTimeout(()=>newPin(done,back),500);return}store.s('sg-pin',await hash(v1));done()}};
+}
+let tries=0;
+function unlockScreen(){
+  pinUI('APP UNLOCK','Apna 4-digit PIN daaliye','<button class="lnk" id="pForgot">PIN BHOOL GAYE?</button>');
+  $('#pForgot').onclick=()=>toast('SANX support se sampark karein: 98245 03600');
+  onDone=async v=>{if(await hash(v)===store.g('sg-pin')){setOK();tries=0;enterHome()}else{tries++;shake();$('#pinP').textContent=tries>2?'Galat PIN — dhyan se daaliye':'Galat PIN, dobara try karein'}};
+}
+
+/* ---------- HOME ---------- */
+let built=false;
+function enterHome(){
+  if(goTo==='power10'){location.replace('tools/power10.html');return}
+  if(goTo==='connectors'){location.replace('tools/connectors.html');return}
+  if(goTo==='revenue'){location.replace('tools/revenue.html');return}
+  if(goTo==='darwaze'){location.replace('tools/darwaze.html');return}
+  if(goTo==='bazaar'){location.replace('tools/bazaar.html');return}
+  if(goTo&&SECTIONS.some(s=>s.tools.some(t=>t.id===goTo))){location.replace('tools/'+goTo+'.html');return}
+  if(!built)buildHome();
+  show('home');history.replaceState(null,'',location.pathname+'#home');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -20px 0px'});
+  document.querySelectorAll('.card,.doc,.im,.aud').forEach((c,i)=>{c.style.animationDelay=(i%6)*.05+'s';io.observe(c)});
+}
+function buildHome(){
+  built=true;
+  const h=new Date().getHours();$('#greet').textContent=h<12?'GOOD MORNING':h<17?'GOOD AFTERNOON':'GOOD EVENING';
+  const nT=SECTIONS.reduce((a,s)=>a+s.tools.length,0)+5;
+  $('#chips').innerHTML=`<span>${nT} TOOLS</span><span>${DOCS.length} PDF</span><span>${IMGS.length} IMAGES</span>`;
+  let html=`<a class="p10" href="tools/power10.html"><span class="pz">10</span><span class="pt"><small>SANX POWER 10 <i id="p10New" hidden>NEW</i></small><b>AAJ KE 10 SPECIFIC ASKS</b><span id="p10Sub">Roz naye asks · copy karo, LVB mein daalo</span></span><span class="pa">›</span></a><a class="p10 cx" href="tools/connectors.html"><span class="pz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span class="pt"><small>SANX CONNECTORS <i>NEW</i></small><b>AAJ KE 10 CONNECTORS</b><span>Kaunsa SANX client aapka darwaza kholega</span></span><span class="pa">›</span></a><a class="p10 cx" href="tools/revenue.html"><span class="pz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span class="pt"><small>SANX PARTNER MISSION <i>NEW</i></small><b>HAR HAFTE 1 PARTNER</b><span>Monday hisaab · 7 din ka plan · Sanx Moments</span></span><span class="pa">›</span></a><a class="p10 cx soon" href="tools/darwaze.html"><span class="pz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M14 12h.01"/></svg></span><span class="pt"><small>SANX 100 DARWAZE <i>COMING SOON</i></small><b>26 JANUARY KO KHULEGA</b><span class="dzc">Roz 1 naya darwaza · naye customers tak</span></span><span class="pa">›</span></a><a class="p10 cx soon" href="tools/bazaar.html"><span class="pz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/></svg></span><span class="pt"><small>SANX NAYE BAZAAR <i>COMING SOON</i></small><b>7 MARCH KO KHULEGA</b><span class="nbc">Har hafte 1 naya market · score + 7 din ka plan</span></span><span class="pa">›</span></a>`;
+  SECTIONS.forEach(s=>{
+    html+=`<div class="sec"><h3>${s.t}<em>${s.tools.length}</em></h3><div class="grid">`;
+    s.tools.forEach(t=>{const hr=t.x||('tools/'+t.id+'.html'),ex=t.x?' target="_blank" rel="noopener"':'';if(t.x){html+=`<a class="card wide ext" href="${hr}"${ex}><span class="ic">${ico(t.i)}</span><span class="tx"><b>${t.n}</b><span>${t.d}</span></span><span class="tag">${t.tag}</span></a>`;return}html+=t.w?
+      `<a class="card wide" href="tools/${t.id}.html"><span class="ic">${ico(t.i)}</span><span class="tx"><b>${t.n}</b><span>${t.d}</span></span>${t.tag?`<span class="tag">${t.tag}</span>`:''}</a>`:
+      `<a class="card" href="tools/${t.id}.html"><span class="ic">${ico(t.i)}</span><b>${t.n}</b><span>${t.d}</span></a>`});
+    html+='</div></div>'});
+  html+=`<div class="sec"><h3>DOCUMENTS<em>${DOCS.length}</em></h3>`;
+  DOCS.forEach((d,i)=>{const p=PAGES[d.f]||[];html+=`<div class="doc"><div class="th" style="background-image:url('docs/pages/${p[0]}')"></div><div class="tx"><b>${d.n}</b><span>${d.d} · ${p.length} pages</span></div><div class="ac"><button class="sb" data-open="${i}" aria-label="Open">${ico('eye',2.2)}</button><button class="sb wa" data-share="${i}" aria-label="Share">${WA}</button></div></div>`});
+  html+=`</div><div class="sec"><h3>MUSIC<em>${AUDIO.length}</em></h3>`;
+  AUDIO.forEach((a,i)=>{html+=`<div class="aud"><button class="pl" data-play="${i}" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><div class="tx"><b>${a.n}</b><span>${a.d}</span><div class="tm"><i id="tm${i}"></i></div></div><div class="ac"><button class="sb wa" data-ashare="${i}" aria-label="Share">${WA}</button></div></div>`});
+  html+=`</div><div class="sec"><h3>READY IMAGES<em>${IMGS.length}</em></h3>`;
+  let g='';IMGS.forEach((m,i)=>{if(m.g!==g){if(g)html+='</div>';g=m.g;html+=`<div class="sub">${g}</div><div class="imgs">`}
+   html+=`<div class="im"><div class="th" data-img="${i}" style="background-image:url('docs/${m.f}')"></div><b>${m.n}</b><div class="ac"><button class="sb" data-isave="${i}" aria-label="Save">${ico('dl',2.2)}</button><button class="sb wa" data-ishare="${i}" aria-label="Share">${WA}</button></div></div>`});
+  html+='</div></div>';
+  $('#secs').innerHTML=html;
+  $('#secs').addEventListener('click',e=>{
+    const b=e.target.closest('[data-open],[data-share],[data-img],[data-isave],[data-ishare],[data-play],[data-ashare]');if(!b)return;
+    const D=b.dataset;
+    if(D.open!=null)openDoc(DOCS[+D.open]);
+    if(D.share!=null)shareFile('docs/'+DOCS[+D.share].f+'.pdf','SANX_'+DOCS[+D.share].n.replace(/[^\w]+/g,'_')+'.pdf');
+    if(D.img!=null)openImg(IMGS[+D.img]);
+    if(D.isave!=null)saveFile('docs/'+IMGS[+D.isave].f,'SANX_'+IMGS[+D.isave].f);
+    if(D.play!=null)play(+D.play,b);
+    if(D.ashare!=null)shareFile(AUDIO[+D.ashare].f,'SANX_'+AUDIO[+D.ashare].f.split('/').pop());
+    if(D.ishare!=null)shareFile('docs/'+IMGS[+D.ishare].f,'SANX_'+IMGS[+D.ishare].f);
+  });
+  installUI();p10Info();
+}
+async function p10Info(){
+  try{const r=await fetch('power10.json',{cache:'no-store'});if(!r.ok)return;const D=await r.json();if(!D.items||!D.items.length)return;
+    const per=D.per||10,days=Math.ceil(D.items.length/per),[y,m,d]=D.start.split('-').map(Number),now=new Date();now.setHours(0,0,0,0);
+    const day=Math.max(0,Math.min(days-1,Math.round((now-new Date(y,m-1,d))/864e5)));
+    const t=D.items.slice(day*per,day*per+per),cats=[...new Set(t.map(x=>x.c))];
+    $('#p10Sub').textContent=`Day ${day+1} · ${cats.slice(0,2).join(', ')}${cats.length>2?' +'+(cats.length-2):''}`;
+    let seen=-1;try{seen=JSON.parse(localStorage.getItem('p10.sanx-graphikians.seenDay')??'-1')}catch(e){}
+    if(day>seen){$('#p10New').hidden=false;try{navigator.setAppBadge&&navigator.setAppBadge(t.length)}catch(e){}}
+  }catch(e){}
+}
+
+/* ---------- audio ---------- */
+let au=null,auI=-1;
+function play(i,btn){const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  if(au&&auI===i){if(au.paused){au.play();btn.innerHTML=PAUSE}else{au.pause();btn.innerHTML=PLAY}return}
+  if(au){au.pause();document.querySelectorAll('[data-play]').forEach(b=>b.innerHTML=PLAY)}
+  au=new Audio(AUDIO[i].f);auI=i;au.play();btn.innerHTML=PAUSE;
+  au.ontimeupdate=()=>{const t=document.getElementById('tm'+i);if(t&&au.duration)t.style.width=(au.currentTime/au.duration*100)+'%'};
+  au.onended=()=>{btn.innerHTML=PLAY}}
+
+/* ---------- share / save ---------- */
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+async function fileOf(url,name){const r=await fetch(url);const b=await r.blob();return new File([b],name,{type:b.type||(name.endsWith('.pdf')?'application/pdf':name.endsWith('.png')?'image/png':name.endsWith('.webp')?'image/webp':name.endsWith('.mp3')?'audio/mpeg':'image/jpeg')})}
+async function shareFile(url,name){
+  try{const f=await fileOf(url,name);
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}
+  }catch(e){if(e&&e.name==='AbortError')return}
+  dlFile(url,name);toast('Download ho gaya — WhatsApp mein attach karein');
+}
+async function saveFile(url,name){
+  if(isIOS){toast('Menu mein "Save Image" chuniye');return shareFile(url,name)}
+  dlFile(url,name);toast('Gallery / Downloads mein save ho gaya');
+}
+function dlFile(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+
+/* ---------- viewer ---------- */
+let cur=null;
+function openDoc(d){cur={url:'docs/'+d.f+'.pdf',name:'SANX_'+d.n.replace(/[^\w]+/g,'_')+'.pdf',pdf:1};$('#vTitle').textContent=d.n;
+  $('#vBody').innerHTML=(PAGES[d.f]||[]).map(p=>`<img loading="lazy" src="docs/pages/${p}" alt="">`).join('');$('#vSave').textContent='PDF SAVE';openView()}
+function openImg(m){cur={url:'docs/'+m.f,name:'SANX_'+m.f};$('#vTitle').textContent=m.n;$('#vBody').innerHTML=`<img src="docs/${m.f}" alt="">`;$('#vSave').textContent='GALLERY SAVE';openView()}
+function openView(){show('view');$('#vBody').scrollTop=0;history.pushState({v:1},'',location.pathname+'#view')}
+$('#vBack').onclick=()=>history.back();
+addEventListener('popstate',()=>{if($('#view').classList.contains('on'))show('home')});
+$('#vShare').onclick=()=>cur&&shareFile(cur.url,cur.name);
+$('#vSave').onclick=()=>{if(!cur)return;if(cur.pdf){isIOS?shareFile(cur.url,cur.name):(dlFile(cur.url,cur.name),toast('PDF download ho gaya'))}else saveFile(cur.url,cur.name)};
+
+/* ---------- settings ---------- */
+$('#ver').textContent=VER;
+$('#bSet').onclick=()=>$('#sheet').classList.add('on');
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('on')};
+$('#sLock').onclick=()=>{try{sessionStorage.removeItem('sg-ok')}catch(e){}$('#sheet').classList.remove('on');unlockScreen()};
+$('#sHelp').onclick=()=>{location.href='https://wa.me/919824503600?text='+encodeURIComponent('Namaste Sanx, SANX app ke baare mein madad chahiye.')};
+$('#sPin').onclick=()=>{$('#sheet').classList.remove('on');
+  pinUI('PURANA PIN','Pehle apna abhi ka PIN daaliye','<button class="lnk" id="pBack">CANCEL</button>');$('#pBack').onclick=()=>show('home');
+  onDone=async v=>{if(await hash(v)!==store.g('sg-pin')){shake();$('#pinP').textContent='Galat PIN, dobara try karein';return}
+    newPin(()=>{show('home');toast('Naya PIN set ho gaya')},()=>show('home'))}};
+$('#sOff').onclick=async()=>{
+  if(!('caches' in window)){toast('Is phone par offline save support nahi hai');return}
+  const p=$('#offP'),bar=p.firstElementChild,t=$('#offT');p.style.display='block';let n=0;
+  const c=await caches.open('sg-content-v1');
+  for(const u of ALL){try{if(!(await c.match(u))){const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r)}}catch(e){}n++;bar.style.width=(n/ALL.length*100)+'%';t.textContent=`Download ho raha hai… ${n}/${ALL.length}`}
+  t.textContent='✓ Sab offline ready — internet ke bina bhi chalega';store.s('sg-offline',VER);
+};
+if(store.g('sg-offline')===VER)$('#offT').textContent='✓ Offline ready';
+
+/* ---------- install ---------- */
+let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;installUI()});
+function installUI(){
+  const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(sa){$('#inst').classList.remove('on');return}
+  if(isIOS){$('#instT').textContent='Safari: Share (ya ⋯ → Share) → "Add to Home Screen" → Add';$('#instB').style.display='none';$('#inst').classList.add('on')}
+  else if(bip){$('#instT').textContent='Phone par app ki tarah ek tap mein kholiye';$('#instB').style.display='';$('#inst').classList.add('on');$('#instB').onclick=async()=>{bip.prompt();await bip.userChoice;bip=null;$('#inst').classList.remove('on')}}
+}
+
+/* ---------- service worker ---------- */
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+<script>/* SANX Coming Soon countdowns on home cards (100 Darwaze · Naye Bazaar) */(function(){var L=[['.dzc',Date.parse('2027-01-25T18:30:00Z')],['.nbc',Date.parse('2027-03-06T18:30:00Z')]];function p(n){return(n<10?'0':'')+n}function t(){var now=Date.now();L.forEach(function(x){var ms=Math.max(0,x[1]-now),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3),v=ms>0?('⏳ '+d+' din '+p(h)+':'+p(m)+':'+p(s)+' mein khulega'):'Ab khul gaya!';document.querySelectorAll(x[0]).forEach(function(e){if(e.textContent!==v)e.textContent=v;if(ms<=0){var c=e.closest('.p10');if(c&&c.classList.contains('soon')){c.classList.remove('soon');var i=c.querySelector('small i');if(i)i.textContent='AB LIVE'}}})})}t();setInterval(t,1000)})();</script>
+</body>
+</html>
