@@ -1,12 +1,12 @@
 {
  "built": "2026-12-19",
- "clients": 5,
+ "clients": 6,
  "apps": 4,
  "asks": 2957,
  "connectorCards": 1316,
  "giveCards": 2844,
- "teamPitches": 399,
- "sectors": 12,
+ "teamPitches": 580,
+ "sectors": 13,
  "groups": [
   "BNI",
   "LVB"
