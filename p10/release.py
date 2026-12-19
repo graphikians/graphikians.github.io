@@ -34,6 +34,19 @@ for app in APPS:
         items, per = P.get('items', []), P.get('per', 10) or 10
         if items and P.get('start'):
             d = max(0, (TODAY - d0(P['start'])).days)
+            # RULE: when all asks are used up, start again with a fresh random mix
+            # (every round = all asks in a new shuffled order, same for every run of that round)
+            if (d + 1) * per > len(items):
+                import random
+                full, r = list(items), 0
+                while len(full) < (d + 1) * per:
+                    r += 1
+                    mix = list(items)
+                    random.Random(f"{app}-round-{r}").shuffle(mix)
+                    tail = {x.get('co') for x in full[-per:]}  # no same business twice in one day
+                    mix = [x for x in mix if x.get('co') not in tail] + [x for x in mix if x.get('co') in tail]
+                    full += [dict(x, rr=r) for x in mix]
+                items = full
             P['total'] = len(items)
             P['items'] = items[:(d + 1) * per]
         dump(P, os.path.join(ROOT, app, 'power10.json'))
