@@ -585,6 +585,6 @@ function installUI(){
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
-<script>/* SANX 100 Darwaze countdown on home card */(function(){var T=Date.parse('2027-01-25T18:30:00Z');function t(){var ms=Math.max(0,T-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);document.querySelectorAll('.dzc').forEach(function(e){e.textContent=ms>0?('Khulne mein '+d+' din '+h+' ghante '+m+' min'):'Ab khul gaya!'})}t();setInterval(t,30000);new MutationObserver(t).observe(document.body,{childList:true,subtree:true})})();</script>
+<script>/* SANX 100 Darwaze countdown on home card */(function(){var T=Date.parse('2027-01-25T18:30:00Z');function t(){var ms=Math.max(0,T-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);document.querySelectorAll('.dzc').forEach(function(e){var v=ms>0?('Khulne mein '+d+' din '+h+' ghante '+m+' min'):'Ab khul gaya!';if(e.textContent!==v)e.textContent=v})}t();setInterval(t,1000)})();</script>
 </body>
 </html>
