@@ -26,6 +26,7 @@ env = dict(os.environ, SANX_SRC=SRC)
 subprocess.run([sys.executable, os.path.join(HERE, 'connectors', 'build.py')], check=True, env=env)
 subprocess.run([sys.executable, os.path.join(HERE, 'revenue', 'build.py')], check=True, env=env)
 subprocess.run([sys.executable, os.path.join(HERE, 'offer', 'build.py')], check=True, env=env)
+subprocess.run([sys.executable, os.path.join(HERE, 'fest', 'build.py')], check=True, env=env)
 
 
 import random
@@ -133,4 +134,25 @@ for app in APPS:
     out = {'client': F['client'], 'owner': F['owner'], 'phone': F['phone'], 'logo': 'offer-logo.webp', 'people': people, 'offer': O,
            'left': every - d % every, 'released': TODAY.isoformat()}
     dump(out, os.path.join(ROOT, app, 'offer.json'))
+# --- SANX Festive Gold: each festival opens ~30 days before and closes a few days after ---
+for app in APPS:
+    src = os.path.join(SRC, 'fests', app + '.json')
+    if not os.path.exists(src): continue
+    F = json.load(open(src, encoding='utf-8')); fests = sorted(F.get('fests', []), key=lambda f: f['opens'])
+    live = [f for f in fests if d0(f['opens']) <= TODAY <= d0(f['ends'])]
+    if live: O = dict(live[-1])
+    else:
+        past = [f for f in fests if d0(f['ends']) < TODAY]
+        if not past: continue                                   # nothing opened yet
+        O = dict(past[-1]); O['when'] = O.get('when', '') + ' · AGLA TYOHAAR JALD'   # never empty: keep last campaign until the next is written
+    grp = F.get('group', 'LVB'); people = {}
+    for pid in O.get('cx', {}):
+        pr = BYID.get(pid)
+        if not pr or pr.get('founder') or pr.get('app') == app: continue
+        m = next((x for x in pr.get('members', []) if x.get('group') == grp), None)
+        if not m: continue
+        people[pid] = {'name': m['name'], 'call': m.get('call', m['name'].split()[0]), 'co': pr.get('company', ''), 'cat': pr.get('cat', ''), 'ph': m.get('phone', ''), 'face': face(pid)}
+    O['cx'] = {k: v for k, v in O.get('cx', {}).items() if k in people}
+    dump({'client': F['client'], 'owner': F['owner'], 'phone': F['phone'], 'logo': 'offer-logo.webp', 'people': people, 'offer': O,
+          'released': TODAY.isoformat()}, os.path.join(ROOT, app, 'fest.json'))
 print('released for', TODAY.isoformat())
