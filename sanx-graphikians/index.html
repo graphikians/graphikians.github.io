@@ -250,7 +250,7 @@ button{font:inherit;cursor:pointer}
 
 <script>
 (function(){
-const VER='1.0.1';
+const VER='1.0.2';
 const $=s=>document.querySelector(s);
 const I={
  deck:'<path d="M3 4h18v12H3z"/><path d="M8 20h8M12 16v4"/><path d="m10 8 4 2-4 2z"/>',
@@ -286,7 +286,7 @@ const SECTIONS=[
   {x:'https://claude.ai/artifact/SVTLaXinSgq7hv34CBN57Z',n:'WhatsApp Message Studio PRO',d:'6 languages · 17 categories · AI',i:'desk',tag:'ONLINE',w:1}]}
 ];
 const DOCS=[
- {f:'speech-script',n:'Speech Script + Cue Cards',d:'Networth King · Hinglish · 10:50'}
+ {f:'speech-script',n:'Speech Script + Cue Cards',d:'Networth King · Hinglish · 8 min'}
 ];
 const AUDIO=[{f:'media/finale-thriller-score.mp3',n:'Finale Thriller Score',d:'Thank You ke baad · drop on "I\'m in"'}];
 const IMGS=[
@@ -299,7 +299,7 @@ const IMGS=[
  {f:'specific-ask-lvb-purple.webp',n:'Specific Ask · LVB · Purple',g:'BIG HEADLINE POSTS'},{f:'specific-ask-lvb-white.webp',n:'Specific Ask · LVB · White',g:'BIG HEADLINE POSTS'},
  {f:'general-ask-big-purple.webp',n:'General Ask · Big · Purple',g:'BIG HEADLINE POSTS'},{f:'general-ask-big-white.webp',n:'General Ask · Big · White',g:'BIG HEADLINE POSTS'}
 ];
-const PAGES={"speech-script": ["speech-script-01.webp", "speech-script-02.webp", "speech-script-03.webp", "speech-script-04.webp", "speech-script-05.webp", "speech-script-06.webp", "speech-script-07.webp", "speech-script-08.webp", "speech-script-09.webp", "speech-script-10.webp", "speech-script-11.webp", "speech-script-12.webp", "speech-script-13.webp", "speech-script-14.webp", "speech-script-15.webp", "speech-script-16.webp", "speech-script-17.webp", "speech-script-18.webp", "speech-script-19.webp", "speech-script-20.webp", "speech-script-21.webp", "speech-script-22.webp", "speech-script-23.webp", "speech-script-24.webp", "speech-script-25.webp", "speech-script-26.webp"]};
+const PAGES={"speech-script": ["speech-script-01.webp", "speech-script-02.webp", "speech-script-03.webp", "speech-script-04.webp", "speech-script-05.webp", "speech-script-06.webp", "speech-script-07.webp", "speech-script-08.webp", "speech-script-09.webp", "speech-script-10.webp", "speech-script-11.webp", "speech-script-12.webp", "speech-script-13.webp", "speech-script-14.webp", "speech-script-15.webp", "speech-script-16.webp", "speech-script-17.webp", "speech-script-18.webp", "speech-script-19.webp", "speech-script-20.webp", "speech-script-21.webp", "speech-script-22.webp", "speech-script-23.webp", "speech-script-24.webp", "speech-script-25.webp"]};
 const ALL=[...SECTIONS.flatMap(s=>s.tools.filter(t=>!t.x).map(t=>'tools/'+t.id+'.html')),'tools/power10.html','tools/connectors.html','tools/revenue.html','tools/darwaze.html','tools/bazaar.html','tools/offer.html','tools/fest.html',...DOCS.map(d=>'docs/'+d.f+'.pdf'),...DOCS.flatMap(d=>(PAGES[d.f]||[]).map(p=>'docs/pages/'+p)),...IMGS.map(i=>'docs/'+i.f),...AUDIO.map(a=>a.f)];
 
 /* ---------- helpers ---------- */
@@ -468,7 +468,7 @@ $('#sPin').onclick=()=>{$('#sheet').classList.remove('on');
 $('#sOff').onclick=async()=>{
   if(!('caches' in window)){toast('Is phone par offline save support nahi hai');return}
   const p=$('#offP'),bar=p.firstElementChild,t=$('#offT');p.style.display='block';let n=0;
-  const c=await caches.open('sg-content-v2');
+  const c=await caches.open('sg-content-v3');
   for(const u of ALL){try{if(!(await c.match(u))){const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r)}}catch(e){}n++;bar.style.width=(n/ALL.length*100)+'%';t.textContent=`Download ho raha hai… ${n}/${ALL.length}`}
   t.textContent='✓ Sab offline ready — internet ke bina bhi chalega';store.s('sg-offline',VER);
 };
