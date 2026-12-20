@@ -140,7 +140,9 @@ for app in APPS:
     if not os.path.exists(src): continue
     F = json.load(open(src, encoding='utf-8')); fests = sorted(F.get('fests', []), key=lambda f: f['opens'])
     live = [f for f in fests if d0(f['opens']) <= TODAY <= d0(f['ends'])]
-    if live: O = dict(live[-1])
+    if live:   # overlapping festivals: show the nearest one still ahead (or today); after it, the latest one that is still open
+        ahead = [f for f in live if d0(f['at'][:10]) >= TODAY]
+        O = dict(min(ahead, key=lambda f: f['at']) if ahead else max(live, key=lambda f: f['at']))
     else:
         past = [f for f in fests if d0(f['ends']) < TODAY]
         if not past: continue                                   # nothing opened yet
