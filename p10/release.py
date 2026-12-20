@@ -140,6 +140,7 @@ for app in APPS:
     if not os.path.exists(src): continue
     F = json.load(open(src, encoding='utf-8')); fests = sorted(F.get('fests', []), key=lambda f: f['opens'])
     live = [f for f in fests if d0(f['opens']) <= TODAY <= d0(f['ends'])]
+    if not live: live = []
     if live:   # overlapping festivals: show the nearest one still ahead (or today); after it, the latest one that is still open
         ahead = [f for f in live if d0(f['at'][:10]) >= TODAY]
         O = dict(min(ahead, key=lambda f: f['at']) if ahead else max(live, key=lambda f: f['at']))
@@ -155,6 +156,16 @@ for app in APPS:
         if not m: continue
         people[pid] = {'name': m['name'], 'call': m.get('call', m['name'].split()[0]), 'co': pr.get('company', ''), 'cat': pr.get('cat', ''), 'ph': m.get('phone', ''), 'face': face(pid)}
     O['cx'] = {k: v for k, v in O.get('cx', {}).items() if k in people}
-    dump({'client': F['client'], 'owner': F['owner'], 'phone': F['phone'], 'logo': 'offer-logo.webp', 'people': people, 'offer': O,
-          'released': TODAY.isoformat()}, os.path.join(ROOT, app, 'fest.json'))
+    def withcx(f):
+        f = dict(f); f['cx'] = {k: v for k, v in f.get('cx', {}).items() if k in people}; return f
+    for f in live + [O]:
+        for pid in f.get('cx', {}):
+            pr = BYID.get(pid)
+            if pid in people or not pr or pr.get('founder') or pr.get('app') == app: continue
+            m = next((x for x in pr.get('members', []) if x.get('group') == grp), None)
+            if m: people[pid] = {'name': m['name'], 'call': m.get('call', m['name'].split()[0]), 'co': pr.get('company', ''), 'cat': pr.get('cat', ''), 'ph': m.get('phone', ''), 'face': face(pid)}
+    allc = [withcx(f) for f in sorted(live, key=lambda f: f['at'])] or [withcx(O)]
+    nxt = [{'fest': f['fest'], 'date': f['date'], 'gold': f.get('gold', False)} for f in fests if d0(f['opens']) > TODAY][:6]
+    dump({'client': F['client'], 'owner': F['owner'], 'phone': F['phone'], 'logo': 'offer-logo.webp', 'people': people, 'offer': withcx(O),
+          'all': allc, 'next': nxt, 'released': TODAY.isoformat()}, os.path.join(ROOT, app, 'fest.json'))
 print('released for', TODAY.isoformat())
