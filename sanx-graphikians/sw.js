@@ -1,5 +1,5 @@
 /* SANX Graphikians app service worker */
-const SHELL='sg-shell-v1.0.0', CONTENT='sg-content-v1';
+const SHELL='sg-shell-v1.0.1', CONTENT='sg-content-v2';
 const CORE=['./','index.html','manifest.webmanifest','app/sgx.js','app/img/founder.webp','app/img/logo.webp',
  'app/fonts/Anton.woff2','app/fonts/PJS-500.woff2','app/fonts/PJS-600.woff2','app/fonts/PJS-800.woff2',
  'icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
