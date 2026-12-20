@@ -25,6 +25,7 @@ dump = lambda o, f: json.dump(o, open(f, 'w', encoding='utf-8'), ensure_ascii=Fa
 env = dict(os.environ, SANX_SRC=SRC)
 subprocess.run([sys.executable, os.path.join(HERE, 'connectors', 'build.py')], check=True, env=env)
 subprocess.run([sys.executable, os.path.join(HERE, 'revenue', 'build.py')], check=True, env=env)
+subprocess.run([sys.executable, os.path.join(HERE, 'offer', 'build.py')], check=True, env=env)
 
 
 import random
@@ -104,4 +105,32 @@ for app in APPS:
                 r = R['rows'][i]; R['rows'][i] = {'cps': r['cps'], 't': r.get('t', 0), 'l': r.get('l', '')}   # locked stub
         R['released'] = TODAY.isoformat()
         dump(R, rf)
+# --- SANX Naya Offer: 1 offer every 14 days, only the current one is public ---------
+import base64
+PROF = json.load(open(os.path.join(HERE, 'connectors', 'profiles.json'), encoding='utf-8'))
+BYID = {p['id']: p for p in PROF['people']}
+def face(pid):
+    f = os.path.join(HERE, 'faces', pid + '.webp')
+    return 'data:image/webp;base64,' + base64.b64encode(open(f, 'rb').read()).decode() if os.path.exists(f) else ''
+for app in APPS:
+    src = os.path.join(SRC, 'offers', app + '.json')
+    if not os.path.exists(src): continue
+    F = json.load(open(src, encoding='utf-8')); offers = F.get('offers', [])
+    if not offers or not F.get('start'): continue
+    every = F.get('every', 14); d = (TODAY - d0(F['start'])).days
+    if d < 0: continue
+    n = d // every
+    seq = offers if n < len(offers) else fresh_rounds(offers, n + 1, f"{app}-offers", key=lambda o: o.get('name'), per=1)
+    O = dict(seq[n]); O['no'] = n + 1
+    grp = F.get('group', 'LVB'); people = {}
+    for pid in O.get('cx', {}):
+        pr = BYID.get(pid)
+        if not pr or pr.get('founder') or pr.get('app') == app: continue          # founders never connectors, never yourself
+        m = next((x for x in pr.get('members', []) if x.get('group') == grp), None)
+        if not m: continue                                                         # group wall
+        people[pid] = {'name': m['name'], 'call': m.get('call', m['name'].split()[0]), 'co': pr.get('company', ''), 'cat': pr.get('cat', ''), 'ph': m.get('phone', ''), 'face': face(pid)}
+    O['cx'] = {k: v for k, v in O.get('cx', {}).items() if k in people}
+    out = {'client': F['client'], 'owner': F['owner'], 'phone': F['phone'], 'logo': 'offer-logo.webp', 'people': people, 'offer': O,
+           'left': every - d % every, 'released': TODAY.isoformat()}
+    dump(out, os.path.join(ROOT, app, 'offer.json'))
 print('released for', TODAY.isoformat())
