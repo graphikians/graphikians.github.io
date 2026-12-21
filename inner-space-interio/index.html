@@ -511,6 +511,6 @@ try{fetch('fest.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():
 function lock(a){if(a.classList.contains('soon'))return;a.classList.add('soon');var i=a.querySelector('small i');if(i){i.hidden=false;i.textContent='JALD'}var sp=a.querySelector('.pt>span');if(sp)sp.textContent='Aapke business ke liye taiyaar ho raha hai';a.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById('toast');if(t){t.textContent='Yeh tool jald live hoga — SANX aapke liye taiyaar kar raha hai';t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},2600)}})}
 function go(){var cs=[].slice.call(document.querySelectorAll('a.p10'));if(!cs.length)return setTimeout(go,300);cs.forEach(function(a){var h=a.getAttribute('href')||'';var k=Object.keys(F).filter(function(x){return h.indexOf(x)>-1})[0];if(!k)return;
 fetch(F[k][0],{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){var ok=d&&F[k][1].split(',').some(function(f){var v=d[f];return v&&(!Array.isArray(v)||v.length)});if(!ok)lock(a)}).catch(function(){lock(a)})})}go()})();</script>
-<script src="../p10/promo/promo.js" defer></script>
+<script src="../p10/promo/promo.js?v=4" defer></script>
 </body>
 </html>

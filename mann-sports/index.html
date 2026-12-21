@@ -479,6 +479,6 @@ var hid=w.querySelectorAll('.ufx a.p10').length;if(hid){var b=document.createEle
 b.onclick=function(){w.classList.add('open');b.remove()};w.appendChild(b)}return true}
 var k=0,iv=setInterval(function(){if(run()||++k>60)clearInterval(iv)},250);
 try{fetch('fest.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.offer)return;var o=d.offer,t=setInterval(function(){var el=document.querySelector('.fgs');if(!el)return;clearInterval(t);el.textContent='Abhi: '+o.fest+' · '+o.date.split(' · ')[0]+' · '+o.name;var b=el.parentNode.querySelector('b');if(b)b.textContent=o.fest+' KA CAMPAIGN'},300)}).catch(function(){})}catch(e){}})();</script><!--/UFA-->
-<script src="../p10/promo/promo.js" defer></script>
+<script src="../p10/promo/promo.js?v=4" defer></script>
 </body>
 </html>
