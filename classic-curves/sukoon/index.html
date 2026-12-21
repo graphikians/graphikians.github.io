@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4A0A1C">
+<title>SANX Sukoon</title>
+<style>
+@font-face{font-family:H;src:url(../assets/fonts/archivo-black-latin-400-normal.woff2) format("woff2");font-display:block}@font-face{font-family:L;src:url(../assets/fonts/archivo-latin-700-normal.woff2) format("woff2");font-weight:600}@font-face{font-family:B;src:url(../assets/fonts/archivo-latin-500-normal.woff2) format("woff2");font-weight:400 500}@font-face{font-family:B;src:url(../assets/fonts/archivo-latin-700-normal.woff2) format("woff2");font-weight:600 800}
+:root{--c:#C2185B;--cd:color-mix(in srgb,var(--c) 58%,#000);--c2:color-mix(in srgb,var(--c) 70%,#fff);--cl:color-mix(in srgb,var(--c) 7%,#fff);--cm:color-mix(in srgb,var(--c) 15%,#fff);--ln:color-mix(in srgb,var(--c) 14%,#ece7e1);--ink:#141414;--mut:#666;
+--tex:#FFF9F4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--tex);color:var(--ink);font:500 15.5px/1.55 B,system-ui,sans-serif;padding-bottom:40px;overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit;border:0;background:none}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.an{font-family:H,Impact,sans-serif;font-weight:400;letter-spacing:.4px;line-height:1.02}
+.lb{font:600 11.5px L,B,sans-serif;letter-spacing:1.4px;text-transform:uppercase}
+.w{max-width:760px;margin:0 auto;padding:0 14px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes breathe{0%,100%{transform:scale(.92)}50%{transform:scale(1.06)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:color-mix(in srgb,#FFF9F4 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.top .bk{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--c);color:#fff}
+.top b{display:block;font:400 21px/1 H,sans-serif;letter-spacing:.6px}.top small{font:600 10.5px L,B;letter-spacing:1.3px;color:var(--mut)}
+.hero{margin:14px 0 0;border-radius:28px;padding:22px 20px;color:#fff;background:linear-gradient(140deg,var(--cd),var(--c) 60%,var(--c2));position:relative;overflow:hidden;animation:up .5s both}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#ffffff33,transparent 65%);animation:breathe 6s ease-in-out infinite}
+.hero .lb{opacity:.85}.hero h1{font:400 clamp(40px,11vw,64px)/.98 H,sans-serif;margin:8px 0 8px;letter-spacing:.5px}.hero p{margin:0;max-width:430px;opacity:.95}
+.hero .lotus{position:absolute;right:16px;top:18px;width:74px;height:74px;opacity:.95;animation:float 4s ease-in-out infinite}
+.stk{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.stk div{background:#ffffff22;border:1px solid #ffffff44;border-radius:14px;padding:8px 12px}.stk b{font:400 26px/1 H,sans-serif;display:block}.stk small{font:600 10px L,B;letter-spacing:1.1px;opacity:.9}
+.sec{margin:22px 2px 10px;display:flex;align-items:center;gap:10px;color:var(--c)}.sec::after{content:'';flex:1;height:1.5px;background:linear-gradient(90deg,var(--ln),transparent)}
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.md{background:#fff;border:1.5px solid var(--ln);border-radius:18px;padding:10px 4px;text-align:center;transition:.2s}.md span{font-size:26px;display:block;line-height:1.2}.md small{font:600 10.5px/1.25 L,B;letter-spacing:.3px;color:#444;display:block;margin-top:4px}
+.md.on{border-color:var(--c);background:var(--cl);transform:translateY(-2px)}
+.sug{display:none;margin-top:10px;background:var(--cl);border:1.5px solid var(--cm);border-radius:18px;padding:12px 14px;align-items:center;gap:12px}.sug.on{display:flex;animation:up .35s both}.sug p{margin:0;flex:1;font-size:14.5px}.sug button{background:var(--c);color:#fff;border-radius:12px;padding:9px 14px;font:600 12px L,B;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ex{position:relative;text-align:left;background:#fff;border:1.5px solid var(--ln);border-radius:22px;padding:14px;overflow:hidden;animation:up .5s both;box-shadow:0 14px 26px -24px var(--c)}
+.ex .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--cd),var(--c));margin-bottom:10px}.ex .ic svg{width:24px;height:24px}
+.ex b{display:block;font:400 21px/1.05 H,sans-serif;letter-spacing:.4px}.ex p{margin:4px 0 8px;font-size:13px;line-height:1.4;color:#444}
+.ex .tm{font:600 10.5px L,B;letter-spacing:1.2px;color:var(--c);background:var(--cl);border-radius:8px;padding:3px 8px}
+.ex .dn{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;background:#1f9d63;color:#fff;display:none;place-items:center}.ex.done .dn{display:grid}.ex .dn svg{width:13px;height:13px}
+.note{margin-top:22px;font-size:12.5px;color:var(--mut);text-align:center;line-height:1.5}
+/* player */
+#pl{position:fixed;inset:0;z-index:50;background:var(--tex);display:none;flex-direction:column}
+#pl.on{display:flex;animation:up .3s both}
+.ph{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 8px}
+.ph .x{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:#fff;border:1.5px solid var(--ln)}
+.ph b{flex:1;font:400 20px H,sans-serif;letter-spacing:.5px}
+.ph .snd{height:40px;border-radius:13px;padding:0 12px;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--ln);font:600 11px L,B;letter-spacing:1px}
+.ph .snd.on{background:var(--c);color:#fff;border-color:var(--c)}
+.bar{height:5px;margin:0 14px;border-radius:9px;background:var(--cm);overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cd),var(--c));transition:width .4s}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 20px;text-align:center;gap:14px}
+.cue{font:400 clamp(30px,9vw,46px)/1.05 H,sans-serif;letter-spacing:.6px;color:var(--cd);min-height:1.1em}
+.sub{max-width:420px;font-size:16px;color:#333;min-height:3em}
+.cnt{font:400 64px/1 H,sans-serif;color:var(--c)}
+.ctl{display:flex;gap:10px;justify-content:center;padding:12px 14px calc(18px + env(safe-area-inset-bottom))}
+.ctl button{height:52px;border-radius:16px;padding:0 22px;font:600 13px L,B;letter-spacing:1.2px;display:flex;align-items:center;gap:8px}
+.ctl .p{background:linear-gradient(135deg,var(--cd),var(--c));color:#fff;box-shadow:0 14px 26px -14px var(--c)}.ctl .s{background:#fff;border:1.5px solid var(--ln)}
+/* visuals */
+.orb{width:min(64vw,280px);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center}
+.orb .r{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--c2),var(--c) 55%,var(--cd));box-shadow:0 30px 60px -30px var(--c),inset 0 0 40px #ffffff44;transform:scale(.55);transition:transform 4s cubic-bezier(.45,0,.55,1)}
+.orb .h{position:absolute;inset:-14px;border-radius:50%;border:2px dashed var(--cm)}
+.orb b{position:relative;color:#fff;font:400 44px H,sans-serif}
+.mode{display:flex;gap:6px;background:#fff;border:1.5px solid var(--ln);border-radius:14px;padding:4px}.mode button{border-radius:10px;padding:7px 12px;font:600 11px L,B;letter-spacing:1px}.mode button.on{background:var(--c);color:#fff}
+.eyebox{width:min(86vw,360px);height:220px;border-radius:24px;background:#fff;border:1.5px solid var(--ln);position:relative;overflow:hidden}
+.dot{position:absolute;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--c2),var(--c));box-shadow:0 0 0 8px var(--cm);left:calc(50% - 14px);top:calc(50% - 14px);transition:left 1.4s ease-in-out,top 1.4s ease-in-out}
+.fig{width:min(60vw,240px);height:auto}
+.fig *{transform-box:fill-box}
+.fig .hd{transform-origin:50% 100%}.fig .aL{transform-origin:100% 0}.fig .aR{transform-origin:0 0}.fig .tr{transform-origin:50% 100%}
+.a-tilt .hd{animation:tilt 4s ease-in-out infinite}@keyframes tilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-24deg)}75%{transform:rotate(24deg)}}
+.a-sh .aL,.a-sh .aR,.a-sh .hd{animation:sh 2s ease-in-out infinite}@keyframes sh{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.a-up .aL{animation:upL 3s ease-in-out infinite}.a-up .aR{animation:upR 3s ease-in-out infinite}@keyframes upL{0%,100%{transform:rotate(0)}50%{transform:rotate(150deg)}}@keyframes upR{0%,100%{transform:rotate(0)}50%{transform:rotate(-150deg)}}
+.a-tw .tr{animation:tw 4s ease-in-out infinite}@keyframes tw{0%,100%{transform:skewX(0)}25%{transform:skewX(-14deg)}75%{transform:skewX(14deg)}}
+.a-wr .aL{animation:wrL 2.4s ease-in-out infinite}.a-wr .aR{animation:wrR 2.4s ease-in-out infinite}@keyframes wrL{0%,100%{transform:rotate(80deg)}50%{transform:rotate(100deg)}}@keyframes wrR{0%,100%{transform:rotate(-80deg)}50%{transform:rotate(-100deg)}}
+.a-pw{animation:float 3s ease-in-out infinite}
+.ring{width:120px;height:120px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:380px}
+.chips button{width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid var(--ln);font:400 24px H,sans-serif;color:var(--mut);transition:.2s}
+.chips button.on{background:var(--c);border-color:var(--c);color:#fff;transform:scale(1.06)}
+.gt{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px}
+.gt textarea{width:100%;border:1.5px solid var(--ln);border-radius:16px;padding:12px 14px;font:500 15px/1.45 B,sans-serif;background:#fff;resize:none;min-height:58px;outline:none}
+.gt textarea:focus{border-color:var(--c)}
+.old{max-width:420px;width:100%;text-align:left;font-size:13.5px;color:#444;max-height:24vh;overflow:auto}
+.old div{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:8px 10px;margin-top:6px}.old b{font:600 10.5px L,B;letter-spacing:1px;color:var(--c)}
+.win{font:400 clamp(48px,14vw,80px)/.95 H,sans-serif;color:var(--c)}
+body.pl #msx-home,body.pl #acx-home,body.pl #sgx-home{display:none!important}
+.fig.st .bn{display:none}
+@media(max-width:380px){.moods{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero h1{font-size:clamp(32px,9vw,50px)}.ex b{font-size:17px}.top b{font-size:17px}.cue{font-size:clamp(24px,7vw,36px)}.win{font-size:clamp(36px,11vw,60px)}</style>
+</head>
+<body>
+<div class="top"><a class="bk" href="../" aria-label="Wapas"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a><div><b>SANX SUKOON</b><small>2 MINUTE · TENSION DOOR · DIMAAG TAAZA</small></div></div>
+<div class="w" id="app"></div>
+<div id="pl"><div class="ph"><button class="x" id="px" aria-label="Band karo"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button><b id="pt"></b><button class="snd on" id="ps"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg><span>AWAAZ</span></button></div><div class="bar"><i id="pb"></i></div><div class="stage" id="st"></div><div class="ctl" id="pc"></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const P={wind:'<path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/>',user:'<circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M7 11l5-2 5 2M9 21l3-6 3 6"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',hand:'<path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7 6 6 0 0 1-5-3l-2.5-4a1.5 1.5 0 0 1 2.5-1.6L8 15"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',check:'<path d="M20 6L9 17l-5-5"/>',play:'<path d="M6 4l14 8-14 8z"/>',pause:'<path d="M7 4h3v16H7zM14 4h3v16h-3z"/>',next:'<path d="M5 4l10 8-10 8zM19 5v14"/>'};
+const I=n=>`<svg class="i" viewBox="0 0 24 24">${P[n]}</svg>`;
+const KEY='sanx-sukoon';let ST={};try{ST=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(_){}};
+ST.days=ST.days||[];ST.done=ST.done||{};ST.notes=ST.notes||[];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function streak(){let n=0;const d=new Date();if(!ST.days.includes(today()))d.setDate(d.getDate()-1);for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(ST.days.includes(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
+const EX=[
+ {k:'saans',ic:'wind',n:'SAANS',t:'Dabbe wali saans. Gussa aur ghabrahat 2 minute mein shaant.',m:'2 MIN'},
+ {k:'stretch',ic:'user',n:'DESK STRETCH',t:'Kursi par baith ke 6 aasaan stretch. Gardan, kandhe, peeth.',m:'2 MIN'},
+ {k:'aankh',ic:'eye',n:'AANKH KA AARAM',t:'Screen ki thakaan door. Dot ke peeche aankhein ghumaao.',m:'90 SEC'},
+ {k:'grounding',ic:'hand',n:'5-4-3-2-1',t:'Jab mann bahut bhaage. Aas-paas dekho, chhuo, suno.',m:'2 MIN'},
+ {k:'power',ic:'bolt',n:'POWER POSE',t:'Badi meeting ya call se pehle 2 minute ka aatma-vishwas.',m:'2 MIN'},
+ {k:'shukriya',ic:'heart',n:'SHUKRIYA NOTE',t:'Aaj ki 3 achhi baatein. Din ka ant halka.',m:'1 MIN'}];
+const MOODS=[['😫','Bahut tension','saans'],['😤','Gussa','saans'],['😩','Thakaan','stretch'],['👀','Aankhein thaki','aankh'],['🤯','Mann bhaag raha','grounding'],['😬','Badi meeting','power'],['🙂','Theek hoon','shukriya'],['😴','Neend aa rahi','stretch']];
+function home(){
+ const s=streak(),tot=Object.values(ST.done).reduce((a,b)=>a+b,0);
+ $('#app').innerHTML=`<section class="hero"><svg class="lotus" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M32 50c-8-6-12-14-12-22 6 2 10 6 12 12 2-6 6-10 12-12 0 8-4 16-12 22z" fill="#ffffff22"/><path d="M32 50c-6-8-6-20 0-30 6 10 6 22 0 30z" fill="#ffffff33"/><path d="M32 50C22 50 10 44 6 34c8-2 16 2 20 8M32 50c10 0 22-6 26-16-8-2-16 2-20 8"/><path d="M14 56h36"/></svg>
+ <span class="lb">SIRF 2 MINUTE</span><h1>THODA<br>SUKOON</h1><p>Business ki bhaag-daud mein ek chhota break. Ek exercise chuno, phone ke saath karo, aur taaza dimaag se wapas kaam par.</p>
+ <div class="stk"><div><b>${s}</b><small>DIN KI STREAK</small></div><div><b>${tot}</b><small>KUL SUKOON PAL</small></div></div></section>
+ <div class="sec"><span class="lb">AAJ MANN KAISA HAI?</span></div>
+ <div class="moods">${MOODS.map((m,i)=>`<button class="md" data-m="${i}"><span>${m[0]}</span><small>${m[1]}</small></button>`).join('')}</div>
+ <div class="sug" id="sug"></div>
+ <div class="sec"><span class="lb">6 SUKOON EXERCISE</span></div>
+ <div class="grid">${EX.map((x,i)=>`<button class="ex ${ST.done[x.k]&&ST.days.includes(today())&&ST.last&&ST.last[x.k]===today()?'done':''}" data-x="${x.k}" style="animation-delay:${i*.05}s"><span class="dn">${I('check')}</span><div class="ic">${I(x.ic)}</div><b>${x.n}</b><p>${x.t}</p><span class="tm">${x.m}</span></button>`).join('')}</div>
+ <p class="note">Ye aaram ke liye halki exercises hain, ilaaj nahi. Agar tension ya takleef bahut zyada ho to doctor ya apno se baat karein.<br><br>Sanx is human and can make mistakes.</p>`;
+ document.querySelectorAll('.md').forEach(b=>b.onclick=()=>{document.querySelectorAll('.md').forEach(x=>x.classList.remove('on'));b.classList.add('on');const m=MOODS[+b.dataset.m],x=EX.find(e=>e.k===m[2]);const g=$('#sug');g.innerHTML=`<p><b>${m[1]}?</b> Abhi ${x.n} kijiye, ${x.m.toLowerCase()} mein farak mehsoos hoga.</p><button data-x="${x.k}">SHURU</button>`;g.classList.add('on');g.querySelector('button').onclick=()=>open(x.k)});
+ document.querySelectorAll('.ex').forEach(b=>b.onclick=()=>open(b.dataset.x));
+}
+/* ---------- sound ---------- */
+let AC=null,SND=true,VOICE=null;
+function tone(f=528,d=.9,v=.12){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,AC.currentTime);g.gain.linearRampToValueAtTime(v,AC.currentTime+.05);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(_){}}
+function say(t){if(!SND||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));const vs=speechSynthesis.getVoices();u.voice=vs.find(v=>/hi-IN/i.test(v.lang))||vs.find(v=>/en-IN/i.test(v.lang))||null;u.lang=u.voice?u.voice.lang:'hi-IN';u.rate=.92;speechSynthesis.speak(u)}catch(_){}}
+$('#ps').onclick=()=>{SND=!SND;$('#ps').classList.toggle('on',SND);if(!SND&&'speechSynthesis' in window)speechSynthesis.cancel()};
+/* ---------- player ---------- */
+let T=[],RUN=null,PAUSED=false,CUR=null;
+function clearT(){T.forEach(clearTimeout);T=[];if(RUN)clearInterval(RUN);RUN=null}
+function close(){clearT();if('speechSynthesis' in window)speechSynthesis.cancel();$('#pl').classList.remove('on');document.body.style.overflow='';document.body.classList.remove('pl');home()}
+$('#px').onclick=close;
+function prog(p){$('#pb').style.width=Math.min(100,p*100)+'%'}
+function finish(k){clearT();ST.done[k]=(ST.done[k]||0)+1;ST.last=ST.last||{};ST.last[k]=today();if(!ST.days.includes(today()))ST.days.push(today());ST.days=ST.days.slice(-120);save();prog(1);tone(660,1.2);setTimeout(()=>tone(880,1.4),250);
+ const s=streak();$('#st').innerHTML=`<div class="win">SHABAASH!</div><div class="sub">2 minute aapne apne liye nikaale. Ye sabse achha investment hai.</div><div class="stk" style="justify-content:center"><div style="background:var(--cl);border-color:var(--cm);color:var(--cd)"><b>${s}</b><small>DIN KI STREAK</small></div></div>`;say('Shabaash! Aapne apne liye do minute nikaale.');
+ $('#pc').innerHTML=`<button class="s" id="again">${I('play')}PHIR SE</button><button class="p" id="fin">${I('check')}HO GAYA</button>`;$('#again').onclick=()=>open(k);$('#fin').onclick=close}
+/* steps runner: [{cue,sub,sec,on}] */
+function runSteps(k,steps,vis){let i=0,left=0,total=steps.reduce((a,s)=>a+s.sec,0),gone=0;PAUSED=false;
+ const show=()=>{const s=steps[i];$('#cue').textContent=s.cue;$('#sub').innerHTML=s.sub||'';left=s.sec;if(s.on)s.on();tone(s.f||528,.7,.09);say(s.cue.toLowerCase()+'. '+(s.say||s.sub||''))};
+ show();$('#cnt')&&($('#cnt').textContent=left);
+ RUN=setInterval(()=>{if(PAUSED)return;left--;gone++;prog(gone/total);if($('#cnt'))$('#cnt').textContent=Math.max(0,left);if(left<=0){i++;if(i>=steps.length)return finish(k);show()}},1000);
+ $('#pc').innerHTML=`<button class="s" id="pp">${I('pause')}RUKO</button><button class="p" id="nx">${I('next')}AAGE</button>`;
+ $('#pp').onclick=()=>{PAUSED=!PAUSED;$('#pp').innerHTML=PAUSED?I('play')+'CHALU':I('pause')+'RUKO'};
+ $('#nx').onclick=()=>{gone+=left;left=0;i++;if(i>=steps.length)return finish(k);prog(gone/total);show()}}
+function fig(cls){return `<svg class="fig ${cls}" viewBox="0 0 200 220" fill="none" stroke="var(--c)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><g class="bn"><rect x="40" y="150" width="120" height="14" rx="7" fill="var(--cm)" stroke="none"/><path d="M70 164v40M130 164v40" stroke="var(--cm)"/></g><g class="tr"><path d="M100 82v66"/><g class="hd"><circle cx="100" cy="56" r="20" fill="var(--cl)"/></g><g class="aL"><path d="${/st/.test(cls)?'M100 96l-48-34':'M100 92l-36 34'}"/></g><g class="aR"><path d="${/st/.test(cls)?'M100 96l48-34':'M100 92l36 34'}"/></g></g><path d="M100 148l-24 8v40M100 148l24 8v40"/></svg>`}
+function open(k){clearT();CUR=k;const x=EX.find(e=>e.k===k);$('#pt').textContent=x.n;prog(0);$('#pl').classList.add('on');document.body.style.overflow='hidden';document.body.classList.add('pl');
+ const st=$('#st');
+ if(k==='saans'){let mode=ST.mode||'box';
+  const draw=()=>{st.innerHTML=`<div class="mode"><button data-m="box" class="${mode==='box'?'on':''}">DABBA 4-4-4-4</button><button data-m="478" class="${mode==='478'?'on':''}">SHAANT 4-7-8</button></div><div class="orb"><div class="h"></div><div class="r" id="r"></div><b id="cnt">4</b></div><div class="cue" id="cue">TAIYAAR?</div><div class="sub" id="sub">Seedhe baithiye, kandhe dheele.</div>`;
+   st.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;ST.mode=mode;save();clearT();draw();start()})};
+  const start=()=>{const r=()=>$('#r');const ph=mode==='box'?[['SAANS LO',4,'Naak se dheere saans andar',1.06,4],['ROKO',4,'Saans rok ke rakhiye',1.06,.1],['CHHODO',4,'Muh se dheere bahar',.55,4],['ROKO',4,'Khaali rukiye',.55,.1]]:[['SAANS LO',4,'Naak se dheere saans andar',1.06,4],['ROKO',7,'Saans rok ke rakhiye',1.06,.1],['CHHODO',8,'Muh se "whoosh" karke bahar',.55,8]];
+   const cyc=mode==='box'?6:4,steps=[];for(let c=0;c<cyc;c++)ph.forEach(p=>steps.push({cue:p[0],sub:p[2]+` · ${c+1}/${cyc}`,say:'',sec:p[1],f:p[0]==='SAANS LO'?432:p[0]==='CHHODO'?324:528,on:()=>{const e=r();if(e){e.style.transitionDuration=p[4]+'s';e.style.transform=`scale(${p[3]})`}}}));runSteps(k,steps)};
+  draw();$('#pc').innerHTML=`<button class="p" id="go">${I('play')}SHURU KARO</button>`;$('#go').onclick=start;return}
+ if(k==='stretch'){const S=[['GARDAN JHUKAO','Sir dheere baayein, phir daayein. Jhatka nahi.','a-tilt'],['KANDHE UPAR','Kandhe kaan tak upar, phir dheere neeche.','a-sh'],['HAATH UPAR','Dono haath sir ke upar, ungliyan jodo, khincho.','a-up'],['PEETH GHUMAO','Kursi par baithe-baithe dheere daayein-baayein.','a-tw'],['KALAAI GHUMAO','Haath aage, kalaai gol-gol ghumao.','a-wr'],['SEEDHE BAITHO','Peeth seedhi, gehri saans, muskurao.','a-pw']];
+  st.innerHTML=`<div id="fg">${fig(S[0][2])}</div><div class="cue" id="cue"></div><div class="sub" id="sub"></div><div class="cnt" id="cnt"></div>`;
+  runSteps(k,S.map(s=>({cue:s[0],sub:s[1],sec:20,on:()=>{$('#fg').innerHTML=fig(s[2])}})));return}
+ if(k==='aankh'){st.innerHTML=`<div class="eyebox"><div class="dot" id="dt"></div></div><div class="cue" id="cue"></div><div class="sub" id="sub"></div><div class="cnt" id="cnt"></div>`;
+  const mv=(path)=>{let j=0;const go=()=>{const p=path[j++%path.length],d=$('#dt');if(!d)return;d.style.left=`calc(${p[0]}% - 14px)`;d.style.top=`calc(${p[1]}% - 14px)`;T.push(setTimeout(go,1500))};go()};
+  const circ=[];for(let a=0;a<12;a++)circ.push([50+38*Math.cos(a*Math.PI/6),50+38*Math.sin(a*Math.PI/6)]);
+  runSteps(k,[{cue:'DAAYEIN-BAAYEIN',sub:'Sirf aankhein ghumaao, sir nahi. Dot ke peeche.',sec:15,on:()=>{clearT2();mv([[10,50],[90,50]])}},{cue:'UPAR-NEECHE',sub:'Dot ke saath upar aur neeche.',sec:15,on:()=>{clearT2();mv([[50,12],[50,88]])}},{cue:'GOL GHUMAO',sub:'Dheere-dheere gol chakkar.',sec:15,on:()=>{clearT2();mv(circ)}},{cue:'PALKEIN JHAPKAO',sub:'Tez-tez 15 baar palkein jhapkaiye.',sec:10,on:()=>{clearT2();mv([[50,50]])}},{cue:'DOOR DEKHO',sub:'Screen se nazar hatao, 20 feet door kisi cheez ko dekho.',sec:20,on:()=>{clearT2()}},{cue:'HATHELI SE DHAKO',sub:'Hatheliyan ragdo, garam karo, aankhon par rakho. Andhera aur aaram.',sec:15,on:()=>{clearT2()}}]);return}
+ if(k==='grounding'){const G=[[5,'DEKHO','Aas-paas ki 5 cheezein dekhiye. Har ek par tap kijiye.'],[4,'CHHUO','4 cheezein chhuiye: mez, kapda, kursi, phone.'],[3,'SUNO','3 awaazein suniye, dhyaan se.'],[2,'SOONGHO','2 khushboo mehsoos kijiye, chai, hawa, kuch bhi.'],[1,'SWAAD','1 swaad mehsoos kijiye. Ek ghoont paani bhi chalega.']];let i=0;
+  const show=()=>{const g=G[i];prog(i/G.length);st.innerHTML=`<div class="cnt">${g[0]}</div><div class="cue">${g[1]}</div><div class="sub">${g[2]}</div><div class="chips">${Array.from({length:g[0]},(_,j)=>`<button>${j+1}</button>`).join('')}</div>`;tone(528,.6,.08);say(g[0]+' cheezein '+g[1].toLowerCase()+'. '+g[2]);
+   let c=0;st.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;b.classList.add('on');c++;tone(600+c*60,.35,.07);if(c===g[0])T.push(setTimeout(()=>{i++;i>=G.length?finish(k):show()},700))})};
+  show();$('#pc').innerHTML=`<button class="s" id="nx">${I('next')}AAGE</button>`;$('#nx').onclick=()=>{i++;i>=G.length?finish(k):show()};return}
+ if(k==='power'){const A=['Main taiyaar hoon.','Maine ye pehle bhi kiya hai, phir karunga.','Mera kaam logon ki madad karta hai.','Main shaant hoon, mera dimaag saaf hai.','Aaj ka din mera hai.','Main jeet ke liye khada hoon.'];
+  st.innerHTML=`<div>${fig('a-pw st')}</div><div class="cue" id="cue"></div><div class="sub" id="sub"></div><div class="cnt" id="cnt"></div>`;
+  runSteps(k,[{cue:'SEEDHE KHADE HO',sub:'Pair kandhe jitne door, seena khula, sir upar.',sec:20}].concat(A.map(a=>({cue:'DOHRAAO',sub:'<b>"'+a+'"</b><br>Dheere, mann mein ya zor se.',say:a,sec:16}))).concat([{cue:'GEHRI SAANS',sub:'Ab muskurao. Aap taiyaar ho.',sec:4}]));return}
+ if(k==='shukriya'){prog(0);const old=ST.notes.slice(-5).reverse();
+  st.innerHTML=`<div class="cue">AAJ KI 3 ACHHI BAATEIN</div><div class="sub">Chhoti ya badi, koi bhi. Jaise "customer ne shukriya kaha" ya "ghar ka khaana".</div><div class="gt"><textarea id="g1" placeholder="1. Aaj achha hua ki..."></textarea><textarea id="g2" placeholder="2. Main shukraguzaar hoon..."></textarea><textarea id="g3" placeholder="3. Kal ke liye ek achhi baat..."></textarea></div>${old.length?`<div class="old"><span class="lb" style="color:var(--mut)">PICHHLI BAATEIN</span>${old.map(n=>`<div><b>${n.d}</b><br>${n.t.map(t=>t.replace(/[<>&]/g,'')).join(' · ')}</div>`).join('')}</div>`:''}`;
+  $('#pc').innerHTML=`<button class="p" id="sv">${I('heart')}SAVE KARO</button>`;
+  $('#sv').onclick=()=>{const t=['#g1','#g2','#g3'].map(s=>$(s).value.trim()).filter(Boolean);if(!t.length){$('#g1').focus();$('#g1').placeholder='Kam se kam ek baat likhiye 🙂';return}ST.notes.push({d:today(),t});ST.notes=ST.notes.slice(-60);save();finish(k)};return}
+}
+function clearT2(){T.forEach(clearTimeout);T=[]}
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+home();
+</script>
+</body>
+</html>
