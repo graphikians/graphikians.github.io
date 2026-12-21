@@ -63,6 +63,26 @@ APPS = {
   'helper': "<script>window.SGX={tool:'connectors'};</script>\n<script src=\"../app/sgx.js\"></script>",
   'homeBtn': False, 'h1': '1',
  },
+ 'inner-space-interio': {
+  'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
+  'color': '#282D36', 'ink': '#1E2229', 'paper': '#fff', 'hero': 'linear-gradient(135deg,#1E2229,#282D36 55%,#55606F)', 'theme': '#ffffff',
+  'fonts': '@font-face{font-family:H;src:url(../app/fonts/Sora-800.woff2) format("woff2");font-display:block}'
+           '@font-face{font-family:L;src:url(../app/fonts/Manrope-800.woff2) format("woff2");font-weight:600}'
+           '@font-face{font-family:B;src:url(../app/fonts/Manrope-500.woff2) format("woff2");font-weight:400 500}'
+           '@font-face{font-family:B;src:url(../app/fonts/Manrope-700.woff2) format("woff2");font-weight:600 800}',
+  'helper': "<script>window.SGX={tool:'connectors'};</script>\n<script src=\"../app/sgx.js\"></script>",
+  'homeBtn': False, 'h1': '.7', 'tabs': '.86',
+ },
+ 'ace-electronics': {
+  'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
+  'color': '#0A2090', 'ink': '#16161D', 'paper': '#fff', 'hero': 'linear-gradient(135deg,#0A2090,#2B2FA8 60%,#E5007E)', 'theme': '#ffffff',
+  'fonts': '@font-face{font-family:H;src:url(../app/fonts/Unbounded-700.woff2) format("woff2");font-display:block}'
+           '@font-face{font-family:L;src:url(../app/fonts/DMSans-800.woff2) format("woff2");font-weight:600}'
+           '@font-face{font-family:B;src:url(../app/fonts/DMSans-500.woff2) format("woff2");font-weight:400 500}'
+           '@font-face{font-family:B;src:url(../app/fonts/DMSans-700.woff2) format("woff2");font-weight:600 800}',
+  'helper': "<script>window.SGX={tool:'connectors'};</script>\n<script src=\"../app/sgx.js\"></script>",
+  'homeBtn': False, 'h1': '.6', 'tabs': '.86',
+ },
 }
 
 

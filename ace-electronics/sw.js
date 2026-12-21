@@ -1,0 +1,16 @@
+/* Ace Electronics app service worker */
+const SHELL='aee-shell-v1.0.0', CONTENT='aee-content-v1';
+const CORE=["./", "index.html", "manifest.webmanifest", "app/sgx.js", "app/img/owner.webp", "app/img/logo.webp", "app/fonts/Unbounded-700.woff2", "app/fonts/DMSans-500.woff2", "app/fonts/DMSans-700.woff2", "app/fonts/DMSans-800.woff2", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>(k.startsWith('aee-shell-')&&k!==SHELL)||(k.startsWith('aee-content-')&&k!==CONTENT)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{
+  const r=e.request; if(r.method!=='GET')return;
+  const u=new URL(r.url); if(u.origin!==location.origin)return;
+  const path=u.pathname;
+  // app shell + helper: network first (gets updates), cache fallback
+  if(r.mode==='navigate'&&(!/\/tools\//.test(path)||/power10|connectors|revenue|darwaze|bazaar|offer|fest|sukoon|games|promo/.test(path)) || /\/app\/sgx\.js$/.test(path) || /power10|connectors|revenue|darwaze|bazaar|offer|fest|sukoon|games|promo|\/p10\/faces\//.test(path)){
+    e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(SHELL).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('index.html'))));return;
+  }
+  // tools, documents, images, fonts: cache first, then network (and keep a copy)
+  e.respondWith(caches.match(r,{ignoreSearch:true}).then(m=>m||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(/\/(tools|docs|media)\//.test(path)?CONTENT:SHELL).then(c=>c.put(r,cp))}return res})));
+});

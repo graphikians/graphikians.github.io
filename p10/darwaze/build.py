@@ -4,7 +4,7 @@ Uses the same per-app theme config as SANX Connectors (p10/connectors/build.py A
 import os, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 s = importlib.util.spec_from_file_location('cb', os.path.join(HERE, '..', 'connectors', 'build.py')); cb = importlib.util.module_from_spec(s); s.loader.exec_module(cb)
-PAGE = {'mann-sports': 'tools/darwaze.html', 'ace-telecom': 'tools/darwaze.html', 'classic-curves': 'darwaze/index.html', 'sanx-graphikians': 'tools/darwaze.html'}
+PAGE = {'mann-sports': 'tools/darwaze.html', 'ace-telecom': 'tools/darwaze.html', 'classic-curves': 'darwaze/index.html', 'inner-space-interio': 'tools/darwaze.html', 'ace-electronics': 'tools/darwaze.html', 'sanx-graphikians': 'tools/darwaze.html'}
 tpl = open(os.path.join(HERE, 'teaser.html'), encoding='utf-8').read()
 for app, cfg in cb.APPS.items():
     page = PAGE.get(app) or os.path.join(os.path.dirname(cfg['page']), 'darwaze.html')
