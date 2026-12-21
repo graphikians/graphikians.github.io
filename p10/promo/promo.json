@@ -19,23 +19,20 @@
  "points": [
   [
    "crown",
-   "Full BUSINESS GOLD package",
-   "Aapke business ke liye poora premium kit, ek saath"
+   "Full Business Gold",
+   "Poora premium kit"
   ],
   [
    "web",
-   "Pro website design included",
-   "Aapke brand ki multipage website, enquiry form ke saath"
+   "Website design",
+   "Included"
   ],
   [
-   "spark",
-   "Cinematic Hyper Code AI",
-   "Har tool aapke business ke naam, logo aur colours mein"
-  ],
-  [
-   "clock",
-   "Sirf 26 January 2027 tak",
-   "Uske baad wapas ₹25,000"
+   "lock",
+   "Early bird price",
+   "Aapke liye locked"
   ]
- ]
+ ],
+ "eyebrow": "AAPKA EARLY BIRD REWARD",
+ "line": "Aapne <b>Networth Gold</b> early bird mein claim kiya hai, isliye <b>Business Gold</b> package bhi aapko <b>early bird price</b> pe milega, regular price pe nahi."
 }
