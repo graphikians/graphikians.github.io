@@ -1,0 +1,41 @@
+{
+ "on": true,
+ "key": "eb-business-gold-2027",
+ "badge": "EARLY BIRD",
+ "name": "BUSINESS GOLD",
+ "price": "4,999",
+ "was": "25,000",
+ "sub": "Website design bhi included",
+ "ends": "2027-01-26",
+ "wa": "919824503600",
+ "hide": [
+  "classic-curves"
+ ],
+ "who": {
+  "mann-sports": "Yogeshbhai (Mann Sports)",
+  "ace-telecom": "Bhupeshbhai (ACE Telecom)",
+  "sanx-graphikians": ""
+ },
+ "points": [
+  [
+   "crown",
+   "Full BUSINESS GOLD package",
+   "Aapke business ke liye poora premium kit, ek saath"
+  ],
+  [
+   "web",
+   "Pro website design included",
+   "Aapke brand ki multipage website, enquiry form ke saath"
+  ],
+  [
+   "spark",
+   "Cinematic Hyper Code AI",
+   "Har tool aapke business ke naam, logo aur colours mein"
+  ],
+  [
+   "clock",
+   "Sirf 26 January 2027 tak",
+   "Uske baad wapas ₹25,000"
+  ]
+ ]
+}

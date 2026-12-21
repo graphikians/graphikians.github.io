@@ -1,5 +1,5 @@
 /* SANX Graphikians app service worker */
-const SHELL='sg-shell-v1.0.2', CONTENT='sg-content-v3';
+const SHELL='sg-shell-v1.0.2p', CONTENT='sg-content-v3';
 const CORE=['./','index.html','manifest.webmanifest','app/sgx.js','app/img/founder.webp','app/img/logo.webp',
  'app/fonts/Anton.woff2','app/fonts/PJS-500.woff2','app/fonts/PJS-600.woff2','app/fonts/PJS-800.woff2',
  'icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
@@ -10,7 +10,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(r.url); if(u.origin!==location.origin)return;
   const path=u.pathname;
   // app shell + helper: network first (gets updates), cache fallback
-  if(r.mode==='navigate'&&(!/\/tools\//.test(path)||/power10|connectors|revenue|darwaze|bazaar|offer|fest|sukoon|games/.test(path)) || /\/app\/sgx\.js$/.test(path) || /power10|connectors|revenue|darwaze|bazaar|offer|fest|sukoon|games|\/p10\/faces\//.test(path)){
+  if(r.mode==='navigate'&&(!/\/tools\//.test(path)||/power10|connectors|revenue|darwaze|bazaar|offer|fest|sukoon|games|promo/.test(path)) || /\/app\/sgx\.js$/.test(path) || /power10|connectors|revenue|darwaze|bazaar|offer|fest|sukoon|games|promo|\/p10\/faces\//.test(path)){
     e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(SHELL).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('index.html'))));return;
   }
   // tools, documents, images, fonts: cache first, then network (and keep a copy)
