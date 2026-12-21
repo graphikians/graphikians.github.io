@@ -13,7 +13,7 @@ for app, cfg in cb.APPS.items():
     html = (tpl.replace('%%FONTS%%', cfg['fonts']).replace('%%COLOR%%', cfg['color']).replace('%%PAPER%%', cfg['paper'])
             .replace('%%THEME%%', cfg['theme']).replace('%%HELPER%%', helper).replace('%%UP%%', cfg['up']).replace('%%HOME%%', cfg['home']))
     if float(cfg.get('h1', '1')) < 1:
-        html = html.replace('</style>', '.hero h1{font-size:clamp(32px,9vw,50px)}.ex b{font-size:17px}.top b{font-size:17px}.cue{font-size:clamp(24px,7vw,36px)}.win{font-size:clamp(36px,11vw,60px)}</style>', 1)
+        html = html.replace('</style>', '.hero h1{font-size:clamp(32px,9vw,50px)}.ex b{font-size:17px}.top b{font-size:17px}.hst small,.facts small{letter-spacing:.4px}.hhero h1{font-size:clamp(38px,10vw,56px)}.xc b{font-size:18px}</style>', 1)
     out = os.path.join(ROOT, app, page); os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w', encoding='utf-8').write(html)
     print(app, '->', page)
