@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SANX Break Games — builds the 5 break games page (3 min per hour) for every client app (theme from p10/connectors/build.py APPS)
+"""SANX Break Games — builds the break games page (10 min per hour) for every client app (theme from p10/connectors/build.py APPS)
 and copies each client's logo (p10/offer/logos/<app>.webp -> <app>/offer-logo.webp).
 Content lives in the private vault (offers/<app>.json); p10/release.py writes the public <app>/offer.json for today."""
 import os, shutil, importlib.util
