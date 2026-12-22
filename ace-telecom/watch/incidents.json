@@ -1,0 +1,681 @@
+{
+ "scan": "2026-12-22T17:30",
+ "next": "2026-12-28",
+ "window": "14 Nov – 22 Dec 2026",
+ "incidents": [
+  {
+   "id": "w01",
+   "kind": "theft",
+   "level": 98,
+   "date": "2026-12-19",
+   "time": "1 AM – 5 AM",
+   "area": "Mehta Market, Bardoli",
+   "city": "Bardoli",
+   "dist": "Surat district",
+   "lat": 21.122,
+   "lng": 73.112,
+   "title": "Bardoli jewellery showroom — padosi dukaan ki deewar kaat ke ₹10 Cr+ ki chori",
+   "what": "Gang ne raat ko bagal ki garment shop ka shutter toda, common wall mein cutter se chhed kiya, vault gas-cutter se khola aur 8–10 kg sona + bahut saari chaandi le gayi. CCTV ke wire pehle hi kaat diye the. Police ko shak hai gang ne mahino tak recce kiya.",
+   "loss": "Reported ₹10–20 Cr (police estimate abhi final nahi)",
+   "gaps": [
+    "Raat ko market mein koi nahi — alarm bajne wala koi system nahi tha",
+    "Common wall + vault pe vibration / seismic sensor nahi",
+    "CCTV kaat diye gaye — tamper alert ya cloud backup kisi ko nahi gaya"
+   ],
+   "fix": [
+    "Ajax intrusion alarm + vault seismic sensor (wall kaatte hi siren + phone call)",
+    "CCTV tamper alert + 24×7 central monitoring",
+    "Cloud / offsite recording — DVR le jaane pe bhi video bache",
+    "Night arming schedule + owner mobile app"
+   ],
+   "sol": [
+    "Intrusion Alarm",
+    "Central Monitoring",
+    "CCTV"
+   ],
+   "targets": [
+    {
+     "c": "Jewellers & bullion",
+     "a": "Bardoli",
+     "q": "https://www.google.com/maps/search/jewellers+in+Bardoli"
+    },
+    {
+     "c": "Jewellers",
+     "a": "Navsari",
+     "q": "https://www.google.com/maps/search/jewellers+in+Navsari"
+    },
+    {
+     "c": "Jewellers",
+     "a": "Surat (Zaveri Bazaar, Ghod Dod Rd)",
+     "q": "https://www.google.com/maps/search/jewellers+in+Surat"
+    },
+    {
+     "c": "Gold loan & finance offices",
+     "a": "Bardoli · Navsari",
+     "q": "https://www.google.com/maps/search/gold+loan+Bardoli"
+    },
+    {
+     "c": "Mobile & electronics showrooms",
+     "a": "Bardoli",
+     "q": "https://www.google.com/maps/search/mobile+showroom+Bardoli"
+    },
+    {
+     "c": "Shops sharing walls in same market",
+     "a": "Mehta Market area",
+     "q": "https://www.google.com/maps/search/shops+Mehta+Market+Bardoli"
+    }
+   ],
+   "hook": "Chor main darwaze se nahi, BAGAL ki deewar se aaye.",
+   "tips": [
+    "Vault aur common wall pe vibration sensor lagwao",
+    "CCTV tamper hote hi alert phone pe aaye",
+    "Recording cloud pe bhi save ho"
+   ],
+   "msg": "Namaste {name} ji, Bhupesh Patel, ACE Telecom (Navsari) se.\n\nBardoli ki jewellery chori ki khabar aapne suni hogi — chor bagal ki dukaan ki deewar kaat ke andar aaye aur pehle CCTV band kar diye.\n\nIsi tarah ki entry ko rokne ke liye hum 3 cheezein check karte hain:\n1) Vault / common wall pe vibration sensor\n2) CCTV tamper hote hi mobile pe alert\n3) Raat ko auto-arm alarm + 24×7 monitoring\n\nIs hafte aapke showroom ka FREE security check karwa sakte hain — 20 minute, koi charge nahi. Kab aaun?\n\n+91 97272 22517 · www.acetelecom.co.in",
+   "call": "Sir, Bardoli wali chori mein chor deewar se aaye the — aapke showroom ki common wall pe abhi koi sensor hai?",
+   "src": "https://indianexpress.com/article/cities/ahmedabad/surat-bardoli-shagun-gold-jewellers-heist-gang-gondal-link-11015527",
+   "srcname": "Indian Express",
+   "img": "theft",
+   "pattern": "Police ke mutabik isi tarah ki koshish 30 Nov ko Gondal mein bhi hui — same gang ka shak. Matlab ye pattern doosre shehron mein dohraya ja sakta hai."
+  },
+  {
+   "id": "w02",
+   "kind": "fire",
+   "level": 97,
+   "sensitive": true,
+   "date": "2026-12-20",
+   "time": "Subah ~7:58",
+   "area": "RJD Textile Park, Ichhapore",
+   "city": "Surat",
+   "dist": "Surat",
+   "lat": 21.165,
+   "lng": 72.645,
+   "title": "Ichhapore furniture godown mein aag — 9 workers ki jaan gayi",
+   "what": "Teen manzila building ke ground floor par furniture aur foam ka godown tha. Upar so rahe workers tak dhuaan pahucha; building mein ek hi seedhi thi. Prathmik shak short-circuit ka hai. Police ne SIT banayi hai.",
+   "loss": "9 workers ki maut (dukhad)",
+   "gaps": [
+    "Godown mein smoke detector / fire alarm se jaldi chetavni nahi mili",
+    "Upar so rahe logon tak koi hooter / alert nahi pahucha",
+    "Ek hi seedhi — bahar nikalne ka doosra raasta nahi"
+   ],
+   "fix": [
+    "Addressable fire alarm — smoke milte hi har floor pe hooter",
+    "Sleeping area mein alag smoke detectors",
+    "Alarm owner ke phone pe bhi (central monitoring)",
+    "Fire safety audit + exit plan"
+   ],
+   "sol": [
+    "Fire Alarm",
+    "Central Monitoring"
+   ],
+   "targets": [
+    {
+     "c": "Furniture & foam godowns",
+     "a": "Ichhapore · Hazira Rd",
+     "q": "https://www.google.com/maps/search/furniture+warehouse+Ichhapore+Surat"
+    },
+    {
+     "c": "Textile park units",
+     "a": "Ichhapore · Kadodara",
+     "q": "https://www.google.com/maps/search/textile+park+Surat"
+    },
+    {
+     "c": "Units jahan workers raat ko rukte hain",
+     "a": "Sachin · Pandesara GIDC",
+     "q": "https://www.google.com/maps/search/Sachin+GIDC+Surat+factory"
+    },
+    {
+     "c": "Sofa / mattress makers",
+     "a": "Surat",
+     "q": "https://www.google.com/maps/search/sofa+manufacturer+Surat"
+    }
+   ],
+   "hook": "Dhuaan aag se pehle maarta hai. Pehli chetavni sabse zaroori hai.",
+   "tips": [
+    "Har floor pe smoke detector + hooter",
+    "Jahan log sote hain wahan alag detector",
+    "Alarm seedha owner ke phone pe"
+   ],
+   "msg": "Namaste {name} ji, Bhupesh Patel, ACE Telecom se.\n\nIchhapore ki dukhad ghatna ke baad hum Surat ke godown aur units ke liye ek FREE fire-safety check kar rahe hain — koi bechne ka dabav nahi.\n\nHum dekhenge: smoke detector kahan zaroori hain, raat ko alarm kis tak pahuchega, aur exit plan.\n\nAgar aapke yahan workers raat ko rukte hain, to ye check zaroor karwaiye. Kab aa sakte hain?\n\n+91 97272 22517",
+   "call": "Sir, Ichhapore ke baad hum free fire check kar rahe hain — aapke yahan raat ko staff rukta hai?",
+   "src": "https://www.thehindu.com/news/national/gujarat/several-killed-blaze-furniture-warehouse-in-surat-at-gujarat-on-december-20-2026/article71837496.ece",
+   "srcname": "The Hindu",
+   "img": "fire",
+   "pattern": "Pichhle 5 hafte mein Surat area mein 4 badi aag (Sachin GIDC, Kharwasa, Ichhapore, Pandesara) — sab godown / factory, zyada tar raat ko."
+  },
+  {
+   "id": "w03",
+   "kind": "fire",
+   "level": 84,
+   "date": "2026-12-22",
+   "time": "Dopahar",
+   "area": "Pandesara GIDC",
+   "city": "Surat",
+   "dist": "Surat",
+   "lat": 21.145,
+   "lng": 72.835,
+   "title": "Pandesara GIDC scrap godown mein bhayankar aag — 15+ fire engines",
+   "what": "Scrap warehouse mein aag itni tez thi ki dhuaan door tak dikha. 15 se zyada gaadiyan pahuchi. Kaaran aur nuksaan abhi saamne nahi aaye.",
+   "loss": "Abhi pata nahi",
+   "gaps": [
+    "Bade godown mein jaldi chetavni ka system",
+    "Aas-paas ke units tak aag failne ka khatra",
+    "Raat / chhutti mein koi dekhne wala nahi"
+   ],
+   "fix": [
+    "Godown ke liye beam / smoke detectors",
+    "Alarm + CCTV central monitoring",
+    "Thermal / smoke alert phone pe"
+   ],
+   "sol": [
+    "Fire Alarm",
+    "CCTV",
+    "Central Monitoring"
+   ],
+   "targets": [
+    {
+     "c": "Godowns & scrap yards",
+     "a": "Pandesara GIDC",
+     "q": "https://www.google.com/maps/search/warehouse+Pandesara+GIDC+Surat"
+    },
+    {
+     "c": "Dyeing & printing mills",
+     "a": "Pandesara",
+     "q": "https://www.google.com/maps/search/dyeing+mill+Pandesara"
+    },
+    {
+     "c": "Neighbouring units same road",
+     "a": "Pandesara GIDC",
+     "q": "https://www.google.com/maps/search/Pandesara+GIDC+factory"
+    }
+   ],
+   "hook": "Bagal wale godown ki aag aapki deewar tak kitni der mein aayegi?",
+   "tips": [
+    "Godown mein smoke / beam detector",
+    "Raat ko alarm seedha phone pe",
+    "Har mahine alarm test"
+   ],
+   "msg": "Namaste {name} ji, Bhupesh Patel, ACE Telecom se.\n\nAaj Pandesara GIDC ke scrap godown mein badi aag lagi. Isi area mein hone ki wajah se aapke unit ka FREE fire-alarm check offer kar rahe hain — 20 minute.\n\nHum batayenge kahan detector zaroori hai aur raat ko alarm aap tak kaise pahuche.\n\n+91 97272 22517",
+   "call": "Sir, aaj Pandesara mein aag lagi — aapke unit mein fire alarm raat ko kisko alert karta hai?",
+   "src": "https://www.bhaskarenglish.in/local/gujarat/surat/news/surat-pandesara-gidc-scrap-warehouse-fire-emergency-latest-140064112.html",
+   "srcname": "Divya Bhaskar English",
+   "img": "fire"
+  },
+  {
+   "id": "w04",
+   "kind": "home",
+   "level": 80,
+   "date": "2026-12-21",
+   "time": "Raat",
+   "area": "Bungalow society, Kim (Olpad)",
+   "city": "Kim",
+   "dist": "Surat district",
+   "lat": 21.4,
+   "lng": 72.93,
+   "title": "Kim ki bungalow society — family bahar gayi, ₹5 lakh+ ki chori",
+   "what": "Parivaar bahargaam gaya tha. Teen chor society mein aaram se ghoomte CCTV mein dikhe aur ghar se sona, chaandi, cash le gaye. Society ki suraksha pe sawaal uthe.",
+   "loss": "₹5 lakh+ (reported)",
+   "gaps": [
+    "CCTV ne record kiya, par kisi ko alert nahi gaya",
+    "Society gate pe entry control nahi",
+    "Band ghar mein intrusion alarm nahi"
+   ],
+   "fix": [
+    "Ghar ke liye Ajax wireless alarm — mobile pe alert + siren",
+    "Society gate: boom barrier + visitor entry",
+    "CCTV night motion alert guard / committee ko",
+    "Video door phone"
+   ],
+   "sol": [
+    "Intrusion Alarm",
+    "Boom Barrier",
+    "CCTV",
+    "Home Automation"
+   ],
+   "targets": [
+    {
+     "c": "Bungalow & villa societies",
+     "a": "Kim · Kosamba",
+     "q": "https://www.google.com/maps/search/bungalow+society+Kim+Surat"
+    },
+    {
+     "c": "Society committees / builders",
+     "a": "Olpad · Kamrej",
+     "q": "https://www.google.com/maps/search/residential+society+Kamrej"
+    },
+    {
+     "c": "NRI-owned bungalows (band ghar)",
+     "a": "Navsari · Bardoli",
+     "q": "https://www.google.com/maps/search/bungalows+Navsari"
+    }
+   ],
+   "hook": "CCTV ne chor ko dekha. Par kisi ko bataya nahi.",
+   "tips": [
+    "Bahar jaao to alarm ARM karo",
+    "CCTV motion alert guard ke phone pe",
+    "Society gate pe visitor entry"
+   ],
+   "msg": "Namaste {name} ji, Bhupesh Patel, ACE Telecom se.\n\nKim ki society mein family bahar thi aur chor araam se andar aa gaye — CCTV ne record to kiya, par alert kisi ko nahi gaya.\n\nSociety ke liye hum FREE security walk-through karte hain: gate entry, night CCTV alert, aur band gharon ke liye wireless alarm.\n\nCommittee ke saath 20 minute mil sakte hain?\n\n+91 97272 22517",
+   "call": "Society mein CCTV hai — par raat ko koi andar aaye to alert kisko jaata hai?",
+   "src": "https://pinewz.com/gujarati/video/gujarat/surat-theft-in-kaim-village-loot-of-over-5-lakh-captured-on-cctv-1797831069697",
+   "srcname": "Pinewz",
+   "img": "home"
+  },
+  {
+   "id": "w05",
+   "kind": "home",
+   "level": 74,
+   "date": "2026-11-28",
+   "time": "Din mein",
+   "area": "Society, Jalalpore",
+   "city": "Navsari",
+   "dist": "Navsari",
+   "lat": 20.95,
+   "lng": 72.905,
+   "title": "Jalalpore — nakli courier ban ke ghar mein ghusa, mangalsutra chheena",
+   "what": "Aaropi ne ek resident ke naam ka nakli courier envelope banaya aur darwaza khulwa ke mangalsutra chheen liya. Police ne Dec mein use pakda — wo kai rajyon mein 36 maamlon mein shaamil bataya gaya.",
+   "loss": "Mangalsutra (value reported nahi)",
+   "gaps": [
+    "Darwaza kholne se pehle visitor ko dekhne ka tareeka nahi",
+    "Society gate pe courier / visitor entry nahi",
+    "Ghar mein panic button nahi"
+   ],
+   "fix": [
+    "Video door phone — bina darwaza khole baat",
+    "Society gate visitor management",
+    "Panic button + alarm"
+   ],
+   "sol": [
+    "Home Automation",
+    "Access Control",
+    "Intrusion Alarm"
+   ],
+   "targets": [
+    {
+     "c": "Housing societies",
+     "a": "Jalalpore · Navsari",
+     "q": "https://www.google.com/maps/search/society+Jalalpore+Navsari"
+    },
+    {
+     "c": "Apartments with senior citizens",
+     "a": "Navsari",
+     "q": "https://www.google.com/maps/search/apartment+Navsari"
+    },
+    {
+     "c": "Builders (new projects)",
+     "a": "Navsari",
+     "q": "https://www.google.com/maps/search/builders+in+Navsari"
+    }
+   ],
+   "hook": "Courier wala sach mein courier wala hai? Darwaza kholne se pehle dekh lo.",
+   "tips": [
+    "Video door phone se pehle dekho",
+    "Gate pe har visitor ki entry",
+    "Ghar mein panic button"
+   ],
+   "msg": "Namaste {name} ji, Bhupesh Patel, ACE Telecom (Navsari) se.\n\nJalalpore mein ek aadmi nakli courier ban ke ghar mein ghusa tha. Isliye hum Navsari ki societies ke liye video door phone + gate visitor entry ka FREE demo de rahe hain.\n\nKhaas kar jin gharon mein bade-buzurg akele rehte hain. Demo kab rakhein?\n\n+91 97272 22517",
+   "call": "Aapki society mein courier / visitor ko gate pe kaun check karta hai?",
+   "src": "https://timesofindia.indiatimes.com/city/surat/treasure-hunt-ends-for-parcel-pirate-linked-to-36-crimes/articleshow/136634500.cms",
+   "srcname": "Times of India",
+   "img": "home",
+   "pattern": "Navsari LCB ne 11 Dec ko Jalalpore ki ek aur gharfod chori bhi solve ki — aaropi pehle paidal ghoom ke recce karta tha, phir latch todta tha."
+  },
+  {
+   "id": "w06",
+   "kind": "insider",
+   "level": 78,
+   "date": "2026-12-08",
+   "time": "Showroom hours",
+   "area": "Jewellery showroom",
+   "city": "Surat",
+   "dist": "Surat",
+   "lat": 21.19,
+   "lng": 72.83,
+   "title": "Surat showroom ka salesman ₹5.5 Cr ki gold chains le gaya — CCTV se pakda gaya",
+   "what": "Showroom ke ek salesman ko CCTV mein jewellery box khol ke shakki harkat karte dekha gaya. Poochne par chori qubool ki; jaanch mein badi raqam ki chains gaayab nikli.",
+   "loss": "₹5.5 Cr (reported)",
+   "gaps": [
+    "Andar ka aadmi — stock tak sabki pahuch",
+    "Counter / strong-room pe roz video audit nahi",
+    "Kaun kab safe khola, iska record nahi"
+   ],
+   "fix": [
+    "Counter-level HD cameras + face view",
+    "Strong room access control (sirf authorised, har entry ka log)",
+    "Daily stock count ke time video bookmark",
+    "Time attendance se staff record"
+   ],
+   "sol": [
+    "CCTV",
+    "Access Control",
+    "Time Attendance"
+   ],
+   "targets": [
+    {
+     "c": "Jewellery showrooms",
+     "a": "Surat",
+     "q": "https://www.google.com/maps/search/jewellery+showroom+Surat"
+    },
+    {
+     "c": "Diamond offices",
+     "a": "Varachha · Mahidharpura",
+     "q": "https://www.google.com/maps/search/diamond+office+Varachha+Surat"
+    },
+    {
+     "c": "Jewellers",
+     "a": "Navsari · Bilimora",
+     "q": "https://www.google.com/maps/search/jewellers+Bilimora"
+    }
+   ],
+   "hook": "Har chor bahar se nahi aata.",
+   "tips": [
+    "Strong room mein sirf card / face se entry",
+    "Counter pe HD camera, face clear",
+    "Roz stock count video pe"
+   ],
+   "msg": "Namaste {name} ji, Bhupesh Patel, ACE Telecom se.\n\nSurat ke ek showroom mein andar ke staff ne hi crore ki chains nikaal li thi — CCTV ki wajah se pakda gaya.\n\nHum jewellers ke liye 'inside-theft' check karte hain: counter camera angle, strong room access log aur daily stock video. FREE, 20 minute. Kab aaun?\n\n+91 97272 22517",
+   "call": "Sir, aapke strong room mein kaun kab gaya — iska record hai?",
+   "src": "https://theprint.in/india/surat-showroom-salesman-decamps-with-rs-5-50-crore-gold-chains/3128729/",
+   "srcname": "ThePrint",
+   "img": "insider"
+  },
+  {
+   "id": "w07",
+   "kind": "fire",
+   "level": 76,
+   "date": "2026-12-20",
+   "time": "Raat ~2:30",
+   "area": "Manda, near Sarigam (Umargam)",
+   "city": "Sarigam",
+   "dist": "Valsad",
+   "lat": 20.29,
+   "lng": 72.78,
+   "title": "Sarigam ke paas plastic units mein raat ko aag — 2–3 units jal gayi",
+   "what": "Ek plastic-packaging unit mein lagi aag bagal ki units tak fail gayi. Umargam, Vapi aur Sarigam ki teams ko kaabu paane mein lagbhag 4 ghante lage. Koi ghayal nahi.",
+   "loss": "Machinery + maal jal gaya (figure nahi)",
+   "gaps": [
+    "Raat ko unit band — aag der se pata chali",
+    "Ek unit ki aag padosi units tak",
+    "Fire alarm ka signal bahar kisi ko nahi"
+   ],
+   "fix": [
+    "Fire alarm + remote alert (owner + guard)",
+    "Night CCTV with smoke / flame view",
+    "Estate-level central monitoring"
+   ],
+   "sol": [
+    "Fire Alarm",
+    "Central Monitoring",
+    "CCTV"
+   ],
+   "targets": [
+    {
+     "c": "Plastic & packaging units",
+     "a": "Sarigam GIDC",
+     "q": "https://www.google.com/maps/search/plastic+factory+Sarigam"
+    },
+    {
+     "c": "Units in Umargam GIDC",
+     "a": "Umargam",
+     "q": "https://www.google.com/maps/search/Umargam+GIDC+factory"
+    },
+    {
+     "c": "Chemical units",
+     "a": "Vapi GIDC",
+     "q": "https://www.google.com/maps/search/Vapi+GIDC+chemical+company"
+    }
+   ],
+   "hook": "Aag ek unit mein lagi. Nuksaan teen units ka hua.",
+   "tips": [
+    "Raat ko alarm owner ke phone pe",
+    "Godown mein smoke detector",
+    "Estate ke saath monitoring"
+   ],
+   "msg": "Namaste {name} ji, Bhupesh Patel, ACE Telecom se.\n\nSarigam ke paas raat ko ek unit ki aag bagal ki units tak pahuch gayi. Aapke unit ke liye FREE fire-alarm + night alert check offer kar rahe hain.\n\n+91 97272 22517",
+   "call": "Raat 2 baje aapke unit mein aag lage to sabse pehle kisko pata chalega?",
+   "src": "https://howtosurvive.in/umargam-sarigam-plastic-units-night-fire-2026-12-20",
+   "srcname": "HowToSurvive",
+   "img": "fire"
+  },
+  {
+   "id": "w08",
+   "kind": "fire",
+   "level": 66,
+   "date": "2026-12-12",
+   "time": "Din",
+   "area": "Plastics raw-material company",
+   "city": "Valsad",
+   "dist": "Valsad",
+   "lat": 20.61,
+   "lng": 72.93,
+   "title": "Valsad ki plastic raw-material company mein badi aag",
+   "what": "Plastics raw material ki company mein aag lagi; kam se kam 6 fire tenders lage. Koi casualty report nahi.",
+   "loss": "Report nahi",
+   "gaps": [
+    "Highly flammable stock",
+    "Jaldi detection",
+    "Aas-paas units ko alert"
+   ],
+   "fix": [
+    "Fire alarm + flame / smoke detection",
+    "CCTV + central monitoring"
+   ],
+   "sol": [
+    "Fire Alarm",
+    "CCTV"
+   ],
+   "targets": [
+    {
+     "c": "Plastic & chemical units",
+     "a": "Valsad GIDC",
+     "q": "https://www.google.com/maps/search/Valsad+GIDC+company"
+    },
+    {
+     "c": "Warehouses",
+     "a": "Valsad · Atul",
+     "q": "https://www.google.com/maps/search/warehouse+Valsad"
+    }
+   ],
+   "hook": "Flammable stock = har minute keemti.",
+   "tips": [
+    "Stock area mein smoke detector",
+    "Alarm control room tak",
+    "Monthly drill"
+   ],
+   "msg": "Namaste {name} ji, Bhupesh Patel, ACE Telecom se.\n\nValsad mein plastic raw-material company mein aag ke baad, hum is area ke units ka FREE fire-alarm check kar rahe hain. 20 minute, koi charge nahi.\n\n+91 97272 22517",
+   "call": "Aapke raw material store mein smoke detector hai?",
+   "src": "https://www.latestly.com/agency-news/india-news-gujarat-massive-fire-breaks-out-at-a-plastic-manufacturing-company-in-valsad-dousing-ops-underway-7236618.html",
+   "srcname": "LatestLY (ANI)",
+   "img": "fire"
+  },
+  {
+   "id": "w09",
+   "kind": "temple",
+   "level": 70,
+   "date": "2026-12-06",
+   "time": "Aadhi raat",
+   "area": "Dudheshwar Mahadev Mandir, Jhadeshwar",
+   "city": "Bharuch",
+   "dist": "Bharuch",
+   "lat": 21.73,
+   "lng": 73.02,
+   "title": "Bharuch — mandir mein pujari ko kamre mein band kar chori",
+   "what": "Chaar naqabposh deewar kood ke andar aaye, pujari ke kamre ki kundi bahar se laga di, chaandi ke 2 naag aur daan-peti ki raqam le gaye. Sab CCTV mein record hua.",
+   "loss": "Chaandi ke naag + daan-peti (Diwali se jama)",
+   "gaps": [
+    "CCTV ne record kiya par raat ko alert / siren nahi",
+    "Daan-peti pe sensor nahi",
+    "Boundary wall pe detection nahi"
+   ],
+   "fix": [
+    "Night intrusion alarm + siren",
+    "Daan-peti / garbhagriha pe sensor",
+    "CCTV live alert trustees ke phone pe",
+    "Perimeter beam"
+   ],
+   "sol": [
+    "Intrusion Alarm",
+    "CCTV",
+    "Central Monitoring"
+   ],
+   "targets": [
+    {
+     "c": "Mandir & trusts",
+     "a": "Bharuch · Ankleshwar",
+     "q": "https://www.google.com/maps/search/temple+Bharuch"
+    },
+    {
+     "c": "Mandir & trusts",
+     "a": "Navsari · Gandevi",
+     "q": "https://www.google.com/maps/search/temple+Navsari"
+    },
+    {
+     "c": "Jain derasar & gurudwara",
+     "a": "Surat · Navsari",
+     "q": "https://www.google.com/maps/search/jain+temple+Navsari"
+    }
+   ],
+   "hook": "Bhagwan ke ghar ko bhi raat ka pehredaar chahiye.",
+   "tips": [
+    "Raat ko garbhagriha pe alarm",
+    "Daan-peti pe sensor",
+    "CCTV alert trustee ke phone pe"
+   ],
+   "msg": "Jai Shree Krishna {name} ji, Bhupesh Patel, ACE Telecom (Navsari) se.\n\nBharuch ke Dudheshwar Mahadev mandir mein raat ko chori hui — CCTV ne record kiya par kisi ko alert nahi gaya.\n\nMandir aur trusts ke liye hum FREE security sewa-check karte hain: raat ka alarm, daan-peti sensor, aur trustees ke phone pe alert.\n\nKab aa sakte hain?\n\n+91 97272 22517",
+   "call": "Raat ko mandir mein koi ghuse to trustee ko turant pata chalega?",
+   "src": "https://ndtv.in/gujarat-news/gujarat-bharuch-jhadeshwar-dudheshwar-mahadev-temple-theft-silver-naag-daanpeti-12424455",
+   "srcname": "NDTV India",
+   "img": "temple"
+  },
+  {
+   "id": "w10",
+   "kind": "fire",
+   "level": 72,
+   "date": "2026-11-18",
+   "time": "Raat ~9 PM",
+   "area": "Hojivala Road, Sachin GIDC",
+   "city": "Surat",
+   "dist": "Surat",
+   "lat": 21.09,
+   "lng": 72.86,
+   "title": "Sachin GIDC textile factory raakh — 100 machines, crores ka nuksaan",
+   "what": "Track-pant / T-shirt banane wali factory band hone ke kuch der baad aag lagi; 20+ fire tenders raat bhar lage. Report ke mutabik wahan sirf chhote extinguishers the, koi aur fire system nahi dikha.",
+   "loss": "Crores — ~100 machines + ₹1 Cr+ ka maal (manager ke mutabik)",
+   "gaps": [
+    "Factory band hote hi koi dekhne wala nahi",
+    "Sirf extinguishers — detector / alarm nahi",
+    "Lift shaft se aag upar ke floors tak"
+   ],
+   "fix": [
+    "Addressable fire alarm har floor",
+    "After-hours alarm owner + guard ke phone pe",
+    "CCTV + central monitoring"
+   ],
+   "sol": [
+    "Fire Alarm",
+    "Central Monitoring",
+    "CCTV"
+   ],
+   "targets": [
+    {
+     "c": "Garment & textile factories",
+     "a": "Sachin GIDC",
+     "q": "https://www.google.com/maps/search/garment+factory+Sachin+GIDC"
+    },
+    {
+     "c": "Embroidery & weaving units",
+     "a": "Sachin · Hojivala",
+     "q": "https://www.google.com/maps/search/embroidery+unit+Sachin+Surat"
+    },
+    {
+     "c": "Textile godowns",
+     "a": "Ring Road markets",
+     "q": "https://www.google.com/maps/search/textile+godown+Surat"
+    }
+   ],
+   "hook": "Factory 8:30 ko band hui. Aag 8:45 ko lagi.",
+   "tips": [
+    "Band hone ke baad bhi alarm ON",
+    "Fire alarm har floor",
+    "Alert owner ke mobile pe"
+   ],
+   "msg": "Namaste {name} ji, Bhupesh Patel, ACE Telecom se.\n\nSachin GIDC ki ek textile factory band hone ke 15 minute baad jal gayi — wahan sirf extinguishers the.\n\nAapke unit ka FREE fire check: detectors, hooter aur after-hours alert. 20 minute.\n\n+91 97272 22517",
+   "call": "Factory band hone ke baad aag lage to aapko kaise pata chalega?",
+   "src": "https://www.bhaskarenglish.in/local/gujarat/surat/news/sumiro-textile-factory-fire-sachin-gidc-surat-blaze-control-139734081.html",
+   "srcname": "Divya Bhaskar English",
+   "img": "fire"
+  },
+  {
+   "id": "w11",
+   "kind": "fire",
+   "level": 58,
+   "date": "2026-11-14",
+   "time": "Din",
+   "area": "Kharwasa Canal Road (ANG Society ke paas)",
+   "city": "Surat",
+   "dist": "Surat",
+   "lat": 21.135,
+   "lng": 72.885,
+   "title": "Kharwasa Canal Road — textile waste (chindi) godown mein aag",
+   "what": "Lagbhag do bigha mein jama chindi mein aag tezi se faili; 9 fire tenders lage. Storage kathit taur par bina permission ka tha. Paas ki society mein dehshat.",
+   "loss": "Report nahi",
+   "gaps": [
+    "Khule mein flammable stock",
+    "Paas mein residential society",
+    "Jaldi detection nahi"
+   ],
+   "fix": [
+    "CCTV + night monitoring for yards",
+    "Society side pe smoke alert"
+   ],
+   "sol": [
+    "CCTV",
+    "Fire Alarm"
+   ],
+   "targets": [
+    {
+     "c": "Textile waste & recycling yards",
+     "a": "Surat outskirts",
+     "q": "https://www.google.com/maps/search/textile+waste+godown+Surat"
+    },
+    {
+     "c": "Societies near godowns",
+     "a": "Kharwasa · Dindoli",
+     "q": "https://www.google.com/maps/search/society+Dindoli+Surat"
+    }
+   ],
+   "hook": "Godown ki aag ghar tak pahuch sakti hai.",
+   "tips": [
+    "Yard pe night CCTV",
+    "Society side smoke alert",
+    "Flammable stock ka separate area"
+   ],
+   "msg": "Namaste {name} ji, Bhupesh Patel, ACE Telecom se.\n\nKharwasa mein chindi godown ki aag ke baad, society aur godowns ke liye FREE safety check offer kar rahe hain.\n\n+91 97272 22517",
+   "call": "Aapki society ke paas koi godown hai? Raat ko wahan dhuaan uthe to aapko kaise pata chalega?",
+   "src": "https://www.indiatoday.in/cities/other-cities/story/surat-warehouse-fire-nine-tenders-textile-waste-store-kharwasa-canal-road-3038761-2026-11-14",
+   "srcname": "India Today",
+   "img": "fire"
+  }
+ ],
+ "rules": [
+  "Victim business / logon ka naam kabhi post ya status mein nahi",
+  "Jahan jaan gayi ho wahan sirf awareness + dukh — koi offer nahi",
+  "Har mauke pe FREE security check — darr nahi, madad"
+ ],
+ "sources": [
+  "Times of India · Surat",
+  "Indian Express · Ahmedabad",
+  "The Hindu",
+  "India Today",
+  "Divya Bhaskar",
+  "Sandesh",
+  "NDTV India",
+  "ThePrint",
+  "DeshGujarat",
+  "ETV Bharat",
+  "New Indian Express",
+  "Pinewz",
+  "LatestLY / ANI",
+  "Gujarat Police (SP Navsari)"
+ ]
+}
