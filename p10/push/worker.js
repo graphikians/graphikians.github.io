@@ -4,6 +4,9 @@
    - POST /sub  {app,sub}     -> save a phone's push subscription, returns {id}
    - POST /rem  {id,app,rem:[{id,t,ts}]} -> save that phone's upcoming SANX Yaad reminders
    - POST /unsub {id}
+   - Shubh Post (festival posts): GET /shubh/<app> (list), GET /shubh/i/<key> (image),
+     POST /shubh/up|set|del|clients|check with header X-Key (only its SHA-256 is in this file).
+     Every image and list entry auto-deletes 7 days after its festival (KV expiration), so storage never grows.
    - cron: sends due reminders + new SANX Messages / new tool launches from p10/popup/popup.json */
 const SITE = 'https://graphikians.github.io';
 const ORIGINS = [SITE, 'https://app.sanx.club', 'http://localhost:8765'];
@@ -85,12 +88,49 @@ async function run(env) {
   }
   if (bcast.length) await env.KV.put('b:sent', JSON.stringify(sent.concat(bcast.map(b => b.id)).slice(-300)));
 }
-const J = (o, req, st = 200) => { const og = req.headers.get('Origin'); return new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': ORIGINS.includes(og) ? og : SITE, 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', Vary: 'Origin' } }) };
+const J = (o, req, st = 200) => { const og = req.headers.get('Origin'); return new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': ORIGINS.includes(og) ? og : SITE, 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, X-Key', Vary: 'Origin' } }) };
+
+/* ---------- SHUBH POST ---------- */
+const KHASH = 'ac81d16f814a96de356707a9bd0ba8373cfd4c1e412aac8c76f561706f8251e4';
+const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+const okKey = async req => (await sha(req.headers.get('X-Key') || '')) === KHASH;
+const APPS = ['mann-sports', 'ace-telecom', 'classic-curves', 'sanx-graphikians', 'ace-electronics', 'inner-space-interio'];
+const expOf = date => { const [y, m, d] = String(date).split('-').map(Number); return Math.floor(Date.UTC(y, m - 1, d) / 1000) + 8 * 86400 }; /* festival day + 7 full days */
+async function shList(env, app) { const now = Date.now() / 1000; return ((await env.KV.get('sh:m:' + app, 'json')) || []).filter(e => e.exp > now) }
+async function shSave(env, app, L) { if (!L.length) return env.KV.delete('sh:m:' + app); await env.KV.put('sh:m:' + app, JSON.stringify(L), { expiration: Math.max(...L.map(e => e.exp)) }) }
+const shOut = (u, e) => ({ id: e.id, fest: e.fest, date: e.date, on: !!e.on, at: e.at, exp: e.exp, opts: Array.from({ length: e.n }, (_, i) => u.origin + '/shubh/i/' + e.id + '-' + i) });
+async function shubh(req, env, u) {
+  const parts = u.pathname.split('/').filter(Boolean);
+  if (req.method === 'GET' && parts[1] === 'i') {
+    const k = String(parts[2] || '').replace(/[^a-z0-9-]/g, ''); const r = await env.KV.getWithMetadata('sh:i:' + k, 'arrayBuffer');
+    if (!r.value) return new Response('gone', { status: 404, headers: { 'Access-Control-Allow-Origin': '*' } });
+    return new Response(r.value, { headers: { 'Content-Type': (r.metadata && r.metadata.t) || 'image/webp', 'Cache-Control': 'public, max-age=604800, immutable', 'Access-Control-Allow-Origin': '*' } });
+  }
+  if (req.method === 'GET') { const app = String(parts[1] || ''); if (!APPS.includes(app)) return J([], req); return J((await shList(env, app)).map(e => shOut(u, e)), req) }
+  if (!(await okKey(req))) return J({ error: 'key' }, req, 403);
+  const b = await req.json(), act = parts[1];
+  if (act === 'check') return J({ ok: true }, req);
+  if (act === 'clients') { if (b.set) await env.KV.put('sh:clients', JSON.stringify(b.set)); return J((await env.KV.get('sh:clients', 'json')) || {}, req) }
+  const app = String(b.app || ''); if (!APPS.includes(app)) return J({ error: 'app' }, req, 400);
+  let L = await shList(env, app);
+  if (act === 'up') {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(b.date || '')) return J({ error: 'date' }, req, 400);
+    const exp = expOf(b.date); if (exp < Date.now() / 1000 + 3600) return J({ error: 'old' }, req, 400);
+    const imgs = (b.imgs || []).slice(0, 3); if (!imgs.length) return J({ error: 'imgs' }, req, 400);
+    const id = b.date.replace(/-/g, '') + Math.random().toString(36).slice(2, 7);
+    for (let i = 0; i < imgs.length; i++) { const m = /^data:(image\/(?:webp|jpeg|png));base64,(.+)$/.exec(imgs[i]); if (!m) return J({ error: 'img' }, req, 400); const bin = ub64(m[2].replace(/\+/g, '-').replace(/\//g, '_')); if (bin.length > 3e6) return J({ error: 'big' }, req, 400); await env.KV.put('sh:i:' + id + '-' + i, bin, { expiration: exp, metadata: { t: m[1] } }) }
+    L = L.filter(e => !(e.date === b.date && b.replace)); L.push({ id, fest: String(b.fest || 'Festival').slice(0, 60), date: b.date, on: b.on !== false, n: imgs.length, exp, at: Date.now() }); L.sort((x, y) => x.date < y.date ? -1 : 1);
+  } else if (act === 'set') { L = L.map(e => e.id === b.id ? { ...e, on: !!b.on } : e) }
+  else if (act === 'del') { const e = L.find(x => x.id === b.id); if (e) for (let i = 0; i < e.n; i++) await env.KV.delete('sh:i:' + e.id + '-' + i); L = L.filter(x => x.id !== b.id) }
+  else return J({ error: 'not found' }, req, 404);
+  await shSave(env, app, L); return J(L.map(e => shOut(u, e)), req);
+}
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return J({}, req);
     const u = new URL(req.url);
     try {
+      if (u.pathname.startsWith('/shubh/')) return await shubh(req, env, u);
       if (u.pathname === '/vapid') return J({ key: (await vapid(env)).pub }, req);
       if (u.pathname === '/' ) return J({ ok: true, name: 'SANX Push' }, req);
       if (req.method !== 'POST') return J({ error: 'not found' }, req, 404);
