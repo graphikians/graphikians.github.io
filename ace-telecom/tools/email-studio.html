@@ -453,14 +453,20 @@ ${bl?`<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0
 <tr><td style="padding:22px 36px 24px"><table role="presentation" cellpadding="0" cellspacing="0"><tr>
 <td valign="top" width="96"><img src="${BASE}founder.webp" alt="Bhupesh Patel" width="84" height="84" style="display:block;width:84px;height:84px;border-radius:50%;border:0"></td>
 <td valign="top" style="${FF}"><div style="font-size:17px;font-weight:bold;color:#2b2c2a">Bhupesh Patel</div><div style="font-size:13px;color:#4f7d12;font-weight:bold;margin:2px 0 8px">Founder, ACE Telecom</div>
-<div style="font-size:13px;line-height:1.7;color:#4a4b47"><a href="tel:+${PHN}" style="color:#2b2c2a;text-decoration:none">${PH}</a> &nbsp;·&nbsp; <a href="mailto:${EM}" style="color:#2b2c2a;text-decoration:none">${EM}</a><br><a href="https://${WEB}" style="color:#4f7d12;text-decoration:none;font-weight:bold">${WEB}</a><br>${ADDR}</div></td></tr></table></td></tr>
+<div style="font-size:13px;line-height:1.7;color:#4a4b47"><a href="tel:+${PHN}" style="color:#2b2c2a;text-decoration:none">${PH}</a> &nbsp;·&nbsp; <a href="mailto:${EM}" style="color:#2b2c2a;text-decoration:none">${EM}</a><br><a href="https://${WEB}" style="color:#4f7d12;text-decoration:none;font-weight:bold">${WEB}</a><br>${ADDR}</div></td></tr></table>
+${prodStrip(hi)}</td></tr>
 <tr><td style="background:#2b2c2a;padding:14px 36px;${FF}font-size:11px;letter-spacing:1px;color:#b9bcb1;line-height:1.6">SECURITY · TELECOM · AUTOMATION &nbsp;—&nbsp; <span style="color:#9AD625">Guarding businesses Pan-India &amp; International</span><br><span style="color:#8a8d82">${hi?'Aise emails nahi chahiye to "STOP" reply karein.':'Reply "STOP" if you prefer not to receive such emails.'}</span></td></tr>
 </table></td></tr></table>`;}
+const CATS=[['t01','CCTV Systems'],['t02','Central Monitoring'],['t03','EPABX &amp; Intercom'],['t04','Unified Comms'],['t05','Fire Alarm'],['t06','Time Attendance'],['t07','Access Control'],['t08','Boom Barrier &amp; Speed Gates'],['t09','Intrusion Alarm'],['t10','Home Automation']];
+function prodStrip(hi){const FF2='font-family:Arial,Helvetica,sans-serif;';
+ const cell=c=>{const q=encodeURIComponent((hi?'Namaste Bhupeshbhai, mujhe ':'Hi Bhupeshbhai, I would like details on ')+c[1].replace('&amp;','&')+(hi?' ki details chahiye.':'.'));
+  return `<td width="20%" valign="top" style="padding:0 3px 10px;text-align:center"><a href="https://wa.me/${PHN}?text=${q}" style="text-decoration:none"><img src="${BASE}${c[0]}.webp" alt="${c[1]}" width="100" style="display:block;width:100%;max-width:104px;height:auto;margin:0 auto;border:0;border-radius:8px;border-bottom:3px solid #9AD625"><div style="${FF2}font-size:10px;line-height:1.25;font-weight:bold;letter-spacing:-.2px;color:#2b2c2a;padding-top:6px">${c[1]}</div></a></td>`};
+ return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;margin-top:18px;border-top:1px solid #e3e5dd"><tr><td colspan="5" style="${FF2}padding:14px 4px 10px;font-size:10px;font-weight:bold;letter-spacing:2px;color:#4f7d12">${hi?'HUMARE SOLUTIONS':'OUR SOLUTIONS'} &nbsp;<span style="color:#9a9d92;letter-spacing:1px;font-weight:normal">· ${hi?'photo par tap karke WhatsApp par details lein':'tap any photo for details on WhatsApp'}</span></td></tr><tr>${CATS.slice(0,5).map(cell).join('')}</tr><tr>${CATS.slice(5).map(cell).join('')}</tr></table>`}
 function plainText(v){const t=tpl(),L=t[S.lang],hi=S.lang==='hi';let s=greet(v)+'\n\n*'+L.h+'*\n\n'+L.p.map(x=>Fp(x,v)).join('\n\n');
  if(L.risk)s+='\n\n'+(hi?'Khatra: ':'The risk: ')+Fp(L.risk,v)+'\n'+(hi?'ACE Shield: ':'The ACE Shield: ')+Fp(L.shield,v);
  if(t.rows)s+='\n\n'+t.rows.map(r=>r[0]+': '+Fp(r[1],v)).join('\n');
  if(t.b)s+='\n\n'+t.b.map(x=>'✅ '+x).join('\n');
- s+='\n\n— Bhupesh Patel\nFounder, ACE Telecom\n'+PH+' · '+EM+'\n'+WEB+'\n'+ADDR;return s;}
+ s+='\n\n— Bhupesh Patel\nFounder, ACE Telecom\n'+PH+' · '+EM+'\n'+WEB+'\n'+ADDR+'\n\n'+(hi?'Humare solutions: ':'Our solutions: ')+CATS.map(c=>c[1].replace('&amp;','&')).join(' · ');return s;}
 
 /* ---------- render ---------- */
 function renderList(){const q=$('q').value.trim().toLowerCase();let n=0;
