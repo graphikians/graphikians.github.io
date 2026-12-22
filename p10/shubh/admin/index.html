@@ -153,7 +153,11 @@ function renderPv(){const pv=$('#pv');if(!pv)return;pv.innerHTML=S.items.map((it
   if(d.y!=null){S.items[d.y].y=+t.value;pv.querySelector(`[data-vy="${d.y}"]`).textContent=(t.value>0?'+':'')+t.value+'%';draw(+d.y)}};
  pv.onclick=e=>{const x=e.target.dataset.x,r=e.target.dataset.rs;if(x!=null){S.items.splice(+x,1);renderPv();info()}if(r!=null){S.items[r].size=100;S.items[r].y=0;renderPv()}};
  drawAll()}
-function getLogo(app){if(!S.logos[app]){const a=APPS.find(x=>x.app===app);S.logos[app]=loadImg(ROOT+a.logo)}return S.logos[app]}
+function trimLogo(img){const c=document.createElement('canvas');c.width=img.naturalWidth||img.width;c.height=img.naturalHeight||img.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);
+ const d=x.getImageData(0,0,c.width,c.height).data,W=c.width,H=c.height;let x0=W,y0=H,x1=-1,y1=-1;
+ for(let y=0;y<H;y++)for(let i=0;i<W;i++){const a=d[(y*W+i)*4+3],r=d[(y*W+i)*4],g=d[(y*W+i)*4+1],b=d[(y*W+i)*4+2];if(a>16&&!(r>246&&g>246&&b>246)){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}}
+ if(x1<0)return c;const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);return o}
+function getLogo(app){if(!S.logos[app]){const a=APPS.find(x=>x.app===app);S.logos[app]=loadImg(ROOT+a.logo).then(trimLogo)}return S.logos[app]}
 const hexRGB=h=>{h=(h||'#000').replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');return [0,2,4].map(i=>parseInt(h.substr(i,2),16)||0)};
 const lumOf=([r,g,b])=>(0.2126*r+0.7152*g+0.0722*b)/255;
 const shade=(c,p)=>{const v=hexRGB(c).map(x=>Math.max(0,Math.min(255,Math.round(x*(1+p)))));return 'rgb('+v.join(',')+')'};
