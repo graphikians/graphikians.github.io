@@ -512,6 +512,6 @@ function go(){var cs=[].slice.call(document.querySelectorAll('a.p10'));if(!cs.le
 fetch(F[k][0],{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){var ok=d&&F[k][1].split(',').some(function(f){var v=d[f];return v&&(!Array.isArray(v)||v.length)});if(!ok)lock(a)}).catch(function(){lock(a)})})}go()})();</script>
 <script src="../p10/promo/promo.js?v=5" defer></script>
 <script src="../p10/popup/popup.js?v=1" defer></script>
-<script src="../p10/yaad/alarm.js?v=2"></script>
+<script src="../p10/yaad/alarm.js?v=3"></script>
 </body>
 </html>

@@ -46,6 +46,23 @@ function act(id,a){var D=load();var it=D.items.filter(function(i){return i.id===
  else if(a==='tom'){if(it.rep==='once'){var t=new Date(n);t.setDate(t.getDate()+1);it.date=dk(t);it.snz=0;it.fired=''}else{it.fired=k+'s';it.snz=0}}
  save(D)}
 function tick(){var D=load(),n=Date.now(),k=dk();(D.items||[]).forEach(function(it){var due=dueToday(it);if(due==null)return;var key=k+'@'+(it.snz||0);if(n>=due&&it.fired!==key&&it.fired!==k+'s'&&it.fired!==k+'d'&&n-due<6*3600e3){it.fired=key;save(D);fire(it)}})}
-window.SANXYAAD={load:load,save:save,dk:dk,occursOn:occursOn,dueToday:dueToday,act:act,chime:chime,fire:fire,K:K};
-setInterval(tick,15000);setTimeout(tick,2500);document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(tick,400)});
+
+/* ---- real phone notifications via SANX Push (Cloudflare Worker, own VAPID keys) ---- */
+var PW='https://sanx-push.sanx-clients.workers.dev',PK='sanx-push-'+app;
+function pid(){try{return localStorage.getItem(PK)}catch(e){return null}}
+function ub64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+var isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+function pushState(){if(isIOS&&!standalone)return 'ios';if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return 'nosupport';if(Notification.permission==='denied')return 'blocked';if(Notification.permission==='granted'&&pid())return 'on';return 'off'}
+function upcoming(){var D=load(),now=Date.now(),out=[];for(var d=0;d<8;d++){var day=new Date();day.setDate(day.getDate()+d);var k=dk(day);(D.items||[]).forEach(function(it){if(!occursOn(it,day)||(it.done||[]).indexOf(k)>-1)return;var t=new Date(day);t.setHours(it.h,it.m,0,0);var ts=+t;if(d===0&&it.snz&&dk(new Date(it.snz))===k)ts=it.snz;if(d===0&&it.fired===k+'s')return;if(ts>now)out.push({id:it.id,t:it.t,ts:ts})})}return out.sort(function(a,b){return a.ts-b.ts}).slice(0,150)}
+var syncT;function syncRem(){if(!pid())return;clearTimeout(syncT);syncT=setTimeout(function(){fetch(PW+'/rem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:pid(),app:app,rem:upcoming()}),keepalive:true}).then(function(r){if(r.status===410){try{localStorage.removeItem(PK)}catch(e){}}}).catch(function(){})},700)}
+function pushOn(){if(pushState()==='ios'||pushState()==='nosupport')return Promise.resolve(pushState());
+ return Notification.requestPermission().then(function(p){if(p!=='granted')return p==='denied'?'blocked':'off';
+  return navigator.serviceWorker.ready.then(function(reg){return fetch(PW+'/vapid').then(function(r){return r.json()}).then(function(v){return reg.pushManager.getSubscription().then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ub64(v.key)})})})})
+  .then(function(sub){return fetch(PW+'/sub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({app:app,sub:sub.toJSON(),hello:1})}).then(function(r){return r.json()})})
+  .then(function(r){if(!r.id)throw 0;localStorage.setItem(PK,r.id);syncRem();return 'on'})}).catch(function(){return 'error'})}
+window.addEventListener('yaad-change',syncRem);
+
+window.SANXYAAD={pushOn:pushOn,pushState:pushState,syncRem:syncRem,load:load,save:save,dk:dk,occursOn:occursOn,dueToday:dueToday,act:act,chime:chime,fire:fire,K:K};
+setInterval(tick,15000);setTimeout(tick,2500);setTimeout(syncRem,3000);document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(tick,400)});
 })();

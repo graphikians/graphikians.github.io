@@ -16,3 +16,9 @@ self.addEventListener('fetch',e=>{
   e.respondWith(timeout(fetch(req),8000).then(r=>{if(r.ok){const cp=r.clone();caches.open(store).then(c=>c.put(req,cp))}return r}).catch(()=>caches.match(req,{ignoreSearch:true}).then(h=>h||fetch(req))));return}
  e.respondWith(caches.open(VER).then(c=>c.match(req,{ignoreSearch:true}).then(hit=>hit||fetch(req).then(r=>{if(r.ok)c.put(req,r.clone());return r}))));
 });
+
+/* SANX Push — real notifications (Yaad reminders, SANX Messages, new tools) */
+self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(_){d={title:'SANX',body:e.data?e.data.text():''}}
+ e.waitUntil(self.registration.showNotification(d.title||'SANX',{body:d.body||'',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:d.tag||'sanx',renotify:true,requireInteraction:/^yaad/.test(d.tag||''),vibrate:[300,120,300,120,500],data:{url:d.url||'./'}}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const u=(e.notification.data&&e.notification.data.url)||'./';
+ e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs){if(c.url.split('#')[0]===u&&'focus' in c)return c.focus()}return clients.openWindow(u)}))});

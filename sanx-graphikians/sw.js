@@ -16,3 +16,9 @@ self.addEventListener('fetch',e=>{
   // tools, documents, images, fonts: cache first, then network (and keep a copy)
   e.respondWith(caches.match(r,{ignoreSearch:true}).then(m=>m||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(/\/(tools|docs|media)\//.test(path)?CONTENT:SHELL).then(c=>c.put(r,cp))}return res})));
 });
+
+/* SANX Push — real notifications (Yaad reminders, SANX Messages, new tools) */
+self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(_){d={title:'SANX',body:e.data?e.data.text():''}}
+ e.waitUntil(self.registration.showNotification(d.title||'SANX',{body:d.body||'',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:d.tag||'sanx',renotify:true,requireInteraction:/^yaad/.test(d.tag||''),vibrate:[300,120,300,120,500],data:{url:d.url||'./'}}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const u=(e.notification.data&&e.notification.data.url)||'./';
+ e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs){if(c.url.split('#')[0]===u&&'focus' in c)return c.focus()}return clients.openWindow(u)}))});
