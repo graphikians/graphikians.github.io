@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>SANX Shubh Post · Upload &amp; Live</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Hind:wght@500;600&family=Hind+Vadodara:wght@500;600&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:Anton;src:url(../../promo/anton.woff2) format('woff2');font-display:swap}
 :root{--v:#743ae8;--v2:#9a6df5;--ink:#15121f;--mut:#6b6680;--ln:#e7e2f5;--lil:#f4f0fe}
@@ -81,7 +81,7 @@ const H=new URLSearchParams(location.hash.slice(1));
 if(H.get('k')){ls.set('sanx-shubh-key',H.get('k'));}
 if(location.hash)history.replaceState(null,'',location.pathname);
 let KEY=ls.get('sanx-shubh-key')||'';
-const S={app:APPS.find(a=>a.app===H.get('app'))?.app||ls.get('sanx-shubh-app')||APPS[0].app,fest:H.get('fest')||'',date:H.get('date')||'',items:[],logoMode:'auto',foot:'band',clients:{},live:{},logos:{}};
+const S={app:APPS.find(a=>a.app===H.get('app'))?.app||ls.get('sanx-shubh-app')||APPS[0].app,fest:H.get('fest')||'',date:H.get('date')||'',items:[],para:{on:true,lang:ls.get('sanx-shubh-lang')||'hi',v:0,text:'',edited:false},logoMode:'auto',foot:'band',clients:{},live:{},logos:{}};
 const api=(p,b)=>fetch(API+p,b?{method:'POST',headers:{'Content-Type':'application/json','X-Key':KEY},body:JSON.stringify(b)}:{cache:'no-store'}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||r.status),{code:j.error});return j});
 const A=()=>APPS.find(a=>a.app===S.app);
 const CL=()=>S.clients[S.app]||{};
@@ -102,7 +102,7 @@ function render(){
  const c=CL();
  $('#app').innerHTML=`
  <section class="hero"><h1>TYOHAAR POST · UPLOAD &amp; LIVE</h1><p>ChatGPT ki 3 images daalo. Logo aur footer yahin lagega, aur post seedha client ki app mein live ho jayegi. Festival ke 7 din baad images server se apne aap delete ho jaati hain.</p>
- <div class="steps"><span>1 · Client</span><span>2 · Tyohaar + date</span><span>3 · 3 images</span><span>4 · LIVE KARO</span></div></section>
+ <div class="steps"><span>1 · Client</span><span>2 · Tyohaar + date</span><span>3 · Paragraph</span><span>4 · 3 images</span><span>5 · LIVE KARO</span></div></section>
  <section class="card"><h2>1 · Client chuno</h2><div class="chips">${APPS.map(a=>`<button class="chip ${a.app===S.app?'on':''}" data-a="${a.app}"><img src="${ROOT+a.logo}" alt="">${esc(a.name)}${(S.live[a.app]||[]).length?`<em>${S.live[a.app].length}</em>`:''}</button>`).join('')}</div>
  <details id="cd"><summary>Footer details · ${esc(A().name)}</summary><div class="row">
   <label>Call number<input id="cPh" value="${esc(c.phone||'')}" inputmode="tel"></label>
@@ -113,7 +113,12 @@ function render(){
   <label>Festival ka naam<input id="fN" value="${esc(S.fest)}" placeholder="e.g. Uttarayan"></label>
   <label>Festival ki date<input id="fD" type="date" value="${esc(S.date)}"></label></div>
   <p class="note" id="fInfo"></p></section>
- <section class="card"><h2>3 · Images <small>ChatGPT ki 3 images · logo + footer yahin lagega</small></h2>
+ <section class="card"><h2>3 · Shubhkamna paragraph <small>festival ke neeche · har option par same</small></h2>
+  <div class="row" style="margin-top:0"><div><label>Bhasha</label><div class="seg" id="pL">${LANGS.map(([k,t])=>`<button data-v="${k}" class="${S.para.lang===k?'on':''}">${t}</button>`).join('')}</div></div>
+  <div><label>Paragraph</label><div class="seg" id="pOn"><button data-v="1" class="${S.para.on?'on':''}">Dikhao</button><button data-v="0" class="${S.para.on?'':'on'}">Nahi</button></div></div></div>
+  <label style="margin-top:12px">Text (badal sakte ho)<textarea id="pT" rows="3" style="display:block;width:100%;margin-top:5px;padding:11px 12px;border:1.5px solid var(--ln);border-radius:12px;font:16px/1.5 'Plus Jakarta Sans','Hind','Hind Vadodara',sans-serif;resize:vertical">${esc(paraText())}</textarea></label>
+  <button class="sm2" id="pNext" style="margin-top:10px;border:1.5px solid var(--ln);background:#fff;border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer;color:var(--v)">↻ Doosra version</button></section>
+ <section class="card"><h2>4 · Images <small>ChatGPT ki 3 images · logo + footer yahin lagega</small></h2>
   <div class="row" style="margin-top:0"><div><label>Logo patti</label><div class="seg" id="sL">${[['auto','Auto'],['badge','White badge'],['none','Bina badge']].map(([k,t])=>`<button data-v="${k}" class="${S.logoMode===k?'on':''}">${t}</button>`).join('')}</div></div>
   <div><label>Footer style</label><div class="seg" id="sF">${[['band','Signature'],['pill','Brand card']].map(([k,t])=>`<button data-v="${k}" class="${S.foot===k?'on':''}">${t}</button>`).join('')}</div></div></div>
   <label class="drop" id="drop"><b>3 IMAGES YAHAN DAALO</b><small>Tap karke chuno ya drag karo · PNG / JPG / WebP</small><input id="fi" type="file" accept="image/*" multiple hidden></label>
@@ -121,14 +126,19 @@ function render(){
   <button class="go" id="goLive" disabled>LIVE KARO ›</button>
   <p class="note">Card app mein festival se 2 din pehle dikhega aur festival ke din ke baad hat jayega. Neeche wale switch se kabhi bhi band kar sakte ho.</p></section>
  <section class="card"><h2>${esc(A().name)} · Live posts</h2><div class="live" id="lv"></div></section>`;
- $('.chips').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;S.app=b.dataset.a;ls.set('sanx-shubh-app',S.app);keep();render();drawAll()};
+ $('.chips').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;S.app=b.dataset.a;ls.set('sanx-shubh-app',S.app);keep();S.para.edited=false;render();drawAll()};
  $('#cSave').onclick=saveClient;
- $('#fN').oninput=e=>{S.fest=e.target.value;if(!$('#fD').value){const d=defDate(S.fest);if(d){$('#fD').value=d;S.date=d}}info()};$('#fD').oninput=e=>{S.date=e.target.value;info()};
+ $('#fN').oninput=e=>{S.fest=e.target.value;if(!S.para.edited&&$('#pT'))$('#pT').value=paraAuto();clearTimeout(window._fd);window._fd=setTimeout(drawAll,300);if(!$('#fD').value){const d=defDate(S.fest);if(d){$('#fD').value=d;S.date=d}}info()};$('#fD').oninput=e=>{S.date=e.target.value;info()};
  $('#sL').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.logoMode=b.dataset.v;[...$('#sL').children].forEach(x=>x.classList.toggle('on',x===b));drawAll()};
  $('#sF').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.foot=b.dataset.v;[...$('#sF').children].forEach(x=>x.classList.toggle('on',x===b));drawAll()};
  const d=$('#drop');$('#fi').onchange=e=>addFiles(e.target.files);
  ['dragenter','dragover'].forEach(x=>d.addEventListener(x,e=>{e.preventDefault();d.classList.add('hv')}));['dragleave','drop'].forEach(x=>d.addEventListener(x,e=>{e.preventDefault();d.classList.remove('hv')}));d.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
  $('#goLive').onclick=goLive;
+ const pT=$('#pT'),syncP=()=>{if(!S.para.edited)pT.value=paraAuto();drawAll()};
+ $('#pL').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.para.lang=b.dataset.v;ls.set('sanx-shubh-lang',b.dataset.v);S.para.edited=false;[...$('#pL').children].forEach(x=>x.classList.toggle('on',x===b));syncP()};
+ $('#pOn').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.para.on=b.dataset.v==='1';[...$('#pOn').children].forEach(x=>x.classList.toggle('on',x===b));drawAll()};
+ $('#pNext').onclick=()=>{S.para.v++;S.para.edited=false;syncP()};
+ pT.oninput=()=>{S.para.edited=true;S.para.text=pT.value;clearTimeout(pT._t);pT._t=setTimeout(drawAll,250)};
  renderPv();renderLive();info();
 }
 function keep(){if($('#fN'))S.fest=$('#fN').value;if($('#fD'))S.date=$('#fD').value}
@@ -140,9 +150,9 @@ async function saveClient(){const v={phone:$('#cPh').value.trim(),address:$('#cA
 
 /* ---------- images ---------- */
 function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
-function addFiles(fl){const f=[...fl].filter(x=>/^image\//.test(x.type));if(!f.length)return;f.slice(0,3-S.items.length).forEach(file=>{const u=URL.createObjectURL(file);loadImg(u).then(img=>{S.items.push({img,pos:.5});renderPv();info()})});if(S.items.length+f.length>3)toast('Ek post mein 3 images tak — pehli 3 li gayi')}
-function renderPv(){const pv=$('#pv');if(!pv)return;pv.innerHTML=S.items.map((it,i)=>`<div class="it"><canvas width="1080" height="1350" data-i="${i}"></canvas><div class="c"><div>OPTION ${i+1}<button class="x" data-x="${i}">Hatao</button></div><div>Upar ↕ Neeche</div><input type="range" min="0" max="1" step=".01" value="${it.pos}" data-r="${i}"></div></div>`).join('');
- pv.oninput=e=>{const r=e.target.dataset.r;if(r!=null){S.items[r].pos=+e.target.value;draw(+r)}};
+function addFiles(fl){const f=[...fl].filter(x=>/^image\//.test(x.type));if(!f.length)return;f.slice(0,3-S.items.length).forEach(file=>{const u=URL.createObjectURL(file);loadImg(u).then(img=>{S.items.push({img,pos:.5,zoom:0});renderPv();info()})});if(S.items.length+f.length>3)toast('Ek post mein 3 images tak — pehli 3 li gayi')}
+function renderPv(){const pv=$('#pv');if(!pv)return;pv.innerHTML=S.items.map((it,i)=>`<div class="it"><canvas width="1080" height="1350" data-i="${i}"></canvas><div class="c"><div>OPTION ${i+1}<button class="x" data-x="${i}">Hatao</button></div><div>Size <span>Poori image ↔ Bhari hui</span></div><input type="range" min="0" max="1" step=".01" value="${it.zoom}" data-z="${i}"><div>Upar ↕ Neeche</div><input type="range" min="0" max="1" step=".01" value="${it.pos}" data-r="${i}"></div></div>`).join('');
+ pv.oninput=e=>{const r=e.target.dataset.r,z=e.target.dataset.z;if(r!=null){S.items[r].pos=+e.target.value;draw(+r)}if(z!=null){S.items[z].zoom=+e.target.value;draw(+z)}};
  pv.onclick=e=>{const x=e.target.dataset.x;if(x!=null){S.items.splice(+x,1);renderPv();info()}};
  drawAll()}
 function getLogo(app){if(!S.logos[app]){const a=APPS.find(x=>x.app===app);S.logos[app]=loadImg(ROOT+a.logo)}return S.logos[app]}
@@ -158,7 +168,17 @@ function icon(ctx,k,cx,cy,r,bg,fg){ctx.save();ctx.fillStyle=bg;ctx.beginPath();c
  ctx.restore()}
 const fmtPh=p=>{p=String(p||'').replace(/\D/g,'').slice(-10);return p?'+91 '+p.slice(0,5)+' '+p.slice(5):''};
 async function compose(ctx,it){const W=1080,Hh=1350,img=it.img;ctx.clearRect(0,0,W,Hh);
- const sc=Math.max(W/img.width,Hh/img.height),dw=img.width*sc,dh=img.height*sc;ctx.drawImage(img,(W-dw)/2,(Hh-dh)*it.pos,dw,dh);
+ const cov=Math.max(W/img.width,Hh/img.height),con=Math.min(W/img.width,Hh/img.height),sc=con+(cov-con)*(it.zoom||0),dw=img.width*sc,dh=img.height*sc,dx=(W-dw)/2,dy=(Hh-dh)*it.pos;
+ if(dw<W-1||dh<Hh-1){const bg=document.createElement('canvas');bg.width=W;bg.height=Hh;const bx=bg.getContext('2d'),iw=img.width,ih=img.height,e=Math.max(2,Math.round(iw*.012));
+  bx.drawImage(img,0,0,iw,ih,0,0,W,Hh);
+  if(dw<W-1){bx.drawImage(img,0,0,e,ih,0,dy,dx+40,dh);bx.drawImage(img,iw-e,0,e,ih,dx+dw-40,dy,W-dx-dw+40,dh)}
+  if(dh<Hh-1){bx.drawImage(img,0,0,iw,e,0,0,W,dy+40);bx.drawImage(img,0,ih-e,iw,e,0,dy+dh-40,W,Hh-dy-dh+40)}
+  if(dw<W-1&&dy>0){bx.drawImage(img,0,0,e,e,0,0,dx+40,dy+40);bx.drawImage(img,iw-e,0,e,e,dx+dw-40,0,W,dy+40)}
+  ctx.save();ctx.filter='blur(22px)';ctx.drawImage(bg,-30,-30,W+60,Hh+60);ctx.restore();
+  const o=document.createElement('canvas');o.width=Math.ceil(dw);o.height=Math.ceil(dh);const ox=o.getContext('2d');ox.drawImage(img,0,0,dw,dh);ox.globalCompositeOperation='destination-in';const fx=dw<W-1?Math.min(70,dw*.08):0,fy=dh<Hh-1?Math.min(70,dh*.08):0;
+  if(fx){const g=ox.createLinearGradient(0,0,dw,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(fx/dw,'#000');g.addColorStop(1-fx/dw,'#000');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,dw,dh)}
+  if(fy){const g=ox.createLinearGradient(0,0,0,dh);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(fy/dh,'#000');g.addColorStop(1-fy/dh,'#000');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,dw,dh)}
+  ctx.drawImage(o,dx,dy)}else ctx.drawImage(img,dx,dy,dw,dh);
  const c=CL(),A1=c.A||'#743ae8',B1=c.B||'#9a6df5';
  /* logo */
  try{const L=await getLogo(S.app);const k=Math.min(470/L.width,170/L.height),lw=L.width*k,lh=L.height*k,lx=(W-lw)/2,ly=74;
@@ -166,7 +186,7 @@ async function compose(ctx,it){const W=1080,Hh=1350,img=it.img;ctx.clearRect(0,0
   if(badge){const px=34,py=24;ctx.save();ctx.shadowColor='rgba(0,0,0,.28)';ctx.shadowBlur=30;ctx.shadowOffsetY=10;ctx.fillStyle='rgba(255,255,255,.96)';rr(ctx,lx-px,ly-py,lw+px*2,lh+py*2,28);ctx.fill();ctx.restore()}
   ctx.drawImage(L,lx,ly,lw,lh)}catch(e){}
  /* footer — brand signature */
- const ph=fmtPh(c.phone),ad=String(c.address||'').trim();if(!ph&&!ad)return;
+ const ph=fmtPh(c.phone),ad=String(c.address||'').trim();if(!ph&&!ad){drawPara(ctx,Hh-70);return}
  const LS=v=>{if('letterSpacing' in ctx)ctx.letterSpacing=v};LS('0px');
  const cols=[A1,B1].sort((x,y)=>lumOf(hexRGB(x))-lumOf(hexRGB(y)));
  let baseRGB=hexRGB(cols[0]);if(lumOf(baseRGB)>.42)baseRGB=baseRGB.map(v=>Math.round(v*.32));
@@ -200,7 +220,31 @@ async function compose(ctx,it){const W=1080,Hh=1350,img=it.img;ctx.clearRect(0,0
  if(ph&&ad){x+=sp;const dg=ctx.createLinearGradient(0,by-6,0,by+blkH+6);dg.addColorStop(0,'rgba(255,255,255,0)');dg.addColorStop(.5,'rgba(255,255,255,.45)');dg.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=dg;ctx.fillRect(x,by-6,2,blkH+12);x+=2+sp}
  if(ad)block('ad','VISIT US',aLines,`600 ${af}px ${F}`,alh,x,adCol);
  ctx.textBaseline='alphabetic';
+ drawPara(ctx,card?by-padY-14:by-30);
 }
+/* ---------- shubhkamna paragraph ---------- */
+const PARA={
+ hi:['इस पावन पर्व पर आपके जीवन में खुशियाँ, सेहत और समृद्धि की नई उड़ान हो। {biz} परिवार की ओर से आपको और आपके परिवार को हार्दिक शुभकामनाएँ।','आपका भरोसा ही हमारी पहचान है। इस शुभ अवसर पर आपको और आपके परिवार को {biz} की ओर से मंगलकामनाएँ।','नई उमंग, नए सपने और अपनों का साथ — यह त्योहार आपके हर सपने को नई ऊँचाई दे। {biz} की ओर से ढेर सारी शुभकामनाएँ।'],
+ gu:['આ પાવન પર્વ પર આપના જીવનમાં ખુશી, સ્વાસ્થ્ય અને સમૃદ્ધિની નવી ઉડાન આવે. {biz} પરિવાર તરફથી આપને અને આપના પરિવારને હાર્દિક શુભેચ્છાઓ.','આપનો વિશ્વાસ એ જ અમારી ઓળખ છે. આ શુભ અવસરે આપને અને આપના પરિવારને {biz} તરફથી મંગલ કામનાઓ.','નવી ઉમંગ, નવા સપના અને પોતાના લોકોનો સાથ — આ તહેવાર આપના દરેક સપનાને નવી ઊંચાઈ આપે. {biz} તરફથી ખૂબ ખૂબ શુભેચ્છાઓ.'],
+ en:['May this {fest} bring new heights of joy, health and prosperity to you and your family. Warm wishes from all of us at {biz}.','Your trust is what we celebrate most. Wishing you and your loved ones a joyful {fest}, from {biz}.','Here is to new beginnings, brighter days and bigger dreams this {fest}. With warm wishes, {biz}.'],
+ hg:['Is {fest} aapke jeevan mein khushiyan, sehat aur samriddhi ki nayi udaan laaye. {biz} parivaar ki taraf se aapko dher saari shubhkamnayein.','Aapka bharosa hi hamari pehchaan hai. Is shubh avsar par aapko aur aapke parivaar ko {biz} ki taraf se hardik shubhkamnayein.','Nayi umang, naye sapne aur apno ka saath. {fest} ki dher saari shubhkamnayein, {biz} parivaar ki taraf se.']};
+const LANGS=[['hi','हिंदी'],['gu','ગુજરાતી'],['en','English'],['hg','Hinglish']];
+const festShort=()=>String(S.fest||'').replace(/\(.*?\)/g,'').split('/')[0].trim()||'festival';
+function paraAuto(){return PARA[S.para.lang][S.para.v%3].replace(/\{biz\}/g,A().name).replace(/\{fest\}/g,festShort())}
+function paraText(){return S.para.edited?S.para.text:paraAuto()}
+function drawPara(ctx,bottom){if(!S.para.on)return;const t=paraText().trim();if(!t)return;const W=1080,L=S.para.lang;
+ const fam=L==='hi'?'"Hind","Plus Jakarta Sans",sans-serif':L==='gu'?'"Hind Vadodara","Plus Jakarta Sans",sans-serif':'"Plus Jakarta Sans",system-ui,sans-serif';
+ if('letterSpacing' in ctx)ctx.letterSpacing='0px';let fs=L==='hi'||L==='gu'?33:30,lines=[];
+ const wrap=()=>{ctx.font=`500 ${fs}px ${fam}`;const ws=t.split(/\s+/);lines=[];let cur='';for(const x of ws){const tr=cur?cur+' '+x:x;if(ctx.measureText(tr).width>820&&cur){lines.push(cur);cur=x}else cur=tr}if(cur)lines.push(cur)};
+ wrap();while(lines.length>3&&fs>22){fs--;wrap()}
+ const lh=Math.round(fs*1.5),h=lines.length*lh,top=bottom-h,c0=CL();
+ if(S.foot==='band'){const cs=[c0.A||'#743ae8',c0.B||'#9a6df5'].sort((a,b)=>lumOf(hexRGB(a))-lumOf(hexRGB(b)));let bR=hexRGB(cs[0]);if(lumOf(bR)>.42)bR=bR.map(v=>Math.round(v*.32));
+  const g=ctx.createLinearGradient(0,top-170,0,bottom+40);g.addColorStop(0,`rgba(${bR},0)`);g.addColorStop(.55,`rgba(${bR},.62)`);g.addColorStop(1,`rgba(${bR},.82)`);ctx.fillStyle=g;ctx.fillRect(0,top-170,W,bottom+40-(top-170))}
+ const lum=areaLum(ctx,140,top-10,800,h+20),dark=lum>.62,c=CL();
+ ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+ if(dark){ctx.fillStyle=(()=>{const cs=[c.A||'#333',c.B||'#333'].sort((a,b)=>lumOf(hexRGB(a))-lumOf(hexRGB(b)));const v=hexRGB(cs[0]);return lumOf(v)>.35?'#1c1c22':cs[0]})()}
+ else{ctx.fillStyle='rgba(255,255,255,.96)';ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=14;ctx.shadowOffsetY=2}
+ lines.forEach((l,i)=>ctx.fillText(l,W/2,top+i*lh+lh/2));ctx.restore()}
 async function draw(i){const cv=document.querySelector(`canvas[data-i="${i}"]`);if(!cv||!S.items[i])return;await document.fonts.ready;await compose(cv.getContext('2d',{willReadFrequently:true}),S.items[i])}
 function drawAll(){S.items.forEach((_,i)=>draw(i))}
 const toData=cv=>new Promise(ok=>cv.toBlob(b=>{if(b&&b.type==='image/webp'){const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)}else ok(cv.toDataURL('image/jpeg',.88))},'image/webp',.86));
