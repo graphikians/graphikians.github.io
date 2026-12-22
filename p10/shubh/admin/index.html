@@ -31,7 +31,7 @@ button,input,select{font:inherit}
 label{display:block;font-size:12px;font-weight:700;color:var(--mut)}label input,label select{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1.5px solid var(--ln);border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
 input:focus,select:focus,button:focus-visible{outline:3px solid rgba(116,58,232,.35);outline-offset:1px}
 .drop{margin-top:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;border:2px dashed #cbbdf3;border-radius:20px;background:var(--lil);cursor:pointer;text-align:center;padding:18px;transition:.2s}
-.drop.hv{background:#ebe3fd;border-color:var(--v)}.drop b{font:400 22px Anton,Impact,sans-serif;color:var(--v)}.drop small{color:var(--mut)}.drop input{display:none}.sl label{display:flex;justify-content:space-between}.sl label b,.it .c b{color:var(--v);font-weight:800}.sl input,.it input[type=range]{width:100%;accent-color:var(--v);height:28px}label input[type=color]{height:46px;padding:4px}
+.drop.hv{background:#ebe3fd;border-color:var(--v)}.drop b{font:400 22px Anton,Impact,sans-serif;color:var(--v)}.drop small{color:var(--mut)}.drop input{display:none}.seg.mini{margin:0 0 4px}.seg.mini button{padding:7px 10px;font-size:12px}.sl label{display:flex;justify-content:space-between}.sl label b,.it .c b{color:var(--v);font-weight:800}.sl input,.it input[type=range]{width:100%;accent-color:var(--v);height:28px}label input[type=color]{height:46px;padding:4px}
 .pv{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
 .it{border:1.5px solid var(--ln);border-radius:18px;overflow:hidden;background:#fff;animation:pin .4s cubic-bezier(.2,1,.3,1) both}@keyframes pin{from{opacity:0;transform:translateY(10px)}}
 .it canvas{display:block;width:100%;aspect-ratio:4/5;background:#eee}
@@ -114,7 +114,7 @@ function render(){
   <label>Festival ki date<input id="fD" type="date" value="${esc(S.date)}"></label></div>
   <p class="note" id="fInfo"></p></section>
  <section class="card"><h2>3 · Images <small>ChatGPT ki 3 images · logo + footer yahin lagega</small></h2>
-  <div class="row" style="margin-top:0"><div><label>Logo patti</label><div class="seg" id="sL">${[['auto','Auto'],['badge','White badge'],['none','Bina badge']].map(([k,t])=>`<button data-v="${k}" class="${S.logoMode===k?'on':''}">${t}</button>`).join('')}</div></div>
+  <p class="note" style="margin:0 0 10px"><b>Sab options par ek saath</b> — har option ko alag karna ho toh uske card mein badlo.</p><div class="row" style="margin-top:0"><div><label>Logo patti</label><div class="seg" id="sL">${[['auto','Auto'],['badge','White badge'],['none','Bina badge']].map(([k,t])=>`<button data-v="${k}" class="${S.logoMode===k?'on':''}">${t}</button>`).join('')}</div></div>
   <div><label>Footer style</label><div class="seg" id="sF">${[['band','Signature'],['pill','Brand card']].map(([k,t])=>`<button data-v="${k}" class="${S.foot===k?'on':''}">${t}</button>`).join('')}</div></div></div>
   <div class="row"><div class="sl"><label>Logo size <b id="vLogo">${S.logoK}%</b></label><input type="range" id="rLogo" min="50" max="160" step="1" value="${S.logoK}"></div>
   <div class="sl"><label>Footer size <b id="vFoot">${S.footK}%</b></label><input type="range" id="rFoot" min="60" max="140" step="1" value="${S.footK}"></div></div>
@@ -126,13 +126,13 @@ function render(){
  $('.chips').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;S.app=b.dataset.a;ls.set('sanx-shubh-app',S.app);keep();render();drawAll()};
  $('#cSave').onclick=saveClient;
  $('#fN').oninput=e=>{S.fest=e.target.value;if(!$('#fD').value){const d=defDate(S.fest);if(d){$('#fD').value=d;S.date=d}}info()};$('#fD').oninput=e=>{S.date=e.target.value;info()};
- $('#sL').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.logoMode=b.dataset.v;[...$('#sL').children].forEach(x=>x.classList.toggle('on',x===b));drawAll()};
- $('#sF').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.foot=b.dataset.v;[...$('#sF').children].forEach(x=>x.classList.toggle('on',x===b));drawAll()};
+ $('#sL').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.logoMode=b.dataset.v;[...$('#sL').children].forEach(x=>x.classList.toggle('on',x===b));S.items.forEach(t=>t.logoMode=S.logoMode);renderPv()};
+ $('#sF').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.foot=b.dataset.v;[...$('#sF').children].forEach(x=>x.classList.toggle('on',x===b));S.items.forEach(t=>t.foot=S.foot);renderPv()};
  const d=$('#drop');$('#fi').onchange=e=>addFiles(e.target.files);
  ['dragenter','dragover'].forEach(x=>d.addEventListener(x,e=>{e.preventDefault();d.classList.add('hv')}));['dragleave','drop'].forEach(x=>d.addEventListener(x,e=>{e.preventDefault();d.classList.remove('hv')}));d.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
  $('#goLive').onclick=goLive;
- $('#rLogo').oninput=e=>{S.logoK=+e.target.value;$('#vLogo').textContent=S.logoK+'%';ls.set('sanx-shubh-logoK',S.logoK);drawAll()};
- $('#rFoot').oninput=e=>{S.footK=+e.target.value;$('#vFoot').textContent=S.footK+'%';ls.set('sanx-shubh-footK',S.footK);drawAll()};
+ $('#rLogo').oninput=e=>{S.logoK=+e.target.value;$('#vLogo').textContent=S.logoK+'%';ls.set('sanx-shubh-logoK',S.logoK);S.items.forEach((t,i)=>{t.logoK=S.logoK;syncIt(i)});drawAll()};
+ $('#rFoot').oninput=e=>{S.footK=+e.target.value;$('#vFoot').textContent=S.footK+'%';ls.set('sanx-shubh-footK',S.footK);S.items.forEach((t,i)=>{t.footK=S.footK;syncIt(i)});drawAll()};
  renderPv();renderLive();info();
 }
 function keep(){if($('#fN'))S.fest=$('#fN').value;if($('#fD'))S.date=$('#fD').value}
@@ -144,14 +144,25 @@ async function saveClient(){const v={phone:$('#cPh').value.trim(),address:$('#cA
 
 /* ---------- images ---------- */
 function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
-function addFiles(fl){const f=[...fl].filter(x=>/^image\//.test(x.type));if(!f.length)return;f.slice(0,3-S.items.length).forEach(file=>{const u=URL.createObjectURL(file);loadImg(u).then(img=>{S.items.push({img,size:100,y:0});renderPv();info()})});if(S.items.length+f.length>3)toast('Ek post mein 3 images tak — pehli 3 li gayi')}
-function renderPv(){const pv=$('#pv');if(!pv)return;pv.innerHTML=S.items.map((it,i)=>`<div class="it"><canvas width="1080" height="1350" data-i="${i}"></canvas><div class="c"><div>OPTION ${i+1}<button class="x" data-x="${i}">Hatao</button></div>
- <div>Image size <b data-vs="${i}">${it.size}%</b></div><input type="range" min="60" max="160" step="1" value="${it.size}" data-s="${i}">
- <div>Upar ↕ Neeche <b data-vy="${i}">${it.y>0?'+':''}${it.y}%</b></div><input type="range" min="-30" max="30" step="1" value="${it.y}" data-y="${i}">
+function addFiles(fl){const f=[...fl].filter(x=>/^image\//.test(x.type));if(!f.length)return;f.slice(0,3-S.items.length).forEach(file=>{const u=URL.createObjectURL(file);loadImg(u).then(img=>{S.items.push({img,size:100,y:0,logoK:S.logoK,footK:S.footK,logoMode:S.logoMode,foot:S.foot});renderPv();info()})});if(S.items.length+f.length>3)toast('Ek post mein 3 images tak — pehli 3 li gayi')}
+const pct=(v,p)=>(p&&v>0?'+':'')+v+'%';
+function syncIt(i){const it=S.items[i],c=document.querySelector(`#pv .it[data-it="${i}"]`);if(!c)return;
+ for(const [k,p] of [['size'],['y',1],['logoK'],['footK']]){const r=c.querySelector(`input[data-k="${k}"]`);if(r){r.value=it[k];c.querySelector(`[data-v="${k}"]`).textContent=pct(it[k],p)}}
+ c.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',it[b.dataset.m]===b.dataset.val))}
+function renderPv(){const pv=$('#pv');if(!pv)return;
+ const sl=(i,k,lab,min,max,p)=>`<div>${lab} <b data-v="${k}">${pct(S.items[i][k],p)}</b></div><input type="range" min="${min}" max="${max}" step="1" value="${S.items[i][k]}" data-k="${k}">`;
+ const seg=(k,opts)=>`<div class="seg mini">${opts.map(([v,t])=>`<button data-m="${k}" data-val="${v}">${t}</button>`).join('')}</div>`;
+ pv.innerHTML=S.items.map((it,i)=>`<div class="it" data-it="${i}"><canvas width="1080" height="1350" data-i="${i}"></canvas><div class="c"><div>OPTION ${i+1}<button class="x" data-x="${i}">Hatao</button></div>
+ ${sl(i,'size','Image size',60,160)}${sl(i,'y','Upar ↕ Neeche',-30,30,1)}${sl(i,'logoK','Logo size',50,160)}${sl(i,'footK','Footer size',60,140)}
+ <div>Logo patti</div>${seg('logoMode',[['auto','Auto'],['badge','Badge'],['none','Bina']])}
+ <div>Footer style</div>${seg('foot',[['band','Signature'],['pill','Brand card']])}
  <button class="x" data-rs="${i}" style="background:var(--lil);color:var(--v)">Reset</button></div></div>`).join('');
- pv.oninput=e=>{const t=e.target,d=t.dataset;if(d.s!=null){S.items[d.s].size=+t.value;pv.querySelector(`[data-vs="${d.s}"]`).textContent=t.value+'%';draw(+d.s)}
-  if(d.y!=null){S.items[d.y].y=+t.value;pv.querySelector(`[data-vy="${d.y}"]`).textContent=(t.value>0?'+':'')+t.value+'%';draw(+d.y)}};
- pv.onclick=e=>{const x=e.target.dataset.x,r=e.target.dataset.rs;if(x!=null){S.items.splice(+x,1);renderPv();info()}if(r!=null){S.items[r].size=100;S.items[r].y=0;renderPv()}};
+ S.items.forEach((_,i)=>syncIt(i));
+ pv.oninput=e=>{const t=e.target,k=t.dataset.k,c=t.closest('.it');if(!k||!c)return;const i=+c.dataset.it;S.items[i][k]=+t.value;c.querySelector(`[data-v="${k}"]`).textContent=pct(+t.value,k==='y');draw(i)};
+ pv.onclick=e=>{const t=e.target,c=t.closest('.it');if(!c)return;const i=+c.dataset.it;
+  if(t.dataset.x!=null){S.items.splice(i,1);renderPv();info();return}
+  if(t.dataset.rs!=null){Object.assign(S.items[i],{size:100,y:0,logoK:S.logoK,footK:S.footK,logoMode:S.logoMode,foot:S.foot});syncIt(i);draw(i);return}
+  if(t.dataset.m){S.items[i][t.dataset.m]=t.dataset.val;syncIt(i);draw(i)}};
  drawAll()}
 function trimLogo(img){const c=document.createElement('canvas');c.width=img.naturalWidth||img.width;c.height=img.naturalHeight||img.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);
  const d=x.getImageData(0,0,c.width,c.height).data,W=c.width,H=c.height;let x0=W,y0=H,x1=-1,y1=-1;
@@ -189,9 +200,9 @@ async function compose(ctx,it){const W=1080,Hh=1350,img=it.img;ctx.clearRect(0,0
   ctx.drawImage(o,dx,dy)}else ctx.drawImage(img,dx,dy,dw,dh);
  const c=CL(),A1=c.A||'#743ae8',B1=c.B||'#9a6df5';
  /* logo */
- try{const L=await getLogo(S.app);const k=Math.min(470*S.logoK/100/L.width,170*S.logoK/100/L.height),lw=L.width*k,lh=L.height*k,lx=(W-lw)/2,ly=74;
-  let badge=S.logoMode==='badge';if(S.logoMode==='auto'){const bl=areaLum(ctx,lx-20,ly-14,lw+40,lh+28),ll=logoLum(L);badge=Math.abs(bl-ll)<.38}
-  if(badge){const px=34*S.logoK/100,py=24*S.logoK/100;ctx.save();ctx.shadowColor='rgba(0,0,0,.28)';ctx.shadowBlur=30;ctx.shadowOffsetY=10;ctx.fillStyle='rgba(255,255,255,.96)';rr(ctx,lx-px,ly-py,lw+px*2,lh+py*2,28);ctx.fill();ctx.restore()}
+ try{const L=await getLogo(S.app);const k=Math.min(470*it.logoK/100/L.width,170*it.logoK/100/L.height),lw=L.width*k,lh=L.height*k,lx=(W-lw)/2,ly=74;
+  let badge=it.logoMode==='badge';if(it.logoMode==='auto'){const bl=areaLum(ctx,lx-20,ly-14,lw+40,lh+28),ll=logoLum(L);badge=Math.abs(bl-ll)<.38}
+  if(badge){const px=34*it.logoK/100,py=24*it.logoK/100;ctx.save();ctx.shadowColor='rgba(0,0,0,.28)';ctx.shadowBlur=30;ctx.shadowOffsetY=10;ctx.fillStyle='rgba(255,255,255,.96)';rr(ctx,lx-px,ly-py,lw+px*2,lh+py*2,28);ctx.fill();ctx.restore()}
   ctx.drawImage(L,lx,ly,lw,lh)}catch(e){}
  /* footer — brand signature */
  const ph=fmtPh(c.phone),ad=String(c.address||'').trim();if(!ph&&!ad)return;
@@ -201,18 +212,19 @@ async function compose(ctx,it){const W=1080,Hh=1350,img=it.img;ctx.clearRect(0,0
  const deep=baseRGB.map(v=>Math.round(v*.55)),rgba=(c,a)=>`rgba(${c.join(',')},${a})`;
  const accRGB=hexRGB(cols[1]),accOk=Math.abs(lumOf(accRGB)-lumOf(baseRGB))>.16&&lumOf(accRGB)>.18;
  const acc=accOk?cols[1]:'#ffffff',accFg=lumOf(accOk?accRGB:[255,255,255])>.62?rgba(deep,1):'#fff';
- const k=S.footK/100;const F='"Plus Jakarta Sans",system-ui,sans-serif',maxW=W-110,ir=30*k,gp=20*k,sp=40*k,L1=17*k,L2=10*k;
+ const k=it.footK/100;const F='"Plus Jakarta Sans",system-ui,sans-serif',maxW=W-110,ir=30*k,gp=20*k,sp=40*k,L1=17*k,L2=10*k;
  const lab=t=>{LS('0px');ctx.font=`800 ${L1}px ${F}`;return ctx.measureText(t).width+t.length*3.2*k};
  const wrapT=(t,font,w)=>{LS('0px');ctx.font=font;const ws=t.split(/\s+/),L=[];let cur='';for(const x of ws){const tr=cur?cur+' '+x:x;if(ctx.measureText(tr).width>w&&cur){L.push(cur);cur=x}else cur=tr}if(cur)L.push(cur);return L};
- let pf=40*k;const lc=lab('CALL');ctx.font=`800 ${pf}px ${F}`;const phW=ph?Math.max(ctx.measureText(ph).width,lc):0;
- const phCol=ph?ir*2+gp+phW:0;let af=27*k,aLines=[],aW=0;
- if(ad){const room=ph?maxW-phCol-sp*2-2-ir*2-gp:maxW-ir*2-gp;
-  for(af=27*k;af>=19*k;af-=k){aLines=wrapT(ad,`600 ${af}px ${F}`,Math.min(room,560));if(aLines.length<=2)break}
-  if(aLines.length>2){aLines=wrapT(ad,`600 ${af}px ${F}`,room);if(aLines.length>3)aLines=aLines.slice(0,3)}
-  const lv=lab('VISIT US');LS('0px');ctx.font=`600 ${af}px ${F}`;aW=Math.max(lv,...aLines.map(l=>ctx.measureText(l).width))}
+ let pf=40*k,phW=0,phCol=0,af=27*k,aLines=[],aW=0;const lc=lab('CALL'),lv=lab('VISIT US');
+ const lay=()=>{ctx.font=`800 ${pf}px ${F}`;phW=ph?Math.max(ctx.measureText(ph).width,lc):0;phCol=ph?ir*2+gp+phW:0;aLines=[];aW=0;
+  if(ad){const room=ph?maxW-phCol-sp*2-2-ir*2-gp:maxW-ir*2-gp;
+   for(af=27*k;af>=19*k;af-=k){aLines=wrapT(ad,`600 ${af}px ${F}`,Math.min(room,560));if(aLines.length<=2)break}
+   if(aLines.length>2){aLines=wrapT(ad,`600 ${af}px ${F}`,room);while(aLines.length>3&&af>12){af-=.5;aLines=wrapT(ad,`600 ${af}px ${F}`,room)}}
+   LS('0px');ctx.font=`600 ${af}px ${F}`;aW=Math.max(lv,...aLines.map(l=>ctx.measureText(l).width))}};
+ lay();while(ph&&ad&&af<Math.min(22,20*k)&&pf>Math.max(28,30*k*.8)){pf-=2;lay()}
  const alh=Math.round(af*1.3),adCol=ad?ir*2+gp+aW:0;
  const blkH=Math.max(ph?L1+L2+pf:0,ad?L1+L2+aLines.length*alh:0),total=phCol+(ph&&ad?sp*2+2:0)+adCol;
- const card=S.foot==='pill',padX=40*k,padY=30*k;
+ const card=it.foot==='pill',padX=40*k,padY=30*k;
  const by=card?Hh-56*k-padY-blkH:Hh-48*k-blkH,x0=(W-total)/2;
  if(card){const cw=total+padX*2,cx=(W-cw)/2,cy=by-padY,ch=blkH+padY*2;
   ctx.save();ctx.shadowColor='rgba(0,0,0,.4)';ctx.shadowBlur=44;ctx.shadowOffsetY=16;const g=ctx.createLinearGradient(cx,cy,cx+cw,cy+ch);g.addColorStop(0,rgba(baseRGB,.97));g.addColorStop(1,rgba(deep,.97));ctx.fillStyle=g;rr(ctx,cx,cy,cw,ch,30*k);ctx.fill();ctx.restore();
