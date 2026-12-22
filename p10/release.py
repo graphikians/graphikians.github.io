@@ -30,6 +30,7 @@ subprocess.run([sys.executable, os.path.join(HERE, 'fest', 'build.py')], check=T
 subprocess.run([sys.executable, os.path.join(HERE, 'sukoon', 'build.py')], check=True, env=env)
 subprocess.run([sys.executable, os.path.join(HERE, 'khel', 'build.py')], check=True, env=env)
 subprocess.run([sys.executable, os.path.join(HERE, 'yaad', 'build.py')], check=True, env=env)
+subprocess.run([sys.executable, os.path.join(HERE, 'shubh', 'build.py')], check=True, env=env)
 
 
 import random

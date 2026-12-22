@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""SANX Shubh Post page for every client app (theme from p10/connectors/build.py APPS)."""
+import os, importlib.util
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+s = importlib.util.spec_from_file_location('cb', os.path.join(HERE, '..', 'connectors', 'build.py')); cb = importlib.util.module_from_spec(s); s.loader.exec_module(cb)
+tpl = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
+for app, cfg in cb.APPS.items():
+    page = 'shubh/index.html' if app == 'classic-curves' else 'tools/shubh.html'
+    html = (tpl.replace('%%FONTS%%', cfg['fonts']).replace('%%COLOR%%', cfg['color']).replace('%%PAPER%%', cfg['paper'])
+            .replace('%%THEME%%', cfg['theme']).replace('%%HELPER%%', cfg['helper'].replace("tool:'connectors'", "tool:'shubh'")).replace('%%UP%%', cfg['up']).replace('%%HOME%%', cfg['home']))
+    if float(cfg.get('h1', '1')) < 1: html = html.replace('</style>', '.hd h1{font-size:clamp(28px,8vw,40px)}.it .ft a,.it .ft button{font-size:14px}</style>', 1)
+    out = os.path.join(ROOT, app, page); os.makedirs(os.path.dirname(out), exist_ok=True); open(out, 'w', encoding='utf-8').write(html); print(app, '->', page)
