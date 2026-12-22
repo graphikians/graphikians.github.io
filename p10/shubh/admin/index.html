@@ -81,7 +81,7 @@ const H=new URLSearchParams(location.hash.slice(1));
 if(H.get('k')){ls.set('sanx-shubh-key',H.get('k'));}
 if(location.hash)history.replaceState(null,'',location.pathname);
 let KEY=ls.get('sanx-shubh-key')||'';
-const S={app:APPS.find(a=>a.app===H.get('app'))?.app||ls.get('sanx-shubh-app')||APPS[0].app,fest:H.get('fest')||'',date:H.get('date')||'',items:[],para:{on:true,lang:ls.get('sanx-shubh-lang')||'hi',v:0,text:'',edited:false},logoMode:'auto',foot:'band',clients:{},live:{},logos:{}};
+const S={app:APPS.find(a=>a.app===H.get('app'))?.app||ls.get('sanx-shubh-app')||APPS[0].app,fest:H.get('fest')||'',date:H.get('date')||'',items:[],para:{on:false,lang:ls.get('sanx-shubh-lang')||'hi',v:0,text:'',edited:false},logoMode:'auto',foot:'band',clients:{},live:{},logos:{}};
 const api=(p,b)=>fetch(API+p,b?{method:'POST',headers:{'Content-Type':'application/json','X-Key':KEY},body:JSON.stringify(b)}:{cache:'no-store'}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||r.status),{code:j.error});return j});
 const A=()=>APPS.find(a=>a.app===S.app);
 const CL=()=>S.clients[S.app]||{};
@@ -102,7 +102,7 @@ function render(){
  const c=CL();
  $('#app').innerHTML=`
  <section class="hero"><h1>TYOHAAR POST · UPLOAD &amp; LIVE</h1><p>ChatGPT ki 3 images daalo. Logo aur footer yahin lagega, aur post seedha client ki app mein live ho jayegi. Festival ke 7 din baad images server se apne aap delete ho jaati hain.</p>
- <div class="steps"><span>1 · Client</span><span>2 · Tyohaar + date</span><span>3 · Paragraph</span><span>4 · 3 images</span><span>5 · LIVE KARO</span></div></section>
+ <div class="steps"><span>1 · Client</span><span>2 · Tyohaar + date</span><span>3 · 3 images</span><span>4 · LIVE KARO</span></div></section>
  <section class="card"><h2>1 · Client chuno</h2><div class="chips">${APPS.map(a=>`<button class="chip ${a.app===S.app?'on':''}" data-a="${a.app}"><img src="${ROOT+a.logo}" alt="">${esc(a.name)}${(S.live[a.app]||[]).length?`<em>${S.live[a.app].length}</em>`:''}</button>`).join('')}</div>
  <details id="cd"><summary>Footer details · ${esc(A().name)}</summary><div class="row">
   <label>Call number<input id="cPh" value="${esc(c.phone||'')}" inputmode="tel"></label>
@@ -113,7 +113,7 @@ function render(){
   <label>Festival ka naam<input id="fN" value="${esc(S.fest)}" placeholder="e.g. Uttarayan"></label>
   <label>Festival ki date<input id="fD" type="date" value="${esc(S.date)}"></label></div>
   <p class="note" id="fInfo"></p></section>
- <section class="card"><h2>3 · Shubhkamna paragraph <small>festival ke neeche · har option par same</small></h2>
+ <section class="card"><h2>3 · Extra paragraph <small>ChatGPT image mein paragraph khud likhta hai · yeh sirf zaroorat pade tab</small></h2>
   <div class="row" style="margin-top:0"><div><label>Bhasha</label><div class="seg" id="pL">${LANGS.map(([k,t])=>`<button data-v="${k}" class="${S.para.lang===k?'on':''}">${t}</button>`).join('')}</div></div>
   <div><label>Paragraph</label><div class="seg" id="pOn"><button data-v="1" class="${S.para.on?'on':''}">Dikhao</button><button data-v="0" class="${S.para.on?'':'on'}">Nahi</button></div></div></div>
   <label style="margin-top:12px">Text (badal sakte ho)<textarea id="pT" rows="3" style="display:block;width:100%;margin-top:5px;padding:11px 12px;border:1.5px solid var(--ln);border-radius:12px;font:16px/1.5 'Plus Jakarta Sans','Hind','Hind Vadodara',sans-serif;resize:vertical">${esc(paraText())}</textarea></label>
