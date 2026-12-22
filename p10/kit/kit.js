@@ -40,10 +40,12 @@ function build(){
  var C=collect();if(!C||!C.nodes.length)return false;
  var total=C.groups.reduce(function(a,g){return a+(g.k==='soon'?0:g.n)},0);
  css();
+ var hf='';try{var src=document.querySelector('.ufa a.p10 b, .ufa a.p10 strong, #secs .sec h3, main > .lab, .hero h1');if(src){var cs=getComputedStyle(src);hf=cs.fontFamily}}catch(e){}
  var w=document.createElement('section');w.id='sxkit';
- w.innerHTML='<div class="fv" hidden></div><div class="kc"><button class="kh" aria-expanded="false"><span class="ki">'+ic('kit',26)+'</span><span class="kt"><small>SIRF AAPKE BUSINESS KE LIYE</small><b>Aapka Personal Kit</b><em>Presentations, studios, PDFs aur images, sab ek jagah</em></span><span class="kn">'+total+'</span><span class="kv">'+ic('chev',18)+'</span></button>'+
+ w.innerHTML='<div class="fv" hidden></div><div class="kc"><button class="kh" aria-expanded="false"><span class="ki">'+ic('kit',26)+'</span><span class="kt"><small>SIRF AAPKE LIYE</small><b>Aapka Personal Kit</b><em>Presentations, studios, PDFs aur images, sab ek jagah</em></span><span class="kn">'+total+'</span><span class="kv">'+ic('chev',18)+'</span></button>'+
   '<div class="kg">'+C.groups.filter(function(g){return g.n}).map(function(g){return '<span>'+ic(g.k,14)+'<b>'+g.n+'</b> '+esc(g.t)+'</span>'}).join('')+'</div><div class="kb"><div><div class="kin"></div></div></div></div>';
  C.anchor.parentNode.insertBefore(w,C.anchor);
+ if(hf){var st=document.createElement('style');st.textContent='#sxkit .kt b,#sxkit .kn{font-family:'+hf+';font-weight:400;letter-spacing:.5px}#sxkit .kt b{font-size:'+(/AB|Archivo|Unbounded|Sora/.test(hf)?'18px':'24px')+';line-height:1.02}#sxkit .kn{font-size:24px}';document.head.appendChild(st)}
  var inn=w.querySelector('.kin');C.nodes.forEach(function(n){inn.appendChild(n)});
  var btn=w.querySelector('.kh');function set(o){w.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');S(OK,o)}
  set(!!J(OK,false));btn.addEventListener('click',function(){set(!w.classList.contains('open'));try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}});
