@@ -1,0 +1,961 @@
+{
+ "scan": "2026-12-22T15:45",
+ "next": "2026-12-28",
+ "sources": [
+  "GeM (bidplus.gem.gov.in)",
+  "Gujarat nProcure",
+  "IREPS (Railways)",
+  "CPPP / defproc / state e-tender portals",
+  "Tender aggregators (BidAssist, TenderIQ, Tender247, TenderDetail, FreeTender, GovtTenderHub)",
+  "GujRERA project register",
+  "PARIVESH environment clearances",
+  "Company & stock-exchange announcements",
+  "PIB, CMO Gujarat, GIDC",
+  "News (Economic Times, Business Standard, Times of India, DeshGujarat)"
+ ],
+ "leads": [
+  {
+   "id": "t01",
+   "type": "tender",
+   "region": "gj",
+   "title": "CCTV + Incident Management with District & Central Level Monitoring for institutes",
+   "org": "Social Justice & Empowerment Dept, Gujarat",
+   "loc": "Gujarat (state-wide)",
+   "ref": "GEM/2026/B/8402707",
+   "value": null,
+   "deadline": "2027-01-06T17:00",
+   "score": 94,
+   "sol": [
+    "CCTV",
+    "Central Monitoring"
+   ],
+   "pitch": "ACE ki sabse badi taakat — NVR clustering se district aur central level monitoring. Gujarat Police highway project ka reference saath rakho.",
+   "src": "https://govttenderhub.com/tender/1127911-integrated-security-surveillance-system-service-supply-installation",
+   "portal": "GeM"
+  },
+  {
+   "id": "t02",
+   "type": "tender",
+   "region": "sg",
+   "title": "CCTV at SPs, SSPs, TSS, TW sheds & TRD depots",
+   "org": "Western Railway — Bhavnagar Division (Electrical)",
+   "loc": "Bhavnagar division, Gujarat",
+   "ref": "04-TRDBVP-2026-27-R1",
+   "value": 89.3,
+   "deadline": "2027-01-07T15:00",
+   "score": 88,
+   "sol": [
+    "CCTV",
+    "Central Monitoring"
+   ],
+   "pitch": "₹89 lakh ka railway kaam. IREPS registration aur pichhle similar work ka proof chahiye — eligibility pehle check karo.",
+   "src": "https://indiatendersregister.com/tender/gujarat/supply-and-installation-of-cctvs-at-sps-ssps-tss-tw-sheds-and-trd-depots-TFC37A38C7A0F/document/2851316",
+   "portal": "IREPS"
+  },
+  {
+   "id": "t03",
+   "type": "tender",
+   "region": "gj",
+   "title": "Camera, NVR & Ethernet cables — 4,760 units",
+   "org": "Panchayats & Rural Housing Dept, Gujarat",
+   "loc": "Gujarat",
+   "ref": "GEM/2026/B/8421458",
+   "value": null,
+   "deadline": "2027-01-05T17:00",
+   "score": 88,
+   "sol": [
+    "CCTV"
+   ],
+   "pitch": "4,760 items ka bada supply order. Brand-wise OEM authorisation aur GeM catalogue ready rakho.",
+   "src": "https://freetender.net/tender/camera-for-cctv-system-video-recorder-for-cctv-system-ethernet-cables-in-10336467",
+   "portal": "GeM"
+  },
+  {
+   "id": "t04",
+   "type": "tender",
+   "region": "gj",
+   "title": "Camera, NVR & Ethernet cables — 867 units",
+   "org": "Urban Development & Urban Housing Dept, Gujarat",
+   "loc": "Gujarat",
+   "ref": "GEM/2026/B/8363597",
+   "value": null,
+   "deadline": "2027-01-01T14:00",
+   "score": 85,
+   "sol": [
+    "CCTV"
+   ],
+   "pitch": "Urban development ka 867 items ka order — municipalities ke saath future kaam ka darwaza.",
+   "src": "https://govttenderhub.com/tender/1187069-camera-for-cctv-system-v3-video-recorder-for-cctv-system-v2-ethernet",
+   "portal": "GeM"
+  },
+  {
+   "id": "t05",
+   "type": "tender",
+   "region": "gj",
+   "title": "Fire hydrant + fire alarm system",
+   "org": "Industries & Mines Dept, Gujarat",
+   "loc": "Gandhinagar",
+   "ref": "19 of 2026-27 (Reinvite)",
+   "value": 81.12,
+   "deadline": "2026-12-28T18:00",
+   "score": 80,
+   "sol": [
+    "Fire Alarm"
+   ],
+   "pitch": "₹81 lakh fire project. Hydrant ke liye fire-fighting partner ke saath joint bid soch sakte ho; alarm part ACE.",
+   "src": "https://www.tender247.com/state/gujarat-tenders/fire-alarm-systems-tenders",
+   "portal": "nProcure"
+  },
+  {
+   "id": "t06",
+   "type": "tender",
+   "region": "gj",
+   "title": "Camera for CCTV system — 76 units",
+   "org": "Health & Family Welfare Dept, Gujarat",
+   "loc": "Gujarat",
+   "ref": "GEM/2026/B/8420131",
+   "value": null,
+   "deadline": "2027-01-01T21:00",
+   "score": 78,
+   "sol": [
+    "CCTV"
+   ],
+   "pitch": "Health department — aage hospitals ke CCTV + nurse-call kaam ka connection banta hai.",
+   "src": "https://freetender.net/tender/camera-for-cctv-system-in-10334952",
+   "portal": "GeM"
+  },
+  {
+   "id": "t07",
+   "type": "tender",
+   "region": "gj",
+   "title": "CCTV for division, sub-division, store & lab offices",
+   "org": "Paschim Gujarat Vij Co. (PGVCL) — Dhrangadhra",
+   "loc": "Surendranagar",
+   "ref": "Nivida 07/2026 Sr.12 [378167]",
+   "value": 10,
+   "deadline": "2026-12-28T18:00",
+   "score": 72,
+   "sol": [
+    "CCTV"
+   ],
+   "pitch": "DISCOM offices — GETCO aur DGVCL jaise baaki power companies mein bhi same kaam milta hai.",
+   "src": "https://bidassist.com/gujarat-tenders/paschim-gujarat-vij-company-limited/detail-b71f1abd-9b31-475a-8bf8-f7c227289e3a",
+   "portal": "nProcure"
+  },
+  {
+   "id": "t08",
+   "type": "tender",
+   "region": "gj",
+   "title": "CCTV camera, NVR, cables & TV",
+   "org": "Zilla Panchayat, Junagadh",
+   "loc": "Junagadh",
+   "ref": "GeM",
+   "value": null,
+   "deadline": "2027-01-01T18:00",
+   "score": 70,
+   "sol": [
+    "CCTV"
+   ],
+   "pitch": "EMD ₹52,734 — matlab kaam ka size achha hai.",
+   "src": "https://bidassist.com/gujarat-tenders/zilla-panchayat/detail-e6537ffc-145f-4975-a209-b94bcc0021d5",
+   "portal": "GeM"
+  },
+  {
+   "id": "t09",
+   "type": "tender",
+   "region": "gj",
+   "title": "CCTV surveillance for 6 gram panchayats",
+   "org": "Panchayats & Rural Housing Dept, Gujarat",
+   "loc": "Gujarat",
+   "ref": "GEM/2026/B/8412007",
+   "value": null,
+   "deadline": "2027-01-02T15:00",
+   "score": 68,
+   "sol": [
+    "CCTV"
+   ],
+   "pitch": "Gaon-level CCTV — chhota lekin jaldi jeetne wala kaam.",
+   "src": "https://govttenderhub.com/tender/1136229-integrated-security-surveillance-system-service-cctv-surveillance",
+   "portal": "GeM"
+  },
+  {
+   "id": "t10",
+   "type": "tender",
+   "region": "gj",
+   "title": "AMC / CMC of fire detection, alarm, hydrant & sprinkler",
+   "org": "Science & Technology Dept, Gujarat",
+   "loc": "Gujarat",
+   "ref": "GEM/2026/B/8416559",
+   "value": null,
+   "deadline": "2026-12-29T17:00",
+   "score": 66,
+   "sol": [
+    "Fire Alarm",
+    "AMC"
+   ],
+   "pitch": "AMC = har saal ki pakki income. Gandhinagar ke sarkari buildings mein entry.",
+   "src": "https://freetender.net/tender/amc-cmc-of-fire-detection-fire-alarm-fire-hydrant-and-sprinkler-system-in-10330582",
+   "portal": "GeM"
+  },
+  {
+   "id": "t11",
+   "type": "tender",
+   "region": "gj",
+   "title": "SITC of intelligent addressable fire alarm system",
+   "org": "Gandhinagar (government)",
+   "loc": "Gandhinagar",
+   "ref": "FirstTender 261214475010",
+   "value": null,
+   "deadline": "2027-01-05T12:00",
+   "score": 68,
+   "sol": [
+    "Fire Alarm"
+   ],
+   "pitch": "Addressable fire alarm — high-value system, ACE ka premium kaam.",
+   "src": "https://www.firsttender.com/tenders-detail-261214475010.html",
+   "portal": "nProcure"
+  },
+  {
+   "id": "t12",
+   "type": "tender",
+   "region": "gj",
+   "title": "CCTV camera, NVR & cables",
+   "org": "District Panchayat, Kutch",
+   "loc": "Kutch",
+   "ref": "GeM",
+   "value": 6.8,
+   "deadline": "2027-01-01T18:00",
+   "score": 62,
+   "sol": [
+    "CCTV"
+   ],
+   "pitch": "₹6.8 lakh — chhota, seedha supply-install order.",
+   "src": "https://bidassist.com/gujarat-tenders/district-panchayat/detail-27b6ddf8-0e9d-4f6d-a308-749b20f07a7c",
+   "portal": "GeM"
+  },
+  {
+   "id": "t13",
+   "type": "tender",
+   "region": "gj",
+   "title": "Integrated security surveillance (16-ch NVR, IP cameras)",
+   "org": "Dept of Panchayat & Rural Development",
+   "loc": "Sabarkantha",
+   "ref": "GEM/2026/B/8407657",
+   "value": 3,
+   "deadline": "2026-12-28T18:00",
+   "score": 58,
+   "sol": [
+    "CCTV"
+   ],
+   "pitch": "₹3 lakh, jaldi band ho raha hai — ready BOQ ho to aaj hi bid daalo.",
+   "src": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59126454/17a3fce4ff56d8bb219ccc10e4ee9bbc",
+   "portal": "GeM"
+  },
+  {
+   "id": "t14",
+   "type": "tender",
+   "region": "gj",
+   "title": "10-zone conventional fire alarm (SITC)",
+   "org": "Social Justice & Empowerment Dept",
+   "loc": "Rajkot",
+   "ref": "GEM/2026/B/8388201",
+   "value": 4.74,
+   "deadline": "2027-01-01T18:00",
+   "score": 58,
+   "sol": [
+    "Fire Alarm"
+   ],
+   "pitch": "Chhota fire alarm order — hostels / institutes mein aage aur kaam.",
+   "src": "https://www.tender247.com/state/gujarat-tenders/fire-alarm-systems-tenders",
+   "portal": "GeM"
+  },
+  {
+   "id": "t15",
+   "type": "tender",
+   "region": "sg",
+   "title": "AMC of integrated security & surveillance system",
+   "org": "Government Polytechnic, Dahod",
+   "loc": "Dahod",
+   "ref": "GeM",
+   "value": 4,
+   "deadline": "2026-12-28T16:00",
+   "score": 55,
+   "sol": [
+    "CCTV",
+    "AMC"
+   ],
+   "pitch": "No EMD — AMC kaam, college ke saath lambe rishte ki shuruaat.",
+   "src": "https://tenderiq.in/tenders/gujarat/amc-of-integrated-security-and-surveillance-system-remote--k10ftTTkPR4swTi-vry0q-htFRW9QugrvR0LY",
+   "portal": "GeM"
+  },
+  {
+   "id": "t16",
+   "type": "tender",
+   "region": "sg",
+   "title": "Aadhaar-enabled biometric attendance (5 units)",
+   "org": "ESIC",
+   "loc": "Ankleshwar",
+   "ref": "GEM/2026/B/8271613",
+   "value": 1.2,
+   "deadline": "2027-01-01T18:00",
+   "score": 50,
+   "sol": [
+    "Time Attendance"
+   ],
+   "pitch": "Chhota order, lekin ESIC ke saare branches mein same requirement aati hai.",
+   "src": "https://www.tender247.com/state/gujarat-tenders/biometric-attendance-management-system-tenders",
+   "portal": "GeM"
+  },
+  {
+   "id": "t17",
+   "type": "tender",
+   "region": "in",
+   "title": "Face-recognition attendance + swing-barrier access control (with CMC)",
+   "org": "New Mangalore Port Authority",
+   "loc": "Mangaluru, Karnataka",
+   "ref": "NMPA/Mech/EE(E)II/2026/1878/1",
+   "value": 134.28,
+   "deadline": "2026-12-28T15:00",
+   "score": 74,
+   "sol": [
+    "Time Attendance",
+    "Access Control",
+    "Speed Gates"
+   ],
+   "pitch": "₹1.34 Cr port project — Pan-India positioning ke liye bada naam. Speed gate + attendance ACE ki category.",
+   "src": "https://newmangaloreport.gov.in/supply-installation-testing-and-commissioning-integrated-face-recognition-based-biometric",
+   "portal": "Port website"
+  },
+  {
+   "id": "t18",
+   "type": "tender",
+   "region": "in",
+   "title": "Heavy-duty automated boom barrier + tyre killer",
+   "org": "Military Engineer Services (MES)",
+   "loc": "Sri Vijaya Puram (Port Blair)",
+   "ref": "8930/E8",
+   "value": 21,
+   "deadline": "2027-01-08T18:00",
+   "score": 60,
+   "sol": [
+    "Boom Barrier"
+   ],
+   "pitch": "Defence site boom barrier — Pan-India reference banta hai. defproc.gov.in pe registration chahiye.",
+   "src": "https://tenderiq.in/tenders/central-government/provision-and-fitment-of-automated-heavy-duty-boom-barrier--k1mzjF91J3hHDX5j8FR8gcosMg7ZnSyNtCsXCUfuu6Sxe25LClSNAvx4vf_oJZ",
+   "portal": "defproc"
+  },
+  {
+   "id": "t19",
+   "type": "tender",
+   "region": "in",
+   "title": "CCTV surveillance (4MP cameras, NVR, PoE)",
+   "org": "Police Department, Uttar Pradesh",
+   "loc": "Lucknow",
+   "ref": "GEM/2026/B/8415643",
+   "value": 12.55,
+   "deadline": "2026-12-31T14:00",
+   "score": 58,
+   "sol": [
+    "CCTV"
+   ],
+   "pitch": "Police project — Gujarat Police wala reference yahan seedha kaam aata hai.",
+   "src": "https://www.tenderdetail.com/Indian-Tenders/TenderNotice/59174837/d69066cc273755e594c69ea792e8d0ad",
+   "portal": "GeM"
+  },
+  {
+   "id": "t20",
+   "type": "tender",
+   "region": "in",
+   "title": "ICCC upgrade + AI-enabled surveillance network expansion",
+   "org": "Bhubaneswar Smart City Ltd",
+   "loc": "Bhubaneswar, Odisha",
+   "ref": "2026_BSCL_145734_1",
+   "value": 11667,
+   "deadline": "2026-12-28T17:30",
+   "score": 52,
+   "sol": [
+    "Central Monitoring",
+    "CCTV"
+   ],
+   "pitch": "₹116 Cr mega project — seedha bid mushkil, lekin jeetne wale system integrator ke saath sub-contractor ban sakte ho.",
+   "src": "https://tenderhut.in/tender/odisha_etender/2026-bscl-145734-1",
+   "portal": "Odisha eTender",
+   "mega": true
+  },
+  {
+   "id": "r01",
+   "type": "builder",
+   "region": "ns",
+   "title": "Royal Silver — mixed use (residential + commercial)",
+   "org": "S.R. Buildcon · Ravikumar Kanani",
+   "loc": "Hansapore, Jalalpore, Navsari",
+   "ref": "RERA MAA17661 · approved 5 Dec 2026",
+   "value": null,
+   "deadline": null,
+   "score": 92,
+   "sol": [
+    "Boom Barrier",
+    "CCTV",
+    "Video Door Phone",
+    "Home Automation"
+   ],
+   "pitch": "Apna Navsari — naya mixed-use project. Society gate pe boom barrier + ANPR, common area CCTV, video door phone, intercom aur premium flats mein home automation — builder ko ek hi package.",
+   "src": "https://www.gujrera.com/projects/navsari/royal-silver-30254",
+   "portal": "GujRERA"
+  },
+  {
+   "id": "r02",
+   "type": "builder",
+   "region": "ns",
+   "title": "The AM Park — commercial hub (shops + offices)",
+   "org": "Shree Om Infra · Nileshkumar Shingala",
+   "loc": "Simada, BRTS Road, Surat",
+   "ref": "RERA CAA17664 · approved 14 Dec 2026",
+   "value": null,
+   "deadline": null,
+   "score": 86,
+   "sol": [
+    "CCTV",
+    "Access Control",
+    "Fire Alarm",
+    "Central Monitoring"
+   ],
+   "pitch": "Commercial complex = har shop/office mein CCTV + common fire alarm + central monitoring room.",
+   "src": "https://www.gujrera.com/projects/surat/the-am-park-32517",
+   "portal": "GujRERA"
+  },
+  {
+   "id": "r03",
+   "type": "builder",
+   "region": "ns",
+   "title": "Surana Downtown — fully commercial",
+   "org": "Siddhivinayak International · Vishal Surana",
+   "loc": "Surat",
+   "ref": "RERA CAA17613 · approved 23 Nov 2026",
+   "value": null,
+   "deadline": null,
+   "score": 82,
+   "sol": [
+    "CCTV",
+    "Fire Alarm",
+    "Access Control",
+    "Boom Barrier"
+   ],
+   "pitch": "Pura commercial project — parking boom barrier, lift access cards, fire alarm aur CCTV ek contract mein.",
+   "src": "https://www.gujrera.com/projects/surat/surana-downtown-32628",
+   "portal": "GujRERA"
+  },
+  {
+   "id": "r04",
+   "type": "builder",
+   "region": "ns",
+   "title": "Shyam Calista — 4 BHK luxurious flats",
+   "org": "Shyam Enterprise · Vishalkumar Gajera",
+   "loc": "Surat",
+   "ref": "RERA RAA17635 · approved 30 Nov 2026",
+   "value": null,
+   "deadline": null,
+   "score": 80,
+   "sol": [
+    "Home Automation",
+    "Video Door Phone",
+    "CCTV"
+   ],
+   "pitch": "Luxury 4 BHK = home automation ka perfect buyer. Builder ko 'smart home ready' selling point do.",
+   "src": "https://www.gujrera.com/projects/surat/shyam-calista-32888",
+   "portal": "GujRERA"
+  },
+  {
+   "id": "r05",
+   "type": "builder",
+   "region": "ns",
+   "title": "Raj Evoq — shops + residential flats",
+   "org": "Nareshkumar Jivrajbhai Patel & others",
+   "loc": "Parvat Patiya, Surat",
+   "ref": "RERA MAA17657 · approved 5 Dec 2026",
+   "value": null,
+   "deadline": null,
+   "score": 76,
+   "sol": [
+    "CCTV",
+    "Boom Barrier",
+    "Video Door Phone"
+   ],
+   "pitch": "Society gate pe boom barrier + ANPR, common area CCTV, video door phone, intercom aur premium flats mein home automation — builder ko ek hi package.",
+   "src": "https://www.gujrera.com/projects/surat/raj-evoq-32093",
+   "portal": "GujRERA"
+  },
+  {
+   "id": "r06",
+   "type": "builder",
+   "region": "ns",
+   "title": "Alpha Serenity — residential tower",
+   "org": "Alpha Realty · Kalpesh Kakadiya",
+   "loc": "Mota Varachha, Surat",
+   "ref": "RERA RAA17718 · approved 19 Dec 2026",
+   "value": null,
+   "deadline": null,
+   "score": 74,
+   "sol": [
+    "CCTV",
+    "Video Door Phone",
+    "Boom Barrier"
+   ],
+   "pitch": "Sirf 3 din pehle RERA mila — abhi electrical planning chal rahi hogi. Pehle pahunchne ka mauka.",
+   "src": "https://www.gujrera.com/projects/surat/alpha-serenity-33125/",
+   "portal": "GujRERA"
+  },
+  {
+   "id": "r07",
+   "type": "builder",
+   "region": "ns",
+   "title": "Shyam Yamuna Multi Business Park - 1 (industrial plots)",
+   "org": "Vijaybhai Gordhanbhai Sudani & others",
+   "loc": "Surat",
+   "ref": "RERA · approved 2 Nov 2026",
+   "value": null,
+   "deadline": null,
+   "score": 72,
+   "sol": [
+    "Boom Barrier",
+    "CCTV",
+    "Central Monitoring"
+   ],
+   "pitch": "Industrial park = main gate ANPR + perimeter CCTV + har unit owner ek naya customer.",
+   "src": "https://gujrera.com/projects/surat/shyam-yamuna-multi-business-park-1-32656/",
+   "portal": "GujRERA"
+  },
+  {
+   "id": "r08",
+   "type": "builder",
+   "region": "sg",
+   "title": "Sanskruti Residency — flats + shops",
+   "org": "Sun Divine Developers · Jayesh Mange",
+   "loc": "Vapi, Valsad",
+   "ref": "RERA MAA17646 · approved 5 Dec 2026",
+   "value": null,
+   "deadline": null,
+   "score": 76,
+   "sol": [
+    "CCTV",
+    "Boom Barrier",
+    "Video Door Phone"
+   ],
+   "pitch": "Society gate pe boom barrier + ANPR, common area CCTV, video door phone, intercom aur premium flats mein home automation — builder ko ek hi package.",
+   "src": "https://www.gujrera.com/projects/valsad/sanskruti-residency-32355",
+   "portal": "GujRERA"
+  },
+  {
+   "id": "r09",
+   "type": "builder",
+   "region": "sg",
+   "title": "Jodhatar Landmark — shops + premium flats",
+   "org": "Jodhatar Constructions · Shoaib Jodhatar",
+   "loc": "Vapi, Valsad",
+   "ref": "RERA MAA17607 · approved 17 Nov 2026",
+   "value": null,
+   "deadline": null,
+   "score": 72,
+   "sol": [
+    "CCTV",
+    "Video Door Phone",
+    "Home Automation"
+   ],
+   "pitch": "Society gate pe boom barrier + ANPR, common area CCTV, video door phone, intercom aur premium flats mein home automation — builder ko ek hi package.",
+   "src": "https://www.gujrera.com/projects/valsad/jodhatar-landmark-32167",
+   "portal": "GujRERA"
+  },
+  {
+   "id": "r10",
+   "type": "builder",
+   "region": "sg",
+   "title": "Ambe Bliss Homes — residential",
+   "org": "Ambe Developers",
+   "loc": "Valia Road, Ankleshwar",
+   "ref": "RERA RAA17705 · approved 15 Dec 2026",
+   "value": null,
+   "deadline": null,
+   "score": 66,
+   "sol": [
+    "CCTV",
+    "Boom Barrier",
+    "Intercom"
+   ],
+   "pitch": "Society gate pe boom barrier + ANPR, common area CCTV, video door phone, intercom aur premium flats mein home automation — builder ko ek hi package.",
+   "src": "https://www.gujrera.com/projects/bharuch/ambe-bliss-homes-32875/",
+   "portal": "GujRERA"
+  },
+  {
+   "id": "r11",
+   "type": "builder",
+   "region": "sg",
+   "title": "Manoratham Skywalk — 2 BHK luxury flats",
+   "org": "Mincy Developers · Manishkumar Patel",
+   "loc": "Nandelav, Bharuch",
+   "ref": "RERA RAA17693 · approved 14 Dec 2026",
+   "value": null,
+   "deadline": null,
+   "score": 62,
+   "sol": [
+    "CCTV",
+    "Video Door Phone"
+   ],
+   "pitch": "Society gate pe boom barrier + ANPR, common area CCTV, video door phone, intercom aur premium flats mein home automation — builder ko ek hi package.",
+   "src": "https://www.gujrera.com/projects/bharuch/manoratham-skywalk-31807/",
+   "portal": "GujRERA"
+  },
+  {
+   "id": "i01",
+   "type": "industry",
+   "region": "ns",
+   "title": "Surat Diamond Bourse — 4,000 offices, only ~400 interiors done",
+   "org": "Surat Diamond Bourse",
+   "loc": "Khajod, Surat",
+   "ref": "News · 10 Dec 2026",
+   "value": null,
+   "deadline": null,
+   "score": 96,
+   "sol": [
+    "CCTV",
+    "Intrusion Alarm",
+    "Access Control",
+    "Central Monitoring"
+   ],
+   "pitch": "3,600 offices ka interior abhi baaki — har diamond office ko CCTV + Ajax intrusion alarm + access control chahiye. Interior designers aur SDB committee se tie-up karo.",
+   "src": "https://deshgujarat.com/2026/12/10/surat-diamond-bourse-seeks-state-incentives-to-boost-operations",
+   "portal": "News"
+  },
+  {
+   "id": "i02",
+   "type": "industry",
+   "region": "ns",
+   "title": "IGI — world's biggest diamond certification lab (opening mid-2027)",
+   "org": "International Gemological Institute (IGI)",
+   "loc": "Surat",
+   "ref": "Economic Times · 18 Dec 2026",
+   "value": null,
+   "deadline": null,
+   "score": 93,
+   "sol": [
+    "Access Control",
+    "CCTV",
+    "Intrusion Alarm",
+    "Time Attendance"
+   ],
+   "pitch": "High-value diamonds = sabse strict security. Access control zones, 24×7 CCTV, intrusion alarm — abhi construction stage mein approach karo.",
+   "src": "https://economictimes.indiatimes.com/industry/cons-products/fashion-/-cosmetics-/-jewellery/igi-to-build-worlds-biggest-diamond-certification-lab-in-surat-by-mid-next-year/articleshow/136843086.cms",
+   "portal": "News"
+  },
+  {
+   "id": "i03",
+   "type": "industry",
+   "region": "ns",
+   "title": "PM MITRA Textile Park — greenfield cluster",
+   "org": "GIDC · PM MITRA Park",
+   "loc": "Vansi, Navsari",
+   "ref": "GIDC · investors invited",
+   "value": null,
+   "deadline": null,
+   "score": 95,
+   "sol": [
+    "CCTV",
+    "Boom Barrier",
+    "Central Monitoring",
+    "Time Attendance",
+    "Fire Alarm"
+   ],
+   "pitch": "Navsari ka sabse bada industrial project. Park infrastructure + har naye textile unit — ACE ghar ke paas, sabse pehle pahunch sakta hai.",
+   "src": "https://gidc.gujarat.gov.in/Pages/Contents/PMMITRAParkGujarat",
+   "portal": "GIDC"
+  },
+  {
+   "id": "i04",
+   "type": "industry",
+   "region": "sg",
+   "title": "KP Group — 20 GWh battery & energy storage park (₹5,000 Cr phase 1)",
+   "org": "Sun Drops Energia (KPI Green Energy)",
+   "loc": "Ajamnagar, Amod, Bharuch",
+   "ref": "Groundbreaking 14 Dec 2026",
+   "value": null,
+   "deadline": null,
+   "score": 90,
+   "sol": [
+    "CCTV",
+    "Access Control",
+    "Fire Alarm",
+    "Boom Barrier",
+    "Time Attendance"
+   ],
+   "pitch": "Battery plant = fire detection sabse critical. BESS assembly 10 mahine mein shuru — abhi EPC/admin team se milo.",
+   "src": "https://www.gujrera.com/news/bharuch-ajamnagar-bess-park-matar-green-hydrogen-plant-kp-group",
+   "portal": "News"
+  },
+  {
+   "id": "i05",
+   "type": "industry",
+   "region": "ns",
+   "title": "Navitas Solar — ₹1,500 Cr cell manufacturing expansion",
+   "org": "Navitas Solar",
+   "loc": "Surat",
+   "ref": "Civil work 10 lakh sq ft underway",
+   "value": null,
+   "deadline": null,
+   "score": 86,
+   "sol": [
+    "CCTV",
+    "Access Control",
+    "Time Attendance",
+    "Fire Alarm"
+   ],
+   "pitch": "Surat ki company, naya plant construction mein — attendance + access + plant CCTV ka poora package.",
+   "src": "https://navitassolar.com/news-events/solar-cell-line-expansion",
+   "portal": "Company"
+  },
+  {
+   "id": "i06",
+   "type": "industry",
+   "region": "sg",
+   "title": "Sudeep Advanced Materials — ₹1,200 Cr battery materials plant",
+   "org": "Sudeep Pharma (SAM)",
+   "loc": "Dahej, Bharuch",
+   "ref": "Phase 1 under construction · production Jun 2027",
+   "value": null,
+   "deadline": null,
+   "score": 85,
+   "sol": [
+    "CCTV",
+    "Fire Alarm",
+    "Access Control",
+    "Boom Barrier"
+   ],
+   "pitch": "Phase 1 construction chal raha hai — security tendering abhi hoga.",
+   "src": "https://multibagg.blob.core.windows.net/company-details/corporate-announcements-v1/MBEQU5917/cff178f3.pdf?nid=1540a887-5b81-59eb-8a25-f725ca1046e6",
+   "portal": "Stock exchange"
+  },
+  {
+   "id": "i07",
+   "type": "industry",
+   "region": "sg",
+   "title": "Safexpress Logistics Park — 3.5 lakh sq ft, 116 truck docks",
+   "org": "Safexpress",
+   "loc": "Vapi (NH-48), Valsad",
+   "ref": "Inaugurated 2026",
+   "value": null,
+   "deadline": null,
+   "score": 82,
+   "sol": [
+    "Boom Barrier",
+    "CCTV",
+    "Central Monitoring"
+   ],
+   "pitch": "116 trucks ek saath — gate pe ANPR boom barrier + yard CCTV. Blue Dart ka logistics reference yahan sabse strong.",
+   "src": "https://www.motorindiaonline.in/safexpress-launches-ultra-modern-logistics-park-in-vapi-gujarat/",
+   "portal": "News"
+  },
+  {
+   "id": "i08",
+   "type": "industry",
+   "region": "ns",
+   "title": "8 Smart GIDC estates across South Gujarat (5,380 acres)",
+   "org": "GIDC / Govt of Gujarat",
+   "loc": "Navsari, Surat, Valsad, Bharuch, Tapi",
+   "ref": "Announced at VGRC Surat",
+   "value": null,
+   "deadline": null,
+   "score": 86,
+   "sol": [
+    "Central Monitoring",
+    "CCTV",
+    "Boom Barrier"
+   ],
+   "pitch": "'Smart' estates = integrated surveillance + har plot pe naye factory customers. GIDC tenders pe nazar rakho.",
+   "src": "https://deshgujarat.com/2026/05/01/8-smart-gidcs-to-come-up-in-south-gujarat-across-5-districts",
+   "portal": "News"
+  },
+  {
+   "id": "i09",
+   "type": "industry",
+   "region": "ns",
+   "title": "AM/NS India — ₹9,000 Cr automotive steel complex",
+   "org": "ArcelorMittal Nippon Steel India",
+   "loc": "Hazira, Surat",
+   "ref": "Commissioning in weeks",
+   "value": null,
+   "deadline": null,
+   "score": 70,
+   "sol": [
+    "CCTV",
+    "Access Control",
+    "Time Attendance"
+   ],
+   "pitch": "Bada corporate — vendor registration ke through andar jao; contractors ke liye attendance aur gate systems.",
+   "src": "https://www.business-standard.com/companies/news/am-ns-india-to-commission-9-000-crore-automotive-steel-complex-in-gujarat-126111800983_1.html",
+   "portal": "News"
+  },
+  {
+   "id": "i10",
+   "type": "industry",
+   "region": "ns",
+   "title": "L&T skill centre doubled to 3,000 students",
+   "org": "L&T — Anil Naik Technical Training Centre",
+   "loc": "Kharel, Navsari",
+   "ref": "Inaugurated 4 Dec 2026",
+   "value": null,
+   "deadline": null,
+   "score": 74,
+   "sol": [
+    "Time Attendance",
+    "CCTV",
+    "Access Control"
+   ],
+   "pitch": "Navsari mein hi — 3,000 students ke liye face attendance + campus CCTV.",
+   "src": "https://theblunttimes.in/lt-doubles-gujarat-skill-centre-capacity-to-3000-students/78540",
+   "portal": "News"
+  },
+  {
+   "id": "h01",
+   "type": "institute",
+   "region": "ns",
+   "title": "GMERS Medical College + District Hospital upgrade (G+8 hospital)",
+   "org": "GMERS / Sthapati Designers (architect)",
+   "loc": "Navsari",
+   "ref": "PARIVESH SIA/GJ/INFRA2/582428/2026",
+   "value": null,
+   "deadline": null,
+   "score": 91,
+   "sol": [
+    "Fire Alarm",
+    "CCTV",
+    "Access Control",
+    "EPABX",
+    "Nurse Call"
+   ],
+   "pitch": "Navsari ka sabse bada hospital project (~₹280 Cr). Architect Sthapati Designers se pehle milo — fire alarm, nurse-call, CCTV aur access spec mein ACE ka naam daalwao.",
+   "src": "https://projectxindia.com/2026/09/24/district-hospital-upgrade-and-new-gmers-medical-college-planned-at-navsari",
+   "portal": "PARIVESH"
+  },
+  {
+   "id": "h02",
+   "type": "institute",
+   "region": "ns",
+   "title": "LPS The Fern Surat — 182-room hotel",
+   "org": "The Fern Hotels & Resorts",
+   "loc": "Gaurav Path Road, Surat",
+   "ref": "Signed 2026",
+   "value": null,
+   "deadline": null,
+   "score": 84,
+   "sol": [
+    "EPABX",
+    "CCTV",
+    "Access Control",
+    "Fire Alarm"
+   ],
+   "pitch": "Hotel = IP EPABX + room access cards + CCTV + fire alarm. Hotel owner (LPS) se seedha baat karo.",
+   "src": "https://www.todaystraveller.net/the-fern-hotels-resorts-new-properties",
+   "portal": "News"
+  },
+  {
+   "id": "h03",
+   "type": "institute",
+   "region": "sg",
+   "title": "150-bed sub-district hospital (₹48 Cr)",
+   "org": "Govt of Gujarat",
+   "loc": "Balitha, Vapi",
+   "ref": "Foundation laid 3 Nov 2026",
+   "value": null,
+   "deadline": null,
+   "score": 80,
+   "sol": [
+    "Fire Alarm",
+    "CCTV",
+    "Nurse Call",
+    "EPABX"
+   ],
+   "pitch": "Government hospital — construction contractor aur R&B department se electrical package ke time pe approach karo.",
+   "src": "https://www.gujrera.com/news/vapi-valsad-441-crore-works-sub-district-hospital-navera-sports-complex",
+   "portal": "News"
+  },
+  {
+   "id": "h04",
+   "type": "institute",
+   "region": "ns",
+   "title": "800-bed PPP hospital (Torrent Group)",
+   "org": "UNM / Torrent Group with Govt of Gujarat",
+   "loc": "Vyara, Tapi",
+   "ref": "Foundation laid Sep 2026",
+   "value": null,
+   "deadline": null,
+   "score": 78,
+   "sol": [
+    "Fire Alarm",
+    "CCTV",
+    "Access Control",
+    "EPABX"
+   ],
+   "pitch": "800 beds — South Gujarat ka sabse bada hospital project.",
+   "src": "https://timesofindia.indiatimes.com/city/surat/cm-inaugurates-healthcare-projects-in-vyara/articleshow/134419757.cms",
+   "portal": "News"
+  },
+  {
+   "id": "h05",
+   "type": "institute",
+   "region": "ns",
+   "title": "Palladium Mall Surat — 185,000 m²",
+   "org": "Phoenix Mills & B Safal Group",
+   "loc": "Surat",
+   "ref": "Opening 2027",
+   "value": null,
+   "deadline": null,
+   "score": 72,
+   "sol": [
+    "CCTV",
+    "Central Monitoring",
+    "Boom Barrier",
+    "Fire Alarm"
+   ],
+   "pitch": "Mall parking (ANPR + boom barrier) aur store tenants — ek-ek showroom bhi customer hai.",
+   "src": "https://blocherpartners.com/en/projects/palladium-mall-surat",
+   "portal": "Architect"
+  },
+  {
+   "id": "h06",
+   "type": "institute",
+   "region": "ns",
+   "title": "IIIT Surat — new campus (academic + hostel blocks)",
+   "org": "Indian Institute of Information Technology Surat",
+   "loc": "Surat",
+   "ref": "Phase I construction",
+   "value": null,
+   "deadline": null,
+   "score": 68,
+   "sol": [
+    "CCTV",
+    "Access Control",
+    "Time Attendance"
+   ],
+   "pitch": "Naya campus — hostel access, attendance aur campus CCTV; tender GeM pe aayega, nazar rakho.",
+   "src": "https://iiitsurat.ac.in/construction",
+   "portal": "Institute"
+  },
+  {
+   "id": "h07",
+   "type": "institute",
+   "region": "ns",
+   "title": "Surat ITI cluster upgrade (₹240 Cr, PM-SETU)",
+   "org": "ITI Surat + AM/NS India",
+   "loc": "Surat, Hazira, Bardoli, Sachin",
+   "ref": "PIB · Jul 2026",
+   "value": null,
+   "deadline": null,
+   "score": 66,
+   "sol": [
+    "Time Attendance",
+    "CCTV"
+   ],
+   "pitch": "5 ITIs ka modernisation — smart attendance + CCTV.",
+   "src": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2283434",
+   "portal": "PIB"
+  }
+ ]
+}
