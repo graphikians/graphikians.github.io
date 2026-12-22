@@ -1,0 +1,1645 @@
+{
+ "updated": "2026-12-22",
+ "through": "2027-12-31",
+ "langs": {
+  "hg": "Hinglish",
+  "en": "English",
+  "gu": "ગુજરાતી",
+  "hi": "हिंदी"
+ },
+ "festivals": [
+  {
+   "id": "christmas26",
+   "date": "2026-12-25",
+   "name": "Christmas",
+   "motif": "xmas",
+   "accent": "#e0473c",
+   "cat": "christian",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Merry Christmas",
+     "l": "Aapke ghar aur business mein khushiyon ki roshni hamesha jagmagaye.",
+     "t": "Tree ki lights raat bhar ON na chhodein — plug nikaal ke soyein."
+    },
+    "en": {
+     "w": "Merry Christmas",
+     "l": "May joy and light fill your home and business this season.",
+     "t": "Switch off tree lights before you sleep — unplug, don't just dim."
+    },
+    "gu": {
+     "w": "મેરી ક્રિસમસ",
+     "l": "આપના ઘર અને વ્યવસાયમાં આનંદનો પ્રકાશ સદા ઝળહળે.",
+     "t": "રાત્રે સૂતાં પહેલાં ટ્રીની લાઇટ્સનો પ્લગ કાઢી નાખો."
+    },
+    "hi": {
+     "w": "मेरी क्रिसमस",
+     "l": "आपके घर और व्यापार में खुशियों की रोशनी सदा जगमगाए.",
+     "t": "रात को सोने से पहले ट्री लाइट्स का प्लग निकाल दें."
+    }
+   }
+  },
+  {
+   "id": "newyear27",
+   "date": "2027-01-01",
+   "name": "New Year 2027",
+   "motif": "fireworks",
+   "accent": "#9AD625",
+   "cat": "global",
+   "photo": "newyear",
+   "tone": "joy",
+   "note": null,
+   "big": true,
+   "L": {
+    "hg": {
+     "w": "Happy New Year 2027",
+     "l": "Naya saal, naye sapne — aur har sapne ki poori suraksha.",
+     "t": "Party ke liye bahar jaa rahe ho? Ghar ka alarm ON karke nikliye."
+    },
+    "en": {
+     "w": "Happy New Year 2027",
+     "l": "New year, new dreams — and complete security for every one of them.",
+     "t": "Heading out to celebrate? Arm your home alarm before you leave."
+    },
+    "gu": {
+     "w": "નૂતન વર્ષ 2027ની શુભકામનાઓ",
+     "l": "નવું વર્ષ, નવા સપનાં — અને દરેક સપનાની પૂરી સુરક્ષા.",
+     "t": "ઉજવણી માટે બહાર જાઓ ત્યારે ઘરનું એલાર્મ ચાલુ કરીને નીકળો."
+    },
+    "hi": {
+     "w": "नववर्ष 2027 की शुभकामनाएँ",
+     "l": "नया साल, नए सपने — और हर सपने की पूरी सुरक्षा.",
+     "t": "जश्न के लिए बाहर जाएँ तो घर का अलार्म ऑन करके निकलें."
+    }
+   }
+  },
+  {
+   "id": "uttarayan27",
+   "date": "2027-01-14",
+   "name": "Uttarayan · Makar Sankranti",
+   "motif": "kite",
+   "accent": "#9AD625",
+   "cat": "hindu",
+   "photo": "uttarayan",
+   "tone": "joy",
+   "note": null,
+   "big": true,
+   "L": {
+    "hg": {
+     "w": "Happy Uttarayan",
+     "l": "Aapki patang aur aapka business — dono naye aasmaan chhooyein.",
+     "t": "Chhat pe bachchon ka dhyan rakhein, aur ghar pe CCTV ki nazar."
+    },
+    "en": {
+     "w": "Happy Makar Sankranti",
+     "l": "May your kites and your business both touch new skies.",
+     "t": "Keep an eye on kids on the terrace — and let CCTV watch the house."
+    },
+    "gu": {
+     "w": "ઉત્તરાયણની શુભકામનાઓ",
+     "l": "આપની પતંગ અને આપનો વ્યવસાય — બંને નવા આકાશને સ્પર્શે.",
+     "t": "ધાબે બાળકોનું ધ્યાન રાખો, અને ઘર પર CCTVની નજર રાખો."
+    },
+    "hi": {
+     "w": "मकर संक्रांति की शुभकामनाएँ",
+     "l": "आपकी पतंग और आपका व्यापार — दोनों नए आसमान छुएँ.",
+     "t": "छत पर बच्चों का ध्यान रखें, और घर पर CCTV की नज़र."
+    }
+   }
+  },
+  {
+   "id": "republic27",
+   "date": "2027-01-26",
+   "name": "Republic Day",
+   "motif": "chakra",
+   "accent": "#1f5fbf",
+   "cat": "national",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Happy Republic Day",
+     "l": "Samvidhan ne humein azaadi di — aaiye mil kar uski suraksha karein.",
+     "t": ""
+    },
+    "en": {
+     "w": "Happy Republic Day",
+     "l": "The Constitution gave us freedom — let us protect it together.",
+     "t": ""
+    },
+    "gu": {
+     "w": "પ્રજાસત્તાક દિનની શુભકામનાઓ",
+     "l": "બંધારણે આપણને આઝાદી આપી — ચાલો સાથે મળી તેની રક્ષા કરીએ.",
+     "t": ""
+    },
+    "hi": {
+     "w": "गणतंत्र दिवस की शुभकामनाएँ",
+     "l": "संविधान ने हमें आज़ादी दी — आइए मिलकर उसकी रक्षा करें.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "vasant27",
+   "date": "2027-02-11",
+   "name": "Vasant Panchami",
+   "motif": "lotus",
+   "accent": "#e86a8a",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Vasant Panchami ki Shubhkamnayein",
+     "l": "Maa Saraswati aapko gyaan, safalta aur naye vichaar dein.",
+     "t": ""
+    },
+    "en": {
+     "w": "Happy Vasant Panchami",
+     "l": "May Goddess Saraswati bless you with wisdom, success and new ideas.",
+     "t": ""
+    },
+    "gu": {
+     "w": "વસંત પંચમીની શુભકામનાઓ",
+     "l": "મા સરસ્વતી આપને જ્ઞાન, સફળતા અને નવા વિચારો આપે.",
+     "t": ""
+    },
+    "hi": {
+     "w": "वसंत पंचमी की शुभकामनाएँ",
+     "l": "माँ सरस्वती आपको ज्ञान, सफलता और नए विचार दें.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "shivratri27",
+   "date": "2027-03-06",
+   "name": "Maha Shivratri",
+   "motif": "trishul",
+   "accent": "#7d8cff",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Har Har Mahadev",
+     "l": "Mahadev ki kripa se aapka ghar, parivaar aur business sada surakshit rahe.",
+     "t": "Mandir mein raat bhar diya? Paas mein fire alarm zaroor ho."
+    },
+    "en": {
+     "w": "Happy Maha Shivratri",
+     "l": "By Mahadev's grace, may your home, family and business stay protected.",
+     "t": "Lamps burning all night? Make sure a smoke detector is close by."
+    },
+    "gu": {
+     "w": "મહાશિવરાત્રીની શુભકામનાઓ",
+     "l": "મહાદેવની કૃપાથી આપનું ઘર, પરિવાર અને વ્યવસાય સદા સુરક્ષિત રહે.",
+     "t": "આખી રાત દીવો રાખો તો નજીક સ્મોક ડિટેક્ટર જરૂર રાખો."
+    },
+    "hi": {
+     "w": "महाशिवरात्रि की शुभकामनाएँ",
+     "l": "महादेव की कृपा से आपका घर, परिवार और व्यापार सदा सुरक्षित रहे.",
+     "t": "रात भर दीया जलाएँ तो पास में स्मोक डिटेक्टर ज़रूर रखें."
+    }
+   }
+  },
+  {
+   "id": "eid27",
+   "date": "2027-03-10",
+   "name": "Eid ul-Fitr",
+   "motif": "crescent",
+   "accent": "#2fb08a",
+   "cat": "muslim",
+   "photo": null,
+   "tone": "joy",
+   "note": "Date chaand dikhne par depend karti hai",
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Eid Mubarak",
+     "l": "Aapke ghar mein barkat, sukoon aur khushiyan hamesha bani rahein.",
+     "t": ""
+    },
+    "en": {
+     "w": "Eid Mubarak",
+     "l": "May blessings, peace and happiness always fill your home.",
+     "t": ""
+    },
+    "gu": {
+     "w": "ઈદ મુબારક",
+     "l": "આપના ઘરમાં બરકત, સુકૂન અને ખુશીઓ સદા રહે.",
+     "t": ""
+    },
+    "hi": {
+     "w": "ईद मुबारक",
+     "l": "आपके घर में बरकत, सुकून और खुशियाँ हमेशा बनी रहें.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "holi27",
+   "date": "2027-03-23",
+   "name": "Holi · Dhuleti",
+   "motif": "holi",
+   "accent": "#e2458f",
+   "cat": "hindu",
+   "photo": "holi",
+   "tone": "joy",
+   "note": null,
+   "big": true,
+   "L": {
+    "hg": {
+     "w": "Happy Holi",
+     "l": "Rangon ki tarah aapki zindagi aur business mein har rang khile.",
+     "t": "Holi pe ghar band karke ja rahe ho? Mobile pe CCTV ek baar check karein."
+    },
+    "en": {
+     "w": "Happy Holi",
+     "l": "May every colour of joy bloom in your life and business.",
+     "t": "Locking up for Holi? Check your CCTV on your phone once before you go."
+    },
+    "gu": {
+     "w": "હોળી-ધુળેટીની શુભકામનાઓ",
+     "l": "રંગોની જેમ આપના જીવન અને વ્યવસાયમાં દરેક રંગ ખીલે.",
+     "t": "ઘર બંધ કરીને જાઓ ત્યારે મોબાઇલ પર એક વાર CCTV જોઈ લો."
+    },
+    "hi": {
+     "w": "होली की शुभकामनाएँ",
+     "l": "रंगों की तरह आपकी ज़िंदगी और व्यापार में हर रंग खिले.",
+     "t": "घर बंद करके जाएँ तो मोबाइल पर एक बार CCTV देख लें."
+    }
+   }
+  },
+  {
+   "id": "goodfriday27",
+   "date": "2027-03-26",
+   "name": "Good Friday",
+   "motif": "cross",
+   "accent": "#b9a1ff",
+   "cat": "christian",
+   "photo": null,
+   "tone": "calm",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Good Friday",
+     "l": "Prem, kshama aur tyaag ka sandesh — aaj aur hamesha.",
+     "t": ""
+    },
+    "en": {
+     "w": "Good Friday",
+     "l": "A day of love, forgiveness and sacrifice — today and always.",
+     "t": ""
+    },
+    "gu": {
+     "w": "ગુડ ફ્રાઇડે",
+     "l": "પ્રેમ, ક્ષમા અને ત્યાગનો સંદેશ — આજે અને હંમેશા.",
+     "t": ""
+    },
+    "hi": {
+     "w": "गुड फ्राइडे",
+     "l": "प्रेम, क्षमा और त्याग का संदेश — आज और हमेशा.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "easter27",
+   "date": "2027-03-28",
+   "name": "Easter",
+   "motif": "sunrise",
+   "accent": "#ff9e5e",
+   "cat": "christian",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Happy Easter",
+     "l": "Nayi umeed, nayi roshni — aapke parivaar ko dher saari khushiyan.",
+     "t": ""
+    },
+    "en": {
+     "w": "Happy Easter",
+     "l": "New hope, new light — warm wishes to you and your family.",
+     "t": ""
+    },
+    "gu": {
+     "w": "હેપી ઈસ્ટર",
+     "l": "નવી આશા, નવો પ્રકાશ — આપના પરિવારને ઢગલો ખુશીઓ.",
+     "t": ""
+    },
+    "hi": {
+     "w": "हैप्पी ईस्टर",
+     "l": "नई उम्मीद, नई रोशनी — आपके परिवार को ढेर सारी खुशियाँ.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "chetichand27",
+   "date": "2027-04-07",
+   "name": "Cheti Chand · Gudi Padwa",
+   "motif": "gudi",
+   "accent": "#ff8a3d",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Cheti Chand & Gudi Padwa ki Badhai",
+     "l": "Naya samvat aapke liye nayi shuruaat aur nayi safalta laaye.",
+     "t": ""
+    },
+    "en": {
+     "w": "Happy Cheti Chand & Gudi Padwa",
+     "l": "May the new year bring you fresh beginnings and new success.",
+     "t": ""
+    },
+    "gu": {
+     "w": "ચેટીચંડ અને ગુડી પડવાની શુભકામનાઓ",
+     "l": "નવું વર્ષ આપના માટે નવી શરૂઆત અને નવી સફળતા લાવે.",
+     "t": ""
+    },
+    "hi": {
+     "w": "चेटीचंड और गुड़ी पड़वा की बधाई",
+     "l": "नव संवत्सर आपके लिए नई शुरुआत और नई सफलता लाए.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "fireday27",
+   "date": "2027-04-14",
+   "name": "National Fire Service Day",
+   "motif": "fire",
+   "accent": "#ff5a2c",
+   "cat": "ace",
+   "photo": null,
+   "tone": "tribute",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Salaam, Fire Heroes",
+     "l": "Jo aag mein bhi doosron ki jaan bachate hain — un sab veeron ko naman.",
+     "t": "Aaj apne ghar ya dukaan ka fire alarm ek baar test karein."
+    },
+    "en": {
+     "w": "Salute to Fire Heroes",
+     "l": "To the brave who walk into fire to save others — our respect.",
+     "t": "Test your home or shop fire alarm once today."
+    },
+    "gu": {
+     "w": "ફાયર હીરોઝને સલામ",
+     "l": "જે આગમાં પણ બીજાનો જીવ બચાવે છે — એ સર્વે વીરોને નમન.",
+     "t": "આજે ઘર કે દુકાનનું ફાયર એલાર્મ એક વાર ટેસ્ટ કરો."
+    },
+    "hi": {
+     "w": "फायर हीरोज़ को सलाम",
+     "l": "जो आग में भी दूसरों की जान बचाते हैं — उन सभी वीरों को नमन.",
+     "t": "आज अपने घर या दुकान का फायर अलार्म एक बार टेस्ट करें."
+    }
+   }
+  },
+  {
+   "id": "ambedkar27",
+   "date": "2027-04-14",
+   "name": "Dr. Ambedkar Jayanti",
+   "motif": "book",
+   "accent": "#3b6fe0",
+   "cat": "national",
+   "photo": null,
+   "tone": "tribute",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Ambedkar Jayanti",
+     "l": "Samanta aur nyay ka sapna dene wale Babasaheb ko shat shat naman.",
+     "t": ""
+    },
+    "en": {
+     "w": "Ambedkar Jayanti",
+     "l": "Tribute to Babasaheb, who gave India the dream of equality and justice.",
+     "t": ""
+    },
+    "gu": {
+     "w": "આંબેડકર જયંતી",
+     "l": "સમાનતા અને ન્યાયનું સપનું આપનાર બાબાસાહેબને શત શત નમન.",
+     "t": ""
+    },
+    "hi": {
+     "w": "आंबेडकर जयंती",
+     "l": "समानता और न्याय का सपना देने वाले बाबासाहेब को शत शत नमन.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "ramnavami27",
+   "date": "2027-04-15",
+   "name": "Ram Navami",
+   "motif": "bow",
+   "accent": "#ff8a3d",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Jai Shree Ram",
+     "l": "Prabhu Shri Ram aapke ghar aur vyapaar ki sada raksha karein.",
+     "t": ""
+    },
+    "en": {
+     "w": "Happy Ram Navami",
+     "l": "May Lord Ram always protect your home and your business.",
+     "t": ""
+    },
+    "gu": {
+     "w": "રામ નવમીની શુભકામનાઓ",
+     "l": "પ્રભુ શ્રી રામ આપના ઘર અને વ્યવસાયની સદા રક્ષા કરે.",
+     "t": ""
+    },
+    "hi": {
+     "w": "राम नवमी की शुभकामनाएँ",
+     "l": "प्रभु श्री राम आपके घर और व्यापार की सदा रक्षा करें.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "mahavir27",
+   "date": "2027-04-19",
+   "name": "Mahavir Jayanti",
+   "motif": "ahimsa",
+   "accent": "#e0a23a",
+   "cat": "jain",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Mahavir Janma Kalyanak",
+     "l": "Ahimsa, satya aur shanti ka sandesh aapke jeevan ko roshan kare.",
+     "t": ""
+    },
+    "en": {
+     "w": "Happy Mahavir Jayanti",
+     "l": "May the message of non-violence, truth and peace light up your life.",
+     "t": ""
+    },
+    "gu": {
+     "w": "મહાવીર જન્મ કલ્યાણકની શુભકામનાઓ",
+     "l": "અહિંસા, સત્ય અને શાંતિનો સંદેશ આપના જીવનને ઉજ્જવળ કરે.",
+     "t": ""
+    },
+    "hi": {
+     "w": "महावीर जयंती की शुभकामनाएँ",
+     "l": "अहिंसा, सत्य और शांति का संदेश आपके जीवन को रोशन करे.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "hanuman27",
+   "date": "2027-04-20",
+   "name": "Hanuman Jayanti",
+   "motif": "gada",
+   "accent": "#ff6a2c",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Jai Bajrangbali",
+     "l": "Sankat Mochan aapke har sankat ko door karein, har kaam ki raksha karein.",
+     "t": ""
+    },
+    "en": {
+     "w": "Happy Hanuman Jayanti",
+     "l": "May the remover of troubles protect you and everything you build.",
+     "t": ""
+    },
+    "gu": {
+     "w": "હનુમાન જયંતીની શુભકામનાઓ",
+     "l": "સંકટમોચન આપના દરેક સંકટ દૂર કરે અને દરેક કામની રક્ષા કરે.",
+     "t": ""
+    },
+    "hi": {
+     "w": "हनुमान जयंती की शुभकामनाएँ",
+     "l": "संकटमोचन आपके हर संकट दूर करें और हर काम की रक्षा करें.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "gujaratday27",
+   "date": "2027-05-01",
+   "name": "Gujarat Sthapana Divas",
+   "motif": "gujarat",
+   "accent": "#9AD625",
+   "cat": "gujarat",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Garvi Gujarat — Happy Gujarat Day",
+     "l": "Gujarat ki mehnat, himmat aur vyapaar ki pehchaan ko salaam.",
+     "t": ""
+    },
+    "en": {
+     "w": "Happy Gujarat Day",
+     "l": "Saluting the hard work, courage and enterprise of Gujarat.",
+     "t": ""
+    },
+    "gu": {
+     "w": "ગુજરાત સ્થાપના દિવસની શુભકામનાઓ",
+     "l": "જય જય ગરવી ગુજરાત — ગુજરાતની મહેનત, હિંમત અને વેપારને સલામ.",
+     "t": ""
+    },
+    "hi": {
+     "w": "गुजरात स्थापना दिवस की शुभकामनाएँ",
+     "l": "गुजरात की मेहनत, हिम्मत और व्यापार की पहचान को सलाम.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "akshaya27",
+   "date": "2027-05-09",
+   "name": "Akshaya Tritiya",
+   "motif": "coins",
+   "accent": "#e0a23a",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Akshaya Tritiya ki Shubhkamnayein",
+     "l": "Aaj ki har shuruaat aapko akshay sukh aur samriddhi de.",
+     "t": "Naya sona ghar laaye? Tijori aur almirah pe alarm sensor lagwayein."
+    },
+    "en": {
+     "w": "Happy Akshaya Tritiya",
+     "l": "May every new beginning today bring you endless prosperity.",
+     "t": "Bought new gold? Add an alarm sensor to your locker or safe."
+    },
+    "gu": {
+     "w": "અખાત્રીજની શુભકામનાઓ",
+     "l": "આજની દરેક શરૂઆત આપને અક્ષય સુખ અને સમૃદ્ધિ આપે.",
+     "t": "નવું સોનું ઘરે લાવ્યા? તિજોરી પર એલાર્મ સેન્સર લગાવો."
+    },
+    "hi": {
+     "w": "अक्षय तृतीया की शुभकामनाएँ",
+     "l": "आज की हर शुरुआत आपको अक्षय सुख और समृद्धि दे.",
+     "t": "नया सोना घर लाए? तिजोरी पर अलार्म सेंसर लगवाएँ."
+    }
+   }
+  },
+  {
+   "id": "bakrid27",
+   "date": "2027-05-17",
+   "name": "Eid ul-Adha · Bakri Eid",
+   "motif": "lantern",
+   "accent": "#2fb08a",
+   "cat": "muslim",
+   "photo": null,
+   "tone": "joy",
+   "note": "Date chaand dikhne par depend karti hai",
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Eid ul-Adha Mubarak",
+     "l": "Aapke ghar mein khushiyan, barkat aur aman hamesha rahe.",
+     "t": ""
+    },
+    "en": {
+     "w": "Eid ul-Adha Mubarak",
+     "l": "May happiness, blessings and peace always fill your home.",
+     "t": ""
+    },
+    "gu": {
+     "w": "બકરી ઈદ મુબારક",
+     "l": "આપના ઘરમાં ખુશીઓ, બરકત અને અમન સદા રહે.",
+     "t": ""
+    },
+    "hi": {
+     "w": "ईद उल-अज़हा मुबारक",
+     "l": "आपके घर में खुशियाँ, बरकत और अमन हमेशा रहे.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "buddha27",
+   "date": "2027-05-20",
+   "name": "Buddha Purnima",
+   "motif": "moonlotus",
+   "accent": "#8fd0ff",
+   "cat": "buddhist",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Buddha Purnima",
+     "l": "Shanti, karuna aur gyaan ki roshni aapke jeevan mein bani rahe.",
+     "t": ""
+    },
+    "en": {
+     "w": "Happy Buddha Purnima",
+     "l": "May the light of peace, compassion and wisdom stay with you.",
+     "t": ""
+    },
+    "gu": {
+     "w": "બુદ્ધ પૂર્ણિમાની શુભકામનાઓ",
+     "l": "શાંતિ, કરુણા અને જ્ઞાનનો પ્રકાશ આપના જીવનમાં સદા રહે.",
+     "t": ""
+    },
+    "hi": {
+     "w": "बुद्ध पूर्णिमा की शुभकामनाएँ",
+     "l": "शांति, करुणा और ज्ञान की रोशनी आपके जीवन में बनी रहे.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "rathyatra27",
+   "date": "2027-07-05",
+   "name": "Rath Yatra",
+   "motif": "wheel",
+   "accent": "#ff6a2c",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Jai Jagannath",
+     "l": "Prabhu Jagannath ka rath aapke jeevan mein khushiyan aur safalta laaye.",
+     "t": "Bheed mein bachchon aur bujurgon ka haath pakad ke rakhein."
+    },
+    "en": {
+     "w": "Happy Rath Yatra",
+     "l": "May Lord Jagannath's chariot bring joy and success into your life.",
+     "t": "In the crowd, keep children and elders close."
+    },
+    "gu": {
+     "w": "અષાઢી બીજ — જય જગન્નાથ",
+     "l": "પ્રભુ જગન્નાથનો રથ આપના જીવનમાં ખુશી અને સફળતા લાવે.",
+     "t": "ભીડમાં બાળકો અને વડીલોનો હાથ પકડી રાખો."
+    },
+    "hi": {
+     "w": "जय जगन्नाथ",
+     "l": "प्रभु जगन्नाथ का रथ आपके जीवन में खुशियाँ और सफलता लाए.",
+     "t": "भीड़ में बच्चों और बुज़ुर्गों का हाथ पकड़ कर रखें."
+    }
+   }
+  },
+  {
+   "id": "gurupurnima27",
+   "date": "2027-07-18",
+   "name": "Guru Purnima",
+   "motif": "diya",
+   "accent": "#e0a23a",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Guru Purnima ki Shubhkamnayein",
+     "l": "Har us guru ko naman jisne humein raasta dikhaya.",
+     "t": ""
+    },
+    "en": {
+     "w": "Happy Guru Purnima",
+     "l": "Gratitude to every guru who showed us the way.",
+     "t": ""
+    },
+    "gu": {
+     "w": "ગુરુ પૂર્ણિમાની શુભકામનાઓ",
+     "l": "દરેક ગુરુને નમન, જેમણે આપણને માર્ગ બતાવ્યો.",
+     "t": ""
+    },
+    "hi": {
+     "w": "गुरु पूर्णिमा की शुभकामनाएँ",
+     "l": "हर उस गुरु को नमन जिसने हमें राह दिखाई.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "independence27",
+   "date": "2027-08-15",
+   "name": "Independence Day",
+   "motif": "flag",
+   "accent": "#ff8a3d",
+   "cat": "national",
+   "photo": "independence",
+   "tone": "joy",
+   "note": null,
+   "big": true,
+   "L": {
+    "hg": {
+     "w": "Happy Independence Day",
+     "l": "Desh ki azaadi ko salaam — aur har ghar, har dukaan ki suraksha ka vaada.",
+     "t": ""
+    },
+    "en": {
+     "w": "Happy Independence Day",
+     "l": "Saluting our freedom — and promising safety for every home and shop.",
+     "t": ""
+    },
+    "gu": {
+     "w": "સ્વાતંત્ર્ય દિનની શુભકામનાઓ",
+     "l": "દેશની આઝાદીને સલામ — અને દરેક ઘર, દરેક દુકાનની સુરક્ષાનું વચન.",
+     "t": ""
+    },
+    "hi": {
+     "w": "स्वतंत्रता दिवस की शुभकामनाएँ",
+     "l": "देश की आज़ादी को सलाम — और हर घर, हर दुकान की सुरक्षा का वादा.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "navroz27",
+   "date": "2027-08-15",
+   "name": "Parsi New Year · Navroz",
+   "motif": "afargan",
+   "accent": "#9AD625",
+   "cat": "parsi",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Navroz Mubarak",
+     "l": "Navsari ki shaan, Parsi parivaron ko naye saal ki dili mubarakbaad.",
+     "t": ""
+    },
+    "en": {
+     "w": "Navroz Mubarak",
+     "l": "Warm Navroz wishes to every Parsi family — the pride of Navsari.",
+     "t": ""
+    },
+    "gu": {
+     "w": "નવરોઝ મુબારક",
+     "l": "નવસારીની શાન — પારસી પરિવારોને નવા વર્ષની હાર્દિક શુભકામનાઓ.",
+     "t": ""
+    },
+    "hi": {
+     "w": "नवरोज़ मुबारक",
+     "l": "नवसारी की शान — पारसी परिवारों को नए साल की दिली मुबारकबाद.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "rakhi27",
+   "date": "2027-08-17",
+   "name": "Raksha Bandhan",
+   "motif": "rakhi",
+   "accent": "#e2458f",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Happy Raksha Bandhan",
+     "l": "Raksha ka bandhan — bhai-behen ka pyaar aur suraksha ka vaada.",
+     "t": "Behen ke ghar ke liye is baar ek gift: video door phone."
+    },
+    "en": {
+     "w": "Happy Raksha Bandhan",
+     "l": "A bond of protection — love between siblings, a promise of safety.",
+     "t": "A gift idea for your sister's home: a video door phone."
+    },
+    "gu": {
+     "w": "રક્ષાબંધનની શુભકામનાઓ",
+     "l": "રક્ષાનું બંધન — ભાઈ-બહેનનો પ્રેમ અને સુરક્ષાનું વચન.",
+     "t": "બહેનના ઘર માટે આ વખતે ભેટ: વિડિયો ડોર ફોન."
+    },
+    "hi": {
+     "w": "रक्षाबंधन की शुभकामनाएँ",
+     "l": "रक्षा का बंधन — भाई-बहन का प्यार और सुरक्षा का वादा.",
+     "t": "बहन के घर के लिए इस बार तोहफ़ा: वीडियो डोर फ़ोन."
+    }
+   }
+  },
+  {
+   "id": "janmashtami27",
+   "date": "2027-08-25",
+   "name": "Janmashtami",
+   "motif": "flute",
+   "accent": "#3b8fe0",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Jai Shree Krishna",
+     "l": "Kanha ki bansuri ki tarah aapka jeevan madhur aur surakshit rahe.",
+     "t": "Matki-phod ki bheed mein CCTV aur bachchon ka dhyan — dono zaroori."
+    },
+    "en": {
+     "w": "Happy Janmashtami",
+     "l": "May your life be as sweet as Krishna's flute — and always safe.",
+     "t": "In Dahi Handi crowds, watch the kids and keep CCTV watching too."
+    },
+    "gu": {
+     "w": "જન્માષ્ટમીની શુભકામનાઓ",
+     "l": "કાનાની વાંસળી જેવું આપનું જીવન મધુર અને સુરક્ષિત રહે.",
+     "t": "મટકીફોડની ભીડમાં બાળકો અને CCTV — બંનેનું ધ્યાન રાખો."
+    },
+    "hi": {
+     "w": "जन्माष्टमी की शुभकामनाएँ",
+     "l": "कान्हा की बाँसुरी की तरह आपका जीवन मधुर और सुरक्षित रहे.",
+     "t": "दही हांडी की भीड़ में बच्चों और CCTV — दोनों का ध्यान रखें."
+    }
+   }
+  },
+  {
+   "id": "ganesh27",
+   "date": "2027-09-04",
+   "name": "Ganesh Chaturthi",
+   "motif": "modak",
+   "accent": "#ff8a3d",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Ganpati Bappa Morya",
+     "l": "Vighnaharta aapke har vighn door karein, har kaam mein shubh-labh dein.",
+     "t": "Pandal mein raat bhar lighting? Wiring aur fire alarm check karwayein."
+    },
+    "en": {
+     "w": "Happy Ganesh Chaturthi",
+     "l": "May the remover of obstacles bless every work of yours with success.",
+     "t": "Pandal lights all night? Get the wiring and fire alarm checked."
+    },
+    "gu": {
+     "w": "ગણેશ ચતુર્થીની શુભકામનાઓ",
+     "l": "વિઘ્નહર્તા આપના દરેક વિઘ્ન દૂર કરે, દરેક કામમાં શુભ-લાભ આપે.",
+     "t": "પંડાલમાં આખી રાત લાઇટિંગ? વાયરિંગ અને ફાયર એલાર્મ ચેક કરાવો."
+    },
+    "hi": {
+     "w": "गणेश चतुर्थी की शुभकामनाएँ",
+     "l": "विघ्नहर्ता आपके हर विघ्न दूर करें, हर काम में शुभ-लाभ दें.",
+     "t": "पंडाल में रात भर लाइटिंग? वायरिंग और फायर अलार्म चेक करवाएँ."
+    }
+   }
+  },
+  {
+   "id": "navratri27d1",
+   "date": "2027-09-30",
+   "name": "Navratri · Day 1",
+   "motif": "garba",
+   "accent": "#e2458f",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Navratri · Din 1",
+     "l": "Maa Shailaputri aapke ghar aur business par sada kripa banaye rakhein.",
+     "t": "Garba se late raat lautna? Ghar ka alarm ON karke jaayein."
+    },
+    "en": {
+     "w": "Navratri · Day 1",
+     "l": "May Maa Shailaputri bless your home and business always.",
+     "t": "Back late from garba? Arm your home alarm before leaving."
+    },
+    "gu": {
+     "w": "નવરાત્રી — પહેલું નોરતું",
+     "l": "મા શૈલપુત્રી આપના ઘર અને વ્યવસાય પર સદા કૃપા વરસાવે.",
+     "t": "ગરબાથી મોડી રાત્રે પાછા આવો? ઘરનું એલાર્મ ચાલુ કરીને જાઓ."
+    },
+    "hi": {
+     "w": "नवरात्रि — पहला दिन",
+     "l": "माँ शैलपुत्री आपके घर और व्यापार पर सदा कृपा बनाए रखें.",
+     "t": "गरबा से देर रात लौटना? घर का अलार्म ऑन करके जाएँ."
+    }
+   }
+  },
+  {
+   "id": "navratri27d2",
+   "date": "2027-10-01",
+   "name": "Navratri · Day 2",
+   "motif": "garba",
+   "accent": "#9AD625",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Navratri · Din 2",
+     "l": "Maa Brahmacharini aapke ghar aur business par sada kripa banaye rakhein.",
+     "t": "Society gate pe visitor entry — Navratri ki bheed mein zaroori."
+    },
+    "en": {
+     "w": "Navratri · Day 2",
+     "l": "May Maa Brahmacharini bless your home and business always.",
+     "t": "Visitor entry at the society gate matters in festive crowds."
+    },
+    "gu": {
+     "w": "નવરાત્રી — બીજું નોરતું",
+     "l": "મા બ્રહ્મચારિણી આપના ઘર અને વ્યવસાય પર સદા કૃપા વરસાવે.",
+     "t": "નવરાત્રીની ભીડમાં સોસાયટી ગેટ પર વિઝિટર એન્ટ્રી જરૂરી."
+    },
+    "hi": {
+     "w": "नवरात्रि — दूसरा दिन",
+     "l": "माँ ब्रह्मचारिणी आपके घर और व्यापार पर सदा कृपा बनाए रखें.",
+     "t": "नवरात्रि की भीड़ में सोसाइटी गेट पर विज़िटर एंट्री ज़रूरी."
+    }
+   }
+  },
+  {
+   "id": "navratri27d3",
+   "date": "2027-10-02",
+   "name": "Navratri · Day 3",
+   "motif": "garba",
+   "accent": "#3b8fe0",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Navratri · Din 3",
+     "l": "Maa Chandraghanta aapke ghar aur business par sada kripa banaye rakhein.",
+     "t": "Gaadi parking mein CCTV ki nazar ho, tabhi befikar garba."
+    },
+    "en": {
+     "w": "Navratri · Day 3",
+     "l": "May Maa Chandraghanta bless your home and business always.",
+     "t": "Park where CCTV is watching — then dance without worry."
+    },
+    "gu": {
+     "w": "નવરાત્રી — ત્રીજું નોરતું",
+     "l": "મા ચંદ્રઘંટા આપના ઘર અને વ્યવસાય પર સદા કૃપા વરસાવે.",
+     "t": "પાર્કિંગમાં CCTVની નજર હોય, તો જ બેફિકર ગરબા."
+    },
+    "hi": {
+     "w": "नवरात्रि — तीसरा दिन",
+     "l": "माँ चंद्रघंटा आपके घर और व्यापार पर सदा कृपा बनाए रखें.",
+     "t": "पार्किंग में CCTV की नज़र हो, तभी बेफ़िक्र गरबा."
+    }
+   }
+  },
+  {
+   "id": "gandhi27",
+   "date": "2027-10-02",
+   "name": "Gandhi Jayanti",
+   "motif": "charkha",
+   "accent": "#c8c8c8",
+   "cat": "national",
+   "photo": null,
+   "tone": "tribute",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Gandhi Jayanti",
+     "l": "Satya aur ahimsa ke pujari Bapu ko shat shat naman.",
+     "t": ""
+    },
+    "en": {
+     "w": "Gandhi Jayanti",
+     "l": "Tribute to Bapu — the voice of truth and non-violence.",
+     "t": ""
+    },
+    "gu": {
+     "w": "ગાંધી જયંતી",
+     "l": "સત્ય અને અહિંસાના પૂજારી પૂ. બાપુને શત શત નમન.",
+     "t": ""
+    },
+    "hi": {
+     "w": "गांधी जयंती",
+     "l": "सत्य और अहिंसा के पुजारी बापू को शत शत नमन.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "navratri27d4",
+   "date": "2027-10-03",
+   "name": "Navratri · Day 4",
+   "motif": "garba",
+   "accent": "#ff8a3d",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Navratri · Din 4",
+     "l": "Maa Kushmanda aapke ghar aur business par sada kripa banaye rakhein.",
+     "t": "Garba se late raat lautna? Ghar ka alarm ON karke jaayein."
+    },
+    "en": {
+     "w": "Navratri · Day 4",
+     "l": "May Maa Kushmanda bless your home and business always.",
+     "t": "Back late from garba? Arm your home alarm before leaving."
+    },
+    "gu": {
+     "w": "નવરાત્રી — ચોથું નોરતું",
+     "l": "મા કૂષ્માંડા આપના ઘર અને વ્યવસાય પર સદા કૃપા વરસાવે.",
+     "t": "ગરબાથી મોડી રાત્રે પાછા આવો? ઘરનું એલાર્મ ચાલુ કરીને જાઓ."
+    },
+    "hi": {
+     "w": "नवरात्रि — चौथा दिन",
+     "l": "माँ कूष्मांडा आपके घर और व्यापार पर सदा कृपा बनाए रखें.",
+     "t": "गरबा से देर रात लौटना? घर का अलार्म ऑन करके जाएँ."
+    }
+   }
+  },
+  {
+   "id": "navratri27d5",
+   "date": "2027-10-04",
+   "name": "Navratri · Day 5",
+   "motif": "garba",
+   "accent": "#2fb08a",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Navratri · Din 5",
+     "l": "Maa Skandamata aapke ghar aur business par sada kripa banaye rakhein.",
+     "t": "Society gate pe visitor entry — Navratri ki bheed mein zaroori."
+    },
+    "en": {
+     "w": "Navratri · Day 5",
+     "l": "May Maa Skandamata bless your home and business always.",
+     "t": "Visitor entry at the society gate matters in festive crowds."
+    },
+    "gu": {
+     "w": "નવરાત્રી — પાંચમું નોરતું",
+     "l": "મા સ્કંદમાતા આપના ઘર અને વ્યવસાય પર સદા કૃપા વરસાવે.",
+     "t": "નવરાત્રીની ભીડમાં સોસાયટી ગેટ પર વિઝિટર એન્ટ્રી જરૂરી."
+    },
+    "hi": {
+     "w": "नवरात्रि — पाँचवाँ दिन",
+     "l": "माँ स्कंदमाता आपके घर और व्यापार पर सदा कृपा बनाए रखें.",
+     "t": "नवरात्रि की भीड़ में सोसाइटी गेट पर विज़िटर एंट्री ज़रूरी."
+    }
+   }
+  },
+  {
+   "id": "navratri27d6",
+   "date": "2027-10-05",
+   "name": "Navratri · Day 6",
+   "motif": "garba",
+   "accent": "#e0473c",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Navratri · Din 6",
+     "l": "Maa Katyayani aapke ghar aur business par sada kripa banaye rakhein.",
+     "t": "Gaadi parking mein CCTV ki nazar ho, tabhi befikar garba."
+    },
+    "en": {
+     "w": "Navratri · Day 6",
+     "l": "May Maa Katyayani bless your home and business always.",
+     "t": "Park where CCTV is watching — then dance without worry."
+    },
+    "gu": {
+     "w": "નવરાત્રી — છઠ્ઠું નોરતું",
+     "l": "મા કાત્યાયની આપના ઘર અને વ્યવસાય પર સદા કૃપા વરસાવે.",
+     "t": "પાર્કિંગમાં CCTVની નજર હોય, તો જ બેફિકર ગરબા."
+    },
+    "hi": {
+     "w": "नवरात्रि — छठा दिन",
+     "l": "माँ कात्यायनी आपके घर और व्यापार पर सदा कृपा बनाए रखें.",
+     "t": "पार्किंग में CCTV की नज़र हो, तभी बेफ़िक्र गरबा."
+    }
+   }
+  },
+  {
+   "id": "navratri27d7",
+   "date": "2027-10-06",
+   "name": "Navratri · Day 7",
+   "motif": "garba",
+   "accent": "#7d8cff",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Navratri · Din 7",
+     "l": "Maa Kalaratri aapke ghar aur business par sada kripa banaye rakhein.",
+     "t": "Garba se late raat lautna? Ghar ka alarm ON karke jaayein."
+    },
+    "en": {
+     "w": "Navratri · Day 7",
+     "l": "May Maa Kalaratri bless your home and business always.",
+     "t": "Back late from garba? Arm your home alarm before leaving."
+    },
+    "gu": {
+     "w": "નવરાત્રી — સાતમું નોરતું",
+     "l": "મા કાલરાત્રિ આપના ઘર અને વ્યવસાય પર સદા કૃપા વરસાવે.",
+     "t": "ગરબાથી મોડી રાત્રે પાછા આવો? ઘરનું એલાર્મ ચાલુ કરીને જાઓ."
+    },
+    "hi": {
+     "w": "नवरात्रि — सातवाँ दिन",
+     "l": "माँ कालरात्रि आपके घर और व्यापार पर सदा कृपा बनाए रखें.",
+     "t": "गरबा से देर रात लौटना? घर का अलार्म ऑन करके जाएँ."
+    }
+   }
+  },
+  {
+   "id": "navratri27d8",
+   "date": "2027-10-07",
+   "name": "Navratri · Day 8",
+   "motif": "garba",
+   "accent": "#ff6a2c",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Navratri · Din 8",
+     "l": "Maa Mahagauri aapke ghar aur business par sada kripa banaye rakhein.",
+     "t": "Society gate pe visitor entry — Navratri ki bheed mein zaroori."
+    },
+    "en": {
+     "w": "Navratri · Day 8",
+     "l": "May Maa Mahagauri bless your home and business always.",
+     "t": "Visitor entry at the society gate matters in festive crowds."
+    },
+    "gu": {
+     "w": "નવરાત્રી — આઠમું નોરતું",
+     "l": "મા મહાગૌરી આપના ઘર અને વ્યવસાય પર સદા કૃપા વરસાવે.",
+     "t": "નવરાત્રીની ભીડમાં સોસાયટી ગેટ પર વિઝિટર એન્ટ્રી જરૂરી."
+    },
+    "hi": {
+     "w": "नवरात्रि — आठवाँ दिन",
+     "l": "माँ महागौरी आपके घर और व्यापार पर सदा कृपा बनाए रखें.",
+     "t": "नवरात्रि की भीड़ में सोसाइटी गेट पर विज़िटर एंट्री ज़रूरी."
+    }
+   }
+  },
+  {
+   "id": "navratri27d9",
+   "date": "2027-10-08",
+   "name": "Navratri · Day 9",
+   "motif": "garba",
+   "accent": "#b9a1ff",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Navratri · Din 9",
+     "l": "Maa Siddhidatri aapke ghar aur business par sada kripa banaye rakhein.",
+     "t": "Gaadi parking mein CCTV ki nazar ho, tabhi befikar garba."
+    },
+    "en": {
+     "w": "Navratri · Day 9",
+     "l": "May Maa Siddhidatri bless your home and business always.",
+     "t": "Park where CCTV is watching — then dance without worry."
+    },
+    "gu": {
+     "w": "નવરાત્રી — નવમું નોરતું",
+     "l": "મા સિદ્ધિદાત્રી આપના ઘર અને વ્યવસાય પર સદા કૃપા વરસાવે.",
+     "t": "પાર્કિંગમાં CCTVની નજર હોય, તો જ બેફિકર ગરબા."
+    },
+    "hi": {
+     "w": "नवरात्रि — नौवाँ दिन",
+     "l": "माँ सिद्धिदात्री आपके घर और व्यापार पर सदा कृपा बनाए रखें.",
+     "t": "पार्किंग में CCTV की नज़र हो, तभी बेफ़िक्र गरबा."
+    }
+   }
+  },
+  {
+   "id": "dussehra27",
+   "date": "2027-10-09",
+   "name": "Dussehra · Vijayadashami",
+   "motif": "bow",
+   "accent": "#ff6a2c",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Happy Dussehra",
+     "l": "Buraai par achhai ki jeet — aapke har kaam mein vijay ho.",
+     "t": "Naye business ki shuruaat? Pehle din se CCTV aur fire alarm ke saath."
+    },
+    "en": {
+     "w": "Happy Dussehra",
+     "l": "Good wins over evil — may victory be yours in everything you do.",
+     "t": "Starting something new? Begin on day one with CCTV and a fire alarm."
+    },
+    "gu": {
+     "w": "વિજયાદશમીની શુભકામનાઓ",
+     "l": "અસત્ય પર સત્યનો વિજય — આપના દરેક કામમાં વિજય થાય.",
+     "t": "નવો ધંધો શરૂ કરો છો? પહેલા દિવસથી CCTV અને ફાયર એલાર્મ સાથે."
+    },
+    "hi": {
+     "w": "दशहरे की शुभकामनाएँ",
+     "l": "बुराई पर अच्छाई की जीत — आपके हर काम में विजय हो.",
+     "t": "नया व्यापार शुरू? पहले दिन से CCTV और फायर अलार्म के साथ."
+    }
+   }
+  },
+  {
+   "id": "policeday27",
+   "date": "2027-10-21",
+   "name": "Police Commemoration Day",
+   "motif": "badge",
+   "accent": "#3b6fe0",
+   "cat": "ace",
+   "photo": null,
+   "tone": "tribute",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Police Smriti Divas",
+     "l": "Hamari suraksha ke liye jaan dene wale har police veer ko naman.",
+     "t": ""
+    },
+    "en": {
+     "w": "Police Commemoration Day",
+     "l": "Honouring every police hero who gave their life for our safety.",
+     "t": ""
+    },
+    "gu": {
+     "w": "પોલીસ સ્મૃતિ દિવસ",
+     "l": "આપણી સુરક્ષા માટે જીવ આપનાર દરેક પોલીસ વીરને નમન.",
+     "t": ""
+    },
+    "hi": {
+     "w": "पुलिस स्मृति दिवस",
+     "l": "हमारी सुरक्षा के लिए प्राण देने वाले हर पुलिस वीर को नमन.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "dhanteras27",
+   "date": "2027-10-27",
+   "name": "Dhanteras",
+   "motif": "coins",
+   "accent": "#e0a23a",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Happy Dhanteras",
+     "l": "Maa Lakshmi aapke ghar aur tijori mein sada vaas karein.",
+     "t": "Dhanteras ki kharidi ghar aayi? Tijori pe alarm sensor zaroor ho."
+    },
+    "en": {
+     "w": "Happy Dhanteras",
+     "l": "May Goddess Lakshmi always reside in your home and your safe.",
+     "t": "Brought home Dhanteras gold? Make sure your safe has an alarm sensor."
+    },
+    "gu": {
+     "w": "ધનતેરસની શુભકામનાઓ",
+     "l": "મા લક્ષ્મી આપના ઘર અને તિજોરીમાં સદા વાસ કરે.",
+     "t": "ધનતેરસની ખરીદી ઘરે આવી? તિજોરી પર એલાર્મ સેન્સર જરૂર રાખો."
+    },
+    "hi": {
+     "w": "धनतेरस की शुभकामनाएँ",
+     "l": "माँ लक्ष्मी आपके घर और तिजोरी में सदा वास करें.",
+     "t": "धनतेरस की ख़रीदारी घर आई? तिजोरी पर अलार्म सेंसर ज़रूर हो."
+    }
+   }
+  },
+  {
+   "id": "kalichaudas27",
+   "date": "2027-10-28",
+   "name": "Kali Chaudas",
+   "motif": "shield",
+   "accent": "#7d8cff",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Kali Chaudas",
+     "l": "Har buri nazar se aapka ghar aur parivaar surakshit rahe.",
+     "t": "Aaj raat ghar ki har entry pe light aur CCTV ON rakhein."
+    },
+    "en": {
+     "w": "Kali Chaudas",
+     "l": "May your home and family stay protected from every evil eye.",
+     "t": "Tonight, keep every entry lit and your CCTV on."
+    },
+    "gu": {
+     "w": "કાળી ચૌદશ",
+     "l": "દરેક ખરાબ નજરથી આપનું ઘર અને પરિવાર સુરક્ષિત રહે.",
+     "t": "આજે રાત્રે ઘરના દરેક પ્રવેશ પર લાઇટ અને CCTV ચાલુ રાખો."
+    },
+    "hi": {
+     "w": "काली चौदस",
+     "l": "हर बुरी नज़र से आपका घर और परिवार सुरक्षित रहे.",
+     "t": "आज रात घर की हर एंट्री पर लाइट और CCTV ऑन रखें."
+    }
+   }
+  },
+  {
+   "id": "diwali27",
+   "date": "2027-10-29",
+   "name": "Diwali",
+   "motif": "diya",
+   "accent": "#ff9a3c",
+   "cat": "hindu",
+   "photo": "diwali",
+   "tone": "joy",
+   "note": null,
+   "big": true,
+   "L": {
+    "hg": {
+     "w": "Happy Diwali",
+     "l": "Roshni bhi surakshit, ghar bhi — aapko aur parivaar ko shubh Deepavali.",
+     "t": "Diye aur lights raat ko unattended na chhodein; smoke detector ON rakhein."
+    },
+    "en": {
+     "w": "Happy Diwali",
+     "l": "Safe lights, safe home — a very happy Diwali to you and your family.",
+     "t": "Never leave diyas or lights unattended at night; keep the smoke detector on."
+    },
+    "gu": {
+     "w": "શુભ દીપાવલી",
+     "l": "પ્રકાશ પણ સુરક્ષિત, ઘર પણ — આપને અને પરિવારને દિવાળીની શુભકામનાઓ.",
+     "t": "રાત્રે દીવા અને લાઇટ્સ ધ્યાન વગર ન છોડો; સ્મોક ડિટેક્ટર ચાલુ રાખો."
+    },
+    "hi": {
+     "w": "शुभ दीपावली",
+     "l": "रोशनी भी सुरक्षित, घर भी — आपको और परिवार को दीपावली की शुभकामनाएँ.",
+     "t": "रात को दीये और लाइट्स बिना ध्यान के न छोड़ें; स्मोक डिटेक्टर ऑन रखें."
+    }
+   }
+  },
+  {
+   "id": "nutanvarsh27",
+   "date": "2027-10-30",
+   "name": "Nutan Varsh · Bestu Varas",
+   "motif": "rangoli",
+   "accent": "#9AD625",
+   "cat": "gujarat",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Saal Mubarak",
+     "l": "Vikram Samvat 2084 aapke liye sukh, samriddhi aur suraksha laaye.",
+     "t": ""
+    },
+    "en": {
+     "w": "Happy Gujarati New Year",
+     "l": "May Vikram Samvat 2084 bring you joy, prosperity and safety.",
+     "t": ""
+    },
+    "gu": {
+     "w": "નૂતન વર્ષાભિનંદન — સાલ મુબારક",
+     "l": "વિક્રમ સંવત 2084 આપના માટે સુખ, સમૃદ્ધિ અને સુરક્ષા લાવે.",
+     "t": ""
+    },
+    "hi": {
+     "w": "नूतन वर्षाभिनंदन",
+     "l": "विक्रम संवत 2084 आपके लिए सुख, समृद्धि और सुरक्षा लाए.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "bhaibij27",
+   "date": "2027-10-31",
+   "name": "Bhai Bij",
+   "motif": "tilak",
+   "accent": "#e2458f",
+   "cat": "hindu",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Happy Bhai Bij",
+     "l": "Bhai-behen ka rishta, pyaar aur raksha ka vaada — hamesha.",
+     "t": ""
+    },
+    "en": {
+     "w": "Happy Bhai Dooj",
+     "l": "A bond of love and a promise of protection — forever.",
+     "t": ""
+    },
+    "gu": {
+     "w": "ભાઈબીજની શુભકામનાઓ",
+     "l": "ભાઈ-બહેનનો સંબંધ, પ્રેમ અને રક્ષાનું વચન — હંમેશા.",
+     "t": ""
+    },
+    "hi": {
+     "w": "भाई दूज की शुभकामनाएँ",
+     "l": "भाई-बहन का रिश्ता, प्यार और रक्षा का वादा — हमेशा.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "ekta27",
+   "date": "2027-10-31",
+   "name": "Rashtriya Ekta Divas",
+   "motif": "unity",
+   "accent": "#ff8a3d",
+   "cat": "national",
+   "photo": null,
+   "tone": "tribute",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Rashtriya Ekta Divas",
+     "l": "Sardar Patel ko naman — ek Bharat, surakshit Bharat.",
+     "t": ""
+    },
+    "en": {
+     "w": "National Unity Day",
+     "l": "Tribute to Sardar Patel — one India, a safe India.",
+     "t": ""
+    },
+    "gu": {
+     "w": "રાષ્ટ્રીય એકતા દિવસ",
+     "l": "સરદાર પટેલને નમન — એક ભારત, સુરક્ષિત ભારત.",
+     "t": ""
+    },
+    "hi": {
+     "w": "राष्ट्रीय एकता दिवस",
+     "l": "सरदार पटेल को नमन — एक भारत, सुरक्षित भारत.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "labhpancham27",
+   "date": "2027-11-03",
+   "name": "Labh Pancham",
+   "motif": "chopda",
+   "accent": "#9AD625",
+   "cat": "gujarat",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Shubh Labh Pancham",
+     "l": "Naye saal ka pehla vyapaar — shubh ho, labh ho, surakshit ho.",
+     "t": "Dukaan khol rahe ho? Pehle CCTV aur alarm ka chhota sa test karein."
+    },
+    "en": {
+     "w": "Happy Labh Pancham",
+     "l": "The first business day of the year — auspicious, profitable and secure.",
+     "t": "Reopening the shop? Do a quick CCTV and alarm test first."
+    },
+    "gu": {
+     "w": "લાભ પાંચમની શુભકામનાઓ",
+     "l": "નવા વર્ષનો પહેલો વેપાર — શુભ થાય, લાભ થાય, સુરક્ષિત થાય.",
+     "t": "દુકાન ખોલો છો? પહેલાં CCTV અને એલાર્મનો નાનો ટેસ્ટ કરો."
+    },
+    "hi": {
+     "w": "लाभ पंचमी की शुभकामनाएँ",
+     "l": "नए साल का पहला व्यापार — शुभ हो, लाभ हो, सुरक्षित हो.",
+     "t": "दुकान खोल रहे हैं? पहले CCTV और अलार्म का छोटा टेस्ट करें."
+    }
+   }
+  },
+  {
+   "id": "gurunanak27",
+   "date": "2027-11-14",
+   "name": "Guru Nanak Jayanti",
+   "motif": "diya",
+   "accent": "#3b8fe0",
+   "cat": "sikh",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Guru Nanak Jayanti",
+     "l": "Guru Nanak Dev Ji ki seekh — seva, sach aur sabke liye pyaar.",
+     "t": ""
+    },
+    "en": {
+     "w": "Happy Gurpurab",
+     "l": "Guru Nanak Dev Ji's teaching — service, truth and love for all.",
+     "t": ""
+    },
+    "gu": {
+     "w": "ગુરુ નાનક જયંતીની શુભકામનાઓ",
+     "l": "ગુરુ નાનક દેવજીની શીખ — સેવા, સત્ય અને સૌ માટે પ્રેમ.",
+     "t": ""
+    },
+    "hi": {
+     "w": "गुरु नानक जयंती की शुभकामनाएँ",
+     "l": "गुरु नानक देव जी की सीख — सेवा, सच और सबके लिए प्रेम.",
+     "t": ""
+    }
+   }
+  },
+  {
+   "id": "christmas27",
+   "date": "2027-12-25",
+   "name": "Christmas",
+   "motif": "xmas",
+   "accent": "#e0473c",
+   "cat": "christian",
+   "photo": null,
+   "tone": "joy",
+   "note": null,
+   "big": false,
+   "L": {
+    "hg": {
+     "w": "Merry Christmas",
+     "l": "Aapke ghar aur business mein khushiyon ki roshni hamesha jagmagaye.",
+     "t": "Tree ki lights raat bhar ON na chhodein — plug nikaal ke soyein."
+    },
+    "en": {
+     "w": "Merry Christmas",
+     "l": "May joy and light fill your home and business this season.",
+     "t": "Switch off tree lights before you sleep — unplug, don't just dim."
+    },
+    "gu": {
+     "w": "મેરી ક્રિસમસ",
+     "l": "આપના ઘર અને વ્યવસાયમાં આનંદનો પ્રકાશ સદા ઝળહળે.",
+     "t": "રાત્રે સૂતાં પહેલાં ટ્રીની લાઇટ્સનો પ્લગ કાઢી નાખો."
+    },
+    "hi": {
+     "w": "मेरी क्रिसमस",
+     "l": "आपके घर और व्यापार में खुशियों की रोशनी सदा जगमगाए.",
+     "t": "रात को सोने से पहले ट्री लाइट्स का प्लग निकाल दें."
+    }
+   }
+  }
+ ],
+ "source": "Dates: Govt of India 2027 holiday list (DoPT / Delhi Govt notification), Gujarat GAD 2027 list, Gujarati panchang (Ahmedabad) for Navratri & Diwali week."
+}
