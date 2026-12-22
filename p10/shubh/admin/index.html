@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>SANX Shubh Post · Upload &amp; Live</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Hind:wght@500;600&family=Hind+Vadodara:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:Anton;src:url(../../promo/anton.woff2) format('woff2');font-display:swap}
 :root{--v:#743ae8;--v2:#9a6df5;--ink:#15121f;--mut:#6b6680;--ln:#e7e2f5;--lil:#f4f0fe}
@@ -31,7 +31,7 @@ button,input,select{font:inherit}
 label{display:block;font-size:12px;font-weight:700;color:var(--mut)}label input,label select{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1.5px solid var(--ln);border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
 input:focus,select:focus,button:focus-visible{outline:3px solid rgba(116,58,232,.35);outline-offset:1px}
 .drop{margin-top:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;border:2px dashed #cbbdf3;border-radius:20px;background:var(--lil);cursor:pointer;text-align:center;padding:18px;transition:.2s}
-.drop.hv{background:#ebe3fd;border-color:var(--v)}.drop b{font:400 22px Anton,Impact,sans-serif;color:var(--v)}.drop small{color:var(--mut)}.drop input{display:none}label input[type=color]{height:46px;padding:4px}
+.drop.hv{background:#ebe3fd;border-color:var(--v)}.drop b{font:400 22px Anton,Impact,sans-serif;color:var(--v)}.drop small{color:var(--mut)}.drop input{display:none}.sl label{display:flex;justify-content:space-between}.sl label b,.it .c b{color:var(--v);font-weight:800}.sl input,.it input[type=range]{width:100%;accent-color:var(--v);height:28px}label input[type=color]{height:46px;padding:4px}
 .pv{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
 .it{border:1.5px solid var(--ln);border-radius:18px;overflow:hidden;background:#fff;animation:pin .4s cubic-bezier(.2,1,.3,1) both}@keyframes pin{from{opacity:0;transform:translateY(10px)}}
 .it canvas{display:block;width:100%;aspect-ratio:4/5;background:#eee}
@@ -81,7 +81,7 @@ const H=new URLSearchParams(location.hash.slice(1));
 if(H.get('k')){ls.set('sanx-shubh-key',H.get('k'));}
 if(location.hash)history.replaceState(null,'',location.pathname);
 let KEY=ls.get('sanx-shubh-key')||'';
-const S={app:APPS.find(a=>a.app===H.get('app'))?.app||ls.get('sanx-shubh-app')||APPS[0].app,fest:H.get('fest')||'',date:H.get('date')||'',items:[],para:{on:false,lang:ls.get('sanx-shubh-lang')||'hi',v:0,text:'',edited:false},logoMode:'auto',foot:'band',clients:{},live:{},logos:{}};
+const S={app:APPS.find(a=>a.app===H.get('app'))?.app||ls.get('sanx-shubh-app')||APPS[0].app,fest:H.get('fest')||'',date:H.get('date')||'',items:[],logoK:+(ls.get('sanx-shubh-logoK')||100),footK:+(ls.get('sanx-shubh-footK')||100),logoMode:'auto',foot:'band',clients:{},live:{},logos:{}};
 const api=(p,b)=>fetch(API+p,b?{method:'POST',headers:{'Content-Type':'application/json','X-Key':KEY},body:JSON.stringify(b)}:{cache:'no-store'}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||r.status),{code:j.error});return j});
 const A=()=>APPS.find(a=>a.app===S.app);
 const CL=()=>S.clients[S.app]||{};
@@ -113,32 +113,26 @@ function render(){
   <label>Festival ka naam<input id="fN" value="${esc(S.fest)}" placeholder="e.g. Uttarayan"></label>
   <label>Festival ki date<input id="fD" type="date" value="${esc(S.date)}"></label></div>
   <p class="note" id="fInfo"></p></section>
- <section class="card"><h2>3 · Extra paragraph <small>ChatGPT image mein paragraph khud likhta hai · yeh sirf zaroorat pade tab</small></h2>
-  <div class="row" style="margin-top:0"><div><label>Bhasha</label><div class="seg" id="pL">${LANGS.map(([k,t])=>`<button data-v="${k}" class="${S.para.lang===k?'on':''}">${t}</button>`).join('')}</div></div>
-  <div><label>Paragraph</label><div class="seg" id="pOn"><button data-v="1" class="${S.para.on?'on':''}">Dikhao</button><button data-v="0" class="${S.para.on?'':'on'}">Nahi</button></div></div></div>
-  <label style="margin-top:12px">Text (badal sakte ho)<textarea id="pT" rows="3" style="display:block;width:100%;margin-top:5px;padding:11px 12px;border:1.5px solid var(--ln);border-radius:12px;font:16px/1.5 'Plus Jakarta Sans','Hind','Hind Vadodara',sans-serif;resize:vertical">${esc(paraText())}</textarea></label>
-  <button class="sm2" id="pNext" style="margin-top:10px;border:1.5px solid var(--ln);background:#fff;border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer;color:var(--v)">↻ Doosra version</button></section>
- <section class="card"><h2>4 · Images <small>ChatGPT ki 3 images · logo + footer yahin lagega</small></h2>
+ <section class="card"><h2>3 · Images <small>ChatGPT ki 3 images · logo + footer yahin lagega</small></h2>
   <div class="row" style="margin-top:0"><div><label>Logo patti</label><div class="seg" id="sL">${[['auto','Auto'],['badge','White badge'],['none','Bina badge']].map(([k,t])=>`<button data-v="${k}" class="${S.logoMode===k?'on':''}">${t}</button>`).join('')}</div></div>
   <div><label>Footer style</label><div class="seg" id="sF">${[['band','Signature'],['pill','Brand card']].map(([k,t])=>`<button data-v="${k}" class="${S.foot===k?'on':''}">${t}</button>`).join('')}</div></div></div>
+  <div class="row"><div class="sl"><label>Logo size <b id="vLogo">${S.logoK}%</b></label><input type="range" id="rLogo" min="50" max="160" step="1" value="${S.logoK}"></div>
+  <div class="sl"><label>Footer size <b id="vFoot">${S.footK}%</b></label><input type="range" id="rFoot" min="60" max="140" step="1" value="${S.footK}"></div></div>
   <label class="drop" id="drop"><b>3 IMAGES YAHAN DAALO</b><small>Tap karke chuno ya drag karo · PNG / JPG / WebP</small><input id="fi" type="file" accept="image/*" multiple hidden></label>
   <div class="pv" id="pv"></div>
   <button class="go" id="goLive" disabled>LIVE KARO ›</button>
   <p class="note">Card app mein festival se 2 din pehle dikhega aur festival ke din ke baad hat jayega. Neeche wale switch se kabhi bhi band kar sakte ho.</p></section>
  <section class="card"><h2>${esc(A().name)} · Live posts</h2><div class="live" id="lv"></div></section>`;
- $('.chips').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;S.app=b.dataset.a;ls.set('sanx-shubh-app',S.app);keep();S.para.edited=false;render();drawAll()};
+ $('.chips').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;S.app=b.dataset.a;ls.set('sanx-shubh-app',S.app);keep();render();drawAll()};
  $('#cSave').onclick=saveClient;
- $('#fN').oninput=e=>{S.fest=e.target.value;if(!S.para.edited&&$('#pT'))$('#pT').value=paraAuto();clearTimeout(window._fd);window._fd=setTimeout(drawAll,300);if(!$('#fD').value){const d=defDate(S.fest);if(d){$('#fD').value=d;S.date=d}}info()};$('#fD').oninput=e=>{S.date=e.target.value;info()};
+ $('#fN').oninput=e=>{S.fest=e.target.value;if(!$('#fD').value){const d=defDate(S.fest);if(d){$('#fD').value=d;S.date=d}}info()};$('#fD').oninput=e=>{S.date=e.target.value;info()};
  $('#sL').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.logoMode=b.dataset.v;[...$('#sL').children].forEach(x=>x.classList.toggle('on',x===b));drawAll()};
  $('#sF').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.foot=b.dataset.v;[...$('#sF').children].forEach(x=>x.classList.toggle('on',x===b));drawAll()};
  const d=$('#drop');$('#fi').onchange=e=>addFiles(e.target.files);
  ['dragenter','dragover'].forEach(x=>d.addEventListener(x,e=>{e.preventDefault();d.classList.add('hv')}));['dragleave','drop'].forEach(x=>d.addEventListener(x,e=>{e.preventDefault();d.classList.remove('hv')}));d.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
  $('#goLive').onclick=goLive;
- const pT=$('#pT'),syncP=()=>{if(!S.para.edited)pT.value=paraAuto();drawAll()};
- $('#pL').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.para.lang=b.dataset.v;ls.set('sanx-shubh-lang',b.dataset.v);S.para.edited=false;[...$('#pL').children].forEach(x=>x.classList.toggle('on',x===b));syncP()};
- $('#pOn').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.para.on=b.dataset.v==='1';[...$('#pOn').children].forEach(x=>x.classList.toggle('on',x===b));drawAll()};
- $('#pNext').onclick=()=>{S.para.v++;S.para.edited=false;syncP()};
- pT.oninput=()=>{S.para.edited=true;S.para.text=pT.value;clearTimeout(pT._t);pT._t=setTimeout(drawAll,250)};
+ $('#rLogo').oninput=e=>{S.logoK=+e.target.value;$('#vLogo').textContent=S.logoK+'%';ls.set('sanx-shubh-logoK',S.logoK);drawAll()};
+ $('#rFoot').oninput=e=>{S.footK=+e.target.value;$('#vFoot').textContent=S.footK+'%';ls.set('sanx-shubh-footK',S.footK);drawAll()};
  renderPv();renderLive();info();
 }
 function keep(){if($('#fN'))S.fest=$('#fN').value;if($('#fD'))S.date=$('#fD').value}
@@ -150,10 +144,14 @@ async function saveClient(){const v={phone:$('#cPh').value.trim(),address:$('#cA
 
 /* ---------- images ---------- */
 function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
-function addFiles(fl){const f=[...fl].filter(x=>/^image\//.test(x.type));if(!f.length)return;f.slice(0,3-S.items.length).forEach(file=>{const u=URL.createObjectURL(file);loadImg(u).then(img=>{S.items.push({img,pos:.5,zoom:0});renderPv();info()})});if(S.items.length+f.length>3)toast('Ek post mein 3 images tak — pehli 3 li gayi')}
-function renderPv(){const pv=$('#pv');if(!pv)return;pv.innerHTML=S.items.map((it,i)=>`<div class="it"><canvas width="1080" height="1350" data-i="${i}"></canvas><div class="c"><div>OPTION ${i+1}<button class="x" data-x="${i}">Hatao</button></div><div>Size <span>Poori image ↔ Bhari hui</span></div><input type="range" min="0" max="1" step=".01" value="${it.zoom}" data-z="${i}"><div>Upar ↕ Neeche</div><input type="range" min="0" max="1" step=".01" value="${it.pos}" data-r="${i}"></div></div>`).join('');
- pv.oninput=e=>{const r=e.target.dataset.r,z=e.target.dataset.z;if(r!=null){S.items[r].pos=+e.target.value;draw(+r)}if(z!=null){S.items[z].zoom=+e.target.value;draw(+z)}};
- pv.onclick=e=>{const x=e.target.dataset.x;if(x!=null){S.items.splice(+x,1);renderPv();info()}};
+function addFiles(fl){const f=[...fl].filter(x=>/^image\//.test(x.type));if(!f.length)return;f.slice(0,3-S.items.length).forEach(file=>{const u=URL.createObjectURL(file);loadImg(u).then(img=>{S.items.push({img,size:100,y:0});renderPv();info()})});if(S.items.length+f.length>3)toast('Ek post mein 3 images tak — pehli 3 li gayi')}
+function renderPv(){const pv=$('#pv');if(!pv)return;pv.innerHTML=S.items.map((it,i)=>`<div class="it"><canvas width="1080" height="1350" data-i="${i}"></canvas><div class="c"><div>OPTION ${i+1}<button class="x" data-x="${i}">Hatao</button></div>
+ <div>Image size <b data-vs="${i}">${it.size}%</b></div><input type="range" min="60" max="160" step="1" value="${it.size}" data-s="${i}">
+ <div>Upar ↕ Neeche <b data-vy="${i}">${it.y>0?'+':''}${it.y}%</b></div><input type="range" min="-30" max="30" step="1" value="${it.y}" data-y="${i}">
+ <button class="x" data-rs="${i}" style="background:var(--lil);color:var(--v)">Reset</button></div></div>`).join('');
+ pv.oninput=e=>{const t=e.target,d=t.dataset;if(d.s!=null){S.items[d.s].size=+t.value;pv.querySelector(`[data-vs="${d.s}"]`).textContent=t.value+'%';draw(+d.s)}
+  if(d.y!=null){S.items[d.y].y=+t.value;pv.querySelector(`[data-vy="${d.y}"]`).textContent=(t.value>0?'+':'')+t.value+'%';draw(+d.y)}};
+ pv.onclick=e=>{const x=e.target.dataset.x,r=e.target.dataset.rs;if(x!=null){S.items.splice(+x,1);renderPv();info()}if(r!=null){S.items[r].size=100;S.items[r].y=0;renderPv()}};
  drawAll()}
 function getLogo(app){if(!S.logos[app]){const a=APPS.find(x=>x.app===app);S.logos[app]=loadImg(ROOT+a.logo)}return S.logos[app]}
 const hexRGB=h=>{h=(h||'#000').replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');return [0,2,4].map(i=>parseInt(h.substr(i,2),16)||0)};
@@ -168,89 +166,74 @@ function icon(ctx,k,cx,cy,r,bg,fg){ctx.save();ctx.fillStyle=bg;ctx.beginPath();c
  ctx.restore()}
 const fmtPh=p=>{p=String(p||'').replace(/\D/g,'').slice(-10);return p?'+91 '+p.slice(0,5)+' '+p.slice(5):''};
 async function compose(ctx,it){const W=1080,Hh=1350,img=it.img;ctx.clearRect(0,0,W,Hh);
- const cov=Math.max(W/img.width,Hh/img.height),con=Math.min(W/img.width,Hh/img.height),sc=con+(cov-con)*(it.zoom||0),dw=img.width*sc,dh=img.height*sc,dx=(W-dw)/2,dy=(Hh-dh)*it.pos;
- if(dw<W-1||dh<Hh-1){const bg=document.createElement('canvas');bg.width=W;bg.height=Hh;const bx=bg.getContext('2d'),iw=img.width,ih=img.height,e=Math.max(2,Math.round(iw*.012));
-  bx.drawImage(img,0,0,iw,ih,0,0,W,Hh);
-  if(dw<W-1){bx.drawImage(img,0,0,e,ih,0,dy,dx+40,dh);bx.drawImage(img,iw-e,0,e,ih,dx+dw-40,dy,W-dx-dw+40,dh)}
-  if(dh<Hh-1){bx.drawImage(img,0,0,iw,e,0,0,W,dy+40);bx.drawImage(img,0,ih-e,iw,e,0,dy+dh-40,W,Hh-dy-dh+40)}
-  if(dw<W-1&&dy>0){bx.drawImage(img,0,0,e,e,0,0,dx+40,dy+40);bx.drawImage(img,iw-e,0,e,e,dx+dw-40,0,W,dy+40)}
+ const con=Math.min(W/img.width,Hh/img.height),sc=con*(it.size||100)/100,dw=img.width*sc,dh=img.height*sc,dx=(W-dw)/2,dy=(Hh-dh)/2+Hh*(it.y||0)/100;
+ const gL=dx>0,gR=dx+dw<W,gT=dy>0,gB=dy+dh<Hh;
+ if(gL||gR||gT||gB){const bg=document.createElement('canvas');bg.width=W;bg.height=Hh;const bx=bg.getContext('2d'),iw=img.width,ih=img.height,e=Math.max(2,Math.round(iw*.012)),f=Math.max(2,Math.round(ih*.012));
+  const cx0=Math.max(0,dx),cx1=Math.min(W,dx+dw),cy0=Math.max(0,dy),cy1=Math.min(Hh,dy+dh);
+  bx.fillStyle='#000';bx.drawImage(img,0,0,iw,ih,0,0,W,Hh);
+  const sx=v=>(v-dx)/sc,sy=v=>(v-dy)/sc;
+  if(gL)bx.drawImage(img,0,Math.max(0,sy(cy0)),e,Math.max(1,sy(cy1)-sy(cy0)),0,cy0,dx+40,cy1-cy0);
+  if(gR)bx.drawImage(img,iw-e,Math.max(0,sy(cy0)),e,Math.max(1,sy(cy1)-sy(cy0)),dx+dw-40,cy0,W-dx-dw+40,cy1-cy0);
+  if(gT)bx.drawImage(img,Math.max(0,sx(cx0)),0,Math.max(1,sx(cx1)-sx(cx0)),f,cx0,0,cx1-cx0,dy+40);
+  if(gB)bx.drawImage(img,Math.max(0,sx(cx0)),ih-f,Math.max(1,sx(cx1)-sx(cx0)),f,cx0,dy+dh-40,cx1-cx0,Hh-dy-dh+40);
+  if(gT&&gL)bx.drawImage(img,0,0,e,f,0,0,dx+40,dy+40);if(gT&&gR)bx.drawImage(img,iw-e,0,e,f,dx+dw-40,0,W-dx-dw+40,dy+40);
+  if(gB&&gL)bx.drawImage(img,0,ih-f,e,f,0,dy+dh-40,dx+40,Hh-dy-dh+40);if(gB&&gR)bx.drawImage(img,iw-e,ih-f,e,f,dx+dw-40,dy+dh-40,W-dx-dw+40,Hh-dy-dh+40);
   ctx.save();ctx.filter='blur(22px)';ctx.drawImage(bg,-30,-30,W+60,Hh+60);ctx.restore();
-  const o=document.createElement('canvas');o.width=Math.ceil(dw);o.height=Math.ceil(dh);const ox=o.getContext('2d');ox.drawImage(img,0,0,dw,dh);ox.globalCompositeOperation='destination-in';const fx=dw<W-1?Math.min(70,dw*.08):0,fy=dh<Hh-1?Math.min(70,dh*.08):0;
-  if(fx){const g=ox.createLinearGradient(0,0,dw,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(fx/dw,'#000');g.addColorStop(1-fx/dw,'#000');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,dw,dh)}
-  if(fy){const g=ox.createLinearGradient(0,0,0,dh);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(fy/dh,'#000');g.addColorStop(1-fy/dh,'#000');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,dw,dh)}
+  const o=document.createElement('canvas');o.width=Math.ceil(dw);o.height=Math.ceil(dh);const ox=o.getContext('2d');ox.drawImage(img,0,0,dw,dh);ox.globalCompositeOperation='destination-in';
+  const F=Math.min(70,Math.min(dw,dh)*.08),g1=ox.createLinearGradient(0,0,dw,0);g1.addColorStop(0,gL?'rgba(0,0,0,0)':'#000');g1.addColorStop(F/dw,'#000');g1.addColorStop(1-F/dw,'#000');g1.addColorStop(1,gR?'rgba(0,0,0,0)':'#000');ox.fillStyle=g1;ox.fillRect(0,0,dw,dh);
+  const g2=ox.createLinearGradient(0,0,0,dh);g2.addColorStop(0,gT?'rgba(0,0,0,0)':'#000');g2.addColorStop(F/dh,'#000');g2.addColorStop(1-F/dh,'#000');g2.addColorStop(1,gB?'rgba(0,0,0,0)':'#000');ox.fillStyle=g2;ox.fillRect(0,0,dw,dh);
   ctx.drawImage(o,dx,dy)}else ctx.drawImage(img,dx,dy,dw,dh);
  const c=CL(),A1=c.A||'#743ae8',B1=c.B||'#9a6df5';
  /* logo */
- try{const L=await getLogo(S.app);const k=Math.min(470/L.width,170/L.height),lw=L.width*k,lh=L.height*k,lx=(W-lw)/2,ly=74;
+ try{const L=await getLogo(S.app);const k=Math.min(470*S.logoK/100/L.width,170*S.logoK/100/L.height),lw=L.width*k,lh=L.height*k,lx=(W-lw)/2,ly=74;
   let badge=S.logoMode==='badge';if(S.logoMode==='auto'){const bl=areaLum(ctx,lx-20,ly-14,lw+40,lh+28),ll=logoLum(L);badge=Math.abs(bl-ll)<.38}
-  if(badge){const px=34,py=24;ctx.save();ctx.shadowColor='rgba(0,0,0,.28)';ctx.shadowBlur=30;ctx.shadowOffsetY=10;ctx.fillStyle='rgba(255,255,255,.96)';rr(ctx,lx-px,ly-py,lw+px*2,lh+py*2,28);ctx.fill();ctx.restore()}
+  if(badge){const px=34*S.logoK/100,py=24*S.logoK/100;ctx.save();ctx.shadowColor='rgba(0,0,0,.28)';ctx.shadowBlur=30;ctx.shadowOffsetY=10;ctx.fillStyle='rgba(255,255,255,.96)';rr(ctx,lx-px,ly-py,lw+px*2,lh+py*2,28);ctx.fill();ctx.restore()}
   ctx.drawImage(L,lx,ly,lw,lh)}catch(e){}
  /* footer — brand signature */
- const ph=fmtPh(c.phone),ad=String(c.address||'').trim();if(!ph&&!ad){drawPara(ctx,Hh-70);return}
+ const ph=fmtPh(c.phone),ad=String(c.address||'').trim();if(!ph&&!ad)return;
  const LS=v=>{if('letterSpacing' in ctx)ctx.letterSpacing=v};LS('0px');
  const cols=[A1,B1].sort((x,y)=>lumOf(hexRGB(x))-lumOf(hexRGB(y)));
  let baseRGB=hexRGB(cols[0]);if(lumOf(baseRGB)>.42)baseRGB=baseRGB.map(v=>Math.round(v*.32));
  const deep=baseRGB.map(v=>Math.round(v*.55)),rgba=(c,a)=>`rgba(${c.join(',')},${a})`;
  const accRGB=hexRGB(cols[1]),accOk=Math.abs(lumOf(accRGB)-lumOf(baseRGB))>.16&&lumOf(accRGB)>.18;
  const acc=accOk?cols[1]:'#ffffff',accFg=lumOf(accOk?accRGB:[255,255,255])>.62?rgba(deep,1):'#fff';
- const F='"Plus Jakarta Sans",system-ui,sans-serif',maxW=W-120,ir=30,gp=20,sp=40;
- const lab=t=>{LS('0px');ctx.font=`800 17px ${F}`;return ctx.measureText(t).width+t.length*3.2};
+ const k=S.footK/100;const F='"Plus Jakarta Sans",system-ui,sans-serif',maxW=W-110,ir=30*k,gp=20*k,sp=40*k,L1=17*k,L2=10*k;
+ const lab=t=>{LS('0px');ctx.font=`800 ${L1}px ${F}`;return ctx.measureText(t).width+t.length*3.2*k};
  const wrapT=(t,font,w)=>{LS('0px');ctx.font=font;const ws=t.split(/\s+/),L=[];let cur='';for(const x of ws){const tr=cur?cur+' '+x:x;if(ctx.measureText(tr).width>w&&cur){L.push(cur);cur=x}else cur=tr}if(cur)L.push(cur);return L};
- let pf=40;const lc=lab('CALL');ctx.font=`800 ${pf}px ${F}`;const phW=ph?Math.max(ctx.measureText(ph).width,lc):0;
- const phCol=ph?ir*2+gp+phW:0;let af=27,aLines=[],aW=0;
+ let pf=40*k;const lc=lab('CALL');ctx.font=`800 ${pf}px ${F}`;const phW=ph?Math.max(ctx.measureText(ph).width,lc):0;
+ const phCol=ph?ir*2+gp+phW:0;let af=27*k,aLines=[],aW=0;
  if(ad){const room=ph?maxW-phCol-sp*2-2-ir*2-gp:maxW-ir*2-gp;
-  for(af=27;af>=19;af--){aLines=wrapT(ad,`600 ${af}px ${F}`,Math.min(room,560));if(aLines.length<=2)break}
+  for(af=27*k;af>=19*k;af-=k){aLines=wrapT(ad,`600 ${af}px ${F}`,Math.min(room,560));if(aLines.length<=2)break}
   if(aLines.length>2){aLines=wrapT(ad,`600 ${af}px ${F}`,room);if(aLines.length>3)aLines=aLines.slice(0,3)}
   const lv=lab('VISIT US');LS('0px');ctx.font=`600 ${af}px ${F}`;aW=Math.max(lv,...aLines.map(l=>ctx.measureText(l).width))}
  const alh=Math.round(af*1.3),adCol=ad?ir*2+gp+aW:0;
- const blkH=Math.max(ph?17+10+pf:0,ad?17+10+aLines.length*alh:0),total=phCol+(ph&&ad?sp*2+2:0)+adCol;
- const card=S.foot==='pill',padX=40,padY=30;
- const by=card?Hh-56-padY-blkH:Hh-48-blkH,x0=(W-total)/2;
+ const blkH=Math.max(ph?L1+L2+pf:0,ad?L1+L2+aLines.length*alh:0),total=phCol+(ph&&ad?sp*2+2:0)+adCol;
+ const card=S.foot==='pill',padX=40*k,padY=30*k;
+ const by=card?Hh-56*k-padY-blkH:Hh-48*k-blkH,x0=(W-total)/2;
  if(card){const cw=total+padX*2,cx=(W-cw)/2,cy=by-padY,ch=blkH+padY*2;
-  ctx.save();ctx.shadowColor='rgba(0,0,0,.4)';ctx.shadowBlur=44;ctx.shadowOffsetY=16;const g=ctx.createLinearGradient(cx,cy,cx+cw,cy+ch);g.addColorStop(0,rgba(baseRGB,.97));g.addColorStop(1,rgba(deep,.97));ctx.fillStyle=g;rr(ctx,cx,cy,cw,ch,30);ctx.fill();ctx.restore();
-  ctx.save();ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=1.5;rr(ctx,cx+.75,cy+.75,cw-1.5,ch-1.5,29);ctx.stroke();ctx.restore();
-  ctx.fillStyle=acc;rr(ctx,W/2-34,cy-3,68,6,3);ctx.fill()}
- else{const top=by-150,g=ctx.createLinearGradient(0,top,0,Hh);g.addColorStop(0,rgba(baseRGB,0));g.addColorStop(.45,rgba(baseRGB,.82));g.addColorStop(.7,rgba(deep,.96));g.addColorStop(1,rgba(deep,1));ctx.fillStyle=g;ctx.fillRect(0,top,W,Hh-top);
-  const lg=ctx.createLinearGradient(0,0,W,0);lg.addColorStop(0,rgba(hexRGB(accOk?cols[1]:'#ffffff'),0));lg.addColorStop(.5,acc);lg.addColorStop(1,rgba(hexRGB(accOk?cols[1]:'#ffffff'),0));ctx.fillStyle=lg;ctx.fillRect(0,Hh-6,W,6)}
- const block=(k,label,lines,font,lh,x,w)=>{const h=17+10+lines.length*lh,y=by+(blkH-h)/2;
-  icon(ctx,k,x+ir,by+blkH/2,ir,acc,accFg);const tx=x+ir*2+gp;ctx.textAlign='left';ctx.textBaseline='top';
-  ctx.font=`800 17px ${F}`;ctx.fillStyle=accOk?acc:'rgba(255,255,255,.7)';if('letterSpacing' in ctx){ctx.letterSpacing='3px';ctx.fillText(label,tx,y);ctx.letterSpacing='0px'}else ctx.fillText(label.split('').join(' '),tx,y);
-  LS('0px');ctx.font=font;ctx.fillStyle='#fff';lines.forEach((l,i)=>ctx.fillText(l,tx,y+27+i*lh+(lh-parseInt(font.match(/\d+(?=px)/)))/2))};
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.4)';ctx.shadowBlur=44;ctx.shadowOffsetY=16;const g=ctx.createLinearGradient(cx,cy,cx+cw,cy+ch);g.addColorStop(0,rgba(baseRGB,.97));g.addColorStop(1,rgba(deep,.97));ctx.fillStyle=g;rr(ctx,cx,cy,cw,ch,30*k);ctx.fill();ctx.restore();
+  ctx.save();ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=1.5;rr(ctx,cx+.75,cy+.75,cw-1.5,ch-1.5,30*k-1);ctx.stroke();ctx.restore();
+  ctx.fillStyle=acc;rr(ctx,W/2-34*k,cy-3*k,68*k,6*k,3*k);ctx.fill()}
+ else{const top=by-150*k,g=ctx.createLinearGradient(0,top,0,Hh);g.addColorStop(0,rgba(baseRGB,0));g.addColorStop(.45,rgba(baseRGB,.82));g.addColorStop(.7,rgba(deep,.96));g.addColorStop(1,rgba(deep,1));ctx.fillStyle=g;ctx.fillRect(0,top,W,Hh-top);
+  const lg=ctx.createLinearGradient(0,0,W,0);lg.addColorStop(0,rgba(hexRGB(accOk?cols[1]:'#ffffff'),0));lg.addColorStop(.5,acc);lg.addColorStop(1,rgba(hexRGB(accOk?cols[1]:'#ffffff'),0));ctx.fillStyle=lg;ctx.fillRect(0,Hh-6*k,W,6*k)}
+ const block=(kk,label,lines,font,lh,x,w)=>{const h=L1+L2+lines.length*lh,y=by+(blkH-h)/2;
+  icon(ctx,kk,x+ir,by+blkH/2,ir,acc,accFg);const tx=x+ir*2+gp;ctx.textAlign='left';ctx.textBaseline='top';
+  ctx.font=`800 ${L1}px ${F}`;ctx.fillStyle=accOk?acc:'rgba(255,255,255,.7)';if('letterSpacing' in ctx){ctx.letterSpacing=(3*k)+'px';ctx.fillText(label,tx,y);ctx.letterSpacing='0px'}else ctx.fillText(label.split('').join(' '),tx,y);
+  LS('0px');ctx.font=font;ctx.fillStyle='#fff';lines.forEach((l,i)=>ctx.fillText(l,tx,y+L1+L2+i*lh+(lh-parseFloat(font.match(/[\d.]+(?=px)/)))/2))};
  let x=x0;if(ph){block('ph','CALL',[ph],`800 ${pf}px ${F}`,pf,x,phCol);x+=phCol}
  if(ph&&ad){x+=sp;const dg=ctx.createLinearGradient(0,by-6,0,by+blkH+6);dg.addColorStop(0,'rgba(255,255,255,0)');dg.addColorStop(.5,'rgba(255,255,255,.45)');dg.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=dg;ctx.fillRect(x,by-6,2,blkH+12);x+=2+sp}
  if(ad)block('ad','VISIT US',aLines,`600 ${af}px ${F}`,alh,x,adCol);
  ctx.textBaseline='alphabetic';
- drawPara(ctx,card?by-padY-14:by-30);
 }
-/* ---------- shubhkamna paragraph ---------- */
-const PARA={
- hi:['इस पावन पर्व पर आपके जीवन में खुशियाँ, सेहत और समृद्धि की नई उड़ान हो। {biz} परिवार की ओर से आपको और आपके परिवार को हार्दिक शुभकामनाएँ।','आपका भरोसा ही हमारी पहचान है। इस शुभ अवसर पर आपको और आपके परिवार को {biz} की ओर से मंगलकामनाएँ।','नई उमंग, नए सपने और अपनों का साथ — यह त्योहार आपके हर सपने को नई ऊँचाई दे। {biz} की ओर से ढेर सारी शुभकामनाएँ।'],
- gu:['આ પાવન પર્વ પર આપના જીવનમાં ખુશી, સ્વાસ્થ્ય અને સમૃદ્ધિની નવી ઉડાન આવે. {biz} પરિવાર તરફથી આપને અને આપના પરિવારને હાર્દિક શુભેચ્છાઓ.','આપનો વિશ્વાસ એ જ અમારી ઓળખ છે. આ શુભ અવસરે આપને અને આપના પરિવારને {biz} તરફથી મંગલ કામનાઓ.','નવી ઉમંગ, નવા સપના અને પોતાના લોકોનો સાથ — આ તહેવાર આપના દરેક સપનાને નવી ઊંચાઈ આપે. {biz} તરફથી ખૂબ ખૂબ શુભેચ્છાઓ.'],
- en:['May this {fest} bring new heights of joy, health and prosperity to you and your family. Warm wishes from all of us at {biz}.','Your trust is what we celebrate most. Wishing you and your loved ones a joyful {fest}, from {biz}.','Here is to new beginnings, brighter days and bigger dreams this {fest}. With warm wishes, {biz}.'],
- hg:['Is {fest} aapke jeevan mein khushiyan, sehat aur samriddhi ki nayi udaan laaye. {biz} parivaar ki taraf se aapko dher saari shubhkamnayein.','Aapka bharosa hi hamari pehchaan hai. Is shubh avsar par aapko aur aapke parivaar ko {biz} ki taraf se hardik shubhkamnayein.','Nayi umang, naye sapne aur apno ka saath. {fest} ki dher saari shubhkamnayein, {biz} parivaar ki taraf se.']};
-const LANGS=[['hi','हिंदी'],['gu','ગુજરાતી'],['en','English'],['hg','Hinglish']];
-const festShort=()=>String(S.fest||'').replace(/\(.*?\)/g,'').split('/')[0].trim()||'festival';
-function paraAuto(){return PARA[S.para.lang][S.para.v%3].replace(/\{biz\}/g,A().name).replace(/\{fest\}/g,festShort())}
-function paraText(){return S.para.edited?S.para.text:paraAuto()}
-function drawPara(ctx,bottom){if(!S.para.on)return;const t=paraText().trim();if(!t)return;const W=1080,L=S.para.lang;
- const fam=L==='hi'?'"Hind","Plus Jakarta Sans",sans-serif':L==='gu'?'"Hind Vadodara","Plus Jakarta Sans",sans-serif':'"Plus Jakarta Sans",system-ui,sans-serif';
- if('letterSpacing' in ctx)ctx.letterSpacing='0px';let fs=L==='hi'||L==='gu'?33:30,lines=[];
- const wrap=()=>{ctx.font=`500 ${fs}px ${fam}`;const ws=t.split(/\s+/);lines=[];let cur='';for(const x of ws){const tr=cur?cur+' '+x:x;if(ctx.measureText(tr).width>820&&cur){lines.push(cur);cur=x}else cur=tr}if(cur)lines.push(cur)};
- wrap();while(lines.length>3&&fs>22){fs--;wrap()}
- const lh=Math.round(fs*1.5),h=lines.length*lh,top=bottom-h,c0=CL();
- if(S.foot==='band'){const cs=[c0.A||'#743ae8',c0.B||'#9a6df5'].sort((a,b)=>lumOf(hexRGB(a))-lumOf(hexRGB(b)));let bR=hexRGB(cs[0]);if(lumOf(bR)>.42)bR=bR.map(v=>Math.round(v*.32));
-  const g=ctx.createLinearGradient(0,top-170,0,bottom+40);g.addColorStop(0,`rgba(${bR},0)`);g.addColorStop(.55,`rgba(${bR},.62)`);g.addColorStop(1,`rgba(${bR},.82)`);ctx.fillStyle=g;ctx.fillRect(0,top-170,W,bottom+40-(top-170))}
- const lum=areaLum(ctx,140,top-10,800,h+20),dark=lum>.62,c=CL();
- ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
- if(dark){ctx.fillStyle=(()=>{const cs=[c.A||'#333',c.B||'#333'].sort((a,b)=>lumOf(hexRGB(a))-lumOf(hexRGB(b)));const v=hexRGB(cs[0]);return lumOf(v)>.35?'#1c1c22':cs[0]})()}
- else{ctx.fillStyle='rgba(255,255,255,.96)';ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=14;ctx.shadowOffsetY=2}
- lines.forEach((l,i)=>ctx.fillText(l,W/2,top+i*lh+lh/2));ctx.restore()}
-async function draw(i){const cv=document.querySelector(`canvas[data-i="${i}"]`);if(!cv||!S.items[i])return;await document.fonts.ready;await compose(cv.getContext('2d',{willReadFrequently:true}),S.items[i])}
+const DQ={};
+function draw(i){const q=DQ[i]||(DQ[i]={busy:false,again:false});if(q.busy){q.again=true;return}q.busy=true;
+ requestAnimationFrame(async()=>{try{const cv=document.querySelector(`canvas[data-i="${i}"]`);if(cv&&S.items[i]){await document.fonts.ready;await compose(cv.getContext('2d',{willReadFrequently:true}),S.items[i])}}catch(e){console.error(e)}
+  q.busy=false;if(q.again){q.again=false;draw(i)}})}
 function drawAll(){S.items.forEach((_,i)=>draw(i))}
 const toData=cv=>new Promise(ok=>cv.toBlob(b=>{if(b&&b.type==='image/webp'){const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b)}else ok(cv.toDataURL('image/jpeg',.88))},'image/webp',.86));
 
 async function goLive(){keep();const b=$('#goLive');if(!S.items.length||!S.date||!S.fest.trim())return;b.disabled=true;b.textContent='LIVE HO RAHA HAI…';
- try{await Promise.all(S.items.map((_,i)=>draw(i)));const imgs=[];for(const cv of document.querySelectorAll('#pv canvas'))imgs.push(await toData(cv));
+ try{for(let i=0;i<S.items.length;i++){const cv=document.querySelector(`canvas[data-i="${i}"]`);await compose(cv.getContext('2d',{willReadFrequently:true}),S.items[i])}const imgs=[];for(const cv of document.querySelectorAll('#pv canvas'))imgs.push(await toData(cv));
   const L=await api('/shubh/up',{app:S.app,fest:S.fest.trim(),date:S.date,imgs});S.live[S.app]=L;S.items=[];toast('Live ho gaya! '+A().name+' ki app mein card set hai');render()}
  catch(e){toast(e.code==='old'?'Yeh date nikal chuki hai — sahi date chuno':'Upload nahi hua — internet check karke dobara try karo');b.disabled=false;b.textContent='LIVE KARO ›'}}
 
