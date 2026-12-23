@@ -83,6 +83,16 @@ APPS = {
   'helper': "<script>window.SGX={tool:'connectors'};</script>\n<script src=\"../app/sgx.js\"></script>",
   'homeBtn': False, 'h1': '.6', 'tabs': '.86',
  },
+ 'tru-water-solutions': {
+  'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
+  'color': '#118241', 'ink': '#0C0C0D', 'paper': '#fff', 'hero': 'linear-gradient(135deg,#0f4a28,#118241 60%,#1F9A50)', 'theme': '#ffffff',
+  'fonts': '@font-face{font-family:H;src:url(../app/fonts/Outfit-900.woff2) format("woff2");font-display:block}'
+           '@font-face{font-family:L;src:url(../app/fonts/Outfit-800.woff2) format("woff2");font-weight:600}'
+           '@font-face{font-family:B;src:url(../app/fonts/Figtree-500.woff2) format("woff2");font-weight:400 500}'
+           '@font-face{font-family:B;src:url(../app/fonts/Figtree-700.woff2) format("woff2");font-weight:600 800}',
+  'helper': "<script>window.SGX={tool:'connectors'};</script>\n<script src=\"../app/sgx.js\"></script>",
+  'homeBtn': False, 'h1': '.78', 'tabs': '.9',
+ },
 }
 
 

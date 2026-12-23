@@ -2,7 +2,7 @@
    collapsible card, so the Updates-for-All cards (the package USPs) stand out. Learns favourites (top 3). */
 (function(){
 var app=(location.pathname.split('/').filter(Boolean)[0])||'';
-var COL={'mann-sports':['#D51213','#8E0B0C'],'ace-telecom':['#5f9416','#2c4709'],'classic-curves':['#C2185B','#4A0A1C'],'sanx-graphikians':['#743ae8','#5b25d4'],'ace-electronics':['#2340c4','#0A2090'],'inner-space-interio':['#55606F','#282D36']}[app]||['#743ae8','#5b25d4'];
+var COL={'mann-sports':['#D51213','#8E0B0C'],'ace-telecom':['#5f9416','#2c4709'],'classic-curves':['#C2185B','#4A0A1C'],'sanx-graphikians':['#743ae8','#5b25d4'],'ace-electronics':['#2340c4','#0A2090'],'inner-space-interio':['#55606F','#282D36'],'tru-water-solutions':['#118241','#135B2F']}[app]||['#743ae8','#5b25d4'];
 var FK='sanx-kitfav-'+app,OK='sanx-kitopen-'+app;
 function J(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function S(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}

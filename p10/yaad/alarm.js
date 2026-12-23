@@ -17,7 +17,7 @@ var ring=null;function startRing(){stopRing();chime();try{navigator.vibrate&&nav
 function stopRing(){if(ring){clearInterval(ring);ring=null}try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
 /* ---- alarm overlay ---- */
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var AC_COL={'mann-sports':'#D51213','ace-telecom':'#5f9416','classic-curves':'#C2185B','sanx-graphikians':'#743ae8','ace-electronics':'#2340c4','inner-space-interio':'#55606F'};
+var AC_COL={'mann-sports':'#D51213','ace-telecom':'#5f9416','classic-curves':'#C2185B','sanx-graphikians':'#743ae8','ace-electronics':'#2340c4','inner-space-interio':'#55606F','tru-water-solutions':'#118241'};
 function color(){if(AC_COL[app])return AC_COL[app];var v='';try{v=getComputedStyle(document.documentElement).getPropertyValue('--c').trim()}catch(e){}if(/^#/.test(v))return v;var m=document.querySelector('meta[name=sanx-color]');return m?m.content:'#743ae8'}
 var cssDone=false;
 function css(){if(cssDone)return;cssDone=true;var c=color();var s=document.createElement('style');s.textContent=

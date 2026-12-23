@@ -4,7 +4,7 @@
 (function(){
 var app=(location.pathname.split('/').filter(Boolean)[0])||'';var root=location.pathname.slice(0,location.pathname.indexOf('/'+app+'/'))+'/';
 var CL=app==='classic-curves';var PAGE=CL?'shubh/':'tools/shubh.html';
-var COL={'mann-sports':['#D51213','#8E0B0C'],'ace-telecom':['#5f9416','#2c4709'],'classic-curves':['#C2185B','#4A0A1C'],'sanx-graphikians':['#743ae8','#5b25d4'],'ace-electronics':['#2340c4','#0A2090'],'inner-space-interio':['#55606F','#282D36']}[app]||['#743ae8','#5b25d4'];
+var COL={'mann-sports':['#D51213','#8E0B0C'],'ace-telecom':['#5f9416','#2c4709'],'classic-curves':['#C2185B','#4A0A1C'],'sanx-graphikians':['#743ae8','#5b25d4'],'ace-electronics':['#2340c4','#0A2090'],'inner-space-interio':['#55606F','#282D36'],'tru-water-solutions':['#118241','#135B2F']}[app]||['#743ae8','#5b25d4'];
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function live(p){if(!p||!p.on||!p.date||!(p.opts||[]).length)return false;var d=p.date.split('-').map(Number);var day=new Date(d[0],d[1]-1,d[2]);var from=new Date(day);from.setDate(from.getDate()-2);var to=new Date(day);to.setDate(to.getDate()+1);var n=new Date();return n>=from&&n<to}
 var API='https://sanx-push.sanx-clients.workers.dev/shubh/';
