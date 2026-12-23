@@ -31,7 +31,7 @@ button,input,select{font:inherit}
 label{display:block;font-size:12px;font-weight:700;color:var(--mut)}label input,label select{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1.5px solid var(--ln);border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
 input:focus,select:focus,button:focus-visible{outline:3px solid rgba(116,58,232,.35);outline-offset:1px}
 .drop{margin-top:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;border:2px dashed #cbbdf3;border-radius:20px;background:var(--lil);cursor:pointer;text-align:center;padding:18px;transition:.2s}
-.drop.hv{background:#ebe3fd;border-color:var(--v)}.drop b{font:400 22px Anton,Impact,sans-serif;color:var(--v)}.drop small{color:var(--mut)}.drop input{display:none}.seg.mini{margin:0 0 4px}.seg.mini button{padding:7px 10px;font-size:12px}.sl label{display:flex;justify-content:space-between}.sl label b,.it .c b{color:var(--v);font-weight:800}.sl input,.it input[type=range]{width:100%;accent-color:var(--v);height:28px}label input[type=color]{height:46px;padding:4px}
+.drop.hv{background:#ebe3fd;border-color:var(--v)}.drop b{font:400 22px Anton,Impact,sans-serif;color:var(--v)}.drop small{color:var(--mut)}.drop input{display:none}.lgbox{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:var(--lil);font-size:13px;font-weight:600;color:var(--mut)}.lgbox.miss{background:#fff0f0;color:#c0262d}.lgbtn{cursor:pointer;background:var(--v);color:#fff;padding:9px 14px;border-radius:12px;font-weight:800;font-size:12.5px}.go.sec{background:#fff;color:var(--v);border:2px solid var(--v);box-shadow:none;font-size:18px;padding:13px;margin-top:10px}.seg.mini{margin:0 0 4px}.seg.mini button{padding:7px 10px;font-size:12px}.sl label{display:flex;justify-content:space-between}.sl label b,.it .c b{color:var(--v);font-weight:800}.sl input,.it input[type=range]{width:100%;accent-color:var(--v);height:28px}label input[type=color]{height:46px;padding:4px}
 .pv{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
 .it{border:1.5px solid var(--ln);border-radius:18px;overflow:hidden;background:#fff;animation:pin .4s cubic-bezier(.2,1,.3,1) both}@keyframes pin{from{opacity:0;transform:translateY(10px)}}
 .it canvas{display:block;width:100%;aspect-ratio:4/5;background:#eee}
@@ -65,13 +65,13 @@ details{margin-top:14px}summary{cursor:pointer;font-weight:700;color:var(--v)}
 {
 const API='https://sanx-push.sanx-clients.workers.dev';
 const ROOT=location.pathname.slice(0,location.pathname.indexOf('/p10/'))+'/';
-const APPS=[
- {app:'mann-sports',cc:'mann',name:'Mann Sports',logo:'mann-sports/app/img/logo.webp'},
- {app:'ace-telecom',cc:'ace',name:'ACE Telecom',logo:'ace-telecom/app/img/logo.webp'},
- {app:'ace-electronics',cc:'acee',name:'Ace Electronics',logo:'ace-electronics/app/img/logo.webp'},
- {app:'inner-space-interio',cc:'innerspaceinte',name:'inner space interio',logo:'inner-space-interio/app/img/logo.webp'},
- {app:'classic-curves',cc:'vibhu',name:'The Classic Curves',logo:'classic-curves/assets/img/CC.png'},
- {app:'sanx-graphikians',cc:'sanx',name:'SANX',logo:'sanx-graphikians/app/img/logo.webp'}];
+let APPS=[
+ {app:'mann-sports',cc:'mann',name:'Mann Sports',logo:'mann-sports/app/img/logo.webp',live:true},
+ {app:'ace-telecom',cc:'ace',name:'ACE Telecom',logo:'ace-telecom/app/img/logo.webp',live:true},
+ {app:'ace-electronics',cc:'acee',name:'Ace Electronics',logo:'ace-electronics/app/img/logo.webp',live:true},
+ {app:'inner-space-interio',cc:'innerspaceinte',name:'inner space interio',logo:'inner-space-interio/app/img/logo.webp',live:true},
+ {app:'classic-curves',cc:'vibhu',name:'The Classic Curves',logo:'classic-curves/assets/img/CC.png',live:true},
+ {app:'sanx-graphikians',cc:'sanx',name:'SANX',logo:'sanx-graphikians/app/img/logo.webp',live:true}];
 const FIXED={'Uttarayan':'01-14','Makar Sankranti':'01-14','Republic Day':'01-26','Independence Day':'08-15','Christmas':'12-25','New Year':'01-01'};
 const $=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)};
@@ -81,9 +81,11 @@ const H=new URLSearchParams(location.hash.slice(1));
 if(H.get('k')){ls.set('sanx-shubh-key',H.get('k'));}
 if(location.hash)history.replaceState(null,'',location.pathname);
 let KEY=ls.get('sanx-shubh-key')||'';
-const S={app:APPS.find(a=>a.app===H.get('app'))?.app||ls.get('sanx-shubh-app')||APPS[0].app,fest:H.get('fest')||'',date:H.get('date')||'',items:[],logoK:+(ls.get('sanx-shubh-logoK')||100),footK:+(ls.get('sanx-shubh-footK')||100),logoMode:'auto',foot:'band',clients:{},live:{},logos:{}};
+const S={app:H.get('app')||ls.get('sanx-shubh-app')||APPS[0].app,fest:H.get('fest')||'',date:H.get('date')||'',items:[],logoK:+(ls.get('sanx-shubh-logoK')||100),footK:+(ls.get('sanx-shubh-footK')||100),logoMode:'auto',foot:'band',clients:{},live:{},logos:{}};
 const api=(p,b)=>fetch(API+p,b?{method:'POST',headers:{'Content-Type':'application/json','X-Key':KEY},body:JSON.stringify(b)}:{cache:'no-store'}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||r.status),{code:j.error});return j});
-const A=()=>APPS.find(a=>a.app===S.app);
+const A=()=>APPS.find(a=>a.app===S.app)||APPS[0];
+const slugOk=a=>/^[a-z0-9-]{2,40}$/.test(a||'');
+function mergeApps(){for(const [k,c] of Object.entries(S.clients||{})){if(!c||!c.name||!slugOk(k))continue;const a=APPS.find(x=>x.app===k);if(a){if(!a.live&&c.live)a.live=true}else APPS.push({app:k,name:c.name,logo:null,live:!!c.live})}if(!APPS.find(a=>a.app===S.app))S.app=APPS[0].app}
 const CL=()=>S.clients[S.app]||{};
 
 function lock(msg){$('#app').innerHTML=`<div class="lock"><h1>SHUBH POST UPLOAD</h1><p>${esc(msg)}</p><p class="note">Sabse aasaan: Command Center → Shubh Post Factory → <b>UPLOAD &amp; LIVE</b> button dabao. Key apne aap aa jayegi.</p><input id="kIn" type="password" autocomplete="off" placeholder="Ya Shubh key yahan paste karo"><button class="go" id="kGo">KHOLO</button></div>`;
@@ -93,7 +95,9 @@ async function boot(){
  if(!KEY)return lock('Is page ke liye aapki Shubh key chahiye.');
  try{await api('/shubh/check',{})}catch(e){return lock(e.code==='key'?'Key sahi nahi hai.':'Server se connect nahi ho paya. Internet check karke dobara kholiye.')}
  try{S.clients=await api('/shubh/clients',{})}catch(e){}
- render();APPS.forEach(a=>loadLive(a.app));
+ if(H.get('n')&&slugOk(H.get('app'))){const v={name:H.get('n'),phone:H.get('ph')||'',address:H.get('ad')||'',A:H.get('a')||'#743ae8',B:H.get('b')||'#9a6df5',live:H.get('live')==='1'};
+  S.clients[H.get('app')]={...(S.clients[H.get('app')]||{}),...v};try{S.clients=await api('/shubh/clients',{merge:{app:H.get('app'),...v}})}catch(e){}}
+ mergeApps();render();APPS.forEach(a=>loadLive(a.app));
 }
 function defDate(f){const k=Object.keys(FIXED).find(x=>f.toLowerCase().includes(x.toLowerCase()));if(!k)return '';const n=new Date();let y=n.getFullYear(),d=y+'-'+FIXED[k];if(d<ymd(n))d=(y+1)+'-'+FIXED[k];return d}
 if(S.fest&&!S.date)S.date=defDate(S.fest);
@@ -103,12 +107,13 @@ function render(){
  $('#app').innerHTML=`
  <section class="hero"><h1>TYOHAAR POST · UPLOAD &amp; LIVE</h1><p>ChatGPT ki 3 images daalo. Logo aur footer yahin lagega, aur post seedha client ki app mein live ho jayegi. Festival ke 7 din baad images server se apne aap delete ho jaati hain.</p>
  <div class="steps"><span>1 · Client</span><span>2 · Tyohaar + date</span><span>3 · 3 images</span><span>4 · LIVE KARO</span></div></section>
- <section class="card"><h2>1 · Client chuno</h2><div class="chips">${APPS.map(a=>`<button class="chip ${a.app===S.app?'on':''}" data-a="${a.app}"><img src="${ROOT+a.logo}" alt="">${esc(a.name)}${(S.live[a.app]||[]).length?`<em>${S.live[a.app].length}</em>`:''}</button>`).join('')}</div>
+ <section class="card"><h2>1 · Client chuno</h2><div class="chips">${APPS.map(a=>`<button class="chip ${a.app===S.app?'on':''}" data-a="${a.app}"><img src="${a.logo?ROOT+a.logo:ROOT+'p10/shubh/logos/'+a.app+'.webp'}" data-alt="${API}/shubh/logo/${a.app}" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else this.style.visibility='hidden'" alt="">${esc(a.name)}${(S.live[a.app]||[]).length?`<em>${S.live[a.app].length}</em>`:''}</button>`).join('')}</div>
  <details id="cd"><summary>Footer details · ${esc(A().name)}</summary><div class="row">
   <label>Call number<input id="cPh" value="${esc(c.phone||'')}" inputmode="tel"></label>
   <label style="grid-column:span 2">Address<input id="cAd" value="${esc(c.address||'')}"></label>
   <label>Colour 1<input id="cA" type="color" value="${esc(c.A||'#743ae8')}"></label><label>Colour 2<input id="cB" type="color" value="${esc(c.B||'#9a6df5')}"></label>
- </div><button class="go" id="cSave" style="font-size:16px;padding:12px">DETAILS SAVE KARO</button></details></section>
+ </div><button class="go" id="cSave" style="font-size:16px;padding:12px">DETAILS SAVE KARO</button></details>
+ ${A().logo?'':`<div class="lgbox" id="lgBox"><span id="lgMsg">Logo check ho raha hai…</span><label class="lgbtn">LOGO DAALO / BADLO<input id="lgIn" type="file" accept="image/*" hidden></label></div>`}</section>
  <section class="card"><h2>2 · Tyohaar</h2><div class="row">
   <label>Festival ka naam<input id="fN" value="${esc(S.fest)}" placeholder="e.g. Uttarayan"></label>
   <label>Festival ki date<input id="fD" type="date" value="${esc(S.date)}"></label></div>
@@ -120,9 +125,10 @@ function render(){
   <div class="sl"><label>Footer size <b id="vFoot">${S.footK}%</b></label><input type="range" id="rFoot" min="60" max="140" step="1" value="${S.footK}"></div></div>
   <label class="drop" id="drop"><b>3 IMAGES YAHAN DAALO</b><small>Tap karke chuno ya drag karo · PNG / JPG / WebP</small><input id="fi" type="file" accept="image/*" multiple hidden></label>
   <div class="pv" id="pv"></div>
-  <button class="go" id="goLive" disabled>LIVE KARO ›</button>
-  <p class="note">Card app mein festival se 2 din pehle dikhega aur festival ke din ke baad hat jayega. Neeche wale switch se kabhi bhi band kar sakte ho.</p></section>
- <section class="card"><h2>${esc(A().name)} · Live posts</h2><div class="live" id="lv"></div></section>`;
+  ${A().live?`<button class="go" id="goLive" disabled>LIVE KARO ›</button>`:''}
+  <button class="go ${A().live?'sec':''}" id="dlAll" disabled>${A().live?'⬇ SIRF DOWNLOAD KARO':'⬇ SAB POSTS DOWNLOAD KARO'}</button>
+  <p class="note">${A().live?'Card app mein festival se 2 din pehle dikhega aur festival ke din ke baad hat jayega. Neeche wale switch se kabhi bhi band kar sakte ho.':'<b>'+esc(A().name)+' ki app abhi nahi bani</b> — teeno final posts (logo + footer ke saath) JPG mein download ho jayengi, client ko seedha bhej do. App banne ke baad yahan LIVE KARO bhi aa jayega.'}</p></section>
+ ${A().live?`<section class="card"><h2>${esc(A().name)} · Live posts</h2><div class="live" id="lv"></div></section>`:''}`;
  $('.chips').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;S.app=b.dataset.a;ls.set('sanx-shubh-app',S.app);keep();render();drawAll()};
  $('#cSave').onclick=saveClient;
  $('#fN').oninput=e=>{S.fest=e.target.value;if(!$('#fD').value){const d=defDate(S.fest);if(d){$('#fD').value=d;S.date=d}}info()};$('#fD').oninput=e=>{S.date=e.target.value;info()};
@@ -130,20 +136,20 @@ function render(){
  $('#sF').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.foot=b.dataset.v;[...$('#sF').children].forEach(x=>x.classList.toggle('on',x===b));S.items.forEach(t=>t.foot=S.foot);renderPv()};
  const d=$('#drop');$('#fi').onchange=e=>addFiles(e.target.files);
  ['dragenter','dragover'].forEach(x=>d.addEventListener(x,e=>{e.preventDefault();d.classList.add('hv')}));['dragleave','drop'].forEach(x=>d.addEventListener(x,e=>{e.preventDefault();d.classList.remove('hv')}));d.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
- $('#goLive').onclick=goLive;
+ if($('#goLive'))$('#goLive').onclick=goLive;$('#dlAll').onclick=dlAll;$('#lgIn')&&($('#lgIn').onchange=e=>upLogo(e.target.files[0]));
  $('#rLogo').oninput=e=>{S.logoK=+e.target.value;$('#vLogo').textContent=S.logoK+'%';ls.set('sanx-shubh-logoK',S.logoK);S.items.forEach((t,i)=>{t.logoK=S.logoK;syncIt(i)});drawAll()};
  $('#rFoot').oninput=e=>{S.footK=+e.target.value;$('#vFoot').textContent=S.footK+'%';ls.set('sanx-shubh-footK',S.footK);S.items.forEach((t,i)=>{t.footK=S.footK;syncIt(i)});drawAll()};
- renderPv();renderLive();info();
+ renderPv();renderLive();info();if($('#lgBox'))getLogo(S.app);
 }
 function keep(){if($('#fN'))S.fest=$('#fN').value;if($('#fD'))S.date=$('#fD').value}
-function info(){const e=$('#fInfo');if(!e)return;if(!S.date){e.textContent='Date chuno — card isi ke hisaab se dikhega.';return}const [y,m,d]=S.date.split('-').map(Number),f=new Date(y,m-1,d),s=new Date(f),x=new Date(f);s.setDate(s.getDate()-2);x.setDate(x.getDate()+7);const o={day:'numeric',month:'short'};e.textContent=`App mein card: ${s.toLocaleDateString('en-IN',o)} – ${f.toLocaleDateString('en-IN',o)} · Server se auto-delete: ${x.toLocaleDateString('en-IN',o)} ke baad`;
- const b=$('#goLive');if(b)b.disabled=!(S.items.length&&S.date&&S.fest.trim())}
+function info(){const e=$('#fInfo');if(!e)return;if(!S.date){e.textContent='Date chuno — card isi ke hisaab se dikhega.';const dl=$('#dlAll');if(dl)dl.disabled=!S.items.length;return}const [y,m,d]=S.date.split('-').map(Number),f=new Date(y,m-1,d),s=new Date(f),x=new Date(f);s.setDate(s.getDate()-2);x.setDate(x.getDate()+7);const o={day:'numeric',month:'short'};e.textContent=`App mein card: ${s.toLocaleDateString('en-IN',o)} – ${f.toLocaleDateString('en-IN',o)} · Server se auto-delete: ${x.toLocaleDateString('en-IN',o)} ke baad`;
+ const ok=!!(S.items.length&&S.date&&S.fest.trim());const b=$('#goLive');if(b)b.disabled=!ok;const dl=$('#dlAll');if(dl)dl.disabled=!S.items.length}
 
-async function saveClient(){const v={phone:$('#cPh').value.trim(),address:$('#cAd').value.trim(),A:$('#cA').value,B:$('#cB').value};const all={...S.clients,[S.app]:v};
- try{S.clients=await api('/shubh/clients',{set:all});toast('Details save ho gaye');drawAll()}catch(e){toast('Save nahi hua — dobara try karo')}}
+async function saveClient(){const v={phone:$('#cPh').value.trim(),address:$('#cAd').value.trim(),A:$('#cA').value,B:$('#cB').value};
+ try{S.clients=await api('/shubh/clients',{merge:{app:S.app,...v}});toast('Details save ho gaye');drawAll()}catch(e){toast('Save nahi hua — dobara try karo')}}
 
 /* ---------- images ---------- */
-function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
+function loadImg(src){return new Promise((ok,no)=>{const i=new Image();if(/^https?:/.test(src)&&!src.startsWith(location.origin))i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=no;i.src=src})}
 function addFiles(fl){const f=[...fl].filter(x=>/^image\//.test(x.type));if(!f.length)return;f.slice(0,3-S.items.length).forEach(file=>{const u=URL.createObjectURL(file);loadImg(u).then(img=>{S.items.push({img,size:100,y:0,logoK:S.logoK,footK:S.footK,logoMode:S.logoMode,foot:S.foot});renderPv();info()})});if(S.items.length+f.length>3)toast('Ek post mein 3 images tak — pehli 3 li gayi')}
 const pct=(v,p)=>(p&&v>0?'+':'')+v+'%';
 function syncIt(i){const it=S.items[i],c=document.querySelector(`#pv .it[data-it="${i}"]`);if(!c)return;
@@ -168,7 +174,11 @@ function trimLogo(img){const c=document.createElement('canvas');c.width=img.natu
  const d=x.getImageData(0,0,c.width,c.height).data,W=c.width,H=c.height;let x0=W,y0=H,x1=-1,y1=-1;
  for(let y=0;y<H;y++)for(let i=0;i<W;i++){const a=d[(y*W+i)*4+3],r=d[(y*W+i)*4],g=d[(y*W+i)*4+1],b=d[(y*W+i)*4+2];if(a>16&&!(r>246&&g>246&&b>246)){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}}
  if(x1<0)return c;const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);return o}
-function getLogo(app){if(!S.logos[app]){const a=APPS.find(x=>x.app===app);S.logos[app]=loadImg(ROOT+a.logo).then(trimLogo)}return S.logos[app]}
+function getLogo(app){if(!S.logos[app]){const a=APPS.find(x=>x.app===app)||{};const src=a.logo?[ROOT+a.logo]:[ROOT+'p10/shubh/logos/'+app+'.webp',API+'/shubh/logo/'+app+'?t='+(S.logoT||0)];
+  S.logos[app]=src.reduce((p,u)=>p.catch(()=>loadImg(u)),Promise.reject()).then(trimLogo);S.logos[app].then(()=>logoMsg(true),()=>logoMsg(false))}return S.logos[app]}
+function logoMsg(ok){const b=$('#lgBox');if(!b)return;b.classList.toggle('miss',!ok);$('#lgMsg').textContent=ok?'✓ '+A().name+' ka logo mil gaya':'⚠ '+A().name+' ka logo nahi mila — ek baar daal do, hamesha ke liye save ho jayega'}
+async function upLogo(f){if(!f)return;try{const im=await loadImg(URL.createObjectURL(f));const c=document.createElement('canvas'),k=Math.min(1,900/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ await api('/shubh/logo',{app:S.app,img:c.toDataURL('image/png')});S.logoT=Date.now();delete S.logos[S.app];toast('Logo save ho gaya');getLogo(S.app);drawAll();const ch=document.querySelector(`.chip[data-a="${S.app}"] img`);if(ch){ch.style.visibility='';ch.src=API+'/shubh/logo/'+S.app+'?t='+S.logoT}}catch(e){toast('Logo save nahi hua — dobara try karo')}}
 const hexRGB=h=>{h=(h||'#000').replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');return [0,2,4].map(i=>parseInt(h.substr(i,2),16)||0)};
 const lumOf=([r,g,b])=>(0.2126*r+0.7152*g+0.0722*b)/255;
 const shade=(c,p)=>{const v=hexRGB(c).map(x=>Math.max(0,Math.min(255,Math.round(x*(1+p)))));return 'rgb('+v.join(',')+')'};
@@ -253,6 +263,10 @@ async function goLive(){keep();const b=$('#goLive');if(!S.items.length||!S.date|
   const L=await api('/shubh/up',{app:S.app,fest:S.fest.trim(),date:S.date,imgs});S.live[S.app]=L;S.items=[];toast('Live ho gaya! '+A().name+' ki app mein card set hai');render()}
  catch(e){toast(e.code==='old'?'Yeh date nikal chuki hai — sahi date chuno':'Upload nahi hua — internet check karke dobara try karo');b.disabled=false;b.textContent='LIVE KARO ›'}}
 
+async function dlAll(){const b=$('#dlAll');if(!S.items.length)return;keep();b.disabled=true;const t0=b.textContent;b.textContent='TAIYAR HO RAHA HAI…';
+ try{const nm=(A().name+' '+(S.fest||'Shubh')).replace(/[^\w]+/g,'-').replace(/^-|-$/g,'');let i=0;
+  for(const cv of document.querySelectorAll('#pv canvas')){await compose(cv.getContext('2d',{willReadFrequently:true}),S.items[i]);const bl=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.93));const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=`${nm}-${++i}.jpg`;document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,400))}
+  toast(i+' post download ho gayi')}catch(e){toast('Download nahi hua — dobara try karo')}b.disabled=false;b.textContent=t0}
 /* ---------- live list ---------- */
 async function loadLive(app){try{S.live[app]=await api('/shubh/'+app);if(app===S.app)renderLive();const ch=document.querySelector(`.chip[data-a="${app}"]`);if(ch&&S.live[app].length&&!ch.querySelector('em'))ch.insertAdjacentHTML('beforeend',`<em>${S.live[app].length}</em>`)}catch(e){}}
 function stat(e){const [y,m,d]=e.date.split('-').map(Number),f=new Date(y,m-1,d),n=new Date();n.setHours(0,0,0,0);const days=Math.round((f-n)/864e5);

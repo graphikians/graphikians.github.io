@@ -5,7 +5,7 @@
    - POST /rem  {id,app,rem:[{id,t,ts}]} -> save that phone's upcoming SANX Yaad reminders
    - POST /unsub {id}
    - Shubh Post (festival posts): GET /shubh/<app> (list), GET /shubh/i/<key> (image),
-     POST /shubh/up|set|del|clients|check with header X-Key (only its SHA-256 is in this file).
+     POST /shubh/up|set|del|clients|logo|check, GET /shubh/logo/<app> with header X-Key (only its SHA-256 is in this file).
      Every image and list entry auto-deletes 7 days after its festival (KV expiration), so storage never grows.
    - cron: sends due reminders + new SANX Messages / new tool launches from p10/popup/popup.json */
 const SITE = 'https://graphikians.github.io';
@@ -94,7 +94,7 @@ const J = (o, req, st = 200) => { const og = req.headers.get('Origin'); return n
 const KHASH = 'ac81d16f814a96de356707a9bd0ba8373cfd4c1e412aac8c76f561706f8251e4';
 const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
 const okKey = async req => (await sha(req.headers.get('X-Key') || '')) === KHASH;
-const APPS = ['mann-sports', 'ace-telecom', 'classic-curves', 'sanx-graphikians', 'ace-electronics', 'inner-space-interio'];
+const okApp = a => /^[a-z0-9-]{2,40}$/.test(String(a || ''));
 const expOf = date => { const [y, m, d] = String(date).split('-').map(Number); return Math.floor(Date.UTC(y, m - 1, d) / 1000) + 8 * 86400 }; /* festival day + 7 full days */
 async function shList(env, app) { const now = Date.now() / 1000; return ((await env.KV.get('sh:m:' + app, 'json')) || []).filter(e => e.exp > now) }
 async function shSave(env, app, L) { if (!L.length) return env.KV.delete('sh:m:' + app); await env.KV.put('sh:m:' + app, JSON.stringify(L), { expiration: Math.max(...L.map(e => e.exp)) }) }
@@ -106,12 +106,24 @@ async function shubh(req, env, u) {
     if (!r.value) return new Response('gone', { status: 404, headers: { 'Access-Control-Allow-Origin': '*' } });
     return new Response(r.value, { headers: { 'Content-Type': (r.metadata && r.metadata.t) || 'image/webp', 'Cache-Control': 'public, max-age=604800, immutable', 'Access-Control-Allow-Origin': '*' } });
   }
-  if (req.method === 'GET') { const app = String(parts[1] || ''); if (!APPS.includes(app)) return J([], req); return J((await shList(env, app)).map(e => shOut(u, e)), req) }
+  if (req.method === 'GET' && parts[1] === 'logo') {
+    const a = String(parts[2] || ''); const r = okApp(a) ? await env.KV.getWithMetadata('sh:logo:' + a, 'arrayBuffer') : {};
+    if (!r.value) return new Response('none', { status: 404, headers: { 'Access-Control-Allow-Origin': '*' } });
+    return new Response(r.value, { headers: { 'Content-Type': (r.metadata && r.metadata.t) || 'image/png', 'Cache-Control': 'public, max-age=300', 'Access-Control-Allow-Origin': '*' } });
+  }
+  if (req.method === 'GET') { const app = String(parts[1] || ''); if (!okApp(app)) return J([], req); return J((await shList(env, app)).map(e => shOut(u, e)), req) }
   if (!(await okKey(req))) return J({ error: 'key' }, req, 403);
   const b = await req.json(), act = parts[1];
   if (act === 'check') return J({ ok: true }, req);
-  if (act === 'clients') { if (b.set) await env.KV.put('sh:clients', JSON.stringify(b.set)); return J((await env.KV.get('sh:clients', 'json')) || {}, req) }
-  const app = String(b.app || ''); if (!APPS.includes(app)) return J({ error: 'app' }, req, 400);
+  if (act === 'clients') {
+    let C = (await env.KV.get('sh:clients', 'json')) || {};
+    if (b.set) C = b.set;
+    if (b.merge && okApp(b.merge.app)) { const { app: a, ...v } = b.merge; C[a] = { ...(C[a] || {}), ...v } }
+    if (b.set || b.merge) await env.KV.put('sh:clients', JSON.stringify(C));
+    return J(C, req);
+  }
+  const app = String(b.app || ''); if (!okApp(app)) return J({ error: 'app' }, req, 400);
+  if (act === 'logo') { const m = /^data:(image\/(?:webp|png|jpeg));base64,(.+)$/.exec(b.img || ''); if (!m) return J({ error: 'img' }, req, 400); const bin = ub64(m[2].replace(/\+/g, '-').replace(/\//g, '_')); if (bin.length > 1.5e6) return J({ error: 'big' }, req, 400); await env.KV.put('sh:logo:' + app, bin, { metadata: { t: m[1] } }); return J({ ok: true }, req) }
   let L = await shList(env, app);
   if (act === 'up') {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(b.date || '')) return J({ error: 'date' }, req, 400);
