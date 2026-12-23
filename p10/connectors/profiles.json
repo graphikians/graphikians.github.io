@@ -188,6 +188,46 @@
    }
   },
   {
+   "id": "truwatersoluti",
+   "app": "tru-water-solutions",
+   "company": "Tru Water Solutions",
+   "cat": "RO Plants · Water Softener · ETP / STP",
+   "color": "#118241",
+   "trade": [
+    "water-treatment",
+    "ro-softener",
+    "pumps-heatpumps"
+   ],
+   "members": [
+    {
+     "group": "LVB",
+     "name": "Hitesh Asudani",
+     "call": "Hiteshbhai",
+     "phone": "9638310795",
+     "face": "truwatersoluti",
+     "chapter": "LVB Gandhi Chapter"
+    },
+    {
+     "group": "BNI",
+     "name": "Hitesh Asudani",
+     "call": "Hiteshbhai",
+     "phone": "9638310795",
+     "face": "truwatersoluti",
+     "chapter": "BNI Chanakya Surat"
+    }
+   ],
+   "reach": {
+    "industry": "Factories ke RO, softener, ETP aur STP plants ka kaam karte hain — plant, purchase aur maintenance managers se baat hoti hai.",
+    "pharma": "Pharma units ke RO aur DM water plants ka kaam — plant aur purchase teams se baat.",
+    "food": "Food & beverage units ke RO aur filtration systems ka kaam — owners aur plant managers se baat.",
+    "hotels": "Hotels aur resorts ke softener, RO, pressure pump aur heat pump systems — owners aur maintenance heads se baat.",
+    "health": "Hospitals aur clinics ke RO aur softener systems — admin aur facility heads se baat.",
+    "education": "Schools aur colleges ke RO water systems — admin aur trustees se baat.",
+    "corporate": "Offices aur commercial buildings ke RO, softener aur pump systems — admin aur facility heads se baat.",
+    "societies": "Bungalows, flats aur villas ke softener, STP aur pressure pumps — ghar maalikon, architects aur contractors se baat."
+   }
+  },
+  {
    "id": "vibhu",
    "app": "classic-curves",
    "company": "The Classic Curves · Graphikians Academy",
