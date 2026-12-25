@@ -25,28 +25,29 @@ var ANG=[
 
 /* ---------------- designer layouts (human graphic-designer style, from real social media flyers) ---------------- */
 var LAY=[
- {k:'hero',n:'Hero Splash',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M5 6h6M5 9h7M5 12h5"/><circle cx="16" cy="15" r="6"/>',p:'HERO SPLASH — one big hero photo of the product/result, cropped so it bleeds off one edge of the canvas, on a solid brand-colour background with a very large faded word repeated behind it as texture. Giant heavy condensed headline stacked in 2–3 lines on the open side, one key word in a contrasting brand colour or in a brush-script accent. A small round or burst sticker badge with the CTA overlapping the photo.'},
- {k:'split',n:'Colour Block Split',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M14 2c-4 7 4 13 0 20h8V2z"/><path d="M5 7h5M5 10h4"/>',p:'COLOUR BLOCK SPLIT — canvas divided by one big curved (not straight) brand-colour shape; one side light and clean with the headline, sub-line and points, the other side the brand colour with the product/scene breaking out of the shape edge with a natural shadow.'},
+ {k:'hero',n:'Hero Splash',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M5 6h6M5 9h7M5 12h5"/><circle cx="16" cy="15" r="6"/>',p:'HERO SPLASH — one big hero photo of the product/result, cropped so it bleeds off one edge of the canvas, Big bold headline stacked in 2–3 lines on the open side, one key word in the second brand colour. A simple solid rounded CTA button.'},
+ {k:'split',n:'Colour Block Split',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M14 2c-4 7 4 13 0 20h8V2z"/><path d="M5 7h5M5 10h4"/>',p:'COLOUR BLOCK SPLIT — canvas divided by one big clean solid brand-colour shape (simple curve or straight edge); one side light and clean with the headline, sub-line and points, the other side the brand colour with the product/scene breaking out of the shape edge with a natural shadow.'},
  {k:'grid',n:'Range Grid',m:3,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M5 5h14M5 7h9"/><rect x="4" y="10" width="7" height="5" rx="1"/><rect x="13" y="10" width="7" height="5" rx="1"/><rect x="4" y="16" width="7" height="4" rx="1"/><rect x="13" y="16" width="7" height="4" rx="1"/>',p:'RANGE GRID — headline on top, then the products/services as 3–4 neat rounded cards in a grid; each card has its own real photo and a bold label (and a price pill only if a price is given). Cards equal size, well aligned, consistent spacing.'},
  {k:'menu',n:'Menu Bars',m:3,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><rect x="4" y="6" width="12" height="3.5" rx="1.5"/><rect x="4" y="11" width="12" height="3.5" rx="1.5"/><rect x="4" y="16" width="12" height="3.5" rx="1.5"/><circle cx="18.5" cy="7.8" r="2"/><circle cx="18.5" cy="12.8" r="2"/><circle cx="18.5" cy="17.8" r="2"/>',p:'MENU BARS — headline on top, then 3–4 stacked horizontal rounded bars in brand colours, one per product/service: a bold name in heavy condensed type plus one short line, and a real photo of that item sitting at the end of each bar, overlapping it.'},
  {k:'steps',n:'Numbered Points',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M4 5h9"/><rect x="4" y="9" width="9" height="3" rx="1.5"/><rect x="4" y="13.5" width="9" height="3" rx="1.5"/><rect x="4" y="18" width="9" height="2.5" rx="1.2"/><circle cx="17.5" cy="14" r="4"/>',p:'NUMBERED POINTS — headline at top, the 3 points as numbered pill rows (01, 02, 03 in solid brand-colour number chips), and one strong product/scene photo on the other side.'},
- {k:'offer',n:'Offer Badges',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M5 6h8M5 9h6"/><circle cx="16" cy="9" r="3.5"/><circle cx="9" cy="16" r="3.5"/><circle cx="17" cy="17" r="2.5"/>',p:'OFFER BADGES — bold sale-flyer energy: big product photo, round price/offer stickers and a burst shape with the offer, heavy headline, strong CTA button. Organised, not messy.'},
- {k:'typo',n:'Bold Typo Poster',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M4 6h16M4 10h16M4 14h10"/><circle cx="16" cy="16" r="4"/>',p:'BOLD TYPO POSTER — the headline is the design: massive heavy condensed letters filling most of the width, one word in a flowing brush script on top of it, with the product cut-out photo overlapping the letters.'},
+ {k:'offer',n:'Offer Badges',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M5 6h8M5 9h6"/><circle cx="16" cy="9" r="3.5"/><circle cx="9" cy="16" r="3.5"/><circle cx="17" cy="17" r="2.5"/>',p:'OFFER BADGES — bold sale-flyer energy: big product photo, one clean round or rectangular price/offer tag in solid colour, bold headline, solid CTA button. Organised and simple.'},
+ {k:'typo',n:'Bold Typo Poster',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M4 6h16M4 10h16M4 14h10"/><circle cx="16" cy="16" r="4"/>',p:'BOLD TYPO POSTER — the headline is the design: very large bold letters filling most of the width (same font family, two weights), with the product photo placed neatly beside or slightly overlapping the letters.'},
  {k:'life',n:'Real Life Moment',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="12" cy="8" r="3"/><path d="M6 14c1-3 11-3 12 0"/><rect x="2" y="15" width="20" height="7"/>',p:'REAL LIFE MOMENT — a real candid photo of a happy Indian customer/person using the product or enjoying the result, filling the top ~60%; below it a solid brand-colour panel with the headline, points and CTA.'},
  {k:'trust',n:'Why Choose Us',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M4 5h10"/><path d="M5 9l1 1 2-2M5 13l1 1 2-2M5 17l1 1 2-2"/><path d="M10 9h4M10 13h4M10 17h4"/><circle cx="18" cy="13" r="3.5"/>',p:'WHY CHOOSE US — product/scene photo on one side, on the other the headline and the points as tick-mark pills with a small check icon each, plus one confident trust line. No invented numbers.'},
- {k:'vs',n:'Problem vs Solution',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M12 2v20"/><path d="M5 9l3 3M8 9l-3 3"/><path d="M15 11l1.5 1.5L20 9"/>',p:'PROBLEM vs SOLUTION — two halves: left shows the problem (muted, greyish, a small ✕), right shows the solution with this product/service (bright, brand colours, a ✓), headline across the top, CTA at the bottom.'}];
+ {k:'vs',n:'Problem vs Solution',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M12 2v20"/><path d="M5 9l3 3M8 9l-3 3"/><path d="M15 11l1.5 1.5L20 9"/>',p:'PROBLEM vs SOLUTION — two halves: left shows the problem (muted, greyish, a small ✕ icon), right shows the solution with this product/service (bright, brand colours, a ✓), headline across the top, CTA at the bottom.'}];
+var BG={brand:'solid main brand colour '+'(full canvas), text in white',dark:'deep dark shade of the main brand colour, text in white',tint:'very light tint of the brand colour (soft pastel), text in dark brand colour',scene:'a real, softly blurred photo of the place where this product/service is used (e.g. its real setting), with a solid brand-colour panel behind the text for readability',duo:'two solid blocks: main brand colour and the second brand colour',white:'clean white'};
 var LANG={en:'English',hg:'Hinglish (Hindi in Latin script)',hi:'Hindi (Devanagari)',gu:'Gujarati (Gujarati script)'};
 var POS={left:'TOP-LEFT corner area',center:'TOP-CENTER area',right:'TOP-RIGHT corner area'};
 var VIS={product:'real product / service photography (studio-quality photo cut-outs with natural soft shadows)',human:'real Indian people photographed naturally with the product/service (genuine expressions, not stiff stock poses)',both:'real product photography plus one real Indian person using it'};
 
 function buildPrompt(C,S,items){
  var L=LANG[S.lang]||LANG.en,lay=LAY.filter(function(x){return x.k===S.lay})[0]||LAY[0],ang=ANG.filter(function(x){return x.k===S.ang})[0]||ANG[0],multi=items.length>1;
- var what=multi?'these products/services: '+items.map(function(x){return x.n}).join('; '):'this product/service: '+items[0].n;
+ var vari=lay.m>1&&!multi;var what=vari?'this product/service, shown as 3–4 variants/styles of the SAME item (no other products): '+items[0].n:multi?'these products/services: '+items.map(function(x){return x.n}).join('; '):'this product/service: '+items[0].n;
  var text=S.write==='ai'
   ?['TEXT — write it yourself, in '+L+', specific to '+(multi?'these items':'this item')+' and this business (never generic):',
     '• HOOK HEADLINE: max 6 words, scroll-stopping, emotional and benefit-first, built on the ANGLE above.',
     '• SUB-LINE: max 10 words.',
-    multi?'• A short bold label for each item (max 4 words).':'• 3 KEY POINTS: max 4 words each, concrete benefits.',
+    (multi||vari)?'• A short bold label for each item/variant (max 4 words).':'• 3 KEY POINTS: max 4 words each, concrete benefits.',
     '• CTA button: 2–3 words.']
   :['TEXT — use exactly this, in '+L+' (translate faithfully if written in another language):',
     '• HEADLINE: "'+S.h+'"',
@@ -55,19 +56,24 @@ function buildPrompt(C,S,items){
  return [
  'Create ONE Instagram promotional post image, portrait 4:5 (1080×1350). Generate it directly — no questions.',
  '',
- 'BUSINESS: '+C.type+'. Brand colours: '+C.A+' and '+C.B+' (plus white and black; no other main colours).',
+ 'BUSINESS (context only — do not depict its other products): '+C.type+'. Brand colours: '+C.A+' and '+C.B+' (plus white and black; no other main colours).',
  'PROMOTE '+what+'.',
+ 'STRICT: show ONLY '+(multi?'these items':'this item')+'. Do not show or mention any other product or service of this business.',
  S.price?'OFFER/PRICE to show clearly: '+S.price+'.':'Do not show any price, discount or made-up number.',
  '',
  'ANGLE: '+ang.p,
  'LAYOUT: '+lay.p,
- 'PHOTOS: '+(VIS[S.vis]||VIS.product)+'. Show exactly what this business sells, realistic and desirable, as a real customer would see it.',
+ 'PHOTOS: '+(VIS[S.vis]||VIS.product)+'. Show exactly the selected item(s), realistic and desirable, as a real customer would see it.',
  ''].concat(text).concat([
  '',
- 'LOOK & FEEL — it must look made by a skilled human social-media graphic designer in Photoshop for a real local brand, NOT AI-generated:',
- '• real photography and real materials; no glossy CGI, plastic 3D renders, glowing light rays, holograms, sparkles or futuristic effects.',
- '• typography with character: heavy condensed sans for the headline, one accent word in brush script or contrasting colour, clean readable sans for the rest; clear size hierarchy; no single-word orphan lines; every word spelled perfectly.',
- '• layered, lively composition: elements may overlap edges and each other, a few small props related to this business used sparingly, rounded pills/buttons, a subtle pattern or faded big type in the background. Busy-but-organised commercial flyer energy, everything aligned to a clear grid.',
+ 'LOOK & FEEL — it must look made by an experienced professional graphic designer for a real brand, NOT AI-generated. Keep it restrained:',
+ '• TYPOGRAPHY: ONE clean modern sans-serif family only (like Montserrat / Poppins / Inter), maximum 2 weights — bold for the headline, regular/medium for everything else. NO script, brush, handwritten, decorative, 3D or outlined fonts. Text left-aligned or cleanly centred in tidy blocks, consistent sizes, comfortable spacing, no single-word orphan lines, every word spelled perfectly.',
+ '• SHAPES: only flat solid shapes in the brand colours (rectangles, rounded cards, one simple curve at most). Small simple line icons if needed, all in one matching style.',
+ '• PHOTOS: real, natural photography with true lighting and real textures — like a professional product/brand photoshoot.',
+ '• BANNED (these make a design look AI-made): paint splashes, brush strokes, splatter, ink, smoke, water splashes, flying or floating objects, confetti, sparkles, glow, lens flare, light rays, bokeh, grunge, gradients with shine, glossy 3D or CGI renders, plastic look, random leaves/props, stickers and burst shapes, faded repeated background text, extra decoration of any kind.',
+ '• Fewer elements, perfectly aligned on a clear grid, equal margins — calm, confident and clean like a real agency post.',
+ '',
+ 'BACKGROUND: '+(BG[S.bg]||BG.brand),
  '',
  'KEEP EMPTY — very important (added later by the app):',
  '• LOGO SPACE: a calm empty area in the '+(POS[S.align]||POS.center)+' (about 26% of width × 9% of height) — no text or shapes there, background simply continues.',
@@ -152,17 +158,16 @@ function drawFooter(ctx,C,st,content,k){
 
 /* ---------------- state ---------------- */
 var C=null,LOGO=null,IMG=null,ITEMS=[];
-var S=Object.assign({sel:[],cat:'',write:'ai',ang:'spot',lay:'hero',vis:'product',price:'',align:'center',lang:'en',h:'',k:['','',''],size:100,y:0,logoK:100,footK:100,logoMode:'auto',foot:'band',content:'ca'},ls.get('s2')||{});
-function save(){var o={};['sel','cat','write','ang','lay','vis','price','align','lang','h','k','logoK','footK','logoMode','foot','content'].forEach(function(k){o[k]=S[k]});ls.set('s2',o)}
+var S=Object.assign({sel:[],cat:'',write:'ai',ang:'spot',lay:'hero',vis:'product',bg:'auto',price:'',align:'center',lang:'en',h:'',k:['','',''],size:100,y:0,logoK:100,footK:100,logoMode:'auto',foot:'band',content:'ca'},ls.get('s2')||{});
+function save(){var o={};['sel','cat','write','ang','lay','vis','bg','price','align','lang','h','k','logoK','footK','logoMode','foot','content'].forEach(function(k){o[k]=S[k]});ls.set('s2',o)}
 function cats(){var o=[];ITEMS.forEach(function(x){if(o.indexOf(x.c)<0)o.push(x.c)});return o}
 function byName(n){return ITEMS.filter(function(x){return x.n===n})[0]}
 function layOf(){return LAY.filter(function(x){return x.k===S.lay})[0]||LAY[0]}
 function chosen(){var L=S.sel.map(byName).filter(Boolean);if(!L.length)L=[ITEMS[0]];
- if(layOf().m>1&&L.length<3){var pool=ITEMS.filter(function(x){return x.c===L[0].c&&L.indexOf(x)<0}).concat(ITEMS.filter(function(x){return x.c!==L[0].c&&L.indexOf(x)<0}));while(L.length<3&&pool.length)L.push(pool.shift())}
  if(layOf().m===1)L=L.slice(0,1);return L}
 function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2800)}
 function seg(sel,v){var b=document.querySelectorAll(sel+' button');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].dataset.v===v)}
-function promptNow(){var it=chosen(),s=Object.assign({},S);
+function promptNow(){var it=chosen(),s=Object.assign({},S);if(s.bg==='auto'){if(!S._abg)S._abg=pick(['brand','brand','dark','tint','scene','duo']);s.bg=S._abg}
  if(s.write==='me'){if(!String(s.h).trim())s.write='ai';else if(!s.k.every(function(v){return String(v).trim()}))s.k=s.k.map(function(v){return String(v).trim()||'(write a fitting short point)'})}
  return buildPrompt(C,s,it)}
 
@@ -172,11 +177,11 @@ function render(){
  $('#ctab').innerHTML=cs.map(function(c){var n=ITEMS.filter(function(x){return x.c===c&&S.sel.indexOf(x.n)>=0}).length;return '<button class="ct'+(c===S.cat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+(n?' <i>'+n+'</i>':'')+'</button>'}).join('');
  $('#items').innerHTML=ITEMS.filter(function(x){return x.c===S.cat}).map(function(x){var on=S.sel.indexOf(x.n)>=0;return '<button class="it'+(on?' on':'')+'" data-n="'+esc(x.n)+'">'+(on?'✓ ':'')+esc(x.n)+'</button>'}).join('');
  var ac=document.querySelector('#ctab .ct.on');if(ac)ac.parentNode.scrollLeft=ac.offsetLeft-ac.parentNode.offsetLeft-20;
- var it=chosen();$('#picked').innerHTML='<b>Post mein:</b> '+it.map(function(x){return esc(x.n)}).join(' · ')+(layOf().m>1&&S.sel.length<3?' <small>(baaki items apne aap jud gaye)</small>':'');
+ var it=chosen();$('#picked').innerHTML='<b>Post mein:</b> '+it.map(function(x){return esc(x.n)}).join(' · ')+(layOf().m>1&&S.sel.length<2?' <small>(isi product ke 3–4 styles dikhenge)</small>':'');
  seg('#sWrite',S.write);$('#meBox').hidden=S.write!=='me';$('#hl').value=S.h;['k0','k1','k2'].forEach(function(id,i){$('#'+id).value=S.k[i]||''});$('#kRow').hidden=it.length>1;$('#pr').value=S.price;
  $('#angs').innerHTML=ANG.map(function(a){return '<button class="ag'+(a.k===S.ang?' on':'')+'" data-a="'+a.k+'"><b>'+esc(a.n)+'</b><small>'+esc(a.s)+'</small></button>'}).join('');
  $('#lays').innerHTML=LAY.map(function(l){return '<button class="ly'+(l.k===S.lay?' on':'')+'" data-l="'+l.k+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">'+l.ic+'</svg><b>'+esc(l.n)+'</b>'+(l.m>1?'<small>3–4 items</small>':'')+'</button>'}).join('');
- seg('#sVis',S.vis);seg('#sAl',S.align);seg('#sLang',S.lang);
+ seg('#sVis',S.vis);seg('#sBg',S.bg);seg('#sAl',S.align);seg('#sLang',S.lang);
  $('#prm').value=promptNow();renderEdit()}
 function renderEdit(){
  var has=!!IMG;$('#edit').hidden=!has;$('#drop').classList.toggle('has',has);if(!has)return;
@@ -201,7 +206,7 @@ function giveFile(f,share){var can=false;try{can=!!(navigator.canShare&&navigato
  var a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);toast('Phone mein save ho gayi ✓')}
 function surprise(){var x=pick(ITEMS);S.cat=x.c;S.ang=pick(ANG).k;var multi=S.ang==='range'||Math.random()<.25;S.lay=pick(LAY.filter(function(l){return multi?l.m>1:l.m===1})).k;
  S.sel=multi?ITEMS.filter(function(y){return y.c===x.c}).sort(function(){return Math.random()-.5}).slice(0,3).map(function(y){return y.n}):[x.n];
- if(x.h){S.h=x.h;S.k=x.k.slice()}S.vis=S.lay==='life'?'human':pick(['product','product','both']);S.align=pick(['left','center','right'])}
+ if(x.h){S.h=x.h;S.k=x.k.slice()}S.vis=S.lay==='life'?'human':pick(['product','product','both']);S.align=pick(['left','center','right']);S._abg=null}
 
 /* ---------------- events ---------------- */
 function bind(){
@@ -212,7 +217,7 @@ function bind(){
   if(S.sel.length===1&&layOf().m>1)S.lay='hero';
   var x=byName(S.sel[0]);if(x&&x.h&&S.sel.length===1){S.h=x.h;S.k=x.k.slice()}
   save();render()});
- [['#sWrite','write'],['#sVis','vis'],['#sAl','align'],['#sLang','lang'],['#sPos','align'],['#sLogo','logoMode'],['#sFoot','foot'],['#sCont','content']].forEach(function(a){$(a[0]).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[a[1]]=b.dataset.v;save();render()})});
+ [['#sWrite','write'],['#sVis','vis'],['#sBg','bg'],['#sAl','align'],['#sLang','lang'],['#sPos','align'],['#sLogo','logoMode'],['#sFoot','foot'],['#sCont','content']].forEach(function(a){$(a[0]).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[a[1]]=b.dataset.v;save();render()})});
  $('#angs').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;S.ang=b.dataset.a;if(S.ang==='range'&&layOf().m===1)S.lay='grid';save();render()});
  $('#lays').addEventListener('click',function(e){var b=e.target.closest('[data-l]');if(!b)return;S.lay=b.dataset.l;if(layOf().m===1&&S.sel.length>1)S.sel=S.sel.slice(0,1);if(S.lay==='life')S.vis='human';save();render()});
  ['hl','k0','k1','k2','pr'].forEach(function(id){$('#'+id).addEventListener('input',function(){S.h=$('#hl').value;S.k=[$('#k0').value,$('#k1').value,$('#k2').value];S.price=$('#pr').value;save();$('#prm').value=promptNow();if(IMG)cap()})});
