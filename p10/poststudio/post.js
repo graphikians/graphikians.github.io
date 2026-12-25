@@ -343,12 +343,12 @@ function render(){
  $('#prm').value=promptNow();renderEdit()}
 function renderEdit(){
  var has=!!IMG;$('#edit').hidden=!has;$('#drop').classList.toggle('has',has);if(!has)return;
- seg('#sPos',S.align);seg('#sLogo',S.logoMode);if(['glass','strip','slim','qr','logo'].indexOf(S.fl)<0)S.fl='glass';seg('#sFL',S.fl);seg('#sNum',S.num);$('#logoBox').hidden=S.fl==='logo';
+ seg('#sPos',S.align);seg('#sLogo',S.logoMode);if(['glass','strip','slim','logo'].indexOf(S.fl)<0)S.fl='glass';seg('#sFL',S.fl);seg('#sNum',S.num);$('#logoBox').hidden=S.fl==='logo';
  [['rSize','size','vSize',''],['rY','y','vY','±'],['rLY','logoY','vLY','±'],['rLogo','logoK','vLogo',''],['rFoot','footK','vFoot','']].forEach(function(a){$('#'+a[0]).value=S[a[1]];$('#'+a[2]).textContent=(a[3]&&S[a[1]]>0?'+':'')+S[a[1]]+'%'});
  draw();cap()}
 var busy=false,again=false;
 function draw(){if(busy){again=true;return}busy=true;requestAnimationFrame(function(){try{var cv=$('#cv'),ctx=cv.getContext('2d',{willReadFrequently:true});compose(ctx)}catch(e){console.error(e)}busy=false;if(again){again=false;draw()}})}
-function compose(ctx){ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);if(!IMG)return;drawPhoto(ctx,IMG,S.size,S.y);var fk=S.footK/100;if(S.fl!=='logo')drawLogo(ctx,LOGO,S.align,S.logoK/100,S.logoMode,S.logoY);if(S.fl==='qr')ftQR(ctx,C,S,fk);else if(S.fl==='slim')ftSlim(ctx,C,S,fk);else if(S.fl==='strip')ftStrip(ctx,C,S,fk);else if(S.fl==='logo')ftLogo(ctx,C,S,fk,LOGO);else ftGlass(ctx,C,S,fk)}
+function compose(ctx){ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);if(!IMG)return;drawPhoto(ctx,IMG,S.size,S.y);var fk=S.footK/100;if(S.fl!=='logo')drawLogo(ctx,LOGO,S.align,S.logoK/100,S.logoMode,S.logoY);if(S.fl==='slim')ftSlim(ctx,C,S,fk);else if(S.fl==='strip')ftStrip(ctx,C,S,fk);else if(S.fl==='logo')ftLogo(ctx,C,S,fk,LOGO);else ftGlass(ctx,C,S,fk)}
 function statusCanvas(){var post=$('#cv'),c=document.createElement('canvas');c.width=1080;c.height=1920;var x=c.getContext('2d');x.save();x.filter='blur(40px)';x.drawImage(post,0,-300,1080,2520);x.restore();x.fillStyle='rgba(0,0,0,.08)';x.fillRect(0,0,1080,1920);
  var o=document.createElement('canvas');o.width=1080;o.height=1350;var ox=o.getContext('2d');ox.drawImage(post,0,0);ox.globalCompositeOperation='destination-in';var g=ox.createLinearGradient(0,0,0,1350);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.06,'#000');g.addColorStop(.94,'#000');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,1080,1350);x.drawImage(o,0,285);return c}
 function cap(){var it=chosen(),city=(String(C.addr).match(/Navsari|Surat|Vapi|Valsad|Bilimora|Bardoli/g)||['Navsari']).filter(function(v,i,a){return a.indexOf(v)===i});
