@@ -67,7 +67,7 @@ textarea{width:100%;margin-top:10px;padding:12px;border:1.5px solid var(--ln);bo
 .ag{padding:10px 11px;border-radius:13px;border:1.5px solid var(--ln);background:#fff;text-align:left}.ag b{display:block;font:400 14.5px/1.1 H,Impact,sans-serif;letter-spacing:.4px}.ag small{display:block;font-size:11px;color:var(--mut);margin-top:2px}.ag.on{border-color:var(--c);background:var(--cl)}
 .lays{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:6px}
 .ly{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px 8px;border-radius:13px;border:1.5px solid var(--ln);background:#fff;color:#777;text-align:center}.ly svg{width:34px;height:34px}.ly b{font:600 10px/1.15 B;color:var(--ink)}.ly small{font-size:9px;color:var(--c);font-weight:700}
-#sBg button{flex:1 0 22%}.dhead{display:flex;justify-content:space-between;align-items:flex-end}.dhead .mini{margin:0}.dirs{max-height:230px;overflow:auto;padding:2px}.dirs .it{font-size:12px;padding:8px 10px}
+#sBg button{flex:1 0 22%}.fl5 button{flex:1 0 30%}.dhead{display:flex;justify-content:space-between;align-items:flex-end}.dhead .mini{margin:0}.dirs{max-height:230px;overflow:auto;padding:2px}.dirs .it{font-size:12px;padding:8px 10px}
 .ly.on{border-color:var(--c);background:var(--cl);color:var(--c)}
 @media(max-width:440px){.lays{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:420px){.cats{grid-template-columns:1fr}.k3{grid-template-columns:1fr}}
@@ -112,14 +112,14 @@ textarea{width:100%;margin-top:10px;padding:12px;border:1.5px solid var(--ln);bo
   <label class="drop" id="drop"><b>CHATGPT WALI IMAGE YAHAN DAALO</b><small>Tap karke gallery se chuno</small><input id="fi" type="file" accept="image/*" hidden></label>
   <div id="edit" hidden>
    <div class="cvw"><canvas id="cv" width="1080" height="1350"></canvas></div>
-   <span class="fl">LOGO KAHAN</span><div class="seg" id="sPos"><button data-v="left">Left</button><button data-v="center">Center</button><button data-v="right">Right</button></div>
-   <span class="fl">LOGO PATTI</span><div class="seg" id="sLogo"><button data-v="auto">Auto</button><button data-v="badge">White badge</button><button data-v="none">Bina badge</button></div>
-   <span class="fl">FOOTER</span><div class="seg" id="sFL"><button data-v="classic">1 · Abhi jaisa</button><button data-v="qr">2 · Number + QR + Address</button><button data-v="slim">3 · Patla: Number + Address</button></div>
-   <div id="classicBox"><span class="fl">FOOTER STYLE</span><div class="seg" id="sFoot"><button data-v="band">Signature</button><button data-v="pill">Brand card</button><button data-v="line">Minimal line</button></div>
-   <span class="fl">FOOTER MEIN</span><div class="seg" id="sCont"><button data-v="ca">Call + Address</button><button data-v="wa">WhatsApp + Address</button><button data-v="cw">Call + WhatsApp</button></div></div>
+   <span class="fl">FOOTER</span><div class="seg fl5" id="sFL"><button data-v="glass">Glass</button><button data-v="strip">Brand patti</button><button data-v="slim">Patla</button><button data-v="qr">Number + QR</button><button data-v="logo">Logo footer mein</button></div>
+   <span class="fl">NUMBER</span><div class="seg" id="sNum"><button data-v="ph">📞 Call</button><button data-v="wa">💬 WhatsApp</button></div>
+   <div id="logoBox"><span class="fl">LOGO KAHAN</span><div class="seg" id="sPos"><button data-v="left">Left</button><button data-v="center">Center</button><button data-v="right">Right</button></div>
+   <span class="fl">LOGO PATTI</span><div class="seg" id="sLogo"><button data-v="auto">Auto</button><button data-v="badge">White badge</button><button data-v="none">Bina badge</button></div></div>
    <div class="grid2">
     <div class="sl"><div>IMAGE SIZE <b id="vSize"></b></div><input type="range" id="rSize" min="60" max="160" step="1"></div>
     <div class="sl"><div>UPAR ↕ NEECHE <b id="vY"></b></div><input type="range" id="rY" min="-30" max="30" step="1"></div>
+    <div class="sl"><div>LOGO UPAR ↕ NEECHE <b id="vLY"></b></div><input type="range" id="rLY" min="-4" max="40" step="1"></div>
     <div class="sl"><div>LOGO SIZE <b id="vLogo"></b></div><input type="range" id="rLogo" min="20" max="160" step="1"></div>
     <div class="sl"><div>FOOTER SIZE <b id="vFoot"></b></div><input type="range" id="rFoot" min="30" max="140" step="1"></div>
    </div>
@@ -133,6 +133,6 @@ textarea{width:100%;margin-top:10px;padding:12px;border:1.5px solid var(--ln);bo
 <div class="toast" id="toast"></div>
 %%HELPER%%
 <script src="%%UP%%../p10/poststudio/qr.js?v=1"></script>
-<script src="%%UP%%../p10/poststudio/post.js?v=9"></script>
+<script src="%%UP%%../p10/poststudio/post.js?v=11"></script>
 </body>
 </html>

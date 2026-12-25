@@ -74,11 +74,11 @@ function buildPrompt(C,S,items){
     '• HOOK HEADLINE: max 6 words, scroll-stopping, emotional and benefit-first, built on the ANGLE above.',
     '• SUB-LINE: max 10 words.',
     (multi||vari)?'• A short bold label for each item/variant (max 4 words).':'• 3 KEY POINTS: max 4 words each, concrete benefits.',
-    '• CTA button: 2–3 words.']
+    '• CTA: one small pill button, 2–3 words on ONE single line (never wrapped to 2 lines), text size about the same as the key points — clearly smaller than the headline, not a big banner.']
   :['TEXT — use exactly this, in '+L+' (translate faithfully if written in another language):',
     '• HEADLINE: "'+S.h+'"',
     multi?'• Item labels: '+items.map(function(x){return '"'+x.n+'"'}).join(', '):'• 3 KEY POINTS: "'+S.k[0]+'" · "'+S.k[1]+'" · "'+S.k[2]+'"',
-    '• Add a short sub-line (max 10 words) and a 2–3 word CTA button that fit.'];
+    '• Add a short sub-line (max 10 words) and a small CTA pill: 2–3 words on ONE single line, text about the size of the key points.'];
  return [
  'Create ONE Instagram promotional post image, portrait 4:5 (1080×1350). Generate it directly — no questions.',
  '',
@@ -147,7 +147,7 @@ function buildBrand(C,S,items){
  '1. Reserved logo space in the '+(POS[S.align]||POS.center)+' (about 26% of width × 9% of height): quiet and untouched — no box, outline, border, frame, placeholder text or shape; the background passes through it completely undisturbed.',
  '2. The hero image (built from the direction above) — dominates the canvas.',
  '3. HEADLINE: '+head+'. Big, bold, heavy (weight 800–900), at least 15–20% of the canvas height, the single most dominant text. 2–3 lines max, 2–4 words per line in natural phrase chunks, lines balanced in width — never one word alone on a line. Never calligraphy or script. Zero spelling or grammar mistakes.',
- '4. CTA: short, confident, action-oriented (2–3 words).',
+ '4. CTA: short, confident, action-oriented — 2–3 words on ONE single line (never wrapped), inside a small slim pill; its text about the size of the key-point labels, clearly smaller and lighter than the headline. Never a big banner-style button.',
  '5. 3 KEY POINTS: '+pts+'. Each with its own small premium 3D icon (frosted-glass / matte, soft realistic shadow — never a shiny rainbow icon-pack look). All 3 in one consistent structure (one evenly spaced row or one clean stack), aligned identically, generous gaps, never competing with the headline.',
  '6. FOOTER ZONE: keep the bottom 15% of the canvas empty and calm — NO phone, address, icons or text there (added later).',
  'NEVER write the business name or any logo anywhere.',
@@ -196,7 +196,7 @@ function drawPhoto(ctx,img,size,yoff){
  var g2=ox.createLinearGradient(0,0,0,dh);g2.addColorStop(0,gT?'rgba(0,0,0,0)':'#000');g2.addColorStop(F/dh,'#000');g2.addColorStop(1-F/dh,'#000');g2.addColorStop(1,gB?'rgba(0,0,0,0)':'#000');ox.fillStyle=g2;ox.fillRect(0,0,dw,dh);
  ctx.drawImage(o,dx,dy)}
 
-function drawLogo(ctx,L,pos,k,mode){if(!L)return;var bw=470*k,bh=170*k,s=Math.min(bw/L.width,bh/L.height),lw=L.width*s,lh=L.height*s,m=78,lx=pos==='left'?m:pos==='right'?W-m-lw:(W-lw)/2,ly=76;
+function drawLogo(ctx,L,pos,k,mode,yo){if(!L)return;var bw=470*k,bh=170*k,s=Math.min(bw/L.width,bh/L.height),lw=L.width*s,lh=L.height*s,m=78,lx=pos==='left'?m:pos==='right'?W-m-lw:(W-lw)/2,ly=Math.max(20,76+H*(yo||0)/100);
  var badge=mode==='badge';if(mode==='auto')badge=Math.abs(areaLum(ctx,lx-20,ly-14,lw+40,lh+28)-logoLum(L))<.38;
  if(badge){var px=34*k,py=24*k;ctx.save();ctx.shadowColor='rgba(0,0,0,.28)';ctx.shadowBlur=30;ctx.shadowOffsetY=10;ctx.fillStyle='rgba(255,255,255,.96)';rr(ctx,lx-px,ly-py,lw+px*2,lh+py*2,28*k);ctx.fill();ctx.restore()}
  ctx.drawImage(L,lx,ly,lw,lh)}
@@ -266,10 +266,44 @@ function drawFooterSlim(ctx,C,k){var P=pal(C),F='"Plus Jakarta Sans",system-ui,s
  ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(x,cy-bh*.24,2,bh*.48);x+=2+sp;
  icon(ctx,'ad',x+ir,cy,ir,'rgba(255,255,255,.16)','#fff');ctx.font='600 '+fa.s+'px '+F;ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillText(fa.t,x+ir*2+gp,cy);ctx.textBaseline='alphabetic'}
 
+/* ---------------- footers v3: clean, designer-made ---------------- */
+var LICO={ph:ICO.ph,ad:'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z',wa:'M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.3z'};
+function lineIcon(ctx,k,cx,cy,sz,col){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=2;ctx.lineCap=ctx.lineJoin='round';ctx.translate(cx-sz/2,cy-sz/2);ctx.scale(sz/24,sz/24);ctx.stroke(new Path2D(LICO[k]));
+ if(k==='ad'){ctx.beginPath();ctx.arc(12,10,3,0,7);ctx.stroke()}if(k==='wa'){ctx.lineWidth=1.7;ctx.stroke(new Path2D('M9 8.6c0 3.5 2.9 6.4 6.4 6.4l1.1-1.5-1.9-1-.9.9c-1.1-.5-2-1.4-2.5-2.5l.9-.9-1-1.9L9 8.6'))}ctx.restore()}
+function numOf(C,S){return S.num==='wa'?{k:'wa',t:fmtPh(C.wa||C.phone)}:{k:'ph',t:fmtPh(C.phone)}}
+var FF='"Plus Jakarta Sans",system-ui,sans-serif';
+function glass(ctx,x,y,w,h,r,tint){var src=ctx.canvas,t=document.createElement('canvas');t.width=W;t.height=H;var tx=t.getContext('2d');tx.filter='blur(26px)';tx.drawImage(src,0,0);
+ ctx.save();rr(ctx,x,y,w,h,r);ctx.clip();ctx.drawImage(t,0,0);ctx.fillStyle=tint;ctx.fillRect(x,y,w,h);ctx.restore();ctx.save();ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=1.5;rr(ctx,x+.75,y+.75,w-1.5,h-1.5,r);ctx.stroke();ctx.restore()}
+/* row: number | address, returns needed width; draws when d=true */
+function contactRow(ctx,k,num,ad,x,cy,maxW,col,sub,d){var is=26*k,g=12*k,sp=30*k,f1=34*k,f2=23*k;
+ ctx.font='700 '+f1+'px '+FF;var nw=ctx.measureText(num.t).width,left=is+g+nw,room=Math.max(120,maxW-left-sp*2-1-is-g),fa=fitText(ctx,ad,'500',f2,room,FF),aw=ctx.measureText(fa.t).width,tot=left+(ad?sp*2+1+is+g+aw:0);
+ if(!d)return tot;var X=x;ctx.textAlign='left';ctx.textBaseline='middle';lineIcon(ctx,num.k,X+is/2,cy,is,col);ctx.font='700 '+f1+'px '+FF;ctx.fillStyle=col;ctx.fillText(num.t,X+is+g,cy+1);X+=left;
+ if(ad){X+=sp;ctx.fillStyle=sub;ctx.globalAlpha=.45;ctx.fillRect(X,cy-18*k,1.5,36*k);ctx.globalAlpha=1;X+=1+sp;lineIcon(ctx,'ad',X+is/2,cy,is*.92,sub);ctx.font='500 '+fa.s+'px '+FF;ctx.fillStyle=sub;ctx.fillText(fa.t,X+is+g,cy+1)}
+ ctx.textBaseline='alphabetic';return tot}
+function ftGlass(ctx,C,S,k){var num=numOf(C,S),ad=String(C.addr||'').trim(),padX=34*k,h=88*k,maxW=W-120;var tw=contactRow(ctx,k,num,ad,0,0,maxW-padX*2,'#fff','#fff',false),w=tw+padX*2,x=(W-w)/2,y=H-52*k-h;
+ glass(ctx,x,y,w,h,h/2,'rgba(12,12,16,.42)');contactRow(ctx,k,num,ad,x+padX,y+h/2,maxW-padX*2,'#fff','rgba(255,255,255,.9)',true)}
+function ftStrip(ctx,C,S,k){var P=pal(C),num=numOf(C,S),ad=String(C.addr||'').trim(),h=104*k,y=H-h;ctx.fillStyle=rgba(P.base,1);ctx.fillRect(0,y,W,h);ctx.fillStyle='rgba(255,255,255,.14)';ctx.fillRect(0,y,W,1.5);
+ var tw=contactRow(ctx,k,num,ad,0,0,W-120,'#fff','#fff',false);contactRow(ctx,k,num,ad,(W-tw)/2,y+h/2,W-120,'#fff','rgba(255,255,255,.88)',true)}
+function ftSlim(ctx,C,S,k){var P=pal(C),num=numOf(C,S),ad=String(C.addr||'').trim(),h=62*k,y=H-h,kk=k*.72;ctx.fillStyle=rgba(P.base,1);ctx.fillRect(0,y,W,h);
+ var tw=contactRow(ctx,kk,num,ad,0,0,W-100,'#fff','#fff',false);contactRow(ctx,kk,num,ad,(W-tw)/2,y+h/2,W-100,'#fff','rgba(255,255,255,.88)',true)}
+function ftQR(ctx,C,S,k){var num=numOf(C,S),ad=String(C.addr||'').trim(),h=150*k,m=60,w=W-m*2,x=m,y=H-50*k-h,r=30*k,pad=22*k;glass(ctx,x,y,w,h,r,'rgba(12,12,16,.46)');
+ var tile=h-pad*2,qx=x+w-pad-tile,qy=y+pad;ctx.fillStyle='#fff';rr(ctx,qx,qy,tile,tile,14*k);ctx.fill();var q=qrCanvas('https://wa.me/91'+String(C.wa||C.phone||'').replace(/\D/g,'').slice(-10)),qs=tile-16*k;
+ if(q){ctx.imageSmoothingEnabled=false;ctx.drawImage(q,qx+8*k,qy+8*k,qs,qs);ctx.imageSmoothingEnabled=true}
+ var tx=x+pad+8*k,tw=qx-tx-24*k,is=26*k,g=12*k;ctx.textAlign='left';ctx.textBaseline='middle';
+ ctx.font='600 '+(15*k)+'px '+FF;ctx.fillStyle='rgba(255,255,255,.6)';if('letterSpacing' in ctx)ctx.letterSpacing=(2.5*k)+'px';ctx.fillText('SCAN · WHATSAPP KARO',tx,y+pad+10*k);if('letterSpacing' in ctx)ctx.letterSpacing='0px';
+ var y1=y+h*.47;lineIcon(ctx,num.k,tx+is/2,y1,is,'#fff');var f1=fitText(ctx,num.t,'700',36*k,tw-is-g,FF);ctx.fillStyle='#fff';ctx.fillText(f1.t,tx+is+g,y1+1);
+ var y2=y+h*.78;lineIcon(ctx,'ad',tx+is/2,y2,is*.9,'rgba(255,255,255,.9)');var fa=fitText(ctx,ad,'500',22*k,tw-is-g,FF);ctx.fillStyle='rgba(255,255,255,.88)';ctx.fillText(fa.t,tx+is+g,y2+1);ctx.textBaseline='alphabetic'}
+function ftLogo(ctx,C,S,k,L){var P=pal(C),num=numOf(C,S),ad=String(C.addr||'').trim(),h=136*k,y=H-h,pad=56;ctx.fillStyle='#fff';ctx.fillRect(0,y,W,h);ctx.fillStyle=rgba(P.base,1);ctx.fillRect(0,y,W,5*k);
+ var lw=0;if(L){var bh=h*.62,bw=330*k,s2=Math.min(bw/L.width,bh/L.height);lw=L.width*s2;ctx.drawImage(L,pad,y+(h-L.height*s2)/2+2*k,lw,L.height*s2)}
+ var dx=pad+lw+(lw?36*k:0);if(lw){ctx.fillStyle='rgba(0,0,0,.12)';ctx.fillRect(dx,y+h*.26,1.5,h*.48);dx+=36*k}
+ var ink=rgba(P.base,1),tw=W-pad-dx,is=24*k,g=11*k;ctx.textAlign='left';ctx.textBaseline='middle';
+ var y1=y+h*.40;lineIcon(ctx,num.k,dx+is/2,y1,is,ink);var f1=fitText(ctx,num.t,'700',32*k,tw-is-g,FF);ctx.fillStyle=ink;ctx.fillText(f1.t,dx+is+g,y1+1);
+ var y2=y+h*.70;lineIcon(ctx,'ad',dx+is/2,y2,is*.9,'#555');var fa=fitText(ctx,ad,'500',21*k,tw-is-g,FF);ctx.fillStyle='#444';ctx.fillText(fa.t,dx+is+g,y2+1);ctx.textBaseline='alphabetic'}
+
 /* ---------------- state ---------------- */
 var C=null,LOGO=null,IMG=null,ITEMS=[];
-var S=Object.assign({sel:[],cat:'',write:'ai',ang:'spot',lay:'hero',idea:'auto',sys:'brand',cdc:'A',cdd:0,vis:'product',bg:'auto',price:'',align:'center',lang:'en',h:'',k:['','',''],size:100,y:0,logoK:100,footK:100,logoMode:'auto',foot:'band',content:'ca',fl:'classic'},ls.get('s2')||{});
-function save(){var o={};['sel','cat','write','ang','lay','vis','bg','idea','sys','cdc','cdd','price','align','lang','h','k','logoK','footK','logoMode','foot','content','fl'].forEach(function(k){o[k]=S[k]});ls.set('s2',o)}
+var S=Object.assign({sel:[],cat:'',write:'ai',ang:'spot',lay:'hero',idea:'auto',sys:'brand',cdc:'A',cdd:0,vis:'product',bg:'auto',price:'',align:'center',lang:'en',h:'',k:['','',''],size:100,y:0,logoK:100,footK:100,logoMode:'auto',foot:'band',content:'ca',fl:'glass',num:'ph',logoY:0},ls.get('s2')||{});
+function save(){var o={};['sel','cat','write','ang','lay','vis','bg','idea','sys','cdc','cdd','price','align','lang','h','k','logoK','footK','logoMode','foot','content','fl','num'].forEach(function(k){o[k]=S[k]});ls.set('s2',o)}
 function cats(){var o=[];ITEMS.forEach(function(x){if(o.indexOf(x.c)<0)o.push(x.c)});return o}
 function byName(n){return ITEMS.filter(function(x){return x.n===n})[0]}
 function layOf(){return LAY.filter(function(x){return x.k===S.lay})[0]||LAY[0]}
@@ -300,12 +334,12 @@ function render(){
  $('#prm').value=promptNow();renderEdit()}
 function renderEdit(){
  var has=!!IMG;$('#edit').hidden=!has;$('#drop').classList.toggle('has',has);if(!has)return;
- seg('#sPos',S.align);seg('#sLogo',S.logoMode);seg('#sFL',S.fl);$('#classicBox').hidden=S.fl!=='classic';seg('#sFoot',S.foot);seg('#sCont',S.content);
- [['rSize','size','vSize',''],['rY','y','vY','±'],['rLogo','logoK','vLogo',''],['rFoot','footK','vFoot','']].forEach(function(a){$('#'+a[0]).value=S[a[1]];$('#'+a[2]).textContent=(a[3]&&S[a[1]]>0?'+':'')+S[a[1]]+'%'});
+ seg('#sPos',S.align);seg('#sLogo',S.logoMode);if(['glass','strip','slim','qr','logo'].indexOf(S.fl)<0)S.fl='glass';seg('#sFL',S.fl);seg('#sNum',S.num);$('#logoBox').hidden=S.fl==='logo';
+ [['rSize','size','vSize',''],['rY','y','vY','±'],['rLY','logoY','vLY','±'],['rLogo','logoK','vLogo',''],['rFoot','footK','vFoot','']].forEach(function(a){$('#'+a[0]).value=S[a[1]];$('#'+a[2]).textContent=(a[3]&&S[a[1]]>0?'+':'')+S[a[1]]+'%'});
  draw();cap()}
 var busy=false,again=false;
 function draw(){if(busy){again=true;return}busy=true;requestAnimationFrame(function(){try{var cv=$('#cv'),ctx=cv.getContext('2d',{willReadFrequently:true});compose(ctx)}catch(e){console.error(e)}busy=false;if(again){again=false;draw()}})}
-function compose(ctx){ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);if(!IMG)return;drawPhoto(ctx,IMG,S.size,S.y);drawLogo(ctx,LOGO,S.align,S.logoK/100,S.logoMode);if(S.fl==='qr')drawFooterQR(ctx,C,S.footK/100);else if(S.fl==='slim')drawFooterSlim(ctx,C,S.footK/100);else drawFooter(ctx,C,S.foot,S.content,S.footK/100)}
+function compose(ctx){ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);if(!IMG)return;drawPhoto(ctx,IMG,S.size,S.y);var fk=S.footK/100;if(S.fl!=='logo')drawLogo(ctx,LOGO,S.align,S.logoK/100,S.logoMode,S.logoY);if(S.fl==='qr')ftQR(ctx,C,S,fk);else if(S.fl==='slim')ftSlim(ctx,C,S,fk);else if(S.fl==='strip')ftStrip(ctx,C,S,fk);else if(S.fl==='logo')ftLogo(ctx,C,S,fk,LOGO);else ftGlass(ctx,C,S,fk)}
 function statusCanvas(){var post=$('#cv'),c=document.createElement('canvas');c.width=1080;c.height=1920;var x=c.getContext('2d');x.save();x.filter='blur(40px)';x.drawImage(post,0,-300,1080,2520);x.restore();x.fillStyle='rgba(0,0,0,.08)';x.fillRect(0,0,1080,1920);
  var o=document.createElement('canvas');o.width=1080;o.height=1350;var ox=o.getContext('2d');ox.drawImage(post,0,0);ox.globalCompositeOperation='destination-in';var g=ox.createLinearGradient(0,0,0,1350);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.06,'#000');g.addColorStop(.94,'#000');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,1080,1350);x.drawImage(o,0,285);return c}
 function cap(){var it=chosen(),city=(String(C.addr).match(/Navsari|Surat|Vapi|Valsad|Bilimora|Bardoli/g)||['Navsari']).filter(function(v,i,a){return a.indexOf(v)===i});
@@ -332,7 +366,7 @@ function bind(){
   if(S.sys==='flyer'&&S.sel.length===1&&layOf().m>1)S.lay='hero';
   var x=byName(S.sel[0]);if(x&&x.h&&S.sel.length===1){S.h=x.h;S.k=x.k.slice()}
   save();render()});
- [['#sSys','sys'],['#sWrite','write'],['#sVis','vis'],['#sBg','bg'],['#sAl','align'],['#sLang','lang'],['#sPos','align'],['#sFL','fl'],['#sLogo','logoMode'],['#sFoot','foot'],['#sCont','content']].forEach(function(a){$(a[0]).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[a[1]]=b.dataset.v;save();render()})});
+ [['#sSys','sys'],['#sWrite','write'],['#sVis','vis'],['#sBg','bg'],['#sAl','align'],['#sLang','lang'],['#sPos','align'],['#sFL','fl'],['#sNum','num'],['#sLogo','logoMode']].forEach(function(a){$(a[0]).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[a[1]]=b.dataset.v;save();render()})});
  $('#ideas').addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;S.idea=b.dataset.i;S._aid=null;S._art=null;save();render()});
  $('#newIdea').onclick=function(){S._aid=null;S._art=null;if(S.idea!=='auto')S.idea=pick(IDEA).k;S._abg=null;save();render();toast('Naya idea ✨ — prompt badal gaya')};
  $('#cdcs').addEventListener('click',function(e){var b=e.target.closest('[data-cd]');if(!b)return;S.cdc=b.dataset.cd;S.cdd=Math.floor(Math.random()*20);save();render()});
@@ -345,8 +379,8 @@ function bind(){
  $('#copy').onclick=function(){var t=$('#prm').value;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Prompt copy ho gaya ✓ — ab ChatGPT mein paste karo')},function(){$('#prm').hidden=false;$('#prm').select();document.execCommand('copy');toast('Prompt copy ho gaya ✓')})};
  $('#showP').onclick=function(){$('#prm').hidden=!$('#prm').hidden};
  $('#fi').onchange=function(e){var f=e.target.files[0];if(!f)return;loadImg(URL.createObjectURL(f)).then(function(im){IMG=im;S.size=100;S.y=0;renderEdit();setTimeout(function(){$('#edit').scrollIntoView({behavior:'smooth',block:'start'})},60)})};
- [['#rSize','size','#vSize'],['#rY','y','#vY'],['#rLogo','logoK','#vLogo'],['#rFoot','footK','#vFoot']].forEach(function(a){$(a[0]).addEventListener('input',function(e){S[a[1]]=+e.target.value;$(a[2]).textContent=(a[1]==='y'&&S.y>0?'+':'')+S[a[1]]+'%';save();draw()})});
- $('#rst').onclick=function(){S.size=100;S.y=0;S.logoK=100;S.footK=100;save();renderEdit()};
+ [['#rSize','size','#vSize'],['#rY','y','#vY'],['#rLY','logoY','#vLY'],['#rLogo','logoK','#vLogo'],['#rFoot','footK','#vFoot']].forEach(function(a){$(a[0]).addEventListener('input',function(e){S[a[1]]=+e.target.value;$(a[2]).textContent=((a[1]==='y'||a[1]==='logoY')&&S[a[1]]>0?'+':'')+S[a[1]]+'%';save();draw()})});
+ $('#rst').onclick=function(){S.size=100;S.y=0;S.logoK=100;S.footK=100;S.logoY=0;save();renderEdit()};
  $('#svP').onclick=function(){jpg($('#cv'),fname('post')).then(function(f){giveFile(f,false)})};
  $('#svS').onclick=function(){jpg(statusCanvas(),fname('status')).then(function(f){giveFile(f,false)})};
  $('#shP').onclick=function(){jpg($('#cv'),fname('post')).then(function(f){giveFile(f,true)})};
