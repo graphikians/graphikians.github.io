@@ -1,5 +1,5 @@
 /* Ace Electronics app service worker */
-const SHELL='aee-shell-v1.0.1', CONTENT='aee-content-v3';
+const SHELL='aee-shell-v1.0.1', CONTENT='aee-content-v4';
 const CORE=["./", "index.html", "manifest.webmanifest", "app/sgx.js", "app/img/owner.webp", "app/img/logo.webp", "app/fonts/Unbounded-700.woff2", "app/fonts/DMSans-500.woff2", "app/fonts/DMSans-700.woff2", "app/fonts/DMSans-800.woff2", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>(k.startsWith('aee-shell-')&&k!==SHELL)||(k.startsWith('aee-content-')&&k!==CONTENT)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
