@@ -12,6 +12,9 @@ var ls={get:function(k){try{return JSON.parse(localStorage.getItem('sanx-post-'+
 var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 
+/* ---------------- brand-level design system (Creative Director master prompt: 6 categories × 20 directions) ---------------- */
+var CDS=[{"k": "A", "n": "Creative Director Vision", "s": "Elite director ka signature pick", "d": "execute with the confidence and polish of an elite creative director's personal, signature pick — nothing generic, nothing template-like.", "o": ["Creative Director's Vision", "Art Director's Selection", "Design Director's Signature", "Museum Curator's Choice", "Global Campaign Direction", "Luxury Brand Creative", "Editorial Master Direction", "Visual Identity Leadership", "Signature Design Language", "World-Class Visual Thinking", "Creative Excellence Framework", "Premium Design Philosophy", "Elite Art Direction", "Award Jury Favorite", "International Campaign Standard", "Visual Excellence System", "Creative Genius Composition", "Luxury Creative Authority", "Design Innovation Leader", "Creative Director's Masterpiece"]}, {"k": "B", "n": "Design Philosophy", "s": "Ek principle, poori discipline", "d": "the chosen principle must be literally, visibly and structurally true of the finished image — not just a vibe, an actual structural discipline.", "o": ["Less But Better", "Function Before Decoration", "Emotion Before Information", "Story Before Design", "Meaning Before Beauty", "Simplicity Creates Luxury", "Silence Creates Impact", "One Hero One Message", "Design with Intention", "Every Element Must Earn Its Place", "Timeless Over Trend", "Form Meets Meaning", "Luxury Through Restraint", "Invisible Complexity", "Intelligent Simplicity", "Purpose-Driven Design", "Minimal Maximum Impact", "Elegant Visual Logic", "Sophisticated Simplicity", "Design Beyond Decoration"]}, {"k": "C", "n": "Visual Intelligence", "s": "Nazar ka safar design karo", "d": "apply genuine eye-flow / attention-engineering craft — a deliberate entry point, a guided journey through headline and points, a deliberate exit point at the CTA.", "o": ["Psychological Composition", "Eye Flow Engineering", "Emotional Visual Hierarchy", "Premium Attention Design", "Luxury Reading Flow", "Strategic Focus Control", "Cognitive Visual Design", "Human Attention Mapping", "Intelligent Composition", "Eye Journey Design", "Visual Balance Engineering", "Precision Hierarchy", "Premium White Space Logic", "Luxury Information Architecture", "Editorial Grid Intelligence", "Story Flow Design", "Visual Weight Distribution", "Design Psychology", "Focus Architecture", "Perception-Driven Design"]}, {"k": "D", "n": "Luxury Brand Language", "s": "World luxury brand ki bhasha", "d": "execute with the specific, genuine visual language of the named brand (Apple's minimalism, Hermès's material luxury, Rolex's precision, etc.) — accurate to that brand's real aesthetic, not a generic 'luxury' gesture.", "o": ["Apple-Level Minimalism", "Hermès Luxury Language", "Rolex Precision Design", "Aman Luxury Experience", "Dior Editorial Luxury", "Bentley Heritage Luxury", "Ferrari Performance Aesthetic", "Cartier Elegance", "Louis Vuitton Campaign Style", "Rolls-Royce Presence", "Global Luxury Identity", "Executive Brand Language", "Museum Collection Style", "Bespoke Luxury Direction", "Signature Luxury Experience", "Premium Lifestyle Branding", "Timeless Prestige Design", "High-End Editorial Language", "Collector's Edition Visual", "Luxury Brand Universe"]}, {"k": "E", "n": "Award-Winning Design", "s": "Award jury level craft", "d": "execute at the craft level implied by the named award/platform (Cannes Lions boldness, D&AD technical precision, Red Dot product-design cleanliness, Awwwards digital polish).", "o": ["Cannes Lions Standard", "D&AD Black Pencil Quality", "Red Dot Design Standard", "Awwwards Quality", "Behance Featured Quality", "Design Week Standard", "Communication Arts Style", "World Design Excellence", "Gallery Exhibition Quality", "International Design Award Style", "Creative Review Standard", "Elite Portfolio Quality", "Design Museum Worthy", "Collector's Artwork", "Editorial Excellence", "Premium Campaign Standard", "Creative Festival Winner", "Iconic Design Quality", "Masterpiece Grade", "Design Hall of Fame"]}, {"k": "F", "n": "Emotional Intelligence", "s": "Dil mein utar jaye", "d": "the design must create a genuine, lasting emotional impression — not decoration, a real felt resonance.", "o": ["Design That Feels Alive", "Silent Emotional Impact", "Deep Human Connection", "Timeless Emotional Memory", "Emotional Luxury", "Human-First Storytelling", "Emotional Brand Experience", "Design That Inspires", "Design That Stays", "Emotional Legacy", "Human Soul in Design", "Visual Empathy", "Aspirational Emotion", "Hope Through Design", "Wonder Through Simplicity", "Quiet Confidence", "Authentic Human Presence", "Emotional Resonance", "Lasting Impression", "Design That Moves People"]}];
+
 /* ---------------- ad angles (formula) ---------------- */
 var ANG=[
  {k:'spot',n:'Product Spotlight',s:'AIDA · dhyan kheenche',p:'AIDA — grab attention with the product itself, build desire with its best benefit, end with a clear action.'},
@@ -82,6 +85,55 @@ function buildPrompt(C,S,items){
  '',
  'After the image, also write a ready Instagram caption in '+L+' with 8–10 relevant hashtags.']).join('\n');
 }
+function buildBrand(C,S,items){
+ var L=LANG[S.lang]||LANG.en,ang=ANG.filter(function(x){return x.k===S.ang})[0]||ANG[0],cat=CDS.filter(function(x){return x.k===S.cdc})[0]||CDS[0],dir=cat.o[(S.cdd||0)%cat.o.length],multi=items.length>1;
+ var al={left:'LEFT ALIGNMENT — all content anchored to the left portion of the canvas, the right side left genuinely open as breathing space. Self-check: does it read top-to-bottom along the left edge without feeling cramped?',center:'CENTER ALIGNMENT — everything built around one central vertical axis, symmetric and balanced. Self-check: does visual weight sit evenly left-to-right?',right:'RIGHT ALIGNMENT — all content anchored to the right portion of the canvas, the left side left genuinely open. Self-check: does the right-anchored flow feel intentional, not accidental?'}[S.align]||'';
+ var pts=S.write==='me'&&S.k.every(function(v){return String(v).trim()})?'exactly these 3: "'+S.k.join('" · "')+'"':'write exactly 3 yourself (2–4 words each, concrete benefits of this item)';
+ var head=S.write==='me'&&String(S.h).trim()?'"'+S.h+'"':'write it yourself — a scroll-stopping, emotional, benefit-first hook, max 6 words, built on the ANGLE';
+ return [
+ 'Create ONE premium Instagram promotional post image. Portrait 4:5 (2000×2500 px). Generate it directly — do not ask any questions.',
+ '',
+ 'BUSINESS (context only — do not depict its other products): '+C.type+'.',
+ 'PROMOTE: '+(multi?'these, together in one hero composition: '+items.map(function(x){return x.n}).join('; '):items[0].n)+'. Show ONLY this — no other product or service of the business.',
+ S.price?'OFFER/PRICE to show clearly: '+S.price+'.':'Do not show any price, discount or made-up number.',
+ 'ANGLE: '+ang.p,
+ 'LANGUAGE of all text: '+L+'.',
+ '',
+ 'DIRECTION — Category '+cat.k+' · '+cat.n+': "'+dir+'".',
+ 'This category is a CRAFT STANDARD, not a subject. First build one strong, concrete hero visual straight from what is being promoted, THEN execute it at the highest level this direction implies: '+cat.d,
+ 'The image must represent the business clearly: a viewer looking only at the image (no text) must understand what this business/offer is.',
+ 'PHOTO STYLE: '+(VIS[S.vis]||VIS.product)+'.',
+ '',
+ 'MINIMAL COMPOSITION — every rule applies:',
+ '• Ultra-clean, no visual clutter. Every element must have a purpose. Large clean shapes only. Maximum 3–5 primary elements.',
+ '• No random dots, floating particles, tiny sparkles, swirls, repeated motifs, ornaments, filler graphics, micro details or background noise.',
+ '• Strong visual hierarchy, generous negative space — about 70% calm space and 30% designed. Design like a luxury brand advertisement, not a generic promotional banner. If forced to choose, remove rather than add.',
+ '• HERO: one dominant hero only, 50–70% of visual weight, instantly attention-grabbing; secondary elements subtle.',
+ '• If the concept is vector/illustration: bold simplified elegant shapes, clean outlines, silhouette first, no micro illustrations.',
+ '• BANNED (they make a design look AI-made): paint splash, brush strokes, splatter, smoke, flying/floating objects, confetti, glow, lens flare, light rays, bokeh, grunge, shiny gradients, plastic CGI look, stickers, burst shapes, faded repeated background text.',
+ '',
+ 'BACKGROUND: '+(BG[S.bg]||BG.brand)+', with a very subtle fine matte texture — plain, calm and distraction-free.',
+ 'COLOUR: only '+C.A+' and '+C.B+' plus white/black. No unrelated colours.',
+ '',
+ 'CANVAS: treat the outer ~5% on every side as strictly off-limits — no element touches, crops against or bleeds into the edge.',
+ 'LAYOUT: '+al+' Every element follows this same alignment, never mixed.',
+ '',
+ 'THE ONLY ELEMENTS — NOTHING ELSE:',
+ '1. Reserved logo space in the '+(POS[S.align]||POS.center)+' (about 26% of width × 9% of height): quiet and untouched — no box, outline, border, frame, placeholder text or shape; the background passes through it completely undisturbed.',
+ '2. The hero image (built from the direction above) — dominates the canvas.',
+ '3. HEADLINE: '+head+'. Big, bold, heavy (weight 800–900), at least 15–20% of the canvas height, the single most dominant text. 2–3 lines max, 2–4 words per line in natural phrase chunks, lines balanced in width — never one word alone on a line. Never calligraphy or script. Zero spelling or grammar mistakes.',
+ '4. CTA: short, confident, action-oriented (2–3 words).',
+ '5. 3 KEY POINTS: '+pts+'. Each with its own small premium 3D icon (frosted-glass / matte, soft realistic shadow — never a shiny rainbow icon-pack look). All 3 in one consistent structure (one evenly spaced row or one clean stack), aligned identically, generous gaps, never competing with the headline.',
+ '6. FOOTER ZONE: keep the bottom 15% of the canvas empty and calm — NO phone, address, icons or text there (added later).',
+ 'NEVER write the business name or any logo anywhere.',
+ '',
+ 'TYPOGRAPHY & SPACING: one clean premium sans-serif family; only the headline heavy, everything else readable regular/medium. No orphan single-word lines anywhere. No ragged gaps beside short lines. Clear breathing room around every text block. The concept must feel one-of-a-kind — never a template, never crowded.',
+ '',
+ 'FINAL CHECK before output: headline and 3 points exactly as specified · no orphan words · points aligned · logo space and footer empty · nothing touching the edges · only the listed elements · 4:5 portrait.',
+ '',
+ 'After the image, also write a ready Instagram caption in '+L+' with 8–10 relevant hashtags.'].join('\n');
+}
+
 /* ---------------- canvas helpers ---------------- */
 var W=1080,H=1350;
 function loadImg(src){return new Promise(function(ok,no){var i=new Image();if(/^https?:/.test(src)&&src.indexOf(location.origin)!==0)i.crossOrigin='anonymous';i.onload=function(){ok(i)};i.onerror=no;i.src=src})}
@@ -158,18 +210,18 @@ function drawFooter(ctx,C,st,content,k){
 
 /* ---------------- state ---------------- */
 var C=null,LOGO=null,IMG=null,ITEMS=[];
-var S=Object.assign({sel:[],cat:'',write:'ai',ang:'spot',lay:'hero',vis:'product',bg:'auto',price:'',align:'center',lang:'en',h:'',k:['','',''],size:100,y:0,logoK:100,footK:100,logoMode:'auto',foot:'band',content:'ca'},ls.get('s2')||{});
-function save(){var o={};['sel','cat','write','ang','lay','vis','bg','price','align','lang','h','k','logoK','footK','logoMode','foot','content'].forEach(function(k){o[k]=S[k]});ls.set('s2',o)}
+var S=Object.assign({sel:[],cat:'',write:'ai',ang:'spot',lay:'hero',sys:'brand',cdc:'A',cdd:0,vis:'product',bg:'auto',price:'',align:'center',lang:'en',h:'',k:['','',''],size:100,y:0,logoK:100,footK:100,logoMode:'auto',foot:'band',content:'ca'},ls.get('s2')||{});
+function save(){var o={};['sel','cat','write','ang','lay','vis','bg','sys','cdc','cdd','price','align','lang','h','k','logoK','footK','logoMode','foot','content'].forEach(function(k){o[k]=S[k]});ls.set('s2',o)}
 function cats(){var o=[];ITEMS.forEach(function(x){if(o.indexOf(x.c)<0)o.push(x.c)});return o}
 function byName(n){return ITEMS.filter(function(x){return x.n===n})[0]}
 function layOf(){return LAY.filter(function(x){return x.k===S.lay})[0]||LAY[0]}
 function chosen(){var L=S.sel.map(byName).filter(Boolean);if(!L.length)L=[ITEMS[0]];
- if(layOf().m===1)L=L.slice(0,1);return L}
+ if(S.sys==='flyer'&&layOf().m===1)L=L.slice(0,1);return L}
 function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2800)}
 function seg(sel,v){var b=document.querySelectorAll(sel+' button');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].dataset.v===v)}
 function promptNow(){var it=chosen(),s=Object.assign({},S);if(s.bg==='auto'){if(!S._abg)S._abg=pick(['brand','brand','dark','tint','scene','duo']);s.bg=S._abg}
  if(s.write==='me'){if(!String(s.h).trim())s.write='ai';else if(!s.k.every(function(v){return String(v).trim()}))s.k=s.k.map(function(v){return String(v).trim()||'(write a fitting short point)'})}
- return buildPrompt(C,s,it)}
+ return s.sys==='flyer'?buildPrompt(C,s,it):buildBrand(C,s,it)}
 
 /* ---------------- render ---------------- */
 function render(){
@@ -177,10 +229,14 @@ function render(){
  $('#ctab').innerHTML=cs.map(function(c){var n=ITEMS.filter(function(x){return x.c===c&&S.sel.indexOf(x.n)>=0}).length;return '<button class="ct'+(c===S.cat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+(n?' <i>'+n+'</i>':'')+'</button>'}).join('');
  $('#items').innerHTML=ITEMS.filter(function(x){return x.c===S.cat}).map(function(x){var on=S.sel.indexOf(x.n)>=0;return '<button class="it'+(on?' on':'')+'" data-n="'+esc(x.n)+'">'+(on?'✓ ':'')+esc(x.n)+'</button>'}).join('');
  var ac=document.querySelector('#ctab .ct.on');if(ac)ac.parentNode.scrollLeft=ac.offsetLeft-ac.parentNode.offsetLeft-20;
- var it=chosen();$('#picked').innerHTML='<b>Post mein:</b> '+it.map(function(x){return esc(x.n)}).join(' · ')+(layOf().m>1&&S.sel.length<2?' <small>(isi product ke 3–4 styles dikhenge)</small>':'');
+ var it=chosen();$('#picked').innerHTML='<b>Post mein:</b> '+it.map(function(x){return esc(x.n)}).join(' · ')+(S.sys==='flyer'&&layOf().m>1&&S.sel.length<2?' <small>(isi product ke 3–4 styles dikhenge)</small>':'');
  seg('#sWrite',S.write);$('#meBox').hidden=S.write!=='me';$('#hl').value=S.h;['k0','k1','k2'].forEach(function(id,i){$('#'+id).value=S.k[i]||''});$('#kRow').hidden=it.length>1;$('#pr').value=S.price;
  $('#angs').innerHTML=ANG.map(function(a){return '<button class="ag'+(a.k===S.ang?' on':'')+'" data-a="'+a.k+'"><b>'+esc(a.n)+'</b><small>'+esc(a.s)+'</small></button>'}).join('');
  $('#lays').innerHTML=LAY.map(function(l){return '<button class="ly'+(l.k===S.lay?' on':'')+'" data-l="'+l.k+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">'+l.ic+'</svg><b>'+esc(l.n)+'</b>'+(l.m>1?'<small>3–4 items</small>':'')+'</button>'}).join('');
+ seg('#sSys',S.sys);$('#brandBox').hidden=S.sys!=='brand';$('#flyBox').hidden=S.sys!=='flyer';
+ var cc=CDS.filter(function(x){return x.k===S.cdc})[0]||CDS[0];
+ $('#cdcs').innerHTML=CDS.map(function(c){return '<button class="ag'+(c.k===cc.k?' on':'')+'" data-cd="'+c.k+'"><b>'+c.k+' · '+esc(c.n)+'</b><small>'+esc(c.s)+'</small></button>'}).join('');
+ $('#cdds').innerHTML=cc.o.map(function(o,i){return '<button class="it'+(i===(S.cdd%cc.o.length)?' on':'')+'" data-dd="'+i+'">'+(i+1)+'. '+esc(o)+'</button>'}).join('');
  seg('#sVis',S.vis);seg('#sBg',S.bg);seg('#sAl',S.align);seg('#sLang',S.lang);
  $('#prm').value=promptNow();renderEdit()}
 function renderEdit(){
@@ -204,20 +260,23 @@ function fname(t){return (C.biz+'-'+chosen()[0].n).replace(/[^\w]+/g,'-').replac
 function giveFile(f,share){var can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}
  if(share||IOS){if(can){navigator.share({files:[f]}).catch(function(){});if(!share)toast('Neeche "Save Image" dabaiye');return}}
  var a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);toast('Phone mein save ho gayi ✓')}
-function surprise(){var x=pick(ITEMS);S.cat=x.c;S.ang=pick(ANG).k;var multi=S.ang==='range'||Math.random()<.25;S.lay=pick(LAY.filter(function(l){return multi?l.m>1:l.m===1})).k;
+function surprise(){var x=pick(ITEMS);S.cat=x.c;S.ang=pick(ANG).k;var multi=S.sys==='flyer'&&(S.ang==='range'||Math.random()<.25);S.lay=pick(LAY.filter(function(l){return multi?l.m>1:l.m===1})).k;if(S.sys!=='flyer')S.lay='hero';
  S.sel=multi?ITEMS.filter(function(y){return y.c===x.c}).sort(function(){return Math.random()-.5}).slice(0,3).map(function(y){return y.n}):[x.n];
- if(x.h){S.h=x.h;S.k=x.k.slice()}S.vis=S.lay==='life'?'human':pick(['product','product','both']);S.align=pick(['left','center','right']);S._abg=null}
+ if(x.h){S.h=x.h;S.k=x.k.slice()}S.vis=S.lay==='life'?'human':pick(['product','product','both']);S.align=pick(['left','center','right']);S._abg=null;S.cdc=pick(CDS).k;S.cdd=Math.floor(Math.random()*20)}
 
 /* ---------------- events ---------------- */
 function bind(){
  $('#ctab').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;S.cat=b.dataset.c;save();render()});
  $('#items').addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(!b)return;var n=b.dataset.n,i=S.sel.indexOf(n);
   if(i>=0)S.sel.splice(i,1);else{if(S.sel.length>=4){toast('Ek post mein 4 tak');return}S.sel.push(n)}
-  if(S.sel.length>=2&&layOf().m===1)S.lay=Math.random()<.5?'grid':'menu';
-  if(S.sel.length===1&&layOf().m>1)S.lay='hero';
+  if(S.sys==='flyer'&&S.sel.length>=2&&layOf().m===1)S.lay=Math.random()<.5?'grid':'menu';
+  if(S.sys==='flyer'&&S.sel.length===1&&layOf().m>1)S.lay='hero';
   var x=byName(S.sel[0]);if(x&&x.h&&S.sel.length===1){S.h=x.h;S.k=x.k.slice()}
   save();render()});
- [['#sWrite','write'],['#sVis','vis'],['#sBg','bg'],['#sAl','align'],['#sLang','lang'],['#sPos','align'],['#sLogo','logoMode'],['#sFoot','foot'],['#sCont','content']].forEach(function(a){$(a[0]).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[a[1]]=b.dataset.v;save();render()})});
+ [['#sSys','sys'],['#sWrite','write'],['#sVis','vis'],['#sBg','bg'],['#sAl','align'],['#sLang','lang'],['#sPos','align'],['#sLogo','logoMode'],['#sFoot','foot'],['#sCont','content']].forEach(function(a){$(a[0]).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[a[1]]=b.dataset.v;save();render()})});
+ $('#cdcs').addEventListener('click',function(e){var b=e.target.closest('[data-cd]');if(!b)return;S.cdc=b.dataset.cd;S.cdd=Math.floor(Math.random()*20);save();render()});
+ $('#cdds').addEventListener('click',function(e){var b=e.target.closest('[data-dd]');if(!b)return;S.cdd=+b.dataset.dd;save();render()});
+ $('#cdRnd').onclick=function(){S.cdd=Math.floor(Math.random()*20);save();render()};
  $('#angs').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;S.ang=b.dataset.a;if(S.ang==='range'&&layOf().m===1)S.lay='grid';save();render()});
  $('#lays').addEventListener('click',function(e){var b=e.target.closest('[data-l]');if(!b)return;S.lay=b.dataset.l;if(layOf().m===1&&S.sel.length>1)S.sel=S.sel.slice(0,1);if(S.lay==='life')S.vis='human';save();render()});
  ['hl','k0','k1','k2','pr'].forEach(function(id){$('#'+id).addEventListener('input',function(){S.h=$('#hl').value;S.k=[$('#k0').value,$('#k1').value,$('#k2').value];S.price=$('#pr').value;save();$('#prm').value=promptNow();if(IMG)cap()})});
