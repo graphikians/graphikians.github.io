@@ -86,7 +86,11 @@ const S={app:H.get('app')||ls.get('sanx-shubh-app')||APPS[0].app,fest:H.get('fes
 const api=(p,b)=>fetch(API+p,b?{method:'POST',headers:{'Content-Type':'application/json','X-Key':KEY},body:JSON.stringify(b)}:{cache:'no-store'}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||r.status),{code:j.error});return j});
 const A=()=>APPS.find(a=>a.app===S.app)||APPS[0];
 const slugOk=a=>/^[a-z0-9-]{2,40}$/.test(a||'');
-function mergeApps(){for(const [k,c] of Object.entries(S.clients||{})){if(!c||!c.name||!slugOk(k))continue;const a=APPS.find(x=>x.app===k);if(a){if(!a.live&&c.live)a.live=true}else APPS.push({app:k,name:c.name,logo:null,live:!!c.live})}if(!APPS.find(a=>a.app===S.app))S.app=APPS[0].app}
+const norm=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+const nameKey=t=>norm(String(t||'').replace(/\b(pvt|private|ltd|limited|llp|the)\b/gi,''));
+function appFor(slug,name){if(APPS.some(a=>a.app===slug&&a.live))return slug;const k=nameKey(name);if(k.length<5)return slug;const hit=APPS.find(a=>a.live&&(nameKey(a.name)===k||(nameKey(a.name).length>=6&&(k.startsWith(nameKey(a.name))||nameKey(a.name).startsWith(k)))));return hit?hit.app:slug}
+async function loadApps(){try{const L=await fetch(ROOT+'p10/shubh/apps.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]);(Array.isArray(L)?L:[]).forEach(x=>{if(!x||!slugOk(x.app))return;const a=APPS.find(y=>y.app===x.app);if(a){a.live=true;if(!a.logo&&x.logo)a.logo=x.logo}else APPS.push({app:x.app,name:x.name||x.app,logo:x.logo||null,live:true})})}catch(e){}}
+function mergeApps(){for(const [k,c] of Object.entries(S.clients||{})){if(!c||!c.name||!slugOk(k))continue;if(appFor(k,c.name)!==k)continue;const a=APPS.find(x=>x.app===k);if(a){if(!a.live&&c.live)a.live=true}else APPS.push({app:k,name:c.name,logo:null,live:!!c.live})}S.app=appFor(S.app,(S.clients[S.app]||{}).name);if(!APPS.find(a=>a.app===S.app))S.app=APPS[0].app}
 const CL=()=>S.clients[S.app]||{};
 
 function lock(msg){$('#app').innerHTML=`<div class="lock"><h1>SHUBH POST UPLOAD</h1><p>${esc(msg)}</p><p class="note">Sabse aasaan: Command Center → Shubh Post Factory → <b>UPLOAD &amp; LIVE</b> button dabao. Key apne aap aa jayegi.</p><input id="kIn" type="password" autocomplete="off" placeholder="Ya Shubh key yahan paste karo"><button class="go" id="kGo">KHOLO</button></div>`;
@@ -95,8 +99,11 @@ function lock(msg){$('#app').innerHTML=`<div class="lock"><h1>SHUBH POST UPLOAD<
 async function boot(){
  if(!KEY)return lock('Is page ke liye aapki Shubh key chahiye.');
  try{await api('/shubh/check',{})}catch(e){return lock(e.code==='key'?'Key sahi nahi hai.':'Server se connect nahi ho paya. Internet check karke dobara kholiye.')}
+ await loadApps();
  try{S.clients=await api('/shubh/clients',{})}catch(e){}
- if(H.get('n')&&slugOk(H.get('app'))){const v={name:H.get('n'),phone:H.get('ph')||'',address:H.get('ad')||'',A:H.get('a')||'#743ae8',B:H.get('b')||'#9a6df5',live:H.get('live')==='1'};
+ if(slugOk(H.get('app'))){const to=appFor(H.get('app'),H.get('n'));if(to!==H.get('app')){H.set('app',to);H.set('live','1');S.app=to}}
+ for(const [k,c] of Object.entries(S.clients||{})){if(!c||!c.name)continue;const to=appFor(k,c.name);if(to!==k){const t=S.clients[to]||{};if(!t.phone||!t.address){const v={phone:t.phone||c.phone||'',address:t.address||c.address||'',A:t.A||c.A,B:t.B||c.B,name:t.name||APPS.find(a=>a.app===to)?.name||c.name,live:true};S.clients[to]={...t,...v};try{S.clients=await api('/shubh/clients',{merge:{app:to,...v}})}catch(e){}}}}
+ if(H.get('n')&&slugOk(H.get('app'))){const v={name:H.get('n'),phone:H.get('ph')||'',address:H.get('ad')||'',A:H.get('a')||'#743ae8',B:H.get('b')||'#9a6df5',live:H.get('live')==='1'||!!APPS.find(a=>a.app===H.get('app')&&a.live)};
   S.clients[H.get('app')]={...(S.clients[H.get('app')]||{}),...v};try{S.clients=await api('/shubh/clients',{merge:{app:H.get('app'),...v}})}catch(e){}}
  mergeApps();render();APPS.forEach(a=>loadLive(a.app));
 }

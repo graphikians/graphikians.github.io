@@ -1,0 +1,37 @@
+[
+ {
+  "app": "mann-sports",
+  "name": "Mann Sports",
+  "logo": "mann-sports/app/img/logo.webp"
+ },
+ {
+  "app": "ace-telecom",
+  "name": "ACE Telecom",
+  "logo": "ace-telecom/app/img/logo.webp"
+ },
+ {
+  "app": "classic-curves",
+  "name": "The Classic Curves",
+  "logo": "classic-curves/assets/img/CC.png"
+ },
+ {
+  "app": "sanx-graphikians",
+  "name": "SANX",
+  "logo": "sanx-graphikians/app/img/logo.webp"
+ },
+ {
+  "app": "inner-space-interio",
+  "name": "inner space interio",
+  "logo": "inner-space-interio/app/img/logo.webp"
+ },
+ {
+  "app": "ace-electronics",
+  "name": "Ace Electronics",
+  "logo": "ace-electronics/app/img/logo.webp"
+ },
+ {
+  "app": "tru-water-solutions",
+  "name": "Tru Water Solutions",
+  "logo": "tru-water-solutions/app/img/logo.webp"
+ }
+]
