@@ -262,6 +262,34 @@
    }
   },
   {
+   "id": "himsagartourst",
+   "app": "himsagar-travels",
+   "company": "Himsagar Travels & Tours",
+   "cat": "Tours & Travels",
+   "color": "#3A3085",
+   "trade": [
+    "travel-agency",
+    "tour-operator",
+    "travel-ticketing"
+   ],
+   "members": [
+    {
+     "group": "LVB",
+     "name": "Rajesh Khare",
+     "call": "Rajeshbhai",
+     "phone": "9227862515",
+     "face": "himsagartourst",
+     "chapter": "LVB Gandhi Chapter"
+    }
+   ],
+   "reach": {
+    "education": "1999 se schools aur colleges ke educational tours karte hain — principal, trustee aur tour coordinator se baat.",
+    "corporate": "Companies ke incentive tours aur business travel ki tickets — owner, HR aur admin se baat.",
+    "hotels": "Tours ke liye hotel aur room bookings karte hain — hotels aur resorts se kaam ka rishta.",
+    "community": "Cultural groups aur religious tours — families aur samaj ke groups se judaav."
+   }
+  },
+  {
    "id": "vibhu",
    "app": "classic-curves",
    "company": "The Classic Curves · Graphikians Academy",
