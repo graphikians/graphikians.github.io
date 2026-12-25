@@ -143,6 +143,8 @@ def main():
                 if m['group'] not in groups:
                     continue
                 key = B['id'] + '.' + m['group']
+                if key in peers:   # same company, 2 members in one group (e.g. GradSmart: Ankul + Priyanka, both LVB)
+                    key += '.' + re.sub(r'[^a-z]', '', m['name'].lower())
                 peers[key] = {
                     'id': B['id'], 'g': m['group'], 'ch': m.get('chapter', m['group']), 'n': m['name'], 'call': m['call'], 'co': B['company'],
                     'cat': B['cat'], 'ph': m['phone'], 'col': B['color'],

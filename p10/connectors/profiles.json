@@ -228,6 +228,40 @@
    }
   },
   {
+   "id": "gradsmartinter",
+   "app": "gradsmart-international",
+   "company": "GradSmart International",
+   "cat": "Foreign Education Consultant",
+   "color": "#010269",
+   "trade": [
+    "foreign-education",
+    "visa-services",
+    "language-test-coaching"
+   ],
+   "members": [
+    {
+     "group": "LVB",
+     "name": "Ankul Patel",
+     "call": "Ankulbhai",
+     "phone": "9913895848",
+     "face": "gradsmartinter",
+     "chapter": "LVB Gandhi Chapter"
+    },
+    {
+     "group": "LVB",
+     "name": "Priyanka Patel",
+     "call": "Priyankaben",
+     "phone": "9913895848",
+     "face": "gradsmartinter-priyanka",
+     "chapter": "LVB Sahas Chapter, Bardoli"
+    }
+   ],
+   "reach": {
+    "education": "3,000+ students ki foreign education counselling ki hai — school, college aur coaching ke students aur unke parents se seedhi baat hoti hai.",
+    "community": "1,200+ student visa aur 600+ visitor visa ka kaam — Bardoli, Navsari, Valsad aur Surat ki families se judaav."
+   }
+  },
+  {
    "id": "vibhu",
    "app": "classic-curves",
    "company": "The Classic Curves · Graphikians Academy",
