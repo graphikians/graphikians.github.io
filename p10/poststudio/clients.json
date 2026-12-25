@@ -1208,5 +1208,470 @@
     "n": "Plant operation & maintenance"
    }
   ]
+ },
+ "gradsmart-international": {
+  "biz": "GradSmart International",
+  "type": "Study abroad, visa solutions and test coaching",
+  "phone": "9913895848",
+  "wa": "9913895848",
+  "addr": "Bardoli · Navsari · Valsad · Surat",
+  "A": "#010269",
+  "B": "#FD7500",
+  "offers": [
+   {
+    "t": "Student visa for USA, UK, Canada, Australia, New Zealand and Ireland",
+    "h": "Videsh padhai ka sapna, sahi raste se",
+    "k": [
+     "Honest counselling",
+     "File se visa tak saath",
+     "Since 2012"
+    ]
+   },
+   {
+    "t": "University admission guidance",
+    "h": "Sahi course, sahi university",
+    "k": [
+     "Profile-based shortlist",
+     "Application support",
+     "2,000+ STEM admissions"
+    ]
+   },
+   {
+    "t": "IELTS, PTE, DET and TOEFL training",
+    "h": "Score jo darwaza khole",
+    "k": [
+     "Expert trainers",
+     "Mock tests",
+     "1,000+ score achieved"
+    ]
+   },
+   {
+    "t": "GRE, GMAT and SAT coaching",
+    "h": "Top universities ki taiyaari",
+    "k": [
+     "Small batches",
+     "Practice tests",
+     "Personal guidance"
+    ]
+   },
+   {
+    "t": "Visitor visa for parents and families",
+    "h": "Bachchon se milne ka safar aasaan",
+    "k": [
+     "Document guidance",
+     "Interview preparation",
+     "600+ visitor visas"
+    ]
+   },
+   {
+    "t": "Spouse visa and education loan assistance",
+    "h": "Saath rehne aur padhne ka plan",
+    "k": [
+     "Step-by-step process",
+     "Loan guidance",
+     "4 branches"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "c": "Visa",
+    "n": "Student visa"
+   },
+   {
+    "c": "Visa",
+    "n": "Visitor visa"
+   },
+   {
+    "c": "Visa",
+    "n": "Spouse visa"
+   },
+   {
+    "c": "Countries",
+    "n": "USA"
+   },
+   {
+    "c": "Countries",
+    "n": "UK"
+   },
+   {
+    "c": "Countries",
+    "n": "Canada"
+   },
+   {
+    "c": "Countries",
+    "n": "Australia"
+   },
+   {
+    "c": "Countries",
+    "n": "New Zealand"
+   },
+   {
+    "c": "Countries",
+    "n": "Ireland"
+   },
+   {
+    "c": "Admission",
+    "n": "University admission guidance"
+   },
+   {
+    "c": "Admission",
+    "n": "Study abroad counselling"
+   },
+   {
+    "c": "Admission",
+    "n": "Education loan assistance"
+   },
+   {
+    "c": "Coaching",
+    "n": "IELTS training"
+   },
+   {
+    "c": "Coaching",
+    "n": "PTE training"
+   },
+   {
+    "c": "Coaching",
+    "n": "DET training"
+   },
+   {
+    "c": "Coaching",
+    "n": "TOEFL training"
+   },
+   {
+    "c": "Coaching",
+    "n": "GRE coaching"
+   },
+   {
+    "c": "Coaching",
+    "n": "GMAT coaching"
+   },
+   {
+    "c": "Coaching",
+    "n": "SAT coaching"
+   }
+  ]
+ },
+ "himsagar-travels": {
+  "biz": "Himsagar Travels & Tours",
+  "type": "Tours, tickets, passport, visa and travel bookings",
+  "phone": "9227862515",
+  "wa": "9227862515",
+  "addr": "Diamond Palace, Sattapir Bazar, Navsari",
+  "A": "#3A3085",
+  "B": "#E31E22",
+  "offers": [
+   {
+    "t": "Domestic holiday packages",
+    "h": "Pahad se samundar tak, ek call mein",
+    "k": [
+     "Customised itinerary",
+     "Hotel + travel included",
+     "Since 1999"
+    ]
+   },
+   {
+    "t": "International tours: Dubai, Bali, Singapore, Thailand, Europe and more",
+    "h": "Duniya dekho, tension hum par chhodo",
+    "k": [
+     "Complete package",
+     "Visa assistance",
+     "Group and family tours"
+    ]
+   },
+   {
+    "t": "Honeymoon packages",
+    "h": "Nayi shuruaat, yaadgaar safar",
+    "k": [
+     "Romantic destinations",
+     "Handpicked hotels",
+     "Customised plans"
+    ]
+   },
+   {
+    "t": "Religious yatra tours",
+    "h": "Darshan ka safar, aaram se",
+    "k": [
+     "Senior-friendly planning",
+     "Stay and transport",
+     "Group yatras"
+    ]
+   },
+   {
+    "t": "School, college and company group tours",
+    "h": "Group ka safar, ek hi desk se",
+    "k": [
+     "Educational tours",
+     "Incentive trips",
+     "Full coordination"
+    ]
+   },
+   {
+    "t": "Air, train and bus tickets, passport and visa assistance",
+    "h": "Har booking, ek bharosemand desk",
+    "k": [
+     "Quick bookings",
+     "Passport help",
+     "Visa guidance"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "c": "Tickets",
+    "n": "Air tickets"
+   },
+   {
+    "c": "Tickets",
+    "n": "Train tickets"
+   },
+   {
+    "c": "Tickets",
+    "n": "Bus tickets"
+   },
+   {
+    "c": "Tickets",
+    "n": "Car rentals"
+   },
+   {
+    "c": "Documents",
+    "n": "Passport assistance"
+   },
+   {
+    "c": "Documents",
+    "n": "Visa assistance"
+   },
+   {
+    "c": "Stay",
+    "n": "Hotels & room bookings"
+   },
+   {
+    "c": "Stay",
+    "n": "International cruise bookings"
+   },
+   {
+    "c": "Domestic tours",
+    "n": "Adventure tours"
+   },
+   {
+    "c": "Domestic tours",
+    "n": "Beach holidays"
+   },
+   {
+    "c": "Domestic tours",
+    "n": "Historical tours"
+   },
+   {
+    "c": "Domestic tours",
+    "n": "Honeymoon tours"
+   },
+   {
+    "c": "Domestic tours",
+    "n": "Religious tours"
+   },
+   {
+    "c": "Domestic tours",
+    "n": "Wildlife tours"
+   },
+   {
+    "c": "International",
+    "n": "Dubai"
+   },
+   {
+    "c": "International",
+    "n": "Bali"
+   },
+   {
+    "c": "International",
+    "n": "Singapore"
+   },
+   {
+    "c": "International",
+    "n": "Thailand"
+   },
+   {
+    "c": "International",
+    "n": "Malaysia"
+   },
+   {
+    "c": "International",
+    "n": "Maldives"
+   },
+   {
+    "c": "International",
+    "n": "Mauritius"
+   },
+   {
+    "c": "International",
+    "n": "Europe"
+   },
+   {
+    "c": "International",
+    "n": "Greece"
+   },
+   {
+    "c": "International",
+    "n": "Baku"
+   },
+   {
+    "c": "Groups",
+    "n": "School & college tours"
+   },
+   {
+    "c": "Groups",
+    "n": "Company incentive trips"
+   },
+   {
+    "c": "Groups",
+    "n": "Cultural group tours"
+   },
+   {
+    "c": "Groups",
+    "n": "Customised packages"
+   }
+  ]
+ },
+ "credit-aims": {
+  "biz": "Credit AIMS",
+  "type": "Credit reports and credit counselling",
+  "phone": "",
+  "wa": "",
+  "addr": "The Galleria, Pal-Adajan, Surat",
+  "A": "#004AAD",
+  "B": "#B3C9E6",
+  "offers": [
+   {
+    "t": "Credit score and report check (all 4 bureaus)",
+    "h": "Apna credit sach jaaniye",
+    "k": [
+     "All 4 bureaus",
+     "Clear explanation",
+     "Personal expert"
+    ]
+   },
+   {
+    "t": "Credit report analysis and error correction",
+    "h": "Report ki galti, aapka nuksaan nahi",
+    "k": [
+     "Error identification",
+     "Correction guidance",
+     "Step-by-step support"
+    ]
+   },
+   {
+    "t": "Score improvement program",
+    "h": "Behtar credit ki taraf pehla kadam",
+    "k": [
+     "Personal plan",
+     "Regular guidance",
+     "Honest advice"
+    ]
+   },
+   {
+    "t": "Credit counselling and guidance after a default",
+    "h": "Default ke baad bhi raasta hai",
+    "k": [
+     "One-to-one counselling",
+     "Practical steps",
+     "Confidential"
+    ]
+   },
+   {
+    "t": "Business credit report, commercial CIBIL and CMR improvement",
+    "h": "Business ka credit, business ki taakat",
+    "k": [
+     "Commercial CIBIL analysis",
+     "CMR improvement",
+     "Rating restructure"
+    ]
+   },
+   {
+    "t": "Company reports: D&B, CRIF and international reports",
+    "h": "Partner ko jaaniye, deal se pehle",
+    "k": [
+     "D&B reports",
+     "CRIF BIR Plus",
+     "ICRA UAE, SINOSURE China"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "c": "Personal",
+    "n": "Credit score & report"
+   },
+   {
+    "c": "Personal",
+    "n": "Reports from all 4 bureaus"
+   },
+   {
+    "c": "Personal",
+    "n": "Credit report analysis"
+   },
+   {
+    "c": "Personal",
+    "n": "Error correction"
+   },
+   {
+    "c": "Personal",
+    "n": "Score improvement program"
+   },
+   {
+    "c": "Personal",
+    "n": "Credit counselling"
+   },
+   {
+    "c": "Personal",
+    "n": "Guidance after a default"
+   },
+   {
+    "c": "Business",
+    "n": "Business credit report"
+   },
+   {
+    "c": "Business",
+    "n": "Commercial CIBIL analysis"
+   },
+   {
+    "c": "Business",
+    "n": "CMR improvement program"
+   },
+   {
+    "c": "Business",
+    "n": "Rating restructure"
+   },
+   {
+    "c": "Business",
+    "n": "Business credit profile guidance"
+   },
+   {
+    "c": "Specialist reports",
+    "n": "D&B reports"
+   },
+   {
+    "c": "Specialist reports",
+    "n": "CRIF BIR Plus"
+   },
+   {
+    "c": "Specialist reports",
+    "n": "CRIF SkyMinder BIR"
+   },
+   {
+    "c": "Specialist reports",
+    "n": "ICRA report, UAE"
+   },
+   {
+    "c": "Specialist reports",
+    "n": "SINOSURE report, China"
+   },
+   {
+    "c": "Specialist reports",
+    "n": "KYND Start cyber risk report"
+   },
+   {
+    "c": "Specialist reports",
+    "n": "Patent due diligence"
+   }
+  ]
  }
 }

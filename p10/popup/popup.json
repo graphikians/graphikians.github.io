@@ -42,6 +42,24 @@
    "biz": "Tru Water Solutions",
    "c": "#118241",
    "d": "#135B2F"
+  },
+  "gradsmart-international": {
+   "name": "Ankulbhai",
+   "biz": "GradSmart International",
+   "c": "#005BB4",
+   "d": "#010269"
+  },
+  "himsagar-travels": {
+   "name": "Rajeshbhai",
+   "biz": "Himsagar Travels & Tours",
+   "c": "#3A3085",
+   "d": "#251d63"
+  },
+  "credit-aims": {
+   "name": "Devangbhai",
+   "biz": "Credit AIMS",
+   "c": "#004AAD",
+   "d": "#00347d"
   }
  },
  "launches": [

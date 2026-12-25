@@ -15,6 +15,21 @@
   "logo": "classic-curves/assets/img/CC.png"
  },
  {
+  "app": "gradsmart-international",
+  "name": "GradSmart International",
+  "logo": "gradsmart-international/app/img/logo.webp"
+ },
+ {
+  "app": "himsagar-travels",
+  "name": "Himsagar Travels & Tours",
+  "logo": "himsagar-travels/app/img/logo.webp"
+ },
+ {
+  "app": "credit-aims",
+  "name": "Credit AIMS",
+  "logo": "credit-aims/app/img/logo.webp"
+ },
+ {
   "app": "sanx-graphikians",
   "name": "SANX",
   "logo": "sanx-graphikians/app/img/logo.webp"

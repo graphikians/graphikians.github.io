@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>SANX Sukoon</title>
+<style>
+
+@font-face{font-family:H;src:url(../app/fonts/AlfaSlab-400.woff2) format("woff2");font-display:block}@font-face{font-family:L;src:url(../app/fonts/Mulish-800.woff2) format("woff2");font-weight:600}@font-face{font-family:B;src:url(../app/fonts/Mulish-500.woff2) format("woff2");font-weight:400 500}@font-face{font-family:B;src:url(../app/fonts/Mulish-800.woff2) format("woff2");font-weight:600 800}
+:root{--c:#3A3085;--cd:color-mix(in srgb,var(--c) 55%,#000);--c2:color-mix(in srgb,var(--c) 62%,#fff);--c3:color-mix(in srgb,var(--c) 30%,#fff);--cl:color-mix(in srgb,var(--c) 6%,#fff);--cm:color-mix(in srgb,var(--c) 14%,#fff);--ln:color-mix(in srgb,var(--c) 12%,#ece7e1);--ink:#141414;--mut:#6b6b6b;
+--tex:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--tex);color:var(--ink);font:500 15px/1.5 B,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.H{font-family:H,Impact,sans-serif;font-weight:400;letter-spacing:.5px;line-height:1}
+.L{font:600 11px L,B,sans-serif;letter-spacing:2px;text-transform:uppercase}
+/* top */
+.top{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 6px;position:relative;z-index:5}
+.top .bk{color:var(--ink);width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#fff;border:1.5px solid var(--ln);box-shadow:0 8px 18px -14px var(--c)}
+.top .t{flex:1}.top .t b{display:block;font:400 19px/1 H,sans-serif;letter-spacing:.8px}.top .t small{color:var(--mut)}
+.tg{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#fff;border:1.5px solid var(--ln);color:var(--mut);transition:.25s}
+.tg.on{background:linear-gradient(135deg,var(--cd),var(--c));color:#fff;border-color:transparent;box-shadow:0 10px 20px -12px var(--c)}
+/* stage */
+.stage{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,26px);padding:0 20px}
+canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.box{position:relative;width:min(78vw,340px);aspect-ratio:1;display:grid;place-items:center}
+.box svg.trk{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.trk .base{fill:none;stroke:var(--cm);stroke-width:3}
+.trk .run{fill:none;stroke:url(#gd);stroke-width:5;stroke-linecap:round}
+.trk .side{font:600 9.5px L,B;letter-spacing:2px;fill:var(--mut);text-transform:uppercase}
+.orb{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;transform:scale(.62);transition:transform 4s cubic-bezier(.45,.05,.55,.95)}
+.orb .g1{position:absolute;inset:-28%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 26%,transparent),transparent 62%);filter:blur(6px)}
+.orb .g2{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,var(--c2) 22%,var(--c) 58%,var(--cd) 100%);box-shadow:0 40px 70px -34px var(--cd),inset -18px -24px 50px color-mix(in srgb,var(--cd) 60%,transparent),inset 14px 18px 40px #ffffff66}
+.orb .g3{position:absolute;inset:8%;border-radius:50%;border:1.5px solid #ffffff55}
+.orb .rp{position:absolute;inset:0;border-radius:50%;border:2px solid var(--c3);opacity:0}
+.orb.exh .rp{animation:rip 4s ease-out}
+.orb.exh .rp:nth-child(5){animation-delay:.9s}.orb.exh .rp:nth-child(6){animation-delay:1.8s}
+@keyframes rip{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+.num{position:relative;color:#fff;font:400 clamp(52px,15vw,76px)/1 H,sans-serif;text-shadow:0 6px 20px color-mix(in srgb,var(--cd) 70%,transparent);transition:opacity .3s}
+.ph{text-align:center;min-height:92px}
+.ph .p{font:400 clamp(34px,10vw,48px)/1 H,sans-serif;letter-spacing:1.5px;background:linear-gradient(135deg,var(--cd),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .4s}
+.ph .s{margin-top:8px;color:#444;font-size:15px}
+.cyc{display:flex;gap:7px;justify-content:center}.cyc i{width:26px;height:6px;border-radius:9px;background:var(--cm);transition:.4s}.cyc i.on{background:linear-gradient(90deg,var(--cd),var(--c))}.cyc i.now{background:var(--c3)}
+/* bottom */
+.bot{padding:10px 18px calc(18px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;position:relative;z-index:5}
+.btn{height:56px;border-radius:18px;padding:0 26px;display:flex;align-items:center;gap:10px;font:600 12.5px L,B;letter-spacing:1.6px}
+.btn.p{background:linear-gradient(135deg,var(--cd),var(--c) 70%,var(--c2));color:#fff;box-shadow:0 18px 30px -16px var(--c),inset 0 1px 0 #ffffff44}
+.btn.s{background:#fff;border:1.5px solid var(--ln)}
+/* intro + summary sheets */
+.sheet{position:absolute;inset:calc(66px + env(safe-area-inset-top)) 0 0 0;z-index:8;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,transparent,#ffffffcc 30%,#fff 55%);opacity:0;pointer-events:none;transition:opacity .5s}
+.sheet.on{opacity:1;pointer-events:auto}
+.card{margin:0 14px calc(14px + env(safe-area-inset-bottom));background:#fff;border:1.5px solid var(--ln);border-radius:30px;padding:22px 20px 18px;box-shadow:0 30px 60px -36px var(--cd);transform:translateY(30px);transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+.sheet.on .card{transform:none}
+.card .L{color:var(--c)}.card h1{font:400 clamp(40px,11vw,56px)/.95 H,sans-serif;margin:8px 0 10px;letter-spacing:.8px}
+.card p{color:#444}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.facts div{background:var(--cl);border:1px solid var(--cm);border-radius:16px;padding:10px 8px;text-align:center}.facts b{display:block;font:400 22px/1 H,sans-serif;color:var(--cd)}.facts small{font:600 9.5px L,B;letter-spacing:1.2px;color:var(--mut)}
+.mood{display:flex;gap:8px;margin:6px 0 14px}.mood button{flex:1;border:1.5px solid var(--ln);border-radius:16px;padding:10px 4px;background:#fff;font-size:12px;color:#444;transition:.2s}.mood button span{display:block;font-size:24px}.mood button.on{border-color:var(--c);background:var(--cl);transform:translateY(-2px)}
+.card .btn{width:100%;justify-content:center}
+.big{display:flex;align-items:flex-end;gap:10px;margin:6px 0 4px}.big b{font:400 clamp(70px,22vw,110px)/.85 H,sans-serif;background:linear-gradient(135deg,var(--cd),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}.big span{font:600 12px L,B;letter-spacing:1.5px;color:var(--mut);padding-bottom:10px}
+.delta{display:flex;align-items:center;gap:10px;background:var(--cl);border-radius:16px;padding:12px 14px;margin:12px 0 14px;font-size:14px}.delta span{font-size:26px}
+.note{text-align:center;font-size:11.5px;color:var(--mut);margin-top:10px}
+@media(max-height:680px){.box{width:min(64vw,280px)}.ph{min-height:80px}}
+@media(prefers-reduced-motion:reduce){.orb{transition:none}.orb .rp{display:none}}
+
+body.home{overflow:auto;display:block}
+.hm{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.hhero{margin-top:10px;border-radius:30px;padding:24px 20px 20px;background:#fff;border:1.5px solid var(--ln);position:relative;overflow:hidden;box-shadow:0 30px 60px -44px var(--cd)}
+.hhero::before{content:'';position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent),transparent 65%);animation:br 7s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.9)}50%{transform:scale(1.08)}}
+.hhero .orbm{position:absolute;right:20px;top:22px;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,var(--c2) 22%,var(--c) 58%,var(--cd));box-shadow:0 24px 40px -18px var(--cd),inset -10px -14px 26px color-mix(in srgb,var(--cd) 60%,transparent);animation:br 5s ease-in-out infinite}
+.hhero h1{font:400 clamp(46px,13vw,72px)/.92 H,sans-serif;letter-spacing:1px;margin:10px 0 10px;background:linear-gradient(135deg,var(--cd),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hhero p{color:#444;max-width:440px}
+.hst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.hst div{background:var(--cl);border:1px solid var(--cm);border-radius:16px;padding:10px;text-align:center}.hst b{display:block;font:400 26px/1 H,sans-serif;color:var(--cd)}.hst small{font:600 9.5px L,B;letter-spacing:1.2px;color:var(--mut)}
+.sec2{display:flex;align-items:center;gap:10px;margin:26px 2px 12px}.sec2 .L{color:var(--c)}.sec2::after{content:'';flex:1;height:1.5px;background:linear-gradient(90deg,var(--ln),transparent)}
+.mrow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.mrow::-webkit-scrollbar{display:none}
+.mrow button{flex:none;width:86px;border:1.5px solid var(--ln);border-radius:18px;padding:10px 4px;background:#fff;font-size:11.5px;line-height:1.25;color:#444;transition:.2s}.mrow button span{display:block;font-size:26px;margin-bottom:3px}.mrow button.on{border-color:var(--c);background:var(--cl);transform:translateY(-2px)}
+.sugg{display:none;margin-top:6px;border-radius:20px;padding:14px;color:#fff;background:linear-gradient(135deg,var(--cd),var(--c) 70%,var(--c2));align-items:center;gap:12px;box-shadow:0 18px 30px -20px var(--c)}.sugg.on{display:flex;animation:fi .4s both}.sugg p{flex:1;margin:0;font-size:14.5px}.sugg button{background:#fff;color:var(--cd);border-radius:12px;padding:10px 14px;font:600 11.5px L,B;letter-spacing:1.2px}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+.exg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.xc{position:relative;text-align:left;background:#fff;border:1.5px solid var(--ln);border-radius:24px;padding:14px 14px 12px;overflow:hidden;animation:fi .5s both;box-shadow:0 18px 30px -28px var(--cd);transition:transform .2s}
+.xc:active{transform:scale(.98)}
+.xc .ic{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--cd),var(--c) 70%,var(--c2));box-shadow:0 12px 20px -12px var(--c);margin-bottom:12px}.xc .ic svg{width:26px;height:26px}
+.xc .no{position:absolute;right:14px;top:12px;font:400 28px/1 H,sans-serif;color:var(--cm)}
+.xc b{display:block;font:400 21px/1.02 H,sans-serif;letter-spacing:.5px}.xc p{margin:5px 0 10px;font-size:12.5px;line-height:1.4;color:#555}
+.xc .tm{display:inline-flex;align-items:center;gap:5px;font:600 10px L,B;letter-spacing:1.3px;color:var(--c);background:var(--cl);border-radius:8px;padding:4px 8px}
+.xc .ok{position:absolute;right:12px;bottom:12px;width:22px;height:22px;border-radius:50%;background:#1f9d63;color:#fff;display:none;place-items:center}.xc.done .ok{display:grid}.xc .ok svg{width:13px;height:13px}
+.xc.bon{background:var(--cl)}
+.hnote{text-align:center;font-size:12px;color:var(--mut);margin-top:24px;line-height:1.55}
+/* player */
+#pl{position:fixed;inset:0;z-index:40;background:var(--tex);display:none;flex-direction:column}#pl.on{display:flex}
+body.pl #msx-home,body.pl #acx-home,body.pl #sgx-home{display:none!important}
+.cnt{font:400 clamp(44px,12vw,60px)/1 H,sans-serif;color:var(--c);min-height:1em}
+.ring{position:absolute;inset:0;width:100%;height:100%}.ring circle{fill:none}.ring .rb{stroke:var(--cm);stroke-width:4}.ring .rr{stroke:url(#gr2);stroke-width:7;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.fig2{width:min(62vw,250px);height:auto;overflow:visible}
+.fig2 .lim{fill:none;stroke:url(#fg);stroke-width:17;stroke-linecap:round;stroke-linejoin:round}
+.fig2 *{transform-box:fill-box}.fig2 .hd{transform-origin:50% 100%}.fig2 .aL{transform-origin:100% 0}.fig2 .aR{transform-origin:0 0}.fig2 .tr{transform-origin:50% 100%}
+.a-tilt .hd{animation:tilt 4s ease-in-out infinite}@keyframes tilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-22deg)}75%{transform:rotate(22deg)}}
+.a-sh .aL,.a-sh .aR,.a-sh .hd{animation:sh 2s ease-in-out infinite}@keyframes sh{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.a-up .aL{animation:upL 3.4s ease-in-out infinite}.a-up .aR{animation:upR 3.4s ease-in-out infinite}@keyframes upL{0%,100%{transform:rotate(0)}50%{transform:rotate(150deg)}}@keyframes upR{0%,100%{transform:rotate(0)}50%{transform:rotate(-150deg)}}
+.a-tw .tr{animation:tw 4s ease-in-out infinite}@keyframes tw{0%,100%{transform:skewX(0)}25%{transform:skewX(-12deg)}75%{transform:skewX(12deg)}}
+.a-wr .aL{animation:wrL 2.4s ease-in-out infinite}.a-wr .aR{animation:wrR 2.4s ease-in-out infinite}@keyframes wrL{0%,100%{transform:rotate(80deg)}50%{transform:rotate(100deg)}}@keyframes wrR{0%,100%{transform:rotate(-80deg)}50%{transform:rotate(-100deg)}}
+.a-st{animation:fl 3s ease-in-out infinite}@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.body{width:min(48vw,190px);height:auto;overflow:visible}
+.body .pt{fill:var(--cm);transition:fill .6s,filter .6s}
+.body .pt.on{fill:url(#bg2);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--c) 60%,transparent))}
+.body .pt.tense{animation:tense .25s linear infinite}@keyframes tense{0%,100%{transform:translateX(0)}50%{transform:translateX(1.2px)}}
+.scan{position:absolute;left:-10%;width:120%;height:46px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--c) 45%,transparent),transparent);filter:blur(2px);mix-blend-mode:multiply;pointer-events:none}
+.bodyw{position:relative;display:grid;place-items:center}
+.eyeb{position:relative;width:min(88vw,380px);height:min(52vh,330px);border-radius:30px;background:#fff;border:1.5px solid var(--ln);overflow:hidden;box-shadow:0 30px 60px -44px var(--cd)}
+.edot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,var(--c2) 25%,var(--c) 70%);box-shadow:0 0 0 10px var(--cm),0 10px 24px -8px var(--cd);left:50%;top:50%}
+.eyeb .tr2{position:absolute;inset:0}
+.wings{display:flex;gap:18px;align-items:center}
+.wing{width:min(36vw,150px);aspect-ratio:.8;border-radius:60% 40% 40% 60%/55% 55% 45% 45%;background:radial-gradient(circle at 60% 40%,#fff 0,var(--c2) 25%,var(--c) 65%,var(--cd));box-shadow:0 24px 40px -22px var(--cd);transform:scale(.86);opacity:.45;transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .5s;display:grid;place-items:center;color:#fff;font:600 11px L,B;letter-spacing:1.5px}
+.wing.r{border-radius:40% 60% 60% 40%/55% 55% 45% 45%;background:radial-gradient(circle at 40% 40%,#fff 0,var(--c2) 25%,var(--c) 65%,var(--cd))}
+.wing.on{transform:scale(1.04);opacity:1}
+.chips2{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:380px}
+.chips2 button{width:58px;height:58px;border-radius:50%;background:#fff;border:2px solid var(--ln);font:400 26px H,sans-serif;color:var(--mut);transition:.3s cubic-bezier(.3,1.5,.5,1);box-shadow:0 10px 18px -14px var(--cd)}
+.chips2 button.on{background:radial-gradient(circle at 32% 28%,#fff 0,var(--c2) 25%,var(--c) 70%);border-color:transparent;color:#fff;transform:scale(1.1)}
+.bignum{font:400 clamp(90px,26vw,140px)/.85 H,sans-serif;background:linear-gradient(135deg,var(--cd),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wbox{width:min(90vw,420px);display:flex;flex-direction:column;gap:10px}
+.wbox textarea{width:100%;min-height:130px;border:1.5px solid var(--ln);border-radius:22px;padding:16px;font:500 17px/1.5 B,sans-serif;background:#fff;resize:none;outline:none;box-shadow:0 20px 40px -34px var(--cd)}
+.wbox textarea:focus{border-color:var(--c)}
+.gtx{width:min(90vw,420px);display:flex;flex-direction:column;gap:10px}
+.gtx textarea{width:100%;border:1.5px solid var(--ln);border-radius:18px;padding:12px 14px;font:500 15px/1.45 B,sans-serif;background:#fff;resize:none;min-height:56px;outline:none}.gtx textarea:focus{border-color:var(--c)}
+.olds{width:min(90vw,420px);max-height:20vh;overflow:auto;font-size:13px;color:#444}.olds div{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:8px 10px;margin-top:6px}.olds b{font:600 10px L,B;letter-spacing:1px;color:var(--c)}
+.aff{font:400 clamp(26px,7.5vw,36px)/1.1 H,sans-serif;color:var(--cd);max-width:420px;text-align:center;min-height:2.2em}
+.err{color:#c0392b;font-size:13px;min-height:1.2em}
+
+.sci{margin:2px 0 14px;border-radius:18px;padding:12px 14px;background:linear-gradient(135deg,var(--cl),#fff);border:1.5px solid var(--cm)}
+.sci .sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}.sci .sh .L{color:var(--cd);font-size:10px}
+.sci .lv{display:inline-flex;align-items:center;gap:4px;font:600 9.5px L,B;letter-spacing:1.1px;border-radius:9px;padding:4px 8px;background:#fff;border:1px solid var(--cm);color:var(--cd)}
+.sci .lv.l3{background:linear-gradient(135deg,var(--cd),var(--c));color:#fff;border-color:transparent}
+.sci .lv i{width:6px;height:6px;border-radius:50%;background:var(--cm)}.sci .lv i.on{background:var(--c)}.sci .lv.l3 i.on{background:#fff}
+.sci p{margin:0;font-size:13.5px;line-height:1.45;color:#333}
+.card{max-height:calc(100% - 14px);overflow:auto}
+.hero h1{font-size:clamp(32px,9vw,50px)}.ex b{font-size:17px}.top b{font-size:17px}.hst small,.facts small{letter-spacing:.4px}.hhero h1{font-size:clamp(38px,10vw,56px)}.xc b{font-size:18px}</style>
+</head>
+<body class="home">
+<div class="top" id="htop"><a class="bk" href="../index.html" aria-label="Wapas"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a><div class="t"><b>SANX SUKOON</b><small>2 minute · tension door · dimaag taaza</small></div></div>
+<div class="hm" id="hm"></div>
+<div id="pl">
+ <div class="top"><button class="bk" id="pBack" aria-label="Wapas"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div class="t"><b id="pT"></b><small id="pS"></small></div>
+ <button class="tg on" id="tVib" aria-label="Vibration"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 8v8M21 8v8"/></svg></button>
+ <button class="tg on" id="tSnd" aria-label="Awaaz"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button></div>
+ <div style="height:5px;margin:4px 16px 0;border-radius:9px;background:var(--cm);overflow:hidden"><i id="pbar" style="display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cd),var(--c));transition:width .5s"></i></div>
+ <div class="stage"><canvas id="fx"></canvas><div id="scene" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.6vh,22px)"></div>
+  <div class="ph" id="phw"><div class="p" id="ph"></div><div class="s" id="sub"></div><div class="cnt" id="cnt"></div></div></div>
+ <div class="bot" id="bot"></div>
+ <div class="sheet" id="intro"><div class="card" id="introC"></div></div>
+ <div class="sheet" id="done"><div class="card" id="doneC"></div></div>
+</div>
+<script>window.SGX={tool:'sukoon'};</script>
+<script src="../app/sgx.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P={wind:'<path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/>',moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',zap:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',fist:'<path d="M7 11V7a2 2 0 0 1 4 0v4M11 10V6a2 2 0 0 1 4 0v5M15 10V7a2 2 0 0 1 4 0v6a8 8 0 0 1-8 8 7 7 0 0 1-7-7v-2a2 2 0 0 1 3-1.7"/>',user:'<circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M7 11l5-2 5 2M9 21l3-6 3 6"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',hand:'<path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7 6 6 0 0 1-5-3l-2.5-4a1.5 1.5 0 0 1 2.5-1.6L8 15"/>',scan:'<path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M3 12h18"/>',fly:'<path d="M12 7v13M12 8C9 3 3 4 4 9c.6 3 4 4 8 3M12 8c3-5 9-4 8 1-.6 3-4 4-8 3M12 13c-3 0-6 2-5 5 1 2 4 1 5-2M12 13c3 0 6 2 5 5-1 2-4 1-5-2"/>',cloud:'<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 8a4.5 4.5 0 0 1 .5 9H7z"/><path d="M9 21l1-2M13 21l1-2"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',check:'<path d="M20 6L9 17l-5-5"/>',play:'<path d="M6 4l14 8-14 8z"/>',pause:'<path d="M7 4h3v16H7zM14 4h3v16h-3z"/>',next:'<path d="M5 4l10 8-10 8zM19 5v14"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+const I=(n,st='')=>`<svg class="i" viewBox="0 0 24 24" style="${st}">${P[n]}</svg>`;
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* storage */
+const KEY='sanx-sukoon';let ST={};try{ST=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){}ST.days=ST.days||[];ST.done=ST.done||{};ST.notes=ST.notes||[];ST.last=ST.last||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(_){}};
+const today=()=>new Date().toLocaleDateString('en-CA');
+function streak(){let n=0;const d=new Date();if(!ST.days.includes(today()))d.setDate(d.getDate()-1);while(ST.days.includes(d.toLocaleDateString('en-CA'))){n++;d.setDate(d.getDate()-1)}return n}
+const total=()=>Object.values(ST.done).reduce((a,b)=>a+b,0);
+/* sound + vibration */
+let VIB=true,SND=true,AC=null,pad=null;
+function ac(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(_){}return AC}
+function bell(f,v=1){if(!SND||!ac())return;const t=AC.currentTime;[1,2.01,3.02].forEach((m,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime([.09,.03,.012][i]*v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+2.4-i*.5);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+2.5)})}
+function tick(){if(!SND||!ac())return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=880;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.15)}
+function padOn(){if(!SND||!ac()||pad)return;const g=AC.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.03,AC.currentTime+3);const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=650;f.connect(g).connect(AC.destination);const os=[130.8,196,261.6].map((fr,i)=>{const o=AC.createOscillator();o.type=i?'sine':'triangle';o.frequency.value=fr;o.detune.value=(i-1)*4;o.connect(f);o.start();return o});pad={g,os}}
+function padOff(){if(!pad)return;const p=pad;pad=null;try{p.g.gain.linearRampToValueAtTime(0,AC.currentTime+1.2);setTimeout(()=>p.os.forEach(o=>o.stop()),1400)}catch(_){}}
+const vib=p=>{if(VIB&&navigator.vibrate)try{navigator.vibrate(p)}catch(_){}};
+$('#tSnd').onclick=()=>{SND=!SND;$('#tSnd').classList.toggle('on',SND);SND&&R.run?padOn():padOff()};
+$('#tVib').onclick=()=>{VIB=!VIB;$('#tVib').classList.toggle('on',VIB);vib(30)};
+/* particles */
+const cv=$('#fx'),cx=cv.getContext('2d');let W=0,Hh=0,PT=[],pull=0,fxOn=false;
+function rs(){const r=devicePixelRatio||1;W=cv.clientWidth;Hh=cv.clientHeight;cv.width=W*r;cv.height=Hh*r;cx.setTransform(r,0,0,r,0,0)}addEventListener('resize',rs);
+const COL=getComputedStyle(document.documentElement).getPropertyValue('--c').trim()||'#743ae8';
+for(let i=0;i<46;i++)PT.push({a:Math.random()*6.28,r:90+Math.random()*190,s:.6+Math.random()*1.8,o:.15+Math.random()*.4,sp:(Math.random()-.5)*.002});
+let dust=[];
+function drawFx(){cx.clearRect(0,0,W,Hh);if(fxOn){const ox=W/2,oy=Hh*.4;cx.fillStyle=COL;PT.forEach(p=>{p.a+=p.sp+.0008;p.r+=pull*.55;if(p.r<70)p.r=260;if(p.r>280)p.r=80;cx.globalAlpha=p.o*(p.r<110?Math.max(0,(p.r-70)/40):1);cx.beginPath();cx.arc(ox+Math.cos(p.a)*p.r,oy+Math.sin(p.a)*p.r*.9,p.s,0,6.28);cx.fill()})}
+ if(dust.length){cx.fillStyle=COL;dust=dust.filter(d=>d.l>0);dust.forEach(d=>{d.vx+=(Math.random()-.5)*.08+.02;d.vy-=.03;d.x+=d.vx;d.y+=d.vy;d.l-=.008;cx.globalAlpha=Math.max(0,d.l);cx.fillRect(d.x,d.y,d.s,d.s)})}cx.globalAlpha=1}
+/* ---------- scenes ---------- */
+const orb=(inner='')=>`<div class="box" style="width:min(74vw,320px)">${inner}<div class="orb" id="orb"><div class="g1"></div><div class="g2"></div><div class="g3"></div><div class="rp"></div><div class="rp"></div><div class="rp"></div></div><div class="num" id="num"></div></div>`;
+const boxTrack=`<svg class="trk" viewBox="0 0 300 300"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--cd)"/><stop offset="1" stop-color="var(--c2)"/></linearGradient><filter id="gl"><feGaussianBlur stdDeviation="4"/></filter></defs><rect class="base" x="14" y="14" width="272" height="272" rx="44"/><rect class="run" id="run" x="14" y="14" width="272" height="272" rx="44" pathLength="400" stroke-dasharray="0 400"/><text class="side" x="150" y="6" text-anchor="middle">SAANS LO</text><text class="side" x="298" y="150" text-anchor="middle" transform="rotate(90 298 150)">ROKO</text><text class="side" x="150" y="301" text-anchor="middle">CHHODO</text><text class="side" x="2" y="150" text-anchor="middle" transform="rotate(-90 2 150)">ROKO</text><circle id="spot" r="9" fill="var(--c)" filter="url(#gl)" opacity=".7"/><circle id="spot2" r="6" fill="#fff" stroke="var(--c)" stroke-width="3"/></svg>`;
+const ringTrack=`<svg class="ring" viewBox="0 0 300 300"><defs><linearGradient id="gr2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--cd)"/><stop offset="1" stop-color="var(--c2)"/></linearGradient></defs><circle class="rb" cx="150" cy="150" r="140"/><circle class="rr" id="rr" cx="150" cy="150" r="140" pathLength="100" stroke-dasharray="0 100"/></svg>`;
+function setOrb(sc,dur,exh){const o=$('#orb');if(!o)return;o.style.transitionDuration=dur+'s';o.style.transform=`scale(${sc})`;o.classList.remove('exh');if(exh){void o.offsetWidth;o.classList.add('exh')}}
+function breath(phs,cyc,track){const steps=[];for(let c=0;c<cyc;c++)phs.forEach(p=>steps.push(Object.assign({},p,{c,s:p.s+` · ${c+1}/${cyc}`})));return steps}
+const SIT=(cls)=>`<svg class="fig2 ${cls}" viewBox="0 0 220 240"><defs><linearGradient id="fg" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="240"><stop offset="0" stop-color="var(--c)"/><stop offset="1" stop-color="var(--cd)"/></linearGradient><radialGradient id="hg" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="var(--c2)"/><stop offset="1" stop-color="var(--c)"/></radialGradient></defs>
+<rect x="44" y="160" width="132" height="16" rx="8" fill="var(--cm)"/><path d="M68 176v46M152 176v46" stroke="var(--cm)" stroke-width="8" stroke-linecap="round"/>
+<g class="tr"><path class="lim" d="M110 92v62"/><g class="hd"><circle cx="110" cy="58" r="25" fill="url(#hg)"/></g><g class="aL"><path class="lim" d="M110 100l-38 36"/></g><g class="aR"><path class="lim" d="M110 100l38 36"/></g></g>
+<path class="lim" d="M110 154l-28 8v52M110 154l28 8v52"/></svg>`;
+const STAND=()=>`<svg class="fig2 a-st" viewBox="0 0 220 260"><defs><linearGradient id="fg" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="240"><stop offset="0" stop-color="var(--c)"/><stop offset="1" stop-color="var(--cd)"/></linearGradient><radialGradient id="hg" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="var(--c2)"/><stop offset="1" stop-color="var(--c)"/></radialGradient></defs><ellipse cx="110" cy="250" rx="60" ry="7" fill="var(--cm)"/><path class="lim" d="M110 92v78M110 100l-52-40M110 100l52-40M110 170l-26 72M110 170l26 72"/><circle cx="110" cy="58" r="25" fill="url(#hg)"/></svg>`;
+const BODY=`<div class="bodyw"><svg class="body" viewBox="0 0 160 360"><defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c2)"/><stop offset="1" stop-color="var(--c)"/></linearGradient></defs>
+<g id="b-face"><circle class="pt" cx="80" cy="34" r="26"/></g>
+<g id="b-shoulders"><path class="pt" d="M50 70h60a18 18 0 0 1 18 14l2 14H30l2-14a18 18 0 0 1 18-14z"/><rect class="pt" x="72" y="58" width="16" height="16" rx="4"/></g>
+<g id="b-chest"><path class="pt" d="M32 100h96l-4 52H36z"/></g>
+<g id="b-belly"><path class="pt" d="M36 154h88l-6 52H42z"/></g>
+<g id="b-hands"><path class="pt" d="M26 86c-8 4-12 14-12 26l-4 70a8 8 0 0 0 16 1l8-66z"/><path class="pt" d="M134 86c8 4 12 14 12 26l4 70a8 8 0 0 1-16 1l-8-66z"/><circle class="pt" cx="17" cy="194" r="10"/><circle class="pt" cx="143" cy="194" r="10"/></g>
+<g id="b-legs"><path class="pt" d="M42 208h36l-2 100a10 10 0 0 1-20 0z"/><path class="pt" d="M82 208h36l-14 100a10 10 0 0 1-20 0z"/></g>
+<g id="b-feet"><ellipse class="pt" cx="64" cy="340" rx="18" ry="10"/><ellipse class="pt" cx="96" cy="340" rx="18" ry="10"/><rect class="pt" x="56" y="312" width="16" height="24" rx="6"/><rect class="pt" x="88" y="312" width="16" height="24" rx="6"/></g>
+</svg><div class="scan" id="scan" style="display:none"></div></div>`;
+function lit(ids,cls='on'){$$('.body .pt').forEach(p=>p.classList.remove('on','tense'));ids.forEach(id=>$$('#b-'+id+' .pt').forEach(p=>{p.classList.add('on');if(cls==='tense')p.classList.add('tense')}))}
+/* ---------- exercises ---------- */
+const EX=[
+{k:'box',no:'01',ic:'wind',n:'DABBA SAANS',t:'4 · 4 · 4 · 4',m:'2 MIN',c:'Kaam ke beech dimaag shaant',d:'4 second saans lo, 4 roko, 4 chhodo, 4 roko. Ek dabbe ki tarah. Dil ki dhadkan dheemi, dimaag saaf.',f:[['2','MINUTE'],['6','CHAKKAR'],['4·4·4·4','SECOND']],fx:1,
+ scene:()=>orb(boxTrack),steps:()=>breath([{n:'SAANS LO',s:'Naak se dheere, pet tak',sec:4,f:392,v:[35],on:()=>setOrb(1,4)},{n:'ROKO',s:'Bas ruke rahiye',sec:4,f:523,v:[12,80,12]},{n:'CHHODO',s:'Muh se dheere, poori hawa bahar',sec:4,f:330,v:[70],on:()=>setOrb(.62,4,1)},{n:'ROKO',s:'Khaali, shaant',sec:4,f:440,v:[12,80,12]}],6),
+ frame:(st,fr,el,T)=>{const cyc=(el%16)/16;const r=$('#run');if(!r)return;r.setAttribute('stroke-dasharray',(cyc*400)+' 400');const p=r.getPointAtLength(cyc*r.getTotalLength());['#spot','#spot2'].forEach(s=>{$(s).setAttribute('cx',p.x);$(s).setAttribute('cy',p.y)})},pullBy:{0:-1,2:1}},
+{k:'478',no:'02',ic:'moon',n:'SHAANT SAANS',t:'4 · 7 · 8',m:'2 MIN',c:'Gussa ya ghabrahat',d:'4 second saans andar, 7 second roko, 8 second dheere bahar. Lambi chhodi hui saans shareer ko "sab theek hai" ka signal deti hai.',f:[['4','CHAKKAR'],['19','SEC / CHAKKAR'],['4·7·8','SECOND']],fx:1,
+ scene:()=>orb(ringTrack),steps:()=>breath([{n:'SAANS LO',s:'Naak se, chupchaap',sec:4,f:392,v:[35],on:()=>setOrb(1,4)},{n:'ROKO',s:'Aaram se rok ke rakhiye',sec:7,f:523,v:[12,80,12]},{n:'CHHODO',s:'Muh se "whoosh", dheere-dheere',sec:8,f:330,v:[90],on:()=>setOrb(.62,8,1)}],4),
+ frame:(st,fr,el)=>{const r=$('#rr');if(r)r.setAttribute('stroke-dasharray',((el%19)/19*100)+' 100')},pullBy:{0:-1,2:1}},
+{k:'sigh',no:'03',ic:'zap',n:'DOUBLE SAANS',t:'2 baar andar · lamba bahar',m:'1 MIN',c:'Sabse tez relief, badi call se pehle',d:'Naak se ek gehri saans, turant ek aur chhoti saans upar se. Phir muh se lambi, dheemi saans bahar. Sirf 1 minute mein farak.',f:[['1','MINUTE'],['6','CHAKKAR'],['2+1','SAANS']],fx:1,
+ scene:()=>orb(ringTrack),steps:()=>breath([{n:'SAANS LO',s:'Naak se gehri saans',sec:2,f:392,v:[30],on:()=>setOrb(.9,2)},{n:'EK AUR',s:'Upar se ek chhoti saans aur',sec:1,f:440,v:[20],on:()=>setOrb(1.06,1)},{n:'LAMBA CHHODO',s:'Muh se dheere, poori hawa bahar',sec:7,f:330,v:[100],on:()=>setOrb(.6,7,1)}],6),
+ frame:(st,fr,el)=>{const r=$('#rr');if(r)r.setAttribute('stroke-dasharray',((el%10)/10*100)+' 100')},pullBy:{0:-1,1:-1,2:1}},
+{k:'pmr',no:'04',ic:'fist',n:'MUSCLE RELAX',t:'Kheencho aur chhodo',m:'2 MIN',c:'Shareer akda hua, kandhe bhaari',d:'Ek-ek hissa 5 second kas ke kheencho, phir ek dum dheela chhod do. Shareer khud seekh jata hai ki "aaram" kaisa lagta hai.',f:[['6','HISSE'],['5','SEC KASO'],['10','SEC CHHODO']],
+ scene:()=>BODY,steps:()=>{const R=[['hands','MUTTHI','Dono mutthi zor se band karo'],['shoulders','KANDHE','Kandhe kaanon tak upar kheencho'],['face','CHEHRA','Aankhein aur jabda kas ke band'],['belly','PET','Pet andar kheench ke tight'],['legs','JAANGHEN','Pair seedhe, jaanghen tight'],['feet','PAIR','Ungliyan neeche mod ke kaso']];const s=[];R.forEach(r=>{s.push({n:'KASO · '+r[1],s:r[2],sec:5,f:523,v:[200],on:()=>lit([r[0]],'tense')});s.push({n:'CHHODO',s:'Ek dum dheela. Aaram ko mehsoos karo.',sec:10,f:330,v:[30],on:()=>lit([r[0]])})});return s}},
+{k:'stretch',no:'05',ic:'user',n:'DESK STRETCH',t:'Kursi par 6 stretch',m:'2 MIN',c:'Lambe samay baithne ki thakaan',d:'Kursi par baithe-baithe 6 aasaan stretch, har ek 20 second. Gardan, kandhe, haath, peeth aur kalaai khul jaate hain.',f:[['6','STRETCH'],['20','SEC HAR EK'],['0','SAAMAN']],
+ scene:()=>`<div id="fgw">${SIT('a-tilt')}</div>`,steps:()=>[['GARDAN JHUKAO','Sir dheere baayein, phir daayein. Jhatka nahi.','a-tilt'],['KANDHE UPAR','Kandhe kaan tak upar, phir dheere neeche.','a-sh'],['HAATH UPAR','Ungliyan jodo, haath sir ke upar kheencho.','a-up'],['PEETH GHUMAO','Baithe-baithe dheere daayein, phir baayein.','a-tw'],['KALAAI GHUMAO','Haath aage, kalaai gol-gol ghumao.','a-wr'],['SEEDHE BAITHO','Peeth seedhi, gehri saans, muskurao.','']].map(s=>({n:s[0],s:s[1],sec:20,f:440,v:[40],on:()=>{$('#fgw').innerHTML=SIT(s[2])}}))},
+{k:'eye',no:'06',ic:'eye',n:'AANKH RESET',t:'20-20-20 + ghumaana',m:'90 SEC',c:'Screen ki thakaan',d:'Bindi ke peeche sirf aankhein ghumaao, sir nahi. Phir palkein jhapkao, door dekho, aur garam hatheli se aankhein dhako.',f:[['6','KADAM'],['90','SECOND'],['20','FEET DOOR']],
+ scene:()=>`<div class="eyeb"><div class="edot" id="ed"></div></div>`,steps:()=>{const path=(fn)=>(fr,el)=>{const d=$('#ed');if(!d)return;const [x,y]=fn(el);d.style.left=x+'%';d.style.top=y+'%'};
+  return [{n:'DAAYEIN · BAAYEIN',s:'Sirf aankhein, sir sthir',sec:15,f:440,v:[30],tick:path(el=>[50+38*Math.sin(el*1.1),50])},{n:'UPAR · NEECHE',s:'Bindi ke saath upar-neeche',sec:15,f:440,v:[30],tick:path(el=>[50,50+36*Math.sin(el*1.1)])},{n:'GOL GHUMAO',s:'Dheere-dheere gol chakkar',sec:15,f:440,v:[30],tick:path(el=>[50+34*Math.cos(el*.9),50+30*Math.sin(el*.9)])},{n:'PALKEIN JHAPKAO',s:'Tez-tez 15 baar',sec:10,f:523,v:[20,60,20,60,20],tick:path(el=>[50,50]),on:()=>{const d=$('#ed');d&&d.animate([{transform:'scaleY(1)'},{transform:'scaleY(.1)'},{transform:'scaleY(1)'}],{duration:500,iterations:20})}},{n:'DOOR DEKHO',s:'Screen chhodo, 20 feet door kisi cheez ko dekho',sec:20,f:392,v:[40],tick:path(el=>[50,50]),on:()=>{const d=$('#ed');d&&(d.style.opacity=.15)}},{n:'HATHELI SE DHAKO',s:'Hatheliyan ragdo, garam karo, aankhon par rakho',sec:15,f:330,v:[60],on:()=>{const d=$('#ed');d&&(d.style.opacity=0)}}]}},
+{k:'ground',no:'07',ic:'hand',n:'5-4-3-2-1',t:'Dekho · chhuo · suno',m:'2 MIN',c:'Jab mann bahut bhaage',d:'Aas-paas ki cheezon par dhyaan le jaakar mann ko "abhi aur yahin" le aao. Har cheez par ek tap.',f:[['5','KADAM'],['15','CHEEZEIN'],['2','MINUTE']],custom:'ground'},
+{k:'scan',no:'08',ic:'scan',n:'BODY SCAN',t:'Sir se pair tak roshni',m:'2 MIN',c:'Din ke ant mein halkapan',d:'Roshni sir se pair tak dheere chalegi. Jahan roshni ho, wahan dhyaan le jaao aur us hisse ko dheela chhodo.',f:[['8','HISSE'],['2','MINUTE'],['1','SAANS / HISSA']],
+ scene:()=>BODY,steps:()=>{const R=[['face','SIR AUR CHEHRA','Maatha dheela, jabda dheela'],['shoulders','GARDAN AUR KANDHE','Kandhe neeche girne do'],['hands','HAATH','Ungliyan dheeli, haath bhaari'],['chest','SEENA','Saans ko aate-jaate dekho'],['belly','PET','Pet naram, dheela'],['legs','PAIR','Jaanghen aur ghutne dheele'],['feet','TALVE','Zameen ko mehsoos karo'],['face,shoulders,chest,belly,hands,legs,feet','POORA SHAREER','Poora shareer ek saath, halka']];
+  return R.map((r,i)=>({n:r[1],s:r[2],sec:14,f:392+i*12,v:[30],on:()=>{lit(r[0].split(','));const sc=$('#scan');if(sc){sc.style.display='block'}},tick:(fr)=>{const sc=$('#scan');if(sc)sc.style.top=((i+fr)/R.length*100-6)+'%'}}))}},
+{k:'fly',no:'09',ic:'fly',n:'TITLI THAPKI',t:'Baari-baari thapki',m:'1 MIN',c:'Achanak dar ya bechaini',d:'Haath cross karke apne kandhon par rakho, jaise titli. Jo pankh chamke, us taraf ke haath se halki thapki do. Dheere aur baari-baari.',f:[['60','SECOND'],['2','PANKH'],['0','SOCHNA']],
+ scene:()=>`<div class="wings"><div class="wing" id="wl">BAAYAN</div><div class="wing r" id="wr">DAAYAN</div></div>`,steps:()=>[{n:'THAPKI DO',s:'Chamakte pankh ki taraf, halki thapki',sec:60,f:392,v:[20],tick:(fr,el)=>{const k=Math.floor(el/1.2);if(k!==R.k2){R.k2=k;const l=k%2===0;$('#wl')&&$('#wl').classList.toggle('on',l);$('#wr')&&$('#wr').classList.toggle('on',!l);vib(35);tick()}}}]},
+{k:'worry',no:'10',ic:'cloud',n:'CHINTA MITAO',t:'Likho aur udaa do',m:'1 MIN',c:'Ek hi baat dimaag mein ghoom rahi ho',d:'Jo baat pareshan kar rahi hai, ek line mein likho. Phir use dhuan bana kar udaa do. Likhne se dimaag ka bojh kaagaz par utar jata hai.',f:[['1','LINE'],['1','MINUTE'],['0','SAVE NAHI']],custom:'worry'},
+{k:'power',no:'★',ic:'bolt',n:'POWER POSE',t:'Bonus · meeting se pehle',m:'2 MIN',c:'Aatma-vishwas chahiye',bon:1,d:'Seedhe khade ho, haath upar, seena khula. 6 lines dohraao. Badi meeting ya call se pehle 2 minute.',f:[['2','MINUTE'],['6','LINES'],['1','POSE']],
+ scene:()=>`${STAND()}<div class="aff" id="aff"></div>`,steps:()=>[{n:'SEEDHE KHADE HO',s:'Pair kandhe jitne door, haath upar',sec:15,f:392,v:[40],on:()=>{$('#aff').textContent=''}}].concat(['Main taiyaar hoon.','Maine ye pehle bhi kiya hai.','Mera kaam logon ki madad karta hai.','Main shaant hoon, dimaag saaf hai.','Aaj ka din mera hai.','Main jeet ke liye khada hoon.'].map(a=>({n:'DOHRAAO',s:'Dheere, mann mein ya zor se',sec:16,f:523,v:[30],on:()=>{$('#aff').textContent='"'+a+'"'}})))},
+{k:'thanks',no:'★',ic:'heart',n:'SHUKRIYA NOTE',t:'Bonus · din ka ant',m:'1 MIN',c:'Din ko achhe note par khatam karo',bon:1,d:'Aaj ki 3 achhi baatein likho. Chhoti bhi chalegi. Ye aapke phone mein hi save rehti hain.',f:[['3','BAATEIN'],['1','MINUTE'],['100%','PRIVATE']],custom:'thanks'}];
+const SCI={"box": [3, "Stanford (2023) ki study: roz 5 minute saans ki exercise se mood behtar hua aur anxiety ghati."], "478": [2, "Lambi saans chhodna shareer ko shaant karta hai (Stanford 2023). Is khaas ginti par alag research kam hai."], "sigh": [3, "Stanford (2023): lambi saans chhodne wali \"cyclic sighing\" ne mood ko meditation se bhi zyada behtar kiya."], "pmr": [3, "Systematic review (2024): stress, anxiety aur udaasi kam karne mein kaargar paaya gaya."], "stretch": [2, "Office workers par study: 4 hafte niyamit stretching se gardan aur kandhe ka dard kam hua."], "eye": [2, "Aston University (2022): 20-20-20 se aankhon ka sookhapan aur thakaan kam hui."], "ground": [1, "Therapist ki aam technique. Is par alag research kam hai, par mann ko \"abhi\" par laane mein madad karti hai."], "scan": [1, "Mindfulness programs ka hissa. Akeli is exercise par research kam hai."], "fly": [1, "EMDR therapy se aayi technique. Shuruaati research mein emotion sambhalne mein madad ke sanket."], "worry": [3, "Science journal (2011): bade test se pehle chinta likhne se ghabrahat ka bura asar kam hua."], "power": [0, "Research: khada hone se taakatwar mehsoos hota hai. Hormone badalne ka daava sabit nahi hua."], "thanks": [2, "25 studies ka meta-analysis: khushi aur santushti par chhota par pakka asar."]};
+const LV=['AATMA-VISHWAS KE LIYE','SHURUAATI SABOOT','THEEK SABOOT','MAZBOOT SABOOT'];
+const sciH=k=>{const v=SCI[k];if(!v)return '';return `<div class="sci"><div class="sh"><span class="L">SCIENCE KYA KEHTA HAI</span><span class="lv l${v[0]}">${[1,2,3].map(n=>`<i class="${n<=v[0]?'on':''}"></i>`).join('')}${LV[v[0]]}</span></div><p>${v[1]}</p></div>`};
+const MOODS=[['😫','Bahut tension','box'],['😤','Gussa','478'],['📞','Badi call aane wali','sigh'],['😣','Shareer akda','pmr'],['🪑','Baith-baith thak gaya','stretch'],['👀','Aankhein thaki','eye'],['🤯','Mann bhaag raha','ground'],['🌙','Din khatam','scan'],['😰','Bechaini','fly'],['🔁','Ek hi chinta','worry']];
+/* ---------- home ---------- */
+function home(){document.body.className='home';$('#pl').classList.remove('on');document.body.classList.remove('pl');
+ const tdy=today();
+ $('#hm').innerHTML=`<section class="hhero"><div class="orbm"></div><span class="L" style="color:var(--c)">SANX SUKOON · SIRF 2 MINUTE</span><h1>THODA<br>SUKOON</h1><p>Business ki bhaag-daud mein ek chhota break. Ek exercise chuno, phone ke saath karo, aur taaza dimaag se wapas kaam par.</p>
+ <div class="hst"><div><b>${streak()}</b><small>DIN STREAK</small></div><div><b>${total()}</b><small>KUL SESSION</small></div><div><b>${Object.keys(ST.last).filter(k=>ST.last[k]===tdy).length}</b><small>AAJ KIYE</small></div></div></section>
+ <div class="sec2"><span class="L">AAJ MANN KAISA HAI?</span></div>
+ <div class="mrow">${MOODS.map((m,i)=>`<button data-m="${i}"><span>${m[0]}</span>${m[1]}</button>`).join('')}</div><div class="sugg" id="sugg"></div>
+ <div class="sec2"><span class="L">10 SUKOON EXERCISE</span></div>
+ <div class="exg">${EX.filter(x=>!x.bon).map((x,i)=>card(x,i)).join('')}</div>
+ <div class="sec2"><span class="L">BONUS</span></div>
+ <div class="exg">${EX.filter(x=>x.bon).map((x,i)=>card(x,i)).join('')}</div>
+ <p class="hnote">Ye aaram ke liye halki exercises hain, ilaaj nahi. Agar tension ya takleef bahut zyada ho to doctor ya apno se baat karein.<br>Sanx is human and can make mistakes.</p>`;
+ $$('.mrow button').forEach(b=>b.onclick=()=>{$$('.mrow button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const m=MOODS[+b.dataset.m],x=EX.find(z=>z.k===m[2]);const g=$('#sugg');g.innerHTML=`<p><b>${m[1]}?</b><br>${x.n} kijiye · ${x.m.toLowerCase()}</p><button>SHURU ›</button>`;g.classList.add('on');g.querySelector('button').onclick=()=>open(x.k)});
+ $$('.xc').forEach(b=>b.onclick=()=>open(b.dataset.k));scrollTo(0,0)}
+function card(x,i){const dn=ST.last[x.k]===today();return `<button class="xc ${x.bon?'bon':''} ${dn?'done':''}" data-k="${x.k}" style="animation-delay:${i*.04}s"><span class="no">${x.no}</span><div class="ic">${I(x.ic)}</div><b>${x.n}</b><p>${x.c}</p><span class="tm">${I('clock','width:12px;height:12px')}${x.m}</span><span class="ok">${I('check')}</span></button>`}
+/* ---------- runner ---------- */
+const R={run:false,paused:false,t0:0,pa:0,pf:0,steps:[],ix:-1,ls:-1,x:null,m1:0,k2:-1,tot:0};
+function open(k){const x=EX.find(z=>z.k===k);R.x=x;R.run=false;padOff();document.body.className='pl';$('#pl').classList.add('on');
+ $('#pT').textContent=x.n;$('#pS').textContent=x.t;$('#pbar').style.width='0';$('#scene').innerHTML='';$('#ph').textContent='';$('#sub').textContent='';$('#cnt').textContent='';$('#bot').innerHTML='';$('#done').classList.remove('on');
+ fxOn=!!x.fx;requestAnimationFrame(rs);
+ if(!x.custom)$('#scene').innerHTML=x.scene();if(x.k==='box'||x.k==='478'||x.k==='sigh'){setOrb(.62,.01)}
+ R.m1=0;$('#introC').innerHTML=`<span class="L">SANX SUKOON · ${x.no==='★'?'BONUS':x.no}</span><h1>${x.n.replace(' ','<br>')}</h1><p>${x.d}</p><div class="facts">${x.f.map(f=>`<div><b>${f[0]}</b><small>${f[1]}</small></div>`).join('')}</div>${sciH(x.k)}<span class="L" style="color:var(--mut)">ABHI MANN KAISA HAI?</span><div class="mood" id="m1"><button data-v="1"><span>😫</span>Bahut tension</button><button data-v="2"><span>😕</span>Thoda bhaari</button><button data-v="3"><span>🙂</span>Theek</button></div><button class="btn p" id="bGo">${I('play')}SHURU KARO</button><p class="note">${x.custom?'Apni raftaar se kijiye, koi jaldi nahi.':'Aankh band karke bhi chalega: har badlav par phone halka vibrate karega aur ghanti bajegi.'}</p>`;
+ moods('#m1',v=>R.m1=v);$('#bGo').onclick=()=>{ac();x.custom?custom(x):start()};$('#intro').classList.add('on')}
+$('#pBack').onclick=()=>{R.run=false;padOff();$('#intro').classList.remove('on');$('#done').classList.remove('on');dust=[];home()};
+function start(){const x=R.x;$('#intro').classList.remove('on');$('#done').classList.remove('on');if(!x.custom){$('#scene').innerHTML=x.scene();if(x.fx)setOrb(.62,.01)}
+ R.steps=x.steps();R.tot=R.steps.reduce((a,s)=>a+s.sec,0);R.ix=-1;R.ls=-1;R.k2=-1;R.paused=false;R.pf=0;R.t0=performance.now()+700;R.run=true;$('#ph').textContent='TAIYAAR';$('#sub').textContent='Shuru ho raha hai…';padOn();
+ $('#bot').innerHTML=`<button class="btn s" id="bPause">${I('pause')}RUKO</button><button class="btn s" id="bNext">${I('next')}AAGE</button><button class="btn p" id="bEnd">${I('check')}BAS</button>`;
+ $('#bPause').onclick=()=>{R.paused=!R.paused;if(R.paused){R.pa=performance.now();$('#bPause').innerHTML=I('play')+'CHALU';padOff()}else{R.pf+=performance.now()-R.pa;$('#bPause').innerHTML=I('pause')+'RUKO';padOn()}};
+ $('#bNext').onclick=()=>{if(!R.run||R.ix<0)return;const end=R.steps.slice(0,R.ix+1).reduce((a,s)=>a+s.sec,0);const el=(performance.now()-R.t0-R.pf)/1000;R.t0-=(end-el)*1000};
+ $('#bEnd').onclick=()=>finish(true)}
+function loop(now){requestAnimationFrame(loop);drawFx();if(!R.run||R.paused)return;const el=(now-R.t0-R.pf)/1000;if(el<0)return;if(el>=R.tot){finish();return}
+ let a=0,i=0;for(;i<R.steps.length;i++){if(el<a+R.steps[i].sec)break;a+=R.steps[i].sec}const s=R.steps[i],fr=(el-a)/s.sec;
+ if(i!==R.ix){R.ix=i;$('#ph').textContent=s.n;$('#sub').textContent=s.s;s.on&&s.on();bell(s.f||440);vib(s.v||[30]);pull=/CHHODO/.test(s.n)?1:/SAANS LO|EK AUR/.test(s.n)?-1:0}
+ s.tick&&s.tick(fr,el-a);R.x.frame&&R.x.frame(null,fr,el);
+ const left=Math.ceil(s.sec-(el-a));if(left!==R.ls){R.ls=left;if($('#num'))$('#num').textContent=left;else $('#cnt').textContent=left}
+ $('#pbar').style.width=(el/R.tot*100)+'%'}
+requestAnimationFrame(loop);
+function finish(early){const x=R.x;const el=Math.max(0,Math.min(R.tot,(performance.now()-R.t0-R.pf)/1000));R.run=false;padOff();
+ bell(523);setTimeout(()=>bell(659),300);setTimeout(()=>bell(784),600);vib([30,60,30,60,60]);$('#pbar').style.width='100%';
+ $('#ph').textContent='SHABAASH';$('#sub').textContent='';$('#cnt').textContent='';if($('#num'))$('#num').textContent='';if(x.fx)setOrb(.8,1.2);
+ logDone(x.k);const sec=Math.round(early?el:R.tot);showDone(x,sec)}
+function logDone(k){if(!ST.days.includes(today()))ST.days.push(today());ST.days=ST.days.slice(-180);ST.done[k]=(ST.done[k]||0)+1;ST.last[k]=today();save()}
+function showDone(x,sec){$('#doneC').innerHTML=`<span class="L">SESSION POORA · ${x.n}</span><div class="big"><b>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</b><span>MINUTE<br>APNE LIYE</span></div>
+ <span class="L" style="color:var(--mut)">AB MANN KAISA HAI?</span><div class="mood" id="m2"><button data-v="1"><span>😫</span>Abhi bhi</button><button data-v="2"><span>😌</span>Halka</button><button data-v="3"><span>😊</span>Bahut achha</button></div><div class="delta" id="delta" style="display:none"></div>
+ <div class="facts"><div><b>${streak()}</b><small>DIN STREAK</small></div><div><b>${total()}</b><small>KUL SESSION</small></div><div><b>${ST.done[x.k]}</b><small>YE EXERCISE</small></div></div>
+ <div style="display:flex;gap:10px"><button class="btn s" id="bAgain" style="flex:1;justify-content:center">PHIR SE</button><button class="btn p" id="bHome" style="flex:1;justify-content:center">AUR EXERCISE</button></div><p class="note">Ye aaram ke liye hai, ilaaj nahi. · Sanx is human and can make mistakes.</p>`;
+ moods('#m2',v=>{const d=$('#delta');d.style.display='flex';d.innerHTML=v>=2?'<span>🌿</span><div><b>Farak mehsoos hua.</b> Kal bhi isi samay 2 minute nikaaliye, streak bani rahegi.</div>':'<span>🤍</span><div><b>Koi baat nahi.</b> Ek aur chakkar, ya Muscle Relax try kijiye.</div>'});
+ $('#bAgain').onclick=()=>x.custom?custom(x):start();$('#bHome').onclick=()=>{$('#done').classList.remove('on');home()};setTimeout(()=>$('#done').classList.add('on'),700)}
+function moods(id,cb){$$(id+' button').forEach(b=>b.onclick=()=>{$$(id+' button').forEach(z=>z.classList.remove('on'));b.classList.add('on');cb(+b.dataset.v)})}
+/* ---------- interactive exercises ---------- */
+function custom(x){$('#done').classList.remove('on');$('#intro').classList.remove('on');const t0=performance.now();const sc=$('#scene');$('#cnt').textContent='';
+ if(x.k==='ground'){const G=[[5,'DEKHO','Aas-paas ki 5 cheezein dekhiye. Har ek par tap.'],[4,'CHHUO','4 cheezein chhuiye: mez, kapda, kursi, phone.'],[3,'SUNO','3 awaazein suniye, dhyaan se.'],[2,'SOONGHO','2 khushboo mehsoos kijiye.'],[1,'SWAAD','1 swaad. Ek ghoont paani bhi chalega.']];let i=0;
+  const show=()=>{const g=G[i];$('#pbar').style.width=(i/G.length*100)+'%';sc.innerHTML=`<div class="bignum">${g[0]}</div><div class="chips2">${Array.from({length:g[0]},(_,j)=>`<button>${j+1}</button>`).join('')}</div>`;$('#ph').textContent=g[1];$('#sub').textContent=g[2];bell(440+i*40);vib([30]);
+   let c=0;$$('.chips2 button').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;b.classList.add('on');c++;tick();vib(20);if(c===g[0]){bell(660,.7);setTimeout(()=>{i++;i>=G.length?end():show()},650)}})};
+  const end=()=>{bell(523);setTimeout(()=>bell(784),300);logDone(x.k);$('#pbar').style.width='100%';showDone(x,Math.round((performance.now()-t0)/1000))};
+  show();$('#bot').innerHTML=`<button class="btn s" id="bN">${I('next')}AAGE</button>`;$('#bN').onclick=()=>{i++;i>=G.length?end():show()};return}
+ if(x.k==='worry'){sc.innerHTML=`<div class="wbox"><textarea id="wt" maxlength="160" placeholder="Jaise: Kal ka payment nahi aaya to kya hoga…"></textarea><div class="err" id="we"></div></div>`;$('#ph').textContent='LIKHO';$('#sub').textContent='Jo baat ghoom rahi hai, ek line mein. Ye kahin save nahi hoga.';
+  $('#bot').innerHTML=`<button class="btn p" id="bW">${I('cloud')}UDAA DO</button>`;
+  $('#bW').onclick=()=>{const ta=$('#wt'),v=ta.value.trim();if(!v){$('#we').textContent='Pehle ek line likhiye';ta.focus();return}$('#we').textContent='';
+   const r=ta.getBoundingClientRect(),cr=cv.getBoundingClientRect();const oc=document.createElement('canvas'),w=Math.round(r.width),h=Math.round(r.height);oc.width=w;oc.height=h;const o=oc.getContext('2d');o.fillStyle='#000';o.font='500 17px sans-serif';
+   const words=v.split(' ');let line='',y=30;words.forEach(wd=>{if(o.measureText(line+wd).width>w-32){o.fillText(line,16,y);line='';y+=25}line+=wd+' '});o.fillText(line,16,y);
+   const d=o.getImageData(0,0,w,h).data;for(let yy=0;yy<h;yy+=2)for(let xx=0;xx<w;xx+=2)if(d[(yy*w+xx)*4+3]>120)dust.push({x:r.left-cr.left+xx,y:r.top-cr.top+yy,vx:(Math.random()-.3)*.6,vy:-Math.random()*.6,l:1+Math.random()*.6,s:2});
+   ta.style.transition='opacity .4s';ta.style.color='transparent';ta.value='';vib([60,40,120]);bell(330);setTimeout(()=>bell(523,.6),500);$('#ph').textContent='UD GAYI';$('#sub').textContent='Ye chinta abhi ke liye yahin chhod di. Ab ek gehri saans lo.';$('#bot').innerHTML='';
+   setTimeout(()=>{logDone(x.k);showDone(x,Math.round((performance.now()-t0)/1000))},3600)};return}
+ if(x.k==='thanks'){const old=ST.notes.slice(-5).reverse();sc.innerHTML=`<div class="gtx"><textarea id="g1" placeholder="1. Aaj achha hua ki…"></textarea><textarea id="g2" placeholder="2. Main shukraguzaar hoon…"></textarea><textarea id="g3" placeholder="3. Kal ke liye ek achhi baat…"></textarea><div class="err" id="ge"></div></div>${old.length?`<div class="olds"><span class="L" style="color:var(--mut)">PICHHLI BAATEIN</span>${old.map(n=>`<div><b>${n.d}</b><br>${n.t.map(e).join(' · ')}</div>`).join('')}</div>`:''}`;
+  $('#ph').textContent='3 ACHHI BAATEIN';$('#sub').textContent='Chhoti ya badi, koi bhi.';$('#bot').innerHTML=`<button class="btn p" id="bS">${I('heart')}SAVE KARO</button>`;
+  $('#bS').onclick=()=>{const t=['#g1','#g2','#g3'].map(s=>$(s).value.trim()).filter(Boolean);if(!t.length){$('#ge').textContent='Kam se kam ek baat likhiye';$('#g1').focus();return}ST.notes.push({d:today(),t});ST.notes=ST.notes.slice(-60);bell(523);setTimeout(()=>bell(784),300);logDone(x.k);showDone(x,Math.round((performance.now()-t0)/1000))}}}
+home();
+</script>
+</body>
+</html>

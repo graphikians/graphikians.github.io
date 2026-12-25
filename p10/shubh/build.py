@@ -12,14 +12,14 @@ for app, cfg in cb.APPS.items():
     out = os.path.join(ROOT, app, page); os.makedirs(os.path.dirname(out), exist_ok=True); open(out, 'w', encoding='utf-8').write(html); print(app, '->', page)
 
 # apps.json: every built client app (the Upload & Live page reads it, so a new app gets LIVE KARO by itself)
-import json, re
+import json, re, html
 NICE = {'classic-curves': 'The Classic Curves', 'sanx-graphikians': 'SANX'}
 apps = []
 for app in cb.APPS:
     idx = os.path.join(ROOT, app, 'index.html')
     if not os.path.exists(idx): continue
     m = re.search(r'<title>([^<]*)', open(idx, encoding='utf-8').read())
-    name = NICE.get(app) or (m.group(1).split('·')[0].split('|')[0].strip() if m else app)
+    name = NICE.get(app) or (html.unescape(m.group(1)).split('·')[0].split('|')[0].strip() if m else app)
     logo = next((p for p in [f'{app}/app/img/logo.webp', f'{app}/assets/img/CC.png', f'{app}/app/img/logo.png'] if os.path.exists(os.path.join(ROOT, p))), None)
     apps.append({'app': app, 'name': name, 'logo': logo})
 json.dump(apps, open(os.path.join(HERE, 'apps.json'), 'w'), ensure_ascii=False, indent=1)

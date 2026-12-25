@@ -53,6 +53,36 @@ APPS = {
   'helper': '',
   'homeBtn': True, 'h1': '.64', 'tabs': '.86',
  },
+ 'gradsmart-international': {
+  'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
+  'color': '#005BB4', 'ink': '#0B0C2A', 'paper': '#fff', 'hero': 'linear-gradient(135deg,#010269,#06308f 60%,#005BB4)', 'theme': '#ffffff',
+  'fonts': '@font-face{font-family:H;src:url(../app/fonts/RHD-900.woff2) format("woff2");font-display:block}'
+           '@font-face{font-family:L;src:url(../app/fonts/RHT-700.woff2) format("woff2");font-weight:600}'
+           '@font-face{font-family:B;src:url(../app/fonts/RHT-500.woff2) format("woff2");font-weight:400 500}'
+           '@font-face{font-family:B;src:url(../app/fonts/RHT-700.woff2) format("woff2");font-weight:600 800}',
+  'helper': "<script>window.SGX={tool:'connectors'};</script>\n<script src=\"../app/sgx.js\"></script>",
+  'homeBtn': False, 'h1': '.72', 'tabs': '.86',
+ },
+ 'himsagar-travels': {
+  'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
+  'color': '#3A3085', 'ink': '#16133A', 'paper': '#fff', 'hero': 'linear-gradient(135deg,#251d63,#3A3085 60%,#5a4fb0)', 'theme': '#ffffff',
+  'fonts': '@font-face{font-family:H;src:url(../app/fonts/AlfaSlab-400.woff2) format("woff2");font-display:block}'
+           '@font-face{font-family:L;src:url(../app/fonts/Mulish-800.woff2) format("woff2");font-weight:600}'
+           '@font-face{font-family:B;src:url(../app/fonts/Mulish-500.woff2) format("woff2");font-weight:400 500}'
+           '@font-face{font-family:B;src:url(../app/fonts/Mulish-800.woff2) format("woff2");font-weight:600 800}',
+  'helper': "<script>window.SGX={tool:'connectors'};</script>\n<script src=\"../app/sgx.js\"></script>",
+  'homeBtn': False, 'h1': '.66', 'tabs': '.86',
+ },
+ 'credit-aims': {
+  'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
+  'color': '#004AAD', 'ink': '#0A1830', 'paper': '#fff', 'hero': 'linear-gradient(135deg,#00347d,#004AAD 60%,#3D7DD8)', 'theme': '#ffffff',
+  'fonts': '@font-face{font-family:H;src:url(../app/fonts/Spartan-800.woff2) format("woff2");font-display:block}'
+           '@font-face{font-family:L;src:url(../app/fonts/Albert-800.woff2) format("woff2");font-weight:600}'
+           '@font-face{font-family:B;src:url(../app/fonts/Albert-500.woff2) format("woff2");font-weight:400 500}'
+           '@font-face{font-family:B;src:url(../app/fonts/Albert-700.woff2) format("woff2");font-weight:600 800}',
+  'helper': "<script>window.SGX={tool:'connectors'};</script>\n<script src=\"../app/sgx.js\"></script>",
+  'homeBtn': False, 'h1': '.8', 'tabs': '.86',
+ },
  'sanx-graphikians': {
   'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
   'color': '#743ae8', 'ink': '#1d1430', 'paper': '#fff', 'hero': 'linear-gradient(135deg,#743ae8,#9a6df5)', 'theme': '#ffffff',
