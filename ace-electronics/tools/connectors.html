@@ -145,6 +145,19 @@ button,a{font:inherit;cursor:pointer}
 .t.on{opacity:1;transform:translate(-50%,0)}
 .cel{position:fixed;inset:0;pointer-events:none;z-index:25}
 @media (max-width:380px){.ac{grid-template-columns:1fr 1fr}.ac .bw{grid-column:1/-1}.seg button{font-size:12px}}
+
+.whochip{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;padding:6px 12px 6px 6px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font:700 12px B,sans-serif;cursor:pointer}
+.whochip img,.whochip span.i{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#fff;color:var(--c);display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.whochip em{font-style:normal;opacity:.75;font-weight:600}.whochip i{font-style:normal;opacity:.8}
+.whoov{position:fixed;inset:0;z-index:99;background:rgba(10,10,20,.6);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px}
+.whoov[hidden]{display:none}
+.whobox{background:var(--paper,#fff);color:var(--ink);border-radius:22px;padding:24px 20px 18px;width:100%;max-width:420px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.whobox .lb{color:var(--c);letter-spacing:.2em;font-size:11px}.whobox h2{font-size:30px;margin:6px 0 8px}.whobox p{font:500 14px/1.5 B,sans-serif;opacity:.8;margin:0 0 16px}
+.whol{display:grid;gap:10px}.whol button{display:flex;align-items:center;gap:14px;text-align:left;padding:12px;border-radius:16px;border:2px solid rgba(0,0,0,.08);background:#fff;cursor:pointer;font:inherit;color:inherit}
+.whol button:hover,.whol button:focus{border-color:var(--c)}
+.whol img,.whol span.i{width:58px;height:58px;border-radius:50%;object-fit:cover;flex:none;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font:800 22px B,sans-serif}
+.whol b{display:block;font:800 17px B,sans-serif}.whol small{display:block;font:700 11px B,sans-serif;letter-spacing:.14em;color:var(--c);margin-top:3px;text-transform:uppercase}
+.whobox>small{display:block;margin-top:12px;font:500 12px B,sans-serif;opacity:.6}
 </style>
 </head>
 <body>
@@ -154,6 +167,7 @@ button,a{font:inherit;cursor:pointer}
   <a class="home" id="homeBtn" href="../index.html" hidden>‹ Home</a>
   <div class="brand lb"><i></i>SANX CONNECTORS · <span id="dTop">ROZ KE 10</span></div>
   <h1 class="an">AAPKA ASK,<br><em>UNKA DARWAZA</em></h1>
+  <button class="whochip" id="whoChip" hidden></button>
   <p id="hSub">Roz 10 connectors — kaunsa SANX client aapki Specific Ask poori karwa sakta hai.</p>
   <div class="stack" id="stack"></div>
   <div class="kp"><div><b id="kDay">–</b><span>DAY</span></div><div><b id="kDone">0/10</b><span>AAJ CONNECT</span></div><div><b id="kPeople">0</b><span>CONNECTORS</span></div></div>
@@ -165,6 +179,7 @@ button,a{font:inherit;cursor:pointer}
  <p class="ft"><b>SANX CONNECTORS</b> · Designed &amp; Developed by SANX</p>
 </div>
 <div class="t" id="t"></div>
+<div class="whoov" id="whoOv" hidden><div class="whobox"><div class="lb">SANX CONNECTORS</div><h2 class="an">AAP KAUN HO?</h2><p>Is app mein do log hain. Apna naam chuno — aapko sirf aapke group ke connectors aur asks dikhenge.</p><div class="whol" id="whoL"></div><small>Baad mein upar wale naam par tap karke badal sakte ho.</small></div></div>
 <script>window.SGX={tool:'connectors'};</script>
 <script src="../app/sgx.js"></script>
 <script>
@@ -187,7 +202,8 @@ const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
 const fmt=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}).toUpperCase();
 const link='<svg class="ln" viewBox="0 0 100 14" preserveAspectRatio="none"><path d="M0 7 H100"/></svg>';
-let D=null,day=0,tab='today',st=LS.g('st',{}),gdone=new Set(LS.g('gdone',[])),tm=LS.g('tm',{});
+let D=null,day=0,tab='today',WHO=0,st=LS.g('st',{}),gdone=new Set(LS.g('gdone',[])),tm=LS.g('tm',{});
+const SK=k=>WHO?k+'.v'+WHO:k;   // per-person progress (first person keeps the old keys)
 if(HOMEBTN)$('#homeBtn').hidden=false;
 const STEPS=['INTRO MAANGA','INTRO MILA','MEETING HUI','KAAM MILA'];
 
@@ -202,6 +218,9 @@ async function load(){
  try{const r=await fetch(UP+'connectors.json',{cache:'no-store'});if(!r.ok)throw 0;D=await r.json();LS.s('cache',D)}catch(_){D=LS.g('cache',null)}
  if(!D){$('#main').innerHTML='<div class="empty"><div class="an">THODA INTERNET CHAHIYE</div>Pehli baar Connectors kholne ke liye internet on kijiye. Uske baad offline bhi chalega.</div>';return}
  D.per=D.per||10;
+ if(D.views&&D.views.length>1){const w=LS.g('who',null);if(w===null||!D.views[w]){pickWho();return}useView(w)}
+ setup()}
+function setup(){
  const now=new Date();now.setHours(0,0,0,0);
  day=Math.max(0,Math.round((now-pd(D.start))/864e5));
  D.ME={n:D.me.n,co:D.me.co,cat:D.me.cat,f:D.me.f,col:D.me.col,why:D.me.why||{},ph:D.me.ph,call:first(D.me.n),me:1};
@@ -214,6 +233,12 @@ async function load(){
  $('#wallT').innerHTML=`<b>Sirf SANX clients</b> · sirf aapka <b>${e(g)}</b> group · competitor kabhi nahi.`;
  render();
 }
+function useView(i){const V=D.views[i];WHO=i;D.me=V.me;D.people=V.people||{};D.cards=V.cards||[];D.give=V.give||[];D.teams=V.teams||[];
+ st=LS.g(SK('st'),{});gdone=new Set(LS.g(SK('gdone'),[]));tm=LS.g(SK('tm'),{});
+ const c=$('#whoChip');c.hidden=false;c.innerHTML=`${V.me.f?`<img src="${e(V.me.f)}" alt="">`:`<span class="i">${e(first(V.me.n).charAt(0))}</span>`}${e(first(V.me.n))} <em>· ${e((V.me.g||[]).join(' + '))}</em> <i>⇄</i>`}
+function pickWho(){const o=$('#whoOv');$('#whoL').innerHTML=D.views.map((V,i)=>`<button data-w="${i}">${V.me.f?`<img src="${e(V.me.f)}" alt="">`:`<span class="i">${e(first(V.me.n).charAt(0))}</span>`}<span><b>${e(V.me.n)}</b><small>${e(V.me.ch||(V.me.g||[]).join(' + '))}</small></span></button>`).join('');
+ o.hidden=false;o.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const w=+b.dataset.w;LS.s('who',w);o.hidden=true;useView(w);tab='today';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='today'));setup()})}
+document.addEventListener('click',ev=>{if(ev.target.closest('#whoChip')&&D&&D.views)pickWho()});
 const sec=s=>(D.sec||{})[s]||s;
 const myCards=()=>dayOf(D.cards,D.per,kC);
 const myGive=()=>dayOf(D.give,D.per,kG);
@@ -320,7 +345,7 @@ const msgT=(x,m)=>{const M=team(x);return `Namaste ${m.call||first(m.n)} 🙏\nM
 async function cp(t){try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy')}catch(__){}a.remove()}}
 function burst(){const c=document.createElement('canvas');c.className='cel';c.width=innerWidth;c.height=innerHeight;document.body.append(c);const g=c.getContext('2d'),col=getComputedStyle(document.body).getPropertyValue('--c').trim()||'#888';const P=[...Array(90)].map(()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,r:Math.random()*5+3,c:Math.random()<.5?col:'#1f9d63',a:Math.random()*6}));let f=0;(function s(){g.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.r,-p.r/2,p.r*2,p.r);g.restore()});if(++f<110)requestAnimationFrame(s);else c.remove()})()}
 function report(){if(!SCORE)return;clearTimeout(report.t);report.t=setTimeout(()=>{try{const v=Object.values(st),n=j=>v.filter(x=>x>=j).length;fetch(SCORE.replace(/\/$/,'')+'/r',{method:'POST',keepalive:true,headers:{'content-type':'text/plain'},body:JSON.stringify({c:CLIENT,s:[n(1),n(2),n(3),n(4)],g:gdone.size,t:Object.keys(tm).length})}).catch(()=>{})}catch(_){}} ,2500)}
-function saveAll(){LS.s('st',st);LS.s('gdone',[...gdone]);LS.s('tm',tm);const h=LS.g('hist',{});h[ymd(new Date())]=1;LS.s('hist',h);report()}
+function saveAll(){LS.s(SK('st'),st);LS.s(SK('gdone'),[...gdone]);LS.s(SK('tm'),tm);const h=LS.g('hist',{});h[ymd(new Date())]=1;LS.s('hist',h);report()}
 function allDone(){const a=[...myCards().map(x=>stepOf(x.k)>0),...myGive().map(x=>gdone.has(x.k)),...myTeams().map(x=>!!tm[x.k])];return a.length&&a.every(Boolean)}
 $('#tabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;render();scrollTo({top:$('.tabs').offsetTop-4,behavior:'smooth'})});
 /* WhatsApp: Android → WhatsApp Business first, agar Business nahi hai to normal WhatsApp (fallback). iPhone / computer → wa.me */
