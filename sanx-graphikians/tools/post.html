@@ -70,6 +70,16 @@ textarea{width:100%;margin-top:10px;padding:12px;border:1.5px solid var(--ln);bo
 #sBg button{flex:1 0 22%}.fl5 button{flex:1 0 22%}.dhead{display:flex;justify-content:space-between;align-items:flex-end}.dhead .mini{margin:0}.dirs{max-height:230px;overflow:auto;padding:2px}.dirs .it{font-size:12px;padding:8px 10px}
 .ly.on{border-color:var(--c);background:var(--cl);color:var(--c)}
 @media(max-width:440px){.lays{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.fmts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.fm{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 9px;border-radius:14px;border:1.5px solid var(--ln);background:#fff;text-align:center}
+.fm .fr{height:34px;display:grid;place-items:center}.fm .fr i{display:block;border:2px solid currentColor;border-radius:3px;color:#9a9a9a}
+.fm b{font:600 11.5px/1.15 B;color:var(--ink)}.fm small{font-size:9.5px;color:var(--mut);line-height:1.2}
+.fm.on{border-color:var(--c);background:var(--cl)}.fm.on .fr i{color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
+.fnote{margin-top:10px;font-size:12px;line-height:1.45;color:#555}.fnote:empty{display:none}
+.slides{display:flex;gap:7px;margin-top:6px}.slides .sl{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--ln);background:#fff;font:700 14px B}.slides .sl.on{background:var(--c);color:#fff;border-color:var(--c)}
+.cvw{background:repeating-conic-gradient(#f1f1f1 0 25%,#fff 0 50%) 0 0/16px 16px}.cvw canvas{max-height:72vh;width:auto!important;max-width:100%;margin:0 auto}
+@media(max-width:380px){.fmts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.cats{grid-template-columns:1fr}.k3{grid-template-columns:1fr}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
@@ -77,10 +87,13 @@ textarea{width:100%;margin-top:10px;padding:12px;border:1.5px solid var(--ln);bo
 <body>
 <div class="top"><a class="bk" href="../index.html" aria-label="Wapas"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a><div class="t"><b>POST STUDIO</b><small id="bn">Marketing post</small></div></div>
 <div class="wrap" id="main">
- <div class="hero"><span class="L">SANX POST STUDIO</span><h1>AAPKI MARKETING POST, 4 STEP MEIN</h1><p>Product chuno, design chuno, prompt ChatGPT mein daalo — hook aur points ChatGPT khud likhega. Image wapas yahan daalte hi aapka logo aur footer lag jayega.</p>
-  <div class="steps"><span>1 · KYA PROMOTE</span><span>2 · STYLE</span><span>3 · PROMPT</span><span>4 · LOGO + FOOTER</span></div></div>
+ <div class="hero"><span class="L">SANX POST STUDIO</span><h1>AAPKI MARKETING POST, 5 STEP MEIN</h1><p>Product chuno, design chuno, prompt ChatGPT mein daalo — hook aur points ChatGPT khud likhega. Image wapas yahan daalte hi aapka logo aur footer lag jayega.</p>
+  <div class="steps"><span>1 · SIZE</span><span>2 · KYA PROMOTE</span><span>3 · DESIGN</span><span>4 · PROMPT</span><span>5 · LOGO + FOOTER</span></div></div>
 
- <section class="sc"><h2><i>1</i>Kya promote karna hai?</h2><p class="sub">Ek product chuno, ya 4 tak chuno (range post ke liye).</p>
+ <section class="sc"><h2><i>1</i>Size chuno</h2><p class="sub">Pehle size — design usi size ke liye banega, baad mein kheencha nahi jayega.</p>
+  <div class="fmts" id="fmts"></div><div class="fnote" id="fmtNote"></div></section>
+
+ <section class="sc"><h2><i>2</i>Kya promote karna hai?</h2><p class="sub">Ek product chuno, ya 4 tak chuno (range post ke liye).</p>
   <div class="ctab" id="ctab"></div>
   <div class="items" id="items"></div>
   <div class="picked" id="picked"></div>
@@ -91,7 +104,7 @@ textarea{width:100%;margin-top:10px;padding:12px;border:1.5px solid var(--ln);bo
   </div>
   <label class="fl">PRICE / OFFER <em>(optional)</em><input id="pr" maxlength="40" placeholder="Jaise: ₹499 se shuru · 20% OFF"></label></section>
 
- <section class="sc"><h2><i>2</i>Design chuno</h2>
+ <section class="sc"><h2><i>3</i>Design chuno</h2>
   <span class="fl">DESIGN SYSTEM</span><div class="seg" id="sSys"><button data-v="brand">🏛 Brand Level</button><button data-v="flyer">📰 Commercial Flyer</button></div>
   <div class="dhead"><span class="fl">BIG IDEA (CREATIVE TRICK)</span><button class="mini" id="newIdea">↻ Naya idea</button></div><div class="angs" id="ideas"></div>
   <span class="fl">POST KA ANDAAZ</span><div class="angs" id="angs"></div>
@@ -104,15 +117,16 @@ textarea{width:100%;margin-top:10px;padding:12px;border:1.5px solid var(--ln);bo
   <span class="fl">POST KI BHASHA</span><div class="seg" id="sLang"><button data-v="en">English</button><button data-v="hg">Hinglish</button><button data-v="hi">हिंदी</button><button data-v="gu">ગુજરાતી</button></div>
   <button class="big s" id="surp">✨ MUJHE SURPRISE KARO</button></section>
 
- <section class="sc"><h2><i>3</i>Prompt copy karo</h2><p class="sub">Copy karo → ChatGPT kholo → paste karo → image ban jayegi. Image save kar lo.</p>
+ <section class="sc"><h2><i>4</i>Prompt copy karo</h2><p class="sub">Copy karo → ChatGPT kholo → paste karo → image ban jayegi. Image save kar lo.</p>
   <div class="row2"><button class="big" id="copy">COPY PROMPT</button><a class="big s" href="https://chatgpt.com/" target="_blank" rel="noopener" style="text-decoration:none">CHATGPT KHOLO ↗</a></div>
   <button class="mini" id="showP">Prompt dekho</button><textarea id="prm" rows="9" readonly hidden></textarea></section>
 
- <section class="sc"><h2><i>4</i>Image daalo — logo + footer</h2>
-  <label class="drop" id="drop"><b>CHATGPT WALI IMAGE YAHAN DAALO</b><small>Tap karke gallery se chuno</small><input id="fi" type="file" accept="image/*" hidden></label>
+ <section class="sc"><h2><i>5</i>Image daalo — logo + footer</h2>
+  <label class="drop" id="drop"><b id="dropT">CHATGPT WALI IMAGE YAHAN DAALO</b><small id="dropS">Tap karke gallery se chuno</small><input id="fi" type="file" accept="image/*" hidden></label>
   <div id="edit" hidden>
    <div class="cvw"><canvas id="cv" width="1080" height="1350"></canvas></div>
-   <span class="fl">FOOTER</span><div class="seg fl5" id="sFL"><button data-v="glass">Glass</button><button data-v="strip">Brand patti</button><button data-v="slim">Patla</button><button data-v="logo">Logo footer mein</button></div>
+   <div id="slideBox" hidden><span class="fl">SLIDE</span><div class="slides" id="slides"></div><span class="fl">FOOTER KAHAN</span><div class="seg" id="sCF"><button data-v="last">Sirf aakhri slide</button><button data-v="all">Har slide par</button></div></div>
+   <span class="fl">FOOTER</span><div class="seg fl5" id="sFL"><button data-v="glass">Glass</button><button data-v="strip">Brand patti</button><button data-v="slim">Patla</button><button data-v="logo">Logo footer mein</button><button data-v="none">Bina footer</button></div>
    <span class="fl">NUMBER</span><div class="seg" id="sNum"><button data-v="ph">📞 Call</button><button data-v="wa">💬 WhatsApp</button></div>
    <div id="logoBox"><span class="fl">LOGO KAHAN</span><div class="seg" id="sPos"><button data-v="left">Left</button><button data-v="center">Center</button><button data-v="right">Right</button></div>
    <span class="fl">LOGO PATTI</span><div class="seg" id="sLogo"><button data-v="auto">Auto</button><button data-v="badge">White badge</button><button data-v="none">Bina badge</button></div></div>
@@ -124,7 +138,7 @@ textarea{width:100%;margin-top:10px;padding:12px;border:1.5px solid var(--ln);bo
     <div class="sl"><div>FOOTER SIZE <b id="vFoot"></b></div><input type="range" id="rFoot" min="30" max="140" step="1"></div>
    </div>
    <button class="mini" id="rst">↺ Size reset</button>
-   <div class="row2"><button class="big" id="svP">⬇ POST SAVE</button><button class="big" id="svS">⬇ STATUS SAVE</button></div>
+   <div class="row2"><button class="big" id="svP">⬇ SAVE</button><button class="big s" id="svS" hidden>⬇ JPG</button></div>
    <button class="big s" id="shP">SHARE · WHATSAPP / INSTAGRAM</button>
    <span class="fl">CAPTION (READY)</span><textarea id="cap" rows="9"></textarea><button class="big s" id="cpC">COPY CAPTION</button>
   </div></section>
@@ -133,6 +147,6 @@ textarea{width:100%;margin-top:10px;padding:12px;border:1.5px solid var(--ln);bo
 <div class="toast" id="toast"></div>
 <script>window.SGX={tool:'post'};</script>
 <script src="../app/sgx.js"></script>
-<script src="../../p10/poststudio/post.js?v=13"></script>
+<script src="../../p10/poststudio/post.js?v=15"></script>
 </body>
 </html>

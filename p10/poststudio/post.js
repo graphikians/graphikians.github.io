@@ -12,6 +12,32 @@ var ls={get:function(k){try{return JSON.parse(localStorage.getItem('sanx-post-'+
 var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 
+
+/* ---------------- sizes (step 1): every size gets its own fresh design, never stretched ---------------- */
+var FMT=[
+ {k:'post',n:'Post',s:'Insta · FB · 4:5',w:1080,h:1350,ic:[4,5],gen:'portrait 4:5 (1080×1350 px)'},
+ {k:'story',n:'Status / Story',s:'WhatsApp · Insta · 9:16',w:1080,h:1920,ic:[9,16],gen:'tall vertical 9:16 (1080×1920 px)',ext:'top and bottom',st:.12,sb:.17,rule:'Instagram and WhatsApp cover the top 14% and the bottom 20% of a status with their own buttons — keep ALL text and the hero inside the middle area; the logo space sits just below the top 14% and the footer zone just above the bottom 20%. The very top and bottom bands are only calm continuous background.'},
+ {k:'carousel',n:'Carousel',s:'5 slides · 4:5',w:1080,h:1350,ic:[4,5],gen:'portrait 4:5 (1080×1350 px)',multi:5},
+ {k:'reel',n:'Reel Cover',s:'9:16 · grid-safe',w:1080,h:1920,ic:[9,16],gen:'tall vertical 9:16 (1080×1920 px)',ext:'top and bottom',st:.13,sb:.13,foot:'none',rule:'This is a Reel COVER: the Instagram profile grid shows only the centre 3:4 area — keep the headline and the hero inside the centre (the middle 75% of the height); outside it only calm background. Very little text: a short headline only, no key-point list, no CTA needed.',noPts:1},
+ {k:'gbp',n:'Google Business',s:'Google post · 4:3',w:1200,h:900,ic:[4,3],gen:'landscape 4:3 (1200×900 px)',foot:'none',rule:'Google Business post: photo-led, very little text — a short headline and at most one short line; no key-point list (Google adds its own button).',noPts:1},
+ {k:'fb',n:'Facebook Cover',s:'Page cover · chauda',w:1640,h:624,ic:[2.63,1],gen:'very wide panoramic banner, about 2.6:1 (1640×624 px)',ext:'left and right sides',rule:'Facebook cover: phones crop both sides — keep all text and the hero inside the centre 60% of the width; the outer sides only calm continuous background.'},
+ {k:'a5',n:'A5 Flyer',s:'Print · 148×210 mm',mm:[148,210],bl:3,dpi:200,ic:[148,210],gen:'portrait print flyer in A-size ratio 1:1.414',rule:'PRINT flyer held in the hand: more information is welcome — headline, sub-line, 3–5 short points and the offer — all readable when printed; keep 5% inner margin for cutting.',morePts:1},
+ {k:'a4',n:'A4 Flyer / Poster',s:'Print · 210×297 mm',mm:[210,297],bl:3,dpi:200,ic:[210,297],gen:'portrait print poster in A-size ratio 1:1.414',rule:'PRINT A4 flyer/poster: more information is welcome — headline, sub-line, 3–5 short points and the offer — all readable when printed; keep 5% inner margin for cutting.',morePts:1},
+ {k:'hoard',n:'Hoarding',s:'20 × 10 ft · chauda',mm:[6096,3048],bl:20,dpi:20,ic:[2,1],gen:'wide 2:1 billboard',ext:'left and right sides',rule:'BILLBOARD seen from 50 metres for 3 seconds: headline of max 7 words, huge; one big hero; NO small text and no key-point list; a very short CTA.',noPts:1},
+ {k:'standee',n:'Standee',s:'2.5 × 6 ft · lamba',mm:[762,1829],bl:10,dpi:60,ic:[1,2.4],gen:'tall 1:2.4 roll-up standee',ext:'top and bottom',sb:.08,rule:'ROLL-UP STANDEE seen from 3–5 metres: headline in the top third (eye level), hero in the middle, 3 points below it, contact zone at the bottom — nothing important in the bottom 8% (stand base).'}];
+function F_(){return FMT.filter(function(f){return f.k===S.fmt})[0]||FMT[0]}
+function pxOf(f){if(!f.mm)return [f.w,f.h];var b=f.bl||0;return [Math.round((f.mm[0]+b*2)/25.4*f.dpi),Math.round((f.mm[1]+b*2)/25.4*f.dpi)]}
+function genLine(f){return f.gen+(f.ext?' (if you cannot make this exact ratio, use the closest one and keep the '+f.ext+' as plain continuous background colour so the app can extend them)':'')}
+function carouselBlock(L){return ['',
+ 'THIS IS A 5-SLIDE INSTAGRAM CAROUSEL — one story, identical style, colours, typography and grid on every slide, so they read as one swipeable series:',
+ '• Slide 1 — HOOK: the hook headline + the hero visual (makes people swipe).',
+ '• Slide 2 — PROBLEM: the customer’s real pain in one short line + a supporting visual.',
+ '• Slide 3 — SOLUTION: the product/service as the answer.',
+ '• Slide 4 — BENEFITS: the 3 key points with their icons.',
+ '• Slide 5 — ACTION: offer/CTA; only this slide keeps the footer zone empty at the bottom.',
+ '• Every slide keeps the same empty logo space. Small slide-flow cue (e.g. a subtle arrow) on slides 1–4 only.',
+ 'GENERATE ONLY SLIDE 1 NOW. After that, every time I type NEXT, generate the next slide in exactly the same style, until slide 5. All text in '+L+'.','']}
+
 /* ---------------- brand-level design system (Creative Director master prompt: 6 categories × 20 directions) ---------------- */
 var CDS=[{"k": "A", "n": "Creative Director Vision", "s": "Elite director ka signature pick", "d": "execute with the confidence and polish of an elite creative director's personal, signature pick — nothing generic, nothing template-like.", "o": ["Creative Director's Vision", "Art Director's Selection", "Design Director's Signature", "Museum Curator's Choice", "Global Campaign Direction", "Luxury Brand Creative", "Editorial Master Direction", "Visual Identity Leadership", "Signature Design Language", "World-Class Visual Thinking", "Creative Excellence Framework", "Premium Design Philosophy", "Elite Art Direction", "Award Jury Favorite", "International Campaign Standard", "Visual Excellence System", "Creative Genius Composition", "Luxury Creative Authority", "Design Innovation Leader", "Creative Director's Masterpiece"]}, {"k": "B", "n": "Design Philosophy", "s": "Ek principle, poori discipline", "d": "the chosen principle must be literally, visibly and structurally true of the finished image — not just a vibe, an actual structural discipline.", "o": ["Less But Better", "Function Before Decoration", "Emotion Before Information", "Story Before Design", "Meaning Before Beauty", "Simplicity Creates Luxury", "Silence Creates Impact", "One Hero One Message", "Design with Intention", "Every Element Must Earn Its Place", "Timeless Over Trend", "Form Meets Meaning", "Luxury Through Restraint", "Invisible Complexity", "Intelligent Simplicity", "Purpose-Driven Design", "Minimal Maximum Impact", "Elegant Visual Logic", "Sophisticated Simplicity", "Design Beyond Decoration"]}, {"k": "C", "n": "Visual Intelligence", "s": "Nazar ka safar design karo", "d": "apply genuine eye-flow / attention-engineering craft — a deliberate entry point, a guided journey through headline and points, a deliberate exit point at the CTA.", "o": ["Psychological Composition", "Eye Flow Engineering", "Emotional Visual Hierarchy", "Premium Attention Design", "Luxury Reading Flow", "Strategic Focus Control", "Cognitive Visual Design", "Human Attention Mapping", "Intelligent Composition", "Eye Journey Design", "Visual Balance Engineering", "Precision Hierarchy", "Premium White Space Logic", "Luxury Information Architecture", "Editorial Grid Intelligence", "Story Flow Design", "Visual Weight Distribution", "Design Psychology", "Focus Architecture", "Perception-Driven Design"]}, {"k": "D", "n": "Luxury Brand Language", "s": "World luxury brand ki bhasha", "d": "execute with the specific, genuine visual language of the named brand (Apple's minimalism, Hermès's material luxury, Rolex's precision, etc.) — accurate to that brand's real aesthetic, not a generic 'luxury' gesture.", "o": ["Apple-Level Minimalism", "Hermès Luxury Language", "Rolex Precision Design", "Aman Luxury Experience", "Dior Editorial Luxury", "Bentley Heritage Luxury", "Ferrari Performance Aesthetic", "Cartier Elegance", "Louis Vuitton Campaign Style", "Rolls-Royce Presence", "Global Luxury Identity", "Executive Brand Language", "Museum Collection Style", "Bespoke Luxury Direction", "Signature Luxury Experience", "Premium Lifestyle Branding", "Timeless Prestige Design", "High-End Editorial Language", "Collector's Edition Visual", "Luxury Brand Universe"]}, {"k": "E", "n": "Award-Winning Design", "s": "Award jury level craft", "d": "execute at the craft level implied by the named award/platform (Cannes Lions boldness, D&AD technical precision, Red Dot product-design cleanliness, Awwwards digital polish).", "o": ["Cannes Lions Standard", "D&AD Black Pencil Quality", "Red Dot Design Standard", "Awwwards Quality", "Behance Featured Quality", "Design Week Standard", "Communication Arts Style", "World Design Excellence", "Gallery Exhibition Quality", "International Design Award Style", "Creative Review Standard", "Elite Portfolio Quality", "Design Museum Worthy", "Collector's Artwork", "Editorial Excellence", "Premium Campaign Standard", "Creative Festival Winner", "Iconic Design Quality", "Masterpiece Grade", "Design Hall of Fame"]}, {"k": "F", "n": "Emotional Intelligence", "s": "Dil mein utar jaye", "d": "the design must create a genuine, lasting emotional impression — not decoration, a real felt resonance.", "o": ["Design That Feels Alive", "Silent Emotional Impact", "Deep Human Connection", "Timeless Emotional Memory", "Emotional Luxury", "Human-First Storytelling", "Emotional Brand Experience", "Design That Inspires", "Design That Stays", "Emotional Legacy", "Human Soul in Design", "Visual Empathy", "Aspirational Emotion", "Hope Through Design", "Wonder Through Simplicity", "Quiet Confidence", "Authentic Human Presence", "Emotional Resonance", "Lasting Impression", "Design That Moves People"]}];
 
@@ -80,7 +106,7 @@ function buildPrompt(C,S,items){
     multi?'• Item labels: '+items.map(function(x){return '"'+x.n+'"'}).join(', '):'• 3 KEY POINTS: "'+S.k[0]+'" · "'+S.k[1]+'" · "'+S.k[2]+'"',
     '• Add a short sub-line (max 10 words) and a small CTA pill: 2–3 words on ONE single line, text about the size of the key points.'];
  return [
- 'Create ONE Instagram promotional post image, portrait 4:5 (1080×1350). Generate it directly — no questions.',
+ (F_().multi?'Create an Instagram carousel. Each slide: '+genLine(F_())+'. No questions.':'Create ONE promotional design: '+genLine(F_())+'. Generate it directly — no questions.'),
  '',
  'BUSINESS (context only — do not depict its other products): '+C.type+'. Brand colours: '+C.A+' and '+C.B+' (plus white and black; no other main colours).',
  'PROMOTE '+what+'.',
@@ -89,6 +115,7 @@ function buildPrompt(C,S,items){
  '',
  'ANGLE: '+ang.p,
  'LAYOUT: '+lay.p,
+ F_().rule?'FORMAT: '+F_().rule:'',
  ''].concat(ideaLines(S)).concat(['',
  'PHOTOS: '+(VIS[S.vis]||VIS.product)+'. Show exactly the selected item(s), realistic and desirable, as a real customer would see it.',
  '']).concat(text).concat([
@@ -104,7 +131,7 @@ function buildPrompt(C,S,items){
  '',
  'KEEP EMPTY — very important (added later by the app):',
  '• LOGO SPACE: a calm empty area in the '+(POS[S.align]||POS.center)+' (about 26% of width × 9% of height) — no text or shapes there, background simply continues.',
- '• FOOTER: the bottom 15% of the canvas plain and calm — no phone, address, website, social icons or text there.',
+ F_().foot==='none'?'• No footer zone needed.':'• FOOTER: the bottom 15% of the design'+(F_().sb?' (just above the bottom safe band)':'')+' plain and calm — no phone, address, website, social icons or text there.',
  '• NEVER write the business name, a logo, phone number or address anywhere.',
  '',
  'After the image, also write a ready Instagram caption in '+L+' with 8–10 relevant hashtags.']).join('\n');
@@ -115,13 +142,14 @@ function buildBrand(C,S,items){
  var pts=S.write==='me'&&S.k.every(function(v){return String(v).trim()})?'exactly these 3: "'+S.k.join('" · "')+'"':'write exactly 3 yourself (2–4 words each, concrete benefits of this item)';
  var head=S.write==='me'&&String(S.h).trim()?'"'+S.h+'"':'write it yourself — a scroll-stopping, emotional, benefit-first hook, max 6 words, built on the ANGLE';
  return [
- 'Create ONE premium Instagram promotional post image. Portrait 4:5 (2000×2500 px). Generate it directly — do not ask any questions.',
+ (F_().multi?'Create a premium Instagram carousel. Each slide: '+genLine(F_())+'. Do not ask any questions.':'Create ONE premium promotional design: '+genLine(F_())+'. Generate it directly — do not ask any questions.'),
  '',
  'BUSINESS (context only — do not depict its other products): '+C.type+'.',
  'PROMOTE: '+(multi?'these, together in one hero composition: '+items.map(function(x){return x.n}).join('; '):items[0].n)+'. Show ONLY this — no other product or service of the business.',
  S.price?'OFFER/PRICE to show clearly: '+S.price+'.':'Do not show any price, discount or made-up number.',
  'ANGLE: '+ang.p,
  'LANGUAGE of all text: '+L+'.',
+ F_().rule?'FORMAT: '+F_().rule:'',
  '',
  'DIRECTION — Category '+cat.k+' · '+cat.n+': "'+dir+'".',
  'This category is a CRAFT STANDARD, not a subject. First build one strong, concrete hero visual straight from what is being promoted, THEN execute it at the highest level this direction implies: '+cat.d,
@@ -148,8 +176,8 @@ function buildBrand(C,S,items){
  '2. The hero image (built from the direction above) — dominates the canvas.',
  '3. HEADLINE: '+head+'. Big, bold, heavy (weight 800–900), at least 15–20% of the canvas height, the single most dominant text. 2–3 lines max, 2–4 words per line in natural phrase chunks, lines balanced in width — never one word alone on a line. Never calligraphy or script. Zero spelling or grammar mistakes.',
  '4. CTA: short, confident, action-oriented — 2–3 words on ONE single line (never wrapped), inside a small slim pill; its text about the size of the key-point labels, clearly smaller and lighter than the headline. Never a big banner-style button.',
- '5. 3 KEY POINTS: '+pts+'. Each with its own small premium 3D icon (frosted-glass / matte, soft realistic shadow — never a shiny rainbow icon-pack look). All 3 in one consistent structure (one evenly spaced row or one clean stack), aligned identically, generous gaps, never competing with the headline.',
- '6. FOOTER ZONE: keep the bottom 15% of the canvas empty and calm — NO phone, address, icons or text there (added later).',
+ (F_().noPts?'5. No key-point list for this format.':(F_().morePts?'5. KEY POINTS: 3–5 short benefit points (start with: '+pts+').':'5. 3 KEY POINTS: '+pts+'.')+' Each with its own small premium 3D icon (frosted-glass / matte, soft realistic shadow — never a shiny rainbow icon-pack look). All 3 in one consistent structure (one evenly spaced row or one clean stack), aligned identically, generous gaps, never competing with the headline.'),
+ (F_().foot==='none'?'6. No footer zone needed.':'6. FOOTER ZONE: keep the bottom 15% of the design'+(F_().sb?' (just above the bottom safe band)':'')+' empty and calm — NO phone, address, icons or text there (added later).'),
  'NEVER write the business name or any logo anywhere.',
  '',
  'TYPOGRAPHY & SPACING: one clean premium sans-serif family; only the headline heavy, everything else readable regular/medium. No orphan single-word lines anywhere. No ragged gaps beside short lines. Clear breathing room around every text block. The concept must feel one-of-a-kind — never a template, never crowded.',
@@ -160,7 +188,9 @@ function buildBrand(C,S,items){
 }
 
 /* ---------------- canvas helpers ---------------- */
-var W=1080,H=1350;
+var W=1080,H=1350,RW=1080,RH=1350,U=1;
+function setFmt(){var p=pxOf(F_());RW=p[0];RH=p[1];U=Math.sqrt(RW*RH)/Math.sqrt(1080*1350);var cv=document.getElementById('cv');if(cv&&(cv.width!==RW||cv.height!==RH)){cv.width=RW;cv.height=RH}}
+function realWH(){W=RW;H=RH}function logWH(){W=RW/U;H=RH/U}
 function loadImg(src){return new Promise(function(ok,no){var i=new Image();if(/^https?:/.test(src)&&src.indexOf(location.origin)!==0)i.crossOrigin='anonymous';i.onload=function(){ok(i)};i.onerror=no;i.src=src})}
 function trimLogo(img){var c=document.createElement('canvas');c.width=img.naturalWidth||img.width;c.height=img.naturalHeight||img.height;var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);var d=x.getImageData(0,0,c.width,c.height).data,w=c.width,h=c.height,x0=w,y0=h,x1=-1,y1=-1;
  for(var y=0;y<h;y++)for(var i=0;i<w;i++){var p=(y*w+i)*4;if(d[p+3]>16&&!(d[p]>246&&d[p+1]>246&&d[p+2]>246)){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}}
@@ -168,7 +198,7 @@ function trimLogo(img){var c=document.createElement('canvas');c.width=img.natura
 function hexRGB(h){h=String(h||'#000').replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16)||0})}
 function lumOf(c){return (0.2126*c[0]+0.7152*c[1]+0.0722*c[2])/255}
 function rgba(c,a){return 'rgba('+c.join(',')+','+a+')'}
-function areaLum(ctx,x,y,w,h){x=Math.max(0,x|0);y=Math.max(0,y|0);w=Math.max(1,Math.min(W-x,w|0));h=Math.max(1,Math.min(H-y,h|0));var d=ctx.getImageData(x,y,w,h).data,s=0,n=0;for(var i=0;i<d.length;i+=16){s+=0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2];n++}return s/n/255}
+function areaLum(ctx,x,y,w,h){x*=U;y*=U;w*=U;h*=U;var CW=ctx.canvas.width,CH=ctx.canvas.height;x=Math.max(0,x|0);y=Math.max(0,y|0);w=Math.max(1,Math.min(CW-x,w|0));h=Math.max(1,Math.min(CH-y,h|0));var d=ctx.getImageData(x,y,w,h).data,s=0,n=0;for(var i=0;i<d.length;i+=16){s+=0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2];n++}return s/n/255}
 function logoLum(img){var c=document.createElement('canvas');c.width=80;c.height=Math.max(1,Math.round(80*img.height/img.width));var x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);var d=x.getImageData(0,0,c.width,c.height).data,s=0,n=0;for(var i=0;i<d.length;i+=4)if(d[i+3]>140){s+=0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2];n++}return n?s/n/255:.5}
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 var ICO={ph:'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z',ad:'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z',wa:'M3 21l1.6-4.6A9 9 0 1 1 8 19.6L3 21z'};
@@ -177,26 +207,22 @@ function icon(ctx,k,cx,cy,r,bg,fg){ctx.save();ctx.fillStyle=bg;ctx.beginPath();c
 function fmtPh(p){p=String(p||'').replace(/\D/g,'').slice(-10);return p?'+91 '+p.slice(0,5)+' '+p.slice(5):''}
 
 /* draw the uploaded image: contain-fit by default, empty edges filled by stretching the image's own edges (soft) */
+function edgeCols(img){var c=document.createElement('canvas'),n=48;c.width=n;c.height=n;var x=c.getContext('2d');x.drawImage(img,0,0,n,n);var d=x.getImageData(0,0,n,n).data;
+ function avg(x0,y0,x1,y1){var r=0,g=0,b=0,k=0;for(var y=y0;y<y1;y++)for(var i=x0;i<x1;i++){var p=(y*n+i)*4;r+=d[p];g+=d[p+1];b+=d[p+2];k++}return 'rgb('+Math.round(r/k)+','+Math.round(g/k)+','+Math.round(b/k)+')'}
+ return {t:avg(0,0,n,2),b:avg(0,n-2,n,n),l:avg(0,0,2,n),r:avg(n-2,0,n,n)}}
 function drawPhoto(ctx,img,size,yoff){
  var con=Math.min(W/img.width,H/img.height),sc=con*size/100,dw=img.width*sc,dh=img.height*sc,dx=(W-dw)/2,dy=(H-dh)/2+H*yoff/100;
- var gL=dx>0,gR=dx+dw<W,gT=dy>0,gB=dy+dh<H;
+ var gL=dx>0.5,gR=dx+dw<W-0.5,gT=dy>0.5,gB=dy+dh<H-0.5;
  if(!(gL||gR||gT||gB)){ctx.drawImage(img,dx,dy,dw,dh);return}
- var bg=document.createElement('canvas');bg.width=W;bg.height=H;var bx=bg.getContext('2d'),iw=img.width,ih=img.height,e=Math.max(2,Math.round(iw*.012)),f=Math.max(2,Math.round(ih*.012));
- var cx0=Math.max(0,dx),cx1=Math.min(W,dx+dw),cy0=Math.max(0,dy),cy1=Math.min(H,dy+dh),sx=function(v){return (v-dx)/sc},sy=function(v){return (v-dy)/sc};
- bx.drawImage(img,0,0,iw,ih,0,0,W,H);
- if(gL)bx.drawImage(img,0,Math.max(0,sy(cy0)),e,Math.max(1,sy(cy1)-sy(cy0)),0,cy0,dx+40,cy1-cy0);
- if(gR)bx.drawImage(img,iw-e,Math.max(0,sy(cy0)),e,Math.max(1,sy(cy1)-sy(cy0)),dx+dw-40,cy0,W-dx-dw+40,cy1-cy0);
- if(gT)bx.drawImage(img,Math.max(0,sx(cx0)),0,Math.max(1,sx(cx1)-sx(cx0)),f,cx0,0,cx1-cx0,dy+40);
- if(gB)bx.drawImage(img,Math.max(0,sx(cx0)),ih-f,Math.max(1,sx(cx1)-sx(cx0)),f,cx0,dy+dh-40,cx1-cx0,H-dy-dh+40);
- if(gT&&gL)bx.drawImage(img,0,0,e,f,0,0,dx+40,dy+40);if(gT&&gR)bx.drawImage(img,iw-e,0,e,f,dx+dw-40,0,W-dx-dw+40,dy+40);
- if(gB&&gL)bx.drawImage(img,0,ih-f,e,f,0,dy+dh-40,dx+40,H-dy-dh+40);if(gB&&gR)bx.drawImage(img,iw-e,ih-f,e,f,dx+dw-40,dy+dh-40,W-dx-dw+40,H-dy-dh+40);
- ctx.save();ctx.filter='blur(22px)';ctx.drawImage(bg,-30,-30,W+60,H+60);ctx.restore();
+ var E=edgeCols(img);ctx.fillStyle=E.t;ctx.fillRect(0,0,W,Math.max(0,dy)+2);ctx.fillStyle=E.b;ctx.fillRect(0,Math.min(H,dy+dh)-2,W,H);
+ ctx.fillStyle=E.l;ctx.fillRect(0,Math.max(0,dy),Math.max(0,dx)+2,Math.min(H,dy+dh)-Math.max(0,dy));ctx.fillStyle=E.r;ctx.fillRect(Math.min(W,dx+dw)-2,Math.max(0,dy),W,Math.min(H,dy+dh)-Math.max(0,dy));
+ if(gT&&!gB&&!gL&&!gR||gB&&!gT){}
  var o=document.createElement('canvas');o.width=Math.ceil(dw);o.height=Math.ceil(dh);var ox=o.getContext('2d');ox.drawImage(img,0,0,dw,dh);ox.globalCompositeOperation='destination-in';
- var F=Math.min(70,Math.min(dw,dh)*.08),g1=ox.createLinearGradient(0,0,dw,0);g1.addColorStop(0,gL?'rgba(0,0,0,0)':'#000');g1.addColorStop(F/dw,'#000');g1.addColorStop(1-F/dw,'#000');g1.addColorStop(1,gR?'rgba(0,0,0,0)':'#000');ox.fillStyle=g1;ox.fillRect(0,0,dw,dh);
- var g2=ox.createLinearGradient(0,0,0,dh);g2.addColorStop(0,gT?'rgba(0,0,0,0)':'#000');g2.addColorStop(F/dh,'#000');g2.addColorStop(1-F/dh,'#000');g2.addColorStop(1,gB?'rgba(0,0,0,0)':'#000');ox.fillStyle=g2;ox.fillRect(0,0,dw,dh);
+ var Fv=Math.min(90*U,Math.min(dw,dh)*.07),g1=ox.createLinearGradient(0,0,dw,0);g1.addColorStop(0,gL?'rgba(0,0,0,0)':'#000');g1.addColorStop(Fv/dw,'#000');g1.addColorStop(1-Fv/dw,'#000');g1.addColorStop(1,gR?'rgba(0,0,0,0)':'#000');ox.fillStyle=g1;ox.fillRect(0,0,dw,dh);
+ var g2=ox.createLinearGradient(0,0,0,dh);g2.addColorStop(0,gT?'rgba(0,0,0,0)':'#000');g2.addColorStop(Fv/dh,'#000');g2.addColorStop(1-Fv/dh,'#000');g2.addColorStop(1,gB?'rgba(0,0,0,0)':'#000');ox.fillStyle=g2;ox.fillRect(0,0,dw,dh);
  ctx.drawImage(o,dx,dy)}
 
-function drawLogo(ctx,L,pos,k,mode,yo){if(!L)return;var bw=470*k,bh=170*k,s=Math.min(bw/L.width,bh/L.height),lw=L.width*s,lh=L.height*s,m=78,lx=pos==='left'?m:pos==='right'?W-m-lw:(W-lw)/2,ly=Math.max(20,76+H*(yo||0)/100);
+function drawLogo(ctx,L,pos,k,mode,yo){if(!L)return;var bw=Math.min(470*k,W*.36*k),bh=Math.min(170*k,H*.12*k),s=Math.min(bw/L.width,bh/L.height),lw=L.width*s,lh=L.height*s,m=78,lx=pos==='left'?m:pos==='right'?W-m-lw:(W-lw)/2,ly=Math.max(20,76+H*(yo||0)/100);
  var badge=mode==='badge';if(mode==='auto')badge=Math.abs(areaLum(ctx,lx-20,ly-14,lw+40,lh+28)-logoLum(L))<.38;
  if(badge){var px=34*k,py=24*k;ctx.save();ctx.shadowColor='rgba(0,0,0,.28)';ctx.shadowBlur=30;ctx.shadowOffsetY=10;ctx.fillStyle='rgba(255,255,255,.96)';rr(ctx,lx-px,ly-py,lw+px*2,lh+py*2,28*k);ctx.fill();ctx.restore()}
  ctx.drawImage(L,lx,ly,lw,lh)}
@@ -272,8 +298,8 @@ function lineIcon(ctx,k,cx,cy,sz,col){ctx.save();ctx.strokeStyle=col;ctx.lineWid
  if(k==='ad'){ctx.beginPath();ctx.arc(12,10,3,0,7);ctx.stroke()}if(k==='wa'){ctx.lineWidth=1.7;ctx.stroke(new Path2D('M9 8.6c0 3.5 2.9 6.4 6.4 6.4l1.1-1.5-1.9-1-.9.9c-1.1-.5-2-1.4-2.5-2.5l.9-.9-1-1.9L9 8.6'))}ctx.restore()}
 function numOf(C,S){return S.num==='wa'?{k:'wa',t:fmtPh(C.wa||C.phone)}:{k:'ph',t:fmtPh(C.phone)}}
 var FF='"Plus Jakarta Sans",system-ui,sans-serif';
-function glass(ctx,x,y,w,h,r,tint){var src=ctx.canvas,t=document.createElement('canvas');t.width=W;t.height=H;var tx=t.getContext('2d');tx.filter='blur(26px)';tx.drawImage(src,0,0);
- ctx.save();rr(ctx,x,y,w,h,r);ctx.clip();ctx.drawImage(t,0,0);ctx.fillStyle=tint;ctx.fillRect(x,y,w,h);ctx.restore();ctx.save();ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=1.5;rr(ctx,x+.75,y+.75,w-1.5,h-1.5,r);ctx.stroke();ctx.restore()}
+function glass(ctx,x,y,w,h,r,tint){var src=ctx.canvas,t=document.createElement('canvas');t.width=src.width;t.height=src.height;var tx=t.getContext('2d');tx.filter='blur('+Math.round(26*U)+'px)';tx.drawImage(src,0,0);
+ ctx.save();rr(ctx,x,y,w,h,r);ctx.clip();ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(t,0,0);ctx.restore();ctx.fillStyle=tint;ctx.fillRect(x,y,w,h);ctx.restore();ctx.save();ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=1.5;rr(ctx,x+.75,y+.75,w-1.5,h-1.5,r);ctx.stroke();ctx.restore()}
 /* row: number | address, returns needed width; draws when d=true */
 function contactRow(ctx,k,num,ad,x,cy,maxW,col,sub,d){var is=26*k,g=12*k,sp=30*k,f1=34*k,f2=23*k;
  ctx.font='700 '+f1+'px '+FF;var nw=ctx.measureText(num.t).width,left=is+g+nw,room=Math.max(120,maxW-left-sp*2-1-is-g),fa=fitText(ctx,ad,'500',f2,room,FF),aw=ctx.measureText(fa.t).width,tot=left+(ad?sp*2+1+is+g+aw:0);
@@ -310,9 +336,9 @@ function ftLogo(ctx,C,S,k,L){var num=numOf(C,S),ad=String(C.addr||'').trim(),max
  ctx.textBaseline='alphabetic'}
 
 /* ---------------- state ---------------- */
-var C=null,LOGO=null,IMG=null,ITEMS=[];
-var S=Object.assign({sel:[],cat:'',write:'ai',ang:'spot',lay:'hero',idea:'auto',sys:'brand',cdc:'A',cdd:0,vis:'product',bg:'auto',price:'',align:'center',lang:'en',h:'',k:['','',''],size:100,y:0,logoK:100,footK:100,logoMode:'auto',foot:'band',content:'ca',fl:'glass',num:'ph',logoY:0},ls.get('s2')||{});
-function save(){var o={};['sel','cat','write','ang','lay','vis','bg','idea','sys','cdc','cdd','price','align','lang','h','k','logoK','footK','logoMode','foot','content','fl','num'].forEach(function(k){o[k]=S[k]});ls.set('s2',o)}
+var C=null,LOGO=null,IMG=null,ITEMS=[],SLIDES=[];
+var S=Object.assign({sel:[],cat:'',write:'ai',ang:'spot',lay:'hero',idea:'auto',sys:'brand',cdc:'A',cdd:0,vis:'product',bg:'auto',price:'',align:'center',lang:'en',h:'',k:['','',''],size:100,y:0,logoK:100,footK:100,logoMode:'auto',foot:'band',content:'ca',fl:'glass',num:'ph',logoY:0,fmt:'post',slide:0,cfoot:'last'},ls.get('s2')||{});
+function save(){var o={};['sel','cat','write','ang','lay','vis','bg','idea','sys','cdc','cdd','price','align','lang','h','k','logoK','footK','logoMode','foot','content','fl','num','fmt','cfoot'].forEach(function(k){o[k]=S[k]});ls.set('s2',o)}
 function cats(){var o=[];ITEMS.forEach(function(x){if(o.indexOf(x.c)<0)o.push(x.c)});return o}
 function byName(n){return ITEMS.filter(function(x){return x.n===n})[0]}
 function layOf(){return LAY.filter(function(x){return x.k===S.lay})[0]||LAY[0]}
@@ -322,10 +348,12 @@ function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearT
 function seg(sel,v){var b=document.querySelectorAll(sel+' button');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].dataset.v===v)}
 function promptNow(){var it=chosen(),s=Object.assign({},S);if(!S._art)S._art=pick(ART);s._art=S._art;if(s.idea==='auto'){if(!S._aid)S._aid=pick(IDEA).k;s.idea=S._aid}if(s.bg==='auto'){if(!S._abg)S._abg=pick(['brand','brand','dark','tint','scene','duo']);s.bg=S._abg}
  if(s.write==='me'){if(!String(s.h).trim())s.write='ai';else if(!s.k.every(function(v){return String(v).trim()}))s.k=s.k.map(function(v){return String(v).trim()||'(write a fitting short point)'})}
- return s.sys==='flyer'?buildPrompt(C,s,it):buildBrand(C,s,it)}
+ var out=s.sys==='flyer'?buildPrompt(C,s,it):buildBrand(C,s,it);if(F_().multi){var L=LANG[s.lang]||LANG.en;out=out.replace(/\n\n/,'\n'+carouselBlock(L).join('\n')+'\n')}return out.replace(/\n{3,}/g,'\n\n')}
 
 /* ---------------- render ---------------- */
 function render(){
+ var ff=F_();$('#fmts').innerHTML=FMT.map(function(f){var r=f.ic[0]/f.ic[1],w=r>=1?30:Math.round(30*r),h=r>=1?Math.round(30/r):30;return '<button class="fm'+(f.k===ff.k?' on':'')+'" data-f="'+f.k+'"><span class="fr"><i style="width:'+w+'px;height:'+h+'px"></i></span><b>'+esc(f.n)+'</b><small>'+esc(f.s)+'</small></button>'}).join('');
+ $('#fmtNote').innerHTML=ff.multi?'📚 ChatGPT pehle <b>slide 1</b> banayega. Phir usi chat mein <b>NEXT</b> likhte jao — 5 slides ek hi style mein.':ff.mm?'🖨 Print ke liye: aakhir mein <b>PDF</b> milega — exact size, cutting ke liye extra kinara (bleed) ke saath.':ff.st?'📱 Upar-neeche ka hissa Instagram/WhatsApp ke buttons ke liye safe chhoda jayega.':'';
  var cs=cats();if(cs.indexOf(S.cat)<0)S.cat=cs[0];
  $('#ctab').innerHTML=cs.map(function(c){var n=ITEMS.filter(function(x){return x.c===c&&S.sel.indexOf(x.n)>=0}).length;return '<button class="ct'+(c===S.cat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+(n?' <i>'+n+'</i>':'')+'</button>'}).join('');
  $('#items').innerHTML=ITEMS.filter(function(x){return x.c===S.cat}).map(function(x){var on=S.sel.indexOf(x.n)>=0;return '<button class="it'+(on?' on':'')+'" data-n="'+esc(x.n)+'">'+(on?'✓ ':'')+esc(x.n)+'</button>'}).join('');
@@ -342,15 +370,22 @@ function render(){
  seg('#sVis',S.vis);seg('#sBg',S.bg);seg('#sAl',S.align);seg('#sLang',S.lang);
  $('#prm').value=promptNow();renderEdit()}
 function renderEdit(){
- var has=!!IMG;$('#edit').hidden=!has;$('#drop').classList.toggle('has',has);if(!has)return;
- seg('#sPos',S.align);seg('#sLogo',S.logoMode);if(['glass','strip','slim','logo'].indexOf(S.fl)<0)S.fl='glass';seg('#sFL',S.fl);seg('#sNum',S.num);$('#logoBox').hidden=S.fl==='logo';
+ var ff=F_();$('#fi').multiple=!!ff.multi;$('#dropT').textContent=ff.multi?'CHATGPT KI 5 SLIDES YAHAN DAALO':'CHATGPT WALI IMAGE YAHAN DAALO';$('#dropS').textContent=ff.multi?'Saari slides ek saath chuno (kram se)':'Tap karke gallery se chuno';
+ var has=!!curImg();$('#edit').hidden=!has;$('#drop').classList.toggle('has',has);if(!has)return;setFmt();
+ $('#slideBox').hidden=!ff.multi;if(ff.multi){$('#slides').innerHTML=SLIDES.map(function(im,i){return '<button class="sl'+(i===(S.slide||0)?' on':'')+'" data-s="'+i+'">'+(i+1)+'</button>'}).join('');seg('#sCF',S.cfoot)}
+ $('#svP').textContent=ff.multi?'⬇ SAARI SLIDES SAVE':ff.mm?'⬇ PRINT PDF':'⬇ SAVE';$('#svS').hidden=!(ff.multi||ff.mm);$('#svS').textContent=ff.multi?'⬇ SIRF YEH SLIDE':'⬇ JPG BHI';
+ seg('#sPos',S.align);seg('#sLogo',S.logoMode);if(['glass','strip','slim','logo','none'].indexOf(S.fl)<0)S.fl='glass';seg('#sFL',S.fl);seg('#sNum',S.num);$('#logoBox').hidden=S.fl==='logo';
  [['rSize','size','vSize',''],['rY','y','vY','±'],['rLY','logoY','vLY','±'],['rLogo','logoK','vLogo',''],['rFoot','footK','vFoot','']].forEach(function(a){$('#'+a[0]).value=S[a[1]];$('#'+a[2]).textContent=(a[3]&&S[a[1]]>0?'+':'')+S[a[1]]+'%'});
  draw();cap()}
 var busy=false,again=false;
 function draw(){if(busy){again=true;return}busy=true;requestAnimationFrame(function(){try{var cv=$('#cv'),ctx=cv.getContext('2d',{willReadFrequently:true});compose(ctx)}catch(e){console.error(e)}busy=false;if(again){again=false;draw()}})}
-function compose(ctx){ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);if(!IMG)return;drawPhoto(ctx,IMG,S.size,S.y);var fk=S.footK/100;if(S.fl!=='logo')drawLogo(ctx,LOGO,S.align,S.logoK/100,S.logoMode,S.logoY);if(S.fl==='slim')ftSlim(ctx,C,S,fk);else if(S.fl==='strip')ftStrip(ctx,C,S,fk);else if(S.fl==='logo')ftLogo(ctx,C,S,fk,LOGO);else ftGlass(ctx,C,S,fk)}
-function statusCanvas(){var post=$('#cv'),c=document.createElement('canvas');c.width=1080;c.height=1920;var x=c.getContext('2d');x.save();x.filter='blur(40px)';x.drawImage(post,0,-300,1080,2520);x.restore();x.fillStyle='rgba(0,0,0,.08)';x.fillRect(0,0,1080,1920);
- var o=document.createElement('canvas');o.width=1080;o.height=1350;var ox=o.getContext('2d');ox.drawImage(post,0,0);ox.globalCompositeOperation='destination-in';var g=ox.createLinearGradient(0,0,0,1350);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.06,'#000');g.addColorStop(.94,'#000');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,1080,1350);x.drawImage(o,0,285);return c}
+function curImg(){return F_().multi?(SLIDES[S.slide||0]||SLIDES[0]):IMG}
+function compose(ctx,idx){var f=F_(),im=idx==null?curImg():SLIDES[idx];setFmt();realWH();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);if(!im){return}
+ drawPhoto(ctx,im,S.size,S.y);logWH();ctx.setTransform(U,0,0,U,0,0);
+ var last=idx==null?(S.slide||0)===SLIDES.length-1:idx===SLIDES.length-1,fl=S.fl;if(f.multi&&S.cfoot!=='all'&&!last)fl='none';
+ var fk=S.footK/100,yo=S.logoY+(f.st||0)*100;if(fl!=='logo')drawLogo(ctx,LOGO,S.align,S.logoK/100*(f.multi&&!last?0.8:1),S.logoMode,yo);
+ ctx.save();ctx.translate(0,-(f.sb||0)*H);if(fl==='slim')ftSlim(ctx,C,S,fk);else if(fl==='strip')ftStrip(ctx,C,S,fk);else if(fl==='logo')ftLogo(ctx,C,S,fk,LOGO);else if(fl==='glass')ftGlass(ctx,C,S,fk);ctx.restore();
+ ctx.setTransform(1,0,0,1,0,0);realWH()}
 function cap(){var it=chosen(),city=(String(C.addr).match(/Navsari|Surat|Vapi|Valsad|Bilimora|Bardoli/g)||['Navsari']).filter(function(v,i,a){return a.indexOf(v)===i});
  var tag=function(w){return '#'+w.replace(/[^A-Za-z0-9]/g,'')};
  var tags=[tag(C.biz)].concat(city.map(tag)).concat(it.map(function(x){return tag(x.n.split(/[,(&]/)[0].trim().split(' ').slice(0,3).join(''))})).concat([tag(it[0].c)]);
@@ -358,7 +393,7 @@ function cap(){var it=chosen(),city=(String(C.addr).match(/Navsari|Surat|Vapi|Va
  $('#cap').value=head+' ✨\n\n'+(it.length>1?it.map(function(x){return '✅ '+x.n}).join('\n'):(S.write==='me'&&S.k[0]?S.k.filter(Boolean).map(function(k){return '✅ '+k}).join('\n'):'✅ '+it[0].n))+(S.price?'\n🔥 '+S.price:'')+'\n\n'+C.biz+'\n📞 '+fmtPh(C.phone)+(C.wa&&C.wa!==C.phone?'\n💬 WhatsApp '+fmtPh(C.wa):'')+'\n📍 '+C.addr+'\n\n'+tags.filter(function(v,i,a){return a.indexOf(v)===i}).join(' ')}
 
 function jpg(cv,name){return new Promise(function(ok){cv.toBlob(function(b){ok(new File([b],name,{type:'image/jpeg'}))},'image/jpeg',.93)})}
-function fname(t){return (C.biz+'-'+chosen()[0].n).replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').slice(0,60)+'-'+t+'.jpg'}
+function fname(t){t=t||F_().k;return (C.biz+'-'+chosen()[0].n).replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').slice(0,60)+'-'+t+'.jpg'}
 function giveFile(f,share){var can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}
  if(share||IOS){if(can){navigator.share({files:[f]}).catch(function(){});if(!share)toast('Neeche "Save Image" dabaiye');return}}
  var a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);toast('Phone mein save ho gayi ✓')}
@@ -366,8 +401,22 @@ function surprise(){var x=pick(ITEMS);S.cat=x.c;S.ang=pick(ANG).k;var multi=S.sy
  S.sel=multi?ITEMS.filter(function(y){return y.c===x.c}).sort(function(){return Math.random()-.5}).slice(0,3).map(function(y){return y.n}):[x.n];
  if(x.h){S.h=x.h;S.k=x.k.slice()}S.vis=S.lay==='life'?'human':pick(['product','product','both']);S.align=pick(['left','center','right']);S._abg=null;S._aid=null;S._art=null;S.cdc=pick(CDS).k;S.cdd=Math.floor(Math.random()*20)}
 
+function slideFile(i){var c=document.createElement('canvas');c.width=RW;c.height=RH;compose(c.getContext('2d'),i);return jpg(c,fname('slide'+(i+1)))}
+function saveAll(share){if(!SLIDES.length)return;toast('Slides ban rahi hain…');var P=SLIDES.map(function(_,i){return slideFile(i)});Promise.all(P).then(function(files){draw();var can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:files}))}catch(e){}
+ if((share||IOS)&&can){navigator.share({files:files}).catch(function(){});return}
+ files.forEach(function(f,i){setTimeout(function(){var a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)},i*600)});toast(files.length+' slides save ho rahi hain ✓')})}
+function loadJs(src){return new Promise(function(ok,no){if(window.jspdf)return ok();var sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+function savePDF(){var f=F_();toast('PDF ban rahi hai…');loadJs(ROOT+'p10/poststudio/jspdf.js?v=1').then(function(){
+ var b=f.bl||0,slug=f.mm[0]<500?8:0,pw=f.mm[0]+b*2+slug*2,ph=f.mm[1]+b*2+slug*2,doc=new window.jspdf.jsPDF({unit:'mm',format:[pw,ph],orientation:pw>ph?'landscape':'portrait',compress:true});
+ doc.addImage($('#cv').toDataURL('image/jpeg',.92),'JPEG',slug,slug,f.mm[0]+b*2,f.mm[1]+b*2);
+ if(slug){doc.setLineWidth(.25);doc.setDrawColor(0);var x0=slug+b,y0=slug+b,x1=x0+f.mm[0],y1=y0+f.mm[1],L=5;[[x0,y0],[x1,y0],[x0,y1],[x1,y1]].forEach(function(p){var sx=p[0]===x0?-1:1,sy=p[1]===y0?-1:1;doc.line(p[0]+sx*(b+1),p[1],p[0]+sx*(b+1+L),p[1]);doc.line(p[0],p[1]+sy*(b+1),p[0],p[1]+sy*(b+1+L))})}
+ var blob=doc.output('blob'),file=new File([blob],fname(f.k).replace(/\.jpg$/,'.pdf'),{type:'application/pdf'});giveFile(file,false)}).catch(function(){toast('PDF nahi bani — internet check karo')})}
+
 /* ---------------- events ---------------- */
 function bind(){
+ $('#fmts').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(!b)return;S.fmt=b.dataset.f;var f=F_();S.size=100;S.y=0;S.slide=0;if(f.foot==='none')S.fl='none';else if(S.fl==='none')S.fl='glass';if(!f.multi&&SLIDES.length&&!IMG)IMG=SLIDES[0];save();render();toast(f.n+' chuna — prompt isi size ke liye ban gaya')});
+ $('#slides').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;S.slide=+b.dataset.s;renderEdit()});
+ $('#sCF').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.cfoot=b.dataset.v;save();renderEdit()});
  $('#ctab').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;S.cat=b.dataset.c;save();render()});
  $('#items').addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(!b)return;var n=b.dataset.n,i=S.sel.indexOf(n);
   if(i>=0)S.sel.splice(i,1);else{if(S.sel.length>=4){toast('Ek post mein 4 tak');return}S.sel.push(n)}
@@ -387,12 +436,12 @@ function bind(){
  $('#surp').onclick=function(){surprise();save();render();toast('Naya product, naya design ✨')};
  $('#copy').onclick=function(){var t=$('#prm').value;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Prompt copy ho gaya ✓ — ab ChatGPT mein paste karo')},function(){$('#prm').hidden=false;$('#prm').select();document.execCommand('copy');toast('Prompt copy ho gaya ✓')})};
  $('#showP').onclick=function(){$('#prm').hidden=!$('#prm').hidden};
- $('#fi').onchange=function(e){var f=e.target.files[0];if(!f)return;loadImg(URL.createObjectURL(f)).then(function(im){IMG=im;S.size=100;S.y=0;renderEdit();setTimeout(function(){$('#edit').scrollIntoView({behavior:'smooth',block:'start'})},60)})};
+ $('#fi').onchange=function(e){var fs=[].slice.call(e.target.files||[]);if(!fs.length)return;if(F_().multi)fs=fs.slice(0,5);else fs=fs.slice(0,1);Promise.all(fs.map(function(f){return loadImg(URL.createObjectURL(f))})).then(function(ims){if(F_().multi){SLIDES=ims;S.slide=0;IMG=ims[0];if(ims.length<5)toast(ims.length+' slide mili — 5 tak daal sakte ho')}else{IMG=ims[0];SLIDES=[ims[0]]}S.size=100;S.y=0;renderEdit();setTimeout(function(){$('#edit').scrollIntoView({behavior:'smooth',block:'start'})},60)})};
  [['#rSize','size','#vSize'],['#rY','y','#vY'],['#rLY','logoY','#vLY'],['#rLogo','logoK','#vLogo'],['#rFoot','footK','#vFoot']].forEach(function(a){$(a[0]).addEventListener('input',function(e){S[a[1]]=+e.target.value;$(a[2]).textContent=((a[1]==='y'||a[1]==='logoY')&&S[a[1]]>0?'+':'')+S[a[1]]+'%';save();draw()})});
  $('#rst').onclick=function(){S.size=100;S.y=0;S.logoK=100;S.footK=100;S.logoY=0;save();renderEdit()};
- $('#svP').onclick=function(){jpg($('#cv'),fname('post')).then(function(f){giveFile(f,false)})};
- $('#svS').onclick=function(){jpg(statusCanvas(),fname('status')).then(function(f){giveFile(f,false)})};
- $('#shP').onclick=function(){jpg($('#cv'),fname('post')).then(function(f){giveFile(f,true)})};
+ $('#svP').onclick=function(){var f=F_();if(f.multi)return saveAll();if(f.mm)return savePDF();jpg($('#cv'),fname()).then(function(x){giveFile(x,false)})};
+ $('#svS').onclick=function(){jpg($('#cv'),fname(F_().multi?'slide'+((S.slide||0)+1):'print')).then(function(x){giveFile(x,false)})};
+ $('#shP').onclick=function(){if(F_().multi)return saveAll(true);jpg($('#cv'),fname()).then(function(x){giveFile(x,true)})};
  $('#cpC').onclick=function(){var t=$('#cap').value;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Caption copy ✓')},function(){$('#cap').select();document.execCommand('copy');toast('Caption copy ✓')})};
 }
 
