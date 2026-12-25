@@ -8,7 +8,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(r.url); if(u.origin!==location.origin)return;
   const path=u.pathname;
   // app shell + helper: network first (gets updates), cache fallback
-  if(r.mode==='navigate'&&(!/\/tools\//.test(path)||/power10|connectors|revenue|darwaze|bazaar|offer|fest|sukoon|games|yaad|shubh|promo|popup/.test(path)) || /\/app\/sgx\.js$/.test(path) || /power10|connectors|revenue|darwaze|bazaar|offer|fest|sukoon|games|yaad|promo|\/p10\/faces\//.test(path)){
+  if(r.mode==='navigate'&&(!/\/tools\//.test(path)||/power10|connectors|revenue|darwaze|bazaar|offer|fest|sukoon|games|yaad|shubh|post|poststudio|promo|popup/.test(path)) || /\/app\/sgx\.js$/.test(path) || /power10|connectors|revenue|darwaze|bazaar|offer|fest|sukoon|games|yaad|promo|\/p10\/faces\//.test(path)){
     e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(SHELL).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode==='navigate'?caches.match('index.html'):Response.error()))));return;
   }
   // films and music: answer byte ranges from the saved copy (iPhone needs this offline); never store partial answers
