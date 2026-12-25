@@ -1,5 +1,5 @@
 /* Tru Water Solutions app service worker */
-const SHELL='tws-shell-v1.0.0', CONTENT='tws-content-v1';
+const SHELL='tws-shell-v1.0.0n', CONTENT='tws-content-v1';
 const CORE=["./", "index.html", "manifest.webmanifest", "app/sgx.js", "app/img/art.webp", "app/img/owner.webp", "app/img/logo.webp", "app/img/mark.webp", "app/img/p-lens.webp", "app/img/p-machine.webp", "app/fonts/Outfit-900.woff2", "app/fonts/Outfit-800.woff2", "app/fonts/Figtree-500.woff2", "app/fonts/Figtree-700.woff2", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>(k.startsWith('tws-shell-')&&k!==SHELL)||(k.startsWith('tws-content-')&&k!==CONTENT)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -7,6 +7,8 @@ self.addEventListener('fetch',e=>{
   const r=e.request; if(r.method!=='GET')return;
   const u=new URL(r.url); if(u.origin!==location.origin)return;
   const path=u.pathname;
+  /* p10net: shared SANX tools (Post Studio, Shubh…) always network first, so new pages never run with old scripts */
+  if(/\/p10\//.test(path)){e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open('p10-net').then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||Response.error())));return}
   // app shell + helper: network first (gets updates), cache fallback
   if(r.mode==='navigate'&&(!/\/tools\//.test(path)||/power10|connectors|revenue|darwaze|bazaar|offer|fest|sukoon|games|yaad|shubh|post|poststudio|promo|popup/.test(path)) || /\/app\/sgx\.js$/.test(path) || /power10|connectors|revenue|darwaze|bazaar|offer|fest|sukoon|games|yaad|promo|\/p10\/faces\//.test(path)){
     e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(SHELL).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode==='navigate'?caches.match('index.html'):Response.error()))));return;
