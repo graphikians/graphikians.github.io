@@ -76,6 +76,10 @@ for app in APPS:
         C['cards'] = today_of(C.get('cards', []), per, 'cards')
         C['give'] = today_of(C.get('give', []), per, 'give')
         C['teams'] = today_of(C.get('teams', []), 3, 'teams')
+        for vi, V in enumerate(C.get('views') or []):          # one view per person (e.g. Vipul LVB / Vrushant BNI)
+            V['cards'] = today_of(V.get('cards', []), per, f'cards-v{vi}') if vi else C['cards']
+            V['give'] = today_of(V.get('give', []), per, f'give-v{vi}') if vi else C['give']
+            V['teams'] = today_of(V.get('teams', []), 3, f'teams-v{vi}') if vi else C['teams']
         C['rel'] = 1; C['day'] = d
         dump(C, cf)
     # --- Partner Mission: past weeks full, this week by day, future locked --------

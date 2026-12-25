@@ -132,13 +132,7 @@ def main():
     for X in people:
         ST['asks'] += len(asks_of(X))
 
-    for A in people:
-        app = A.get('app')
-        if not app or app not in APPS:
-            continue
-        cfg = APPS[app]
-        groups = {m['group'] for m in A['members']}
-        me = A['members'][0]
+    def make_view(A, groups):
 
         # ---- peers: same group, never a competitor, never yourself ----
         peers = {}
@@ -243,6 +237,27 @@ def main():
             if len(teams) >= MAX_TEAMS:
                 break
 
+        return peers, blocked, cards, give, teams
+
+    for A in people:
+        app = A.get('app')
+        if not app or app not in APPS:
+            continue
+        cfg = APPS[app]
+        groups_all = {m['group'] for m in A['members']}
+        # one view per PERSON: same person in 2 groups sees both; 2 different people see only their own group
+        persons = []
+        for m in A['members']:
+            for pz in persons:
+                if pz['name'] == m['name']:
+                    pz['groups'].add(m['group']); break
+            else:
+                persons.append({'name': m['name'], 'm': m, 'groups': {m['group']}})
+        views = []
+        for pz in persons:
+            peers, blocked, cards, give, teams = make_view(A, pz['groups'])
+            me = pz['m']
+            views.append({'peers': peers, 'blocked': blocked, 'cards': cards, 'give': give, 'teams': teams, 'groups': pz['groups'], 'me': me})
         out_f = os.path.join(ROOT, app, 'connectors.json')
         start = today_ist()
         if os.path.exists(out_f):
@@ -250,16 +265,24 @@ def main():
                 start = json.load(open(out_f, encoding='utf-8')).get('start') or start
             except Exception:
                 pass
-        for v in peers.values():
-            v.pop('id', None)
+        def me_of(V):
+            me = V['me']
+            return {'n': me['name'], 'call': me['call'], 'co': A['company'], 'cat': A['cat'], 'ph': me['phone'],
+                    'g': sorted(V['groups']), 'op': [s for s in A['reach'] if s in SEC], 'why': A['reach'], 'col': A['color'],
+                    'f': ('/p10/faces/' + me['face'] + '.webp') if me.get('face') else '',
+                    'ch': me.get('chapter', '')}
+        for V in views:
+            for v in V['peers'].values():
+                v.pop('id', None)
+        V0 = views[0]
         data = {
             'v': 1, 'app': 'SANX Connectors', 'client': app, 'start': start, 'per': 10, 'built': today_ist(),
-            'me': {'n': me['name'], 'call': me['call'], 'co': A['company'], 'cat': A['cat'], 'ph': me['phone'],
-                   'g': sorted(groups), 'op': [s for s in A['reach'] if s in SEC], 'why': A['reach'], 'col': A['color'],
-                   'f': ('/p10/faces/' + me['face'] + '.webp') if me.get('face') else ''},
+            'me': me_of(V0),
             'sec': {k: v['label'] for k, v in SEC.items()},
-            'people': peers, 'cards': cards, 'give': give, 'teams': teams,
+            'people': V0['peers'], 'cards': V0['cards'], 'give': V0['give'], 'teams': V0['teams'],
         }
+        if len(views) > 1:   # e.g. Ace Electronics: Vipul (LVB) + Vrushant (BNI) — each sees only own group
+            data['views'] = [{'me': me_of(V), 'people': V['peers'], 'cards': V['cards'], 'give': V['give'], 'teams': V['teams']} for V in views]
         json.dump(data, open(out_f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
         html = (tpl.replace('%%FONTS%%', cfg['fonts']).replace('%%COLOR%%', cfg['color']).replace('%%INK%%', cfg['ink'])
@@ -269,10 +292,12 @@ def main():
         page = os.path.join(ROOT, app, cfg['page'])
         os.makedirs(os.path.dirname(page), exist_ok=True)
         open(page, 'w', encoding='utf-8').write(html)
-        ST['apps'] += 1; ST['cards'] += len(cards); ST['give'] += len(give)
-        ST['teamOrgs'] |= {t['co'].strip().lower() for t in teams}
-        report.append(f"{app}: {len(peers)} connectors ({', '.join(v['n'] for v in peers.values())}) · "
-                      f"{len(cards)} connector cards · {len(give)} give cards · {len(teams)} team pitches · blocked as competitor: {', '.join(blocked) or '-'}")
+        ST['apps'] += 1
+        for V in views:
+            ST['cards'] += len(V['cards']); ST['give'] += len(V['give'])
+            ST['teamOrgs'] |= {t['co'].strip().lower() for t in V['teams']}
+            report.append(f"{app} [{V['me']['name']} · {'+'.join(sorted(V['groups']))}]: {len(V['peers'])} connectors ({', '.join(v['n'] for v in V['peers'].values())}) · "
+                          f"{len(V['cards'])} connector cards · {len(V['give'])} give cards · {len(V['teams'])} team pitches · blocked as competitor: {', '.join(V['blocked']) or '-'}")
     sec_used = sorted({s for p in people for s in p['reach'] if s in SEC})
     stats = {'built': today_ist(), 'clients': len(people), 'apps': ST['apps'], 'asks': ST['asks'],
              'connectorCards': ST['cards'], 'giveCards': ST['give'], 'teamPitches': len(ST['teamOrgs']),
