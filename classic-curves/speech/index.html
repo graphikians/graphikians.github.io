@@ -63,12 +63,13 @@ main{max-width:820px;margin:0 auto;padding:16px 14px}
 .cred{text-align:center;font:700 10px AR;letter-spacing:.3em;color:var(--ink2);padding:24px 0 6px}.cred b{color:var(--cr)}
 @media(min-width:760px){.cues{display:grid;grid-template-columns:1fr}.sp{font-size:calc(23px*var(--fs))}}
 </style></head><body>
-<header class="top"><div class="tr"><a class="home" href="../" aria-label="Home">‹</a><div class="tt"><b>SPEECH &amp; CUE CARDS</b><small>Wedding Season · ગુજરાતી</small></div><button class="tot" id="totB"><b id="tot">0:00</b>/ 7:59 ☰</button></div>
+<header class="top"><div class="tr"><a class="home" href="../" aria-label="Home">‹</a><div class="tt"><b>SPEECH &amp; CUE CARDS</b><small id="sub">LVB Royal · ગુજરાતી</small></div><button class="tot" id="totB"><b id="tot">0:00</b>/ <span id="tt">7:53</span> ☰</button></div>
+<div class="bar2"><div class="seg" id="deck"><button data-v="lvb">LVB ROYAL</button><button data-v="wed">WEDDING SEASON</button></div></div>
 <div class="bar2"><div class="seg" id="mode"><button data-v="sp" class="on">FULL SPEECH</button><button data-v="cue">CUE CARD</button></div><div class="fz"><button id="fm">A−</button><button id="fp">A+</button></div></div>
 <div class="dots" id="dots"></div></header>
 <main id="main"></main>
 <div class="nav"><div class="nv"><button class="ar" id="prev" aria-label="Previous">‹</button><button class="tmr" id="tmr"><span class="pl" id="pl">▶</span><span class="tx"><b id="st">0:00 / 0:20</b><small id="sl">PRACTICE TIMER · TAP TO START</small><span class="pb"><i id="pbi"></i></span></span></button><button class="ar" id="next" aria-label="Next">›</button></div></div>
-<div class="lst" id="lst"><div class="bx"><h3>ALL SLIDES <span>TOTAL 7:59</span></h3><a class="pdfb" href="Vibhuti_Wedding_Season_Speech_Cue_Cards_Gujarati.pdf" target="_blank" rel="noopener">⬇ PRINT PDF · A4</a><div id="rows"></div><div class="cred">DESIGNED &amp; DEVELOPED BY <b>SANX</b></div></div></div>
+<div class="lst" id="lst"><div class="bx"><h3>ALL SLIDES <span id="tt2">TOTAL 7:53</span></h3><a class="pdfb" id="pdfl" href="Vibhuti_LVB_Royal_Speech_Cue_Cards_Gujarati.pdf" target="_blank" rel="noopener">⬇ PRINT PDF · A4</a><div id="rows"></div><div class="cred">DESIGNED &amp; DEVELOPED BY <b>SANX</b></div></div></div>
 <script>
 /* Wedding Season presentation — Gujarati speech + cue cards. "▶" = click (next point appears) */
 const SPEECH={
@@ -125,21 +126,65 @@ slides:[
  cue:['તમારા લગ્ન, અમારી જવાબદારી','98259 79135 · graphikians.com','QR સ્કેન → WhatsApp'],stage:'મ્યુઝિક ડ્રોપ વાગે ત્યારે સ્માઇલ અને નમસ્કાર'}
 ]};
 
+/* LVB Royal presentation (Concept C · 12 slides + outro) — Gujarati speech + cue cards. "▶" = click (next point appears) */
+const SPEECH_LVB={
+key:'lvb',title:'LVB રોયલ પ્રેઝન્ટેશન',sub:'LVB Royal · ગુજરાતી',pdf:'Vibhuti_LVB_Royal_Speech_Cue_Cards_Gujarati.pdf',img:'lvb/',
+intro:{sec:28,note:'ઇન્ટ્રો મ્યુઝિક અને વૉઇસ-ઓવર ચાલે ત્યાં સુધી સ્માઇલ સાથે, સીધા ઊભા રહો — કંઈ બોલવાનું નથી. મ્યુઝિકના છેલ્લા ધમાકા પછી કવર સ્લાઇડ આવે, બે સેકન્ડ રોકાઈને શરૂ કરો.'},
+slides:[
+{t:'કવર',en:'COVER',sec:20,clicks:0,
+ sp:'નમસ્કાર મિત્રો! હું વિભૂતિ પટેલ. ફેશન ડિઝાઇનર પણ છું, અને ફેશન શીખવું પણ છું. The Classic Curves મારું પોતાનું ફેશન લેબલ છે, અને ગ્રાફિકિયન્સ એકેડમી — નવસારી — મારું મુખ્ય કામ છે.',
+ cue:['નમસ્કાર + નામ','ડિઝાઇનર + ટીચર','The Classic Curves + ગ્રાફિકિયન્સ એકેડમી'],stage:'સ્માઇલ, આખા રૂમ સામે નજર ફેરવો. ઉતાવળ નહીં.'},
+{t:'એક વિચાર',en:'THE THOUGHT',sec:30,clicks:2,
+ sp:'મિત્રો, વાત શરૂ કરતાં પહેલાં એક વિચાર આપું. ▶ એક કપડું ફક્ત કપડું નથી હોતું… એ તમારી ઓળખ છે. તમે રૂમમાં આવો, તમે કંઈ બોલો એ પહેલાં તમારું કપડું બોલે છે. ▶ અને બીજી વાત — એક સાચી સ્કિલ આખી જિંદગી બદલી નાખે છે. આ બે વાત પર જ મારું આખું કામ ઊભું છે.',
+ cue:['કપડું = તમારી ઓળખ','કપડું પહેલાં બોલે છે','એક સાચી સ્કિલ = નવી જિંદગી'],stage:'પહેલી લાઇન ધીમે, વચ્ચે એક સેકન્ડ રોકાઓ.'},
+{t:'હું કોણ છું',en:'WHO I AM',sec:30,clicks:2,
+ sp:'તો હું કોણ છું? એક ડિઝાઇનર — અને બે દુનિયા. ▶ પહેલી દુનિયા — The Classic Curves. આ મારી ઓળખ છે: ગુજરાત અને મુંબઈમાં કસ્ટમ ફેશન પ્રોજેક્ટ્સ. ▶ બીજી દુનિયા — ગ્રાફિકિયન્સ એકેડમી. અહીં મારું મિશન છે ફેશન ડિઝાઇનિંગ શીખવવું — સ્કેચથી લઈને પોતાના લેબલ સુધી.',
+ cue:['એક ડિઝાઇનર, બે દુનિયા','The Classic Curves — ગુજરાત + મુંબઈ','એકેડમી — સ્કેચથી પોતાનું લેબલ'],stage:'"બે દુનિયા" બોલતાં બે આંગળી બતાવો.'},
+{t:'The Classic Curves',en:'THE CLASSIC CURVES',sec:45,clicks:1,
+ sp:'The Classic Curves — મારું પર્સનલ ફેશન લેબલ. અહીં હું શું બનાવું છું? ▶ બ્રાઇડલ અને વેડિંગ વેર — લહેંગા, ગાઉન, રિસેપ્શન લુક, તમારા દિવસ માટે એકદમ યુનિક. એન્ગેજમેન્ટ, સંગીત, તહેવાર અને પાર્ટી માટે સ્ટેટમેન્ટ લુક. તમારા શરીર, તમારા રંગ અને તમારી સ્ટાઇલ પ્રમાણે કસ્ટમ ડિઝાઇનર આઉટફિટ. ઇન્ડો-વેસ્ટર્ન અને ફ્યુઝન. આખા પરિવારના મેચિંગ આઉટફિટ — જે ફોટામાં અલગ જ શાન આપે. અને રી-ડિઝાઇન સ્ટુડિયો — એની વાત હમણાં કરું છું.',
+ cue:['બ્રાઇડલ + વેડિંગ + પાર્ટી વેર','કસ્ટમ ફિટ — શરીર, રંગ, સ્ટાઇલ','ફેમિલી લુક + રી-ડિઝાઇન'],stage:'દરેક કાર્ડ પર હાથથી ઇશારો કરતાં જાઓ.'},
+{t:'રી-ડિઝાઇન સ્ટુડિયો',en:'SIGNATURE SERVICE',sec:45,clicks:3,
+ sp:'હવે મારી સૌથી ખાસ સર્વિસ — રી-ડિઝાઇન સ્ટુડિયો. જૂનું કપડું, નવો અવતાર! તમારા બધાના ઘરમાં કબાટમાં એવી સાડી હશે, જે ગમે છે પણ પહેરાતી નથી. ▶ પહેલું — એ લઈ આવો: જૂની સાડી, કુર્તી, ડ્રેસ, ટી-શર્ટ પણ. ▶ બીજું — અમે એને રી-ડિઝાઇન કરીશું: નવો કટ, નવી સ્ટાઇલ, નવો લુક — નવું કપડું ખરીદ્યા વગર. ▶ અને ત્રીજું, સૌથી મહત્ત્વનું — ગમે તો જ પેમેન્ટ. તમારું રિસ્ક ઝીરો. ફક્ત રિઝલ્ટના પૈસા.',
+ cue:['જૂનું કપડું લાવો','નવો કટ, નવો લુક — ખરીદી વગર','ગમે તો જ પેમેન્ટ — રિસ્ક ઝીરો'],stage:'"ગમે તો જ પેમેન્ટ" પર ભાર આપો, એક સેકન્ડ રોકાઓ.'},
+{t:'તમારો આઉટફિટ કેવી રીતે બને',en:'THE PROCESS',sec:45,clicks:5,
+ sp:'તમારો આઉટફિટ કેવી રીતે બને છે — સ્કેચથી સેલિબ્રેશન સુધી, પાંચ સ્ટેપ. ▶ પહેલું, કન્સલ્ટેશન — પ્રસંગ, બોડી ટાઇપ અને તમારી પસંદ સમજીએ. ▶ બીજું, સ્કેચ અને ડિઝાઇન — ફક્ત તમારા માટે, કાગળ પર. ▶ ત્રીજું, ફેબ્રિક અને કલર — તમારી સ્કિન ટોન પ્રમાણે સાચો રંગ. ▶ ચોથું, ટ્રાયલ અને ફિટિંગ — પરફેક્ટ ફિટ સુધી, દરેક ડિટેલ ચેક. ▶ અને પાંચમું, ફાઇનલ ડિલિવરી — તમારા મોટા દિવસ માટે તૈયાર.',
+ cue:['કન્સલ્ટેશન → સ્કેચ','ફેબ્રિક + કલર → ટ્રાયલ','ફાઇનલ ડિલિવરી — મોટા દિવસ માટે'],stage:'દરેક ક્લિક સાથે એક સ્ટેપ. આંગળી પર ગણતા જાઓ.'},
+{t:'ગ્રાફિકિયન્સ એકેડમી',en:'GRAPHIKIANS ACADEMY',sec:35,clicks:1,
+ sp:'હવે મારું મુખ્ય કામ — ગ્રાફિકિયન્સ એકેડમી. Learn, Design, Create — your future. અમે સેન્ટ્રલ બજાર, વિદ્યાકુંજ સ્કૂલની સામે, નવસારીમાં છીએ. ▶ નવસારી અને વલસાડ — બંને જિલ્લામાંથી સ્ટુડન્ટ્સ આવે છે. અમારું ફોકસ એક જ છે — ફેશન ડિઝાઇનિંગ, સ્કેચથી પોતાના લેબલ સુધી. અને સો ટકા પ્રેક્ટિકલ — શીખો, બનાવો, કમાઓ.',
+ cue:['સેન્ટ્રલ બજાર, નવસારી','નવસારી + વલસાડના સ્ટુડન્ટ્સ','ફેશન ડિઝાઇનિંગ — 100% પ્રેક્ટિકલ'],stage:'"શીખો, બનાવો, કમાઓ" — ત્રણ શબ્દ અલગ-અલગ, ધીમે.'},
+{t:'ફેશન ડિઝાઇનિંગ',en:'FASHION DESIGNING',sec:45,clicks:2,
+ sp:'ફેશન ડિઝાઇનિંગ — આ અમારો કરિયર કોર્સ છે. ▶ એમાં શું શીખવીએ છીએ? ફેશન ઇલસ્ટ્રેશન, ફેબ્રિક અને ટેક્સટાઇલ, પેટર્ન મેકિંગ, ડ્રેપિંગ, ગાર્મેન્ટ કન્સ્ટ્રક્શન — અને છેલ્લે પોતાનો પોર્ટફોલિયો અને પોતાનું લેબલ. ▶ અને આગળ કરિયર? ફેશન ડિઝાઇનર, બુટિક ઓનર, સ્ટાઇલિસ્ટ, ટેક્સટાઇલ ડિઝાઇનર, કૉસ્ટ્યુમ ડિઝાઇનર, કે પોતાની ઓનલાઇન બ્રાન્ડ. એટલે — સ્કેચથી પોતાની બ્રાન્ડ સુધી.',
+ cue:['ઇલસ્ટ્રેશન → પેટર્ન → ડ્રેપિંગ','પોર્ટફોલિયો + પોતાનું લેબલ','6 કરિયર — બુટિકથી ઓનલાઇન બ્રાન્ડ'],stage:'કરિયર ઓપ્શન વાંચતાં ઓડિયન્સમાં માતા-પિતા સામે જુઓ.'},
+{t:'કેમ ગ્રાફિકિયન્સ',en:'WHY US',sec:35,clicks:1,
+ sp:'તો કેમ ગ્રાફિકિયન્સ? કારણ કે અહીં ડિઝાઇનરનું દિલ છે, અને ટીચરનો અનુભવ. ▶ પંદર વર્ષનો ફેશનનો અનુભવ. આખા ગુજરાત અને મુંબઈ સુધી કામ. ટુ-ઇન-વન — હું લેબલ પણ બનાવું છું અને શીખવું પણ છું. અને રી-ડિઝાઇનમાં ઝીરો રિસ્ક — ગમે તો જ પેમેન્ટ. ફેશન ડિઝાઇનર અને ફેશન ટીચર — એક જ છત નીચે, તમારા દરેક સપના માટે.',
+ cue:['15+ વર્ષ ડિઝાઇનનો અનુભવ','ગુજરાત + મુંબઈ પ્રોજેક્ટ્સ','ડિઝાઇનર + ટીચર — એક જ છત નીચે'],stage:'આત્મવિશ્વાસ સાથે, થોડા ઊંચા અવાજે.'},
+{t:'મારી માંગ',en:'MY ASK',sec:45,clicks:2,
+ sp:'હવે મારી માંગ. તમે કોને ઓળખો છો? ▶ મને આ લોકો સાથે મળાવો: જેમના ઘરે લગ્ન કે પ્રસંગ આવવાનો છે એવા પરિવાર. ડ્રોઇંગ કે ફેશનનો શોખ હોય એવા દસમા-બારમા પાસ સ્ટુડન્ટ્સ. ઘરેથી ફેશન બિઝનેસ શરૂ કરવા માંગતી ગૃહિણીઓ. ગરબા, નવરાત્રિ અને થીમ ઇવેન્ટ માટે ગ્રુપ આઉટફિટ જોઈતા હોય એવી સોસાયટી અને ક્લબ. અને પરફેક્ટ ફિટ ડિઝાઇનર આઉટફિટ જોઈતી વર્કિંગ વુમન. ▶ અને પાર્ટનર તરીકે — વેડિંગ પ્લાનર, બ્રાઇડલ મેકઅપ આર્ટિસ્ટ અને સલૂન, જ્વેલર્સ, સાડી અને ફેબ્રિક સ્ટોર્સ, અને ફોટોગ્રાફર્સ. આપણે સાથે મળીને એકબીજાને બિઝનેસ આપી શકીએ.',
+ cue:['લગ્નવાળા પરિવાર + 10/12 પાસ સ્ટુડન્ટ્સ','ગૃહિણીઓ, સોસાયટી-ક્લબ, વર્કિંગ વુમન','પાર્ટનર: પ્લાનર, મેકઅપ, જ્વેલર્સ, ફેબ્રિક, ફોટોગ્રાફર'],stage:'"તમે કોને ઓળખો છો?" — રોકાઈને ઓડિયન્સ સામે જુઓ.'},
+{t:'રેફરલ ટ્રિગર',en:'REFERRAL TRIGGERS',sec:45,clicks:5,
+ sp:'અને આ પાંચ વાત યાદ રાખજો. જ્યારે તમે કોઈના મોઢે આ સાંભળો… ત્યારે મને યાદ કરજો. ▶ "ઘરમાં લગ્ન આવવાના છે" — The Classic Curves. ▶ "દીકરીને ડ્રોઇંગનો બહુ શોખ છે" — ફેશન ડિઝાઇનિંગ. ▶ "કબાટમાં જૂની સાડીઓ પડી છે" — રી-ડિઝાઇન સ્ટુડિયો. ▶ "ફંક્શન માટે કંઈક અલગ પહેરવું છે" — The Classic Curves. ▶ અને "મારે ઘરેથી મારું બુટિક ખોલવું છે" — ફેશન ડિઝાઇનિંગ. આ સાંભળો, એટલે વિભૂતિ પટેલ.',
+ cue:['લગ્ન / ફંક્શન → The Classic Curves','ડ્રોઇંગનો શોખ / બુટિક → ફેશન ડિઝાઇનિંગ','જૂની સાડીઓ → રી-ડિઝાઇન'],stage:'દરેક વાક્ય કોઈ બોલતું હોય એમ, થોડા નાટકીય અંદાજમાં.'},
+{t:'થેન્ક યૂ',en:'CLOSE',sec:25,clicks:0,
+ sp:'Design your style. Design your future. મારો નંબર છે 98259 79135 — WhatsApp પણ. અને અમારું બધું કામ વેબસાઇટ પર જુઓ — graphikians.com. QR સ્કેન કરીને સીધો WhatsApp કરી શકો છો. ખૂબ ખૂબ આભાર!',
+ cue:['98259 79135 — કૉલ / WhatsApp','graphikians.com','આભાર + QR સ્કેન'],stage:'"આભાર" પછી ચૂપચાપ ઊભા રહો — 5 સેકન્ડ પછી 15 સેકન્ડનો સરપ્રાઇઝ આઉટ્રો આપમેળે ચાલશે. વચ્ચે કંઈ ન બોલો, ક્લિક ન કરો. આઉટ્રો પછી થેન્ક યૂ સ્લાઇડ પાછી આવે ત્યારે બે હાથ જોડીને નમસ્કાર કરો.'}
+]};
+
 (function(){
-const $=s=>document.querySelector(s);const SL=SPEECH.slides,N=SL.length;const IMG=i=>`../assets/img/speech/s${String(i).padStart(2,'0')}.jpg`;
-const KEY='vibhu_speech_v1';let ST={i:0,mode:'sp',fs:1};try{Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const $=s=>document.querySelector(s);const DK={lvb:SPEECH_LVB,wed:Object.assign({key:'wed',sub:'Wedding Season · ગુજરાતી',pdf:'Vibhuti_Wedding_Season_Speech_Cue_Cards_Gujarati.pdf',img:''},SPEECH)};let SP,SL,N;const IMG=i=>`../assets/img/speech/${SP.img||''}s${String(i).padStart(2,'0')}.jpg`;const TOT=d=>{const s=d.intro.sec+d.slides.reduce((a,x)=>a+x.sec,0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const KEY='vibhu_speech_v2';let ST={i:0,mode:'sp',fs:1,deck:'lvb'};try{Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+function useDeck(){if(!DK[ST.deck])ST.deck='lvb';SP=DK[ST.deck];SL=SP.slides;N=SL.length;if(ST.i>N)ST.i=0}useDeck();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
 const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 let total=0,slideT=0,run=false,last=0,wl=null;
-function target(){return ST.i===0?SPEECH.intro.sec:SL[ST.i-1].sec}
+function target(){return ST.i===0?SP.intro.sec:SL[ST.i-1].sec}
 function render(){
- document.documentElement.style.setProperty('--fs',ST.fs);
+ document.documentElement.style.setProperty('--fs',ST.fs);$('#deck').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===ST.deck));$('#sub').textContent=SP.sub;$('#tt').textContent=TOT(SP);$('#tt2').textContent='TOTAL '+TOT(SP);$('#pdfl').href=SP.pdf;
  $('#mode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===ST.mode));
  $('#dots').innerHTML=Array.from({length:N+1},(_,k)=>`<i class="${k<ST.i?'d':k===ST.i?'c':''}"></i>`).join('');
  let h='';
- if(ST.i===0){h=`<div class="card intro"><div class="th" style="background-image:url(${IMG(1)})"><span class="no">INTRO</span><span class="tm">${SPEECH.intro.sec} SEC · MUSIC</span></div><div class="hd"><b>ઇન્ટ્રો — ફક્ત મ્યુઝિક</b></div><div class="sp">${esc(SPEECH.intro.note)}</div>
- <div class="stg"><b>TIP</b><span>કુલ સમય 7:59. દરેક સ્લાઇડ પર નીચેનો ટાઇમર ચાલુ કરીને પ્રેક્ટિસ કરો — લીલું = સમયસર, લાલ = સમય પૂરો.</span></div></div>`}
+ if(ST.i===0){h=`<div class="card intro"><div class="th" style="background-image:url(${IMG(1)})"><span class="no">INTRO</span><span class="tm">${SP.intro.sec} SEC · MUSIC</span></div><div class="hd"><b>ઇન્ટ્રો — ફક્ત મ્યુઝિક</b></div><div class="sp">${esc(SP.intro.note)}</div>
+ <div class="stg"><b>TIP</b><span>કુલ સમય ${TOT(SP)}. દરેક સ્લાઇડ પર નીચેનો ટાઇમર ચાલુ કરીને પ્રેક્ટિસ કરો — લીલું = સમયસર, લાલ = સમય પૂરો.</span></div></div>`}
  else{const s=SL[ST.i-1];
   const body=ST.mode==='sp'?`<div class="sp">${esc(s.sp).replace(/▶\s*/g,'<span class="ck">▶ CLICK</span> ')}</div>`:`<div class="cues">${s.cue.map((c,k)=>`<div class="cue"><i>${k+1}</i><span>${esc(c)}</span></div>`).join('')}</div>`;
   h=`<div class="card"><div class="th" style="background-image:url(${IMG(ST.i)})"><span class="no">${String(ST.i).padStart(2,'0')}</span><span class="tm">${s.sec} SEC</span></div>
@@ -148,7 +193,7 @@ function render(){
   if(ST.i<N){const n=SL[ST.i];h+=`<div class="mini on"><small>NEXT · ${String(ST.i+1).padStart(2,'0')} ${n.en}</small><p>${esc(n.cue[0])}</p></div>`}}
  h+=`<div class="cred">DESIGNED &amp; DEVELOPED BY <b>SANX</b></div>`;
  $('#main').innerHTML=h;$('#prev').disabled=ST.i===0;$('#next').disabled=ST.i===N;
- $('#rows').innerHTML=`<button class="row${ST.i===0?' on':''}" data-i="0"><img src="${IMG(1)}" alt=""><b><small>INTRO</small>ફક્ત મ્યુઝિક</b><em>0:${SPEECH.intro.sec}</em></button>`+SL.map((s,k)=>`<button class="row${ST.i===k+1?' on':''}" data-i="${k+1}"><img src="${IMG(k+1)}" alt="" loading="lazy"><b><small>${String(k+1).padStart(2,'0')} · ${s.en}</small>${esc(s.t)}</b><em>${fmt(s.sec)}</em></button>`).join('');
+ $('#rows').innerHTML=`<button class="row${ST.i===0?' on':''}" data-i="0"><img src="${IMG(1)}" alt=""><b><small>INTRO</small>ફક્ત મ્યુઝિક</b><em>0:${SP.intro.sec}</em></button>`+SL.map((s,k)=>`<button class="row${ST.i===k+1?' on':''}" data-i="${k+1}"><img src="${IMG(k+1)}" alt="" loading="lazy"><b><small>${String(k+1).padStart(2,'0')} · ${s.en}</small>${esc(s.t)}</b><em>${fmt(s.sec)}</em></button>`).join('');
  $('#rows').querySelectorAll('.row').forEach(r=>r.onclick=()=>{go(+r.dataset.i);$('#lst').classList.remove('on')});
  tick();save();
 }
@@ -162,6 +207,7 @@ $('#tmr').onclick=()=>{run=!run;if(run){last=performance.now();requestAnimationF
 $('#tmr').addEventListener('dblclick',()=>{total=0;slideT=0;tick()});
 $('#prev').onclick=()=>go(ST.i-1);$('#next').onclick=()=>go(ST.i+1);
 $('#mode').querySelectorAll('button').forEach(b=>b.onclick=()=>{ST.mode=b.dataset.v;render()});
+$('#deck').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(ST.deck===b.dataset.v)return;ST.deck=b.dataset.v;ST.i=0;slideT=0;total=0;useDeck();render();scrollTo({top:0})});
 $('#fm').onclick=()=>{ST.fs=Math.max(.8,+(ST.fs-.1).toFixed(1));render()};$('#fp').onclick=()=>{ST.fs=Math.min(1.6,+(ST.fs+.1).toFixed(1));render()};
 $('#totB').onclick=()=>$('#lst').classList.add('on');$('#lst').onclick=e=>{if(e.target.id==='lst')$('#lst').classList.remove('on')};
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')go(ST.i+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(ST.i-1);if(e.key===' '){e.preventDefault();$('#tmr').click()}});
