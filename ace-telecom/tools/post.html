@@ -56,6 +56,19 @@ textarea{width:100%;margin-top:10px;padding:12px;border:1.5px solid var(--ln);bo
 .note{font-size:11.5px;color:var(--mut);text-align:center;margin-top:14px}
 .empty{padding:40px 20px;text-align:center;color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;transition:.3s;background:#141414;color:#fff;padding:12px 16px;border-radius:14px;font:600 13.5px system-ui;z-index:99;max-width:88vw;text-align:center;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.ctab{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:0 -2px;scrollbar-width:none}.ctab::-webkit-scrollbar{display:none}
+.ct{flex:none;padding:8px 12px;border-radius:99px;border:1.5px solid var(--ln);background:#fff;font:600 12px B;color:#555;white-space:nowrap}.ct.on{background:var(--ink);color:#fff;border-color:var(--ink)}.ct i{font-style:normal;background:var(--c);color:#fff;border-radius:99px;padding:0 6px;margin-left:3px;font-size:10.5px}
+.items{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.it{padding:9px 12px;border-radius:12px;border:1.5px solid var(--ln);background:#fff;font-size:12.8px;font-weight:600;text-align:left;line-height:1.25;transition:.15s}.it.on{border-color:var(--c);background:var(--cl);color:var(--cd);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 16%,transparent)}
+.picked{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--cl);font-size:12.5px;line-height:1.45}.picked b{color:var(--cd)}.picked small{color:var(--mut)}
+.fl em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:500}
+.angs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:6px}
+.ag{padding:10px 11px;border-radius:13px;border:1.5px solid var(--ln);background:#fff;text-align:left}.ag b{display:block;font:400 14.5px/1.1 H,Impact,sans-serif;letter-spacing:.4px}.ag small{display:block;font-size:11px;color:var(--mut);margin-top:2px}.ag.on{border-color:var(--c);background:var(--cl)}
+.lays{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:6px}
+.ly{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 4px 8px;border-radius:13px;border:1.5px solid var(--ln);background:#fff;color:#777;text-align:center}.ly svg{width:34px;height:34px}.ly b{font:600 10px/1.15 B;color:var(--ink)}.ly small{font-size:9px;color:var(--c);font-weight:700}
+.ly.on{border-color:var(--c);background:var(--cl);color:var(--c)}
+@media(max-width:440px){.lays{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:420px){.cats{grid-template-columns:1fr}.k3{grid-template-columns:1fr}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
@@ -63,20 +76,25 @@ textarea{width:100%;margin-top:10px;padding:12px;border:1.5px solid var(--ln);bo
 <body>
 <div class="top"><a class="bk" href="../index.html" aria-label="Wapas"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a><div class="t"><b>POST STUDIO</b><small id="bn">Marketing post</small></div></div>
 <div class="wrap" id="main">
- <div class="hero"><span class="L">SANX POST STUDIO</span><h1>AAPKI MARKETING POST, 4 STEP MEIN</h1><p>Chuno kya promote karna hai, style chuno, prompt ChatGPT mein daalo. Image wapas yahan daalte hi aapka logo aur footer lag jayega.</p>
+ <div class="hero"><span class="L">SANX POST STUDIO</span><h1>AAPKI MARKETING POST, 4 STEP MEIN</h1><p>Product chuno, design chuno, prompt ChatGPT mein daalo — hook aur points ChatGPT khud likhega. Image wapas yahan daalte hi aapka logo aur footer lag jayega.</p>
   <div class="steps"><span>1 · KYA PROMOTE</span><span>2 · STYLE</span><span>3 · PROMPT</span><span>4 · LOGO + FOOTER</span></div></div>
 
- <section class="sc"><h2><i>1</i>Kya promote karna hai?</h2><p class="sub">Apni service ya offer chuno. Headline aur 3 points pehle se taiyar hain — chaho toh badlo.</p>
-  <div class="offs" id="offs"></div>
-  <label class="fl">HEADLINE<input id="hl" maxlength="70"></label>
-  <label class="fl">3 KEY POINTS</label><div class="k3"><input id="k0" maxlength="44" aria-label="Point 1"><input id="k1" maxlength="44" aria-label="Point 2"><input id="k2" maxlength="44" aria-label="Point 3"></div>
-  <button class="mini" id="reset">↺ Original wapas lao</button></section>
+ <section class="sc"><h2><i>1</i>Kya promote karna hai?</h2><p class="sub">Ek product chuno, ya 4 tak chuno (range post ke liye).</p>
+  <div class="ctab" id="ctab"></div>
+  <div class="items" id="items"></div>
+  <div class="picked" id="picked"></div>
+  <span class="fl">TEXT KAUN LIKHE?</span><div class="seg" id="sWrite"><button data-v="ai">✨ ChatGPT likhe</button><button data-v="me">✍ Main likhunga</button></div>
+  <div id="meBox" hidden>
+   <label class="fl">HEADLINE / HOOK<input id="hl" maxlength="60" placeholder="Jaise: Har match mein champion look"></label>
+   <div id="kRow"><label class="fl">3 KEY POINTS</label><div class="k3"><input id="k0" maxlength="44" placeholder="Point 1" aria-label="Point 1"><input id="k1" maxlength="44" placeholder="Point 2" aria-label="Point 2"><input id="k2" maxlength="44" placeholder="Point 3" aria-label="Point 3"></div></div>
+  </div>
+  <label class="fl">PRICE / OFFER <em>(optional)</em><input id="pr" maxlength="40" placeholder="Jaise: ₹499 se shuru · 20% OFF"></label></section>
 
- <section class="sc"><h2><i>2</i>Style chuno</h2>
+ <section class="sc"><h2><i>2</i>Design chuno</h2>
+  <span class="fl">POST KA ANDAAZ</span><div class="angs" id="angs"></div>
+  <span class="fl">LAYOUT</span><div class="lays" id="lays"></div>
+  <span class="fl">PHOTO MEIN</span><div class="seg" id="sVis"><button data-v="product">📦 Product</button><button data-v="human">🙂 Insaan</button><button data-v="both">Dono</button></div>
   <span class="fl">LOGO KAHAN</span><div class="seg" id="sAl"><button data-v="left">◧ Left</button><button data-v="center">▣ Center</button><button data-v="right">◨ Right</button></div>
-  <span class="fl">IMAGE TYPE</span><div class="seg" id="sMode"><button data-v="cd">✦ Concept visual</button><button data-v="hm">☺ Human model</button></div>
-  <span class="fl">CATEGORY</span><div class="cats" id="cats"></div>
-  <div class="dir"><span>Direction:</span><b id="dirN"></b><button id="dirNext">↻ BADLO</button></div>
   <span class="fl">POST KI BHASHA</span><div class="seg" id="sLang"><button data-v="en">English</button><button data-v="hg">Hinglish</button><button data-v="hi">हिंदी</button><button data-v="gu">ગુજરાતી</button></div>
   <button class="big s" id="surp">✨ MUJHE SURPRISE KARO</button></section>
 
@@ -108,6 +126,6 @@ textarea{width:100%;margin-top:10px;padding:12px;border:1.5px solid var(--ln);bo
 <div class="toast" id="toast"></div>
 <script>window.ACX={tool:'post'};</script>
 <script src="../app/acx.js"></script>
-<script src="../../p10/poststudio/post.js?v=2"></script>
+<script src="../../p10/poststudio/post.js?v=4"></script>
 </body>
 </html>

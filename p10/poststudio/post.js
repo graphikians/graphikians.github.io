@@ -1,5 +1,5 @@
 /* SANX Post Studio — the client makes a promotional post in 4 steps:
-   pick what to promote → pick style → copy a short one-time prompt for ChatGPT → upload the image,
+   pick products/services → pick angle + designer layout → copy a short one-time prompt for ChatGPT → upload the image,
    and the studio adds the real logo (left / center / right) and a brand footer, then Save / Share.
    The full master prompts never reach the client: only a short prompt for the chosen style is built here. */
 (function(){
@@ -10,52 +10,72 @@ var $=function(s){return document.querySelector(s)};
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var ls={get:function(k){try{return JSON.parse(localStorage.getItem('sanx-post-'+app+'-'+k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem('sanx-post-'+app+'-'+k,JSON.stringify(v))}catch(e){}}};
 var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
 
-/* ---------------- style library (short) ---------------- */
-var CD=[
- {k:'A',n:'Creative Director',s:'Signature, confident look',d:'elite creative-director craft — confident, signature, never template-like',o:["Creative Director's Vision","Art Director's Selection","Global Campaign Direction","Editorial Master Direction","Signature Design Language","Elite Art Direction"]},
- {k:'B',n:'Design Philosophy',s:'Ek saaf design idea',d:'one design principle that is visibly, structurally true in the finished image',o:['Less But Better','One Hero One Message','Silence Creates Impact','Simplicity Creates Luxury','Every Element Must Earn Its Place','Emotion Before Information']},
- {k:'C',n:'Visual Intelligence',s:'Nazar seedha offer par',d:'engineered eye-flow: a clear entry point, a guided journey through headline and points, a clear exit at the call-to-action',o:['Eye Flow Engineering','Psychological Composition','Premium White Space Logic','Precision Hierarchy','Focus Architecture','Story Flow Design']},
- {k:'D',n:'Luxury Brand Language',s:'World luxury brand jaisa',d:'the genuine visual language of a world luxury brand (materials, restraint, precision) applied to this business',o:['Apple-Level Minimalism','Hermès Luxury Language','Rolex Precision Design','Cartier Elegance','Dior Editorial Luxury','Aman Luxury Experience']},
- {k:'E',n:'Award-Winning Design',s:'Award level craft',d:'the craft level of a major design award: bold idea, flawless execution',o:['Cannes Lions Standard','D&AD Black Pencil Quality','Red Dot Design Standard','Communication Arts Style','Iconic Design Quality','Premium Campaign Standard']},
- {k:'F',n:'Emotional Intelligence',s:'Dil ko chhoo jaye',d:'a design that creates a genuine, lasting feeling — not decoration, a real emotional pull',o:['Design That Feels Alive','Deep Human Connection','Quiet Confidence','Aspirational Emotion','Hope Through Design','Design That Moves People']}];
-var HM=[
- {k:'A',n:'Real Model Photo',s:'Asli insaan, natural smile',d:'photo-realistic real Indian person, authentic expression (genuine smile, natural eyes and body language), never stiff stock-photo posing',o:['Confident Professional Portrait','Lifestyle Editorial Photography','Candid Customer Moment','Real Customer in Action','Golden-Hour Lifestyle Photography','Real-World Product-in-Use Photo']},
- {k:'B',n:'Business in Action',s:'Kaam karte hue photo',d:'founder, team or customer photographed inside the real business moment',o:['Business in Action','Founder at Work','Product-in-Use Lifestyle','Customer Success Story','Authentic Workplace Photo','Brand Experience Photography']},
- {k:'C',n:'Concept + Human',s:'Insaan + ek sharp idea',d:'the person is a symbol or metaphor for the benefit — one sharp visual idea',o:['Human Visual Metaphor','Mindset Visualization','Dream vs Reality','Human Transformation Story','Success Symbolism','Human & Light Story']},
- {k:'D',n:'Hero Portrait',s:'Ek hero, bada aur bold',d:'one person as the undisputed visual hero, monumental and confident',o:['Hero Before Everything','Iconic Human Presence','Hero of Success','Hero in Motion','Hero with Authority','Hero Editorial Portrait']},
- {k:'E',n:'Indian Heritage',s:'Modern Indian andaaz',d:'authentic, contemporary Indian cultural portraiture tied to the offer',o:['Contemporary Indian Editorial','Modern Tradition Portrait','Heritage Lifestyle Photography','Cultural Identity Portrait','Modern Indian Identity','Luxury Indian Editorial']},
- {k:'F',n:'Luxury Campaign',s:'Magazine campaign look',d:'Vogue / Harper’s Bazaar level campaign photography',o:['Luxury Brand Campaign','Luxury Lifestyle Campaign','Premium Advertisement Scene','Executive Luxury Portrait','Luxury Magazine Cover','Global Brand Campaign']},
- {k:'G',n:'Human + Business Fusion',s:'Insaan + brand ek saath',d:'person, business identity and one sharp concept fused into a single powerful image',o:['Brand Through the Human','Business Through the Hero','Conceptual Brand Portrait','Visionary Entrepreneur Portrait','Human × Brand DNA','Innovation Through the Human']},
- {k:'H',n:'Emotional Story',s:'Asli jazbaat ki kahani',d:'a genuine human emotion or relationship is the core story',o:['Genuine Human Emotion','Family Connection Moment','Joyful Achievement','Trust in Action','Dreams Becoming Reality','Everyday Hero Moment']}];
+/* ---------------- ad angles (formula) ---------------- */
+var ANG=[
+ {k:'spot',n:'Product Spotlight',s:'AIDA · dhyan kheenche',p:'AIDA — grab attention with the product itself, build desire with its best benefit, end with a clear action.'},
+ {k:'pas',n:'Problem → Solution',s:'PAS · dard, phir hal',p:'PAS — name a real everyday problem the customer feels, make it sting a little, then show this product/service as the relief.'},
+ {k:'bab',n:'Pehle → Baad',s:'BAB · badlaav dikhao',p:'BAB — show the life/result before vs after choosing this, the after side clearly better and brighter.'},
+ {k:'offer',n:'Offer & Urgency',s:'Abhi lo · limited',p:'OFFER — make the deal or reason-to-act-now the hero, with honest urgency (season, limited slots) and a bold call-to-action.'},
+ {k:'trust',n:'Kyun Hum?',s:'Bharosa · proof',p:'TRUST — why customers choose this business: quality, service, experience. Use only honest claims; never invent numbers, awards or customer names.'},
+ {k:'tips',n:'Tips / Jaankari',s:'Kaam ki baat',p:'VALUE — share 3 genuinely useful tips related to the product/service, so the post is worth saving; the business is the expert behind them.'},
+ {k:'new',n:'Naya Launch',s:'Kuch naya aaya',p:'LAUNCH — announce it as new/now available, with excitement and curiosity.'},
+ {k:'range',n:'Poori Range',s:'Sab ek jagah',p:'RANGE — show the variety on offer, so the customer sees "everything I need is here".'}];
+
+/* ---------------- designer layouts (human graphic-designer style, from real social media flyers) ---------------- */
+var LAY=[
+ {k:'hero',n:'Hero Splash',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M5 6h6M5 9h7M5 12h5"/><circle cx="16" cy="15" r="6"/>',p:'HERO SPLASH — one big hero photo of the product/result, cropped so it bleeds off one edge of the canvas, on a solid brand-colour background with a very large faded word repeated behind it as texture. Giant heavy condensed headline stacked in 2–3 lines on the open side, one key word in a contrasting brand colour or in a brush-script accent. A small round or burst sticker badge with the CTA overlapping the photo.'},
+ {k:'split',n:'Colour Block Split',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M14 2c-4 7 4 13 0 20h8V2z"/><path d="M5 7h5M5 10h4"/>',p:'COLOUR BLOCK SPLIT — canvas divided by one big curved (not straight) brand-colour shape; one side light and clean with the headline, sub-line and points, the other side the brand colour with the product/scene breaking out of the shape edge with a natural shadow.'},
+ {k:'grid',n:'Range Grid',m:3,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M5 5h14M5 7h9"/><rect x="4" y="10" width="7" height="5" rx="1"/><rect x="13" y="10" width="7" height="5" rx="1"/><rect x="4" y="16" width="7" height="4" rx="1"/><rect x="13" y="16" width="7" height="4" rx="1"/>',p:'RANGE GRID — headline on top, then the products/services as 3–4 neat rounded cards in a grid; each card has its own real photo and a bold label (and a price pill only if a price is given). Cards equal size, well aligned, consistent spacing.'},
+ {k:'menu',n:'Menu Bars',m:3,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><rect x="4" y="6" width="12" height="3.5" rx="1.5"/><rect x="4" y="11" width="12" height="3.5" rx="1.5"/><rect x="4" y="16" width="12" height="3.5" rx="1.5"/><circle cx="18.5" cy="7.8" r="2"/><circle cx="18.5" cy="12.8" r="2"/><circle cx="18.5" cy="17.8" r="2"/>',p:'MENU BARS — headline on top, then 3–4 stacked horizontal rounded bars in brand colours, one per product/service: a bold name in heavy condensed type plus one short line, and a real photo of that item sitting at the end of each bar, overlapping it.'},
+ {k:'steps',n:'Numbered Points',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M4 5h9"/><rect x="4" y="9" width="9" height="3" rx="1.5"/><rect x="4" y="13.5" width="9" height="3" rx="1.5"/><rect x="4" y="18" width="9" height="2.5" rx="1.2"/><circle cx="17.5" cy="14" r="4"/>',p:'NUMBERED POINTS — headline at top, the 3 points as numbered pill rows (01, 02, 03 in solid brand-colour number chips), and one strong product/scene photo on the other side.'},
+ {k:'offer',n:'Offer Badges',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M5 6h8M5 9h6"/><circle cx="16" cy="9" r="3.5"/><circle cx="9" cy="16" r="3.5"/><circle cx="17" cy="17" r="2.5"/>',p:'OFFER BADGES — bold sale-flyer energy: big product photo, round price/offer stickers and a burst shape with the offer, heavy headline, strong CTA button. Organised, not messy.'},
+ {k:'typo',n:'Bold Typo Poster',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M4 6h16M4 10h16M4 14h10"/><circle cx="16" cy="16" r="4"/>',p:'BOLD TYPO POSTER — the headline is the design: massive heavy condensed letters filling most of the width, one word in a flowing brush script on top of it, with the product cut-out photo overlapping the letters.'},
+ {k:'life',n:'Real Life Moment',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="12" cy="8" r="3"/><path d="M6 14c1-3 11-3 12 0"/><rect x="2" y="15" width="20" height="7"/>',p:'REAL LIFE MOMENT — a real candid photo of a happy Indian customer/person using the product or enjoying the result, filling the top ~60%; below it a solid brand-colour panel with the headline, points and CTA.'},
+ {k:'trust',n:'Why Choose Us',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M4 5h10"/><path d="M5 9l1 1 2-2M5 13l1 1 2-2M5 17l1 1 2-2"/><path d="M10 9h4M10 13h4M10 17h4"/><circle cx="18" cy="13" r="3.5"/>',p:'WHY CHOOSE US — product/scene photo on one side, on the other the headline and the points as tick-mark pills with a small check icon each, plus one confident trust line. No invented numbers.'},
+ {k:'vs',n:'Problem vs Solution',m:1,ic:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M12 2v20"/><path d="M5 9l3 3M8 9l-3 3"/><path d="M15 11l1.5 1.5L20 9"/>',p:'PROBLEM vs SOLUTION — two halves: left shows the problem (muted, greyish, a small ✕), right shows the solution with this product/service (bright, brand colours, a ✓), headline across the top, CTA at the bottom.'}];
 var LANG={en:'English',hg:'Hinglish (Hindi in Latin script)',hi:'Hindi (Devanagari)',gu:'Gujarati (Gujarati script)'};
-var ALIGN={left:{n:'Left',rule:'LEFT ALIGNMENT — every element anchored to the left part of the canvas, the right side left open as calm breathing space. Reserved logo space: TOP-LEFT.'},center:{n:'Center',rule:'CENTER ALIGNMENT — everything built on one central vertical axis, symmetric and balanced. Reserved logo space: TOP-CENTER.'},right:{n:'Right',rule:'RIGHT ALIGNMENT — every element anchored to the right part of the canvas, the left side left open as calm breathing space. Reserved logo space: TOP-RIGHT.'}};
+var POS={left:'TOP-LEFT corner area',center:'TOP-CENTER area',right:'TOP-RIGHT corner area'};
+var VIS={product:'real product / service photography (studio-quality photo cut-outs with natural soft shadows)',human:'real Indian people photographed naturally with the product/service (genuine expressions, not stiff stock poses)',both:'real product photography plus one real Indian person using it'};
 
-function buildPrompt(C,S){
- var lib=S.mode==='hm'?HM:CD,cat=lib.filter(function(x){return x.k===S.cat})[0]||lib[0],dir=cat.o[S.dir%cat.o.length],o=S.offer,L=LANG[S.lang]||LANG.en,al=ALIGN[S.align]||ALIGN.center;
- var human=S.mode==='hm';
+function buildPrompt(C,S,items){
+ var L=LANG[S.lang]||LANG.en,lay=LAY.filter(function(x){return x.k===S.lay})[0]||LAY[0],ang=ANG.filter(function(x){return x.k===S.ang})[0]||ANG[0],multi=items.length>1;
+ var what=multi?'these products/services: '+items.map(function(x){return x.n}).join('; '):'this product/service: '+items[0].n;
+ var text=S.write==='ai'
+  ?['TEXT — write it yourself, in '+L+', specific to '+(multi?'these items':'this item')+' and this business (never generic):',
+    '• HOOK HEADLINE: max 6 words, scroll-stopping, emotional and benefit-first, built on the ANGLE above.',
+    '• SUB-LINE: max 10 words.',
+    multi?'• A short bold label for each item (max 4 words).':'• 3 KEY POINTS: max 4 words each, concrete benefits.',
+    '• CTA button: 2–3 words.']
+  :['TEXT — use exactly this, in '+L+' (translate faithfully if written in another language):',
+    '• HEADLINE: "'+S.h+'"',
+    multi?'• Item labels: '+items.map(function(x){return '"'+x.n+'"'}).join(', '):'• 3 KEY POINTS: "'+S.k[0]+'" · "'+S.k[1]+'" · "'+S.k[2]+'"',
+    '• Add a short sub-line (max 10 words) and a 2–3 word CTA button that fit.'];
  return [
- 'Create ONE premium Instagram promotional post image. Portrait 4:5 (2000×2500 px). Generate it directly — do not ask questions.',
+ 'Create ONE Instagram promotional post image, portrait 4:5 (1080×1350). Generate it directly — no questions.',
  '',
- 'BUSINESS: '+C.type+'. Brand colours: '+C.A+' and '+C.B+' (use only these two plus white/black).',
- 'PROMOTE: '+o.t+'.',
- 'HEADLINE (exact meaning, in '+L+'): "'+o.h+'"',
- '3 KEY POINTS (exactly these, in '+L+'): 1) '+o.k[0]+'  2) '+o.k[1]+'  3) '+o.k[2],
- 'CTA: one short, confident action line in '+L+' that fits the offer (e.g. book a free consultation / call today).',
+ 'BUSINESS: '+C.type+'. Brand colours: '+C.A+' and '+C.B+' (plus white and black; no other main colours).',
+ 'PROMOTE '+what+'.',
+ S.price?'OFFER/PRICE to show clearly: '+S.price+'.':'Do not show any price, discount or made-up number.',
  '',
- 'STYLE: '+(human?'Human model photography':'Concept visual (no people needed)')+' — '+cat.n+': "'+dir+'". Apply this as the craft standard: '+cat.d+'. First build one strong, concrete hero visual straight from what is being promoted, then execute it at this standard. A viewer must understand the business and offer from the image alone.'+(human?' The person looks Indian and fits the business; real, natural expression.':''),
+ 'ANGLE: '+ang.p,
+ 'LAYOUT: '+lay.p,
+ 'PHOTOS: '+(VIS[S.vis]||VIS.product)+'. Show exactly what this business sells, realistic and desirable, as a real customer would see it.',
+ ''].concat(text).concat([
  '',
- 'LAYOUT: '+al.rule,
- 'ELEMENTS (only these): reserved logo space (empty) · one dominant hero (50–70% of visual weight) · big bold heavy headline (the most dominant text, ~15% of canvas height) · 3 key points, each with its own small premium matte/frosted 3D icon, evenly spaced in one clean row or stack · the CTA.',
- 'RESERVED LOGO SPACE: a quiet, completely empty area (about 26% of canvas width × 9% of height) in the position above — no text, no shape, no box, no border, background continues through it.',
- 'RESERVED FOOTER: the bottom 16% of the canvas stays completely empty and calm — NO phone number, NO address, NO icons, NO text, NO line or band there. The footer is added later.',
- 'NEVER write or draw the business name or any logo anywhere.',
+ 'LOOK & FEEL — it must look made by a skilled human social-media graphic designer in Photoshop for a real local brand, NOT AI-generated:',
+ '• real photography and real materials; no glossy CGI, plastic 3D renders, glowing light rays, holograms, sparkles or futuristic effects.',
+ '• typography with character: heavy condensed sans for the headline, one accent word in brush script or contrasting colour, clean readable sans for the rest; clear size hierarchy; no single-word orphan lines; every word spelled perfectly.',
+ '• layered, lively composition: elements may overlap edges and each other, a few small props related to this business used sparingly, rounded pills/buttons, a subtle pattern or faded big type in the background. Busy-but-organised commercial flyer energy, everything aligned to a clear grid.',
  '',
- 'QUALITY: luxury-brand advertisement, not a generic banner. Ultra-clean, 3–5 primary elements, generous negative space (feels ~70% calm, 30% designed). No clutter, no sparkles, no particles, no tiny decorations, no stock-template look. Even ~5% safe margin on every side — nothing touches the edges. No single-word orphan lines; text blocks well spaced and aligned. Spell every word perfectly in '+L+'.',
- 'Before finishing, check: headline and 3 points exactly as given · logo space and footer strip empty · alignment followed · 4:5 portrait.'
- ].join('\n');
+ 'KEEP EMPTY — very important (added later by the app):',
+ '• LOGO SPACE: a calm empty area in the '+(POS[S.align]||POS.center)+' (about 26% of width × 9% of height) — no text or shapes there, background simply continues.',
+ '• FOOTER: the bottom 15% of the canvas plain and calm — no phone, address, website, social icons or text there.',
+ '• NEVER write the business name, a logo, phone number or address anywhere.',
+ '',
+ 'After the image, also write a ready Instagram caption in '+L+' with 8–10 relevant hashtags.']).join('\n');
 }
-
 /* ---------------- canvas helpers ---------------- */
 var W=1080,H=1350;
 function loadImg(src){return new Promise(function(ok,no){var i=new Image();if(/^https?:/.test(src)&&src.indexOf(location.origin)!==0)i.crossOrigin='anonymous';i.onload=function(){ok(i)};i.onerror=no;i.src=src})}
@@ -131,24 +151,33 @@ function drawFooter(ctx,C,st,content,k){
  ctx.textBaseline='alphabetic'}
 
 /* ---------------- state ---------------- */
-var C=null,LOGO=null,IMG=null,OFFER=null;
-var S=Object.assign({oi:0,mode:'cd',cat:'C',dir:0,align:'center',lang:'en',size:100,y:0,logoK:100,footK:100,logoMode:'auto',foot:'band',content:'ca',edits:{}},ls.get('s')||{});
-function save(){ls.set('s',{oi:S.oi,mode:S.mode,cat:S.cat,dir:S.dir,align:S.align,lang:S.lang,logoK:S.logoK,footK:S.footK,logoMode:S.logoMode,foot:S.foot,content:S.content,edits:S.edits})}
-function offers(){var L=(C.offers||[]).slice();if(OFFER)L.unshift(OFFER);return L}
-function cur(){var L=offers(),o=L[Math.min(S.oi,L.length-1)]||L[0],e=S.edits[o.t]||{};return {t:o.t,h:e.h||o.h,k:(e.k&&e.k.length===3)?e.k:o.k,tag:o.tag}}
+var C=null,LOGO=null,IMG=null,ITEMS=[];
+var S=Object.assign({sel:[],cat:'',write:'ai',ang:'spot',lay:'hero',vis:'product',price:'',align:'center',lang:'en',h:'',k:['','',''],size:100,y:0,logoK:100,footK:100,logoMode:'auto',foot:'band',content:'ca'},ls.get('s2')||{});
+function save(){var o={};['sel','cat','write','ang','lay','vis','price','align','lang','h','k','logoK','footK','logoMode','foot','content'].forEach(function(k){o[k]=S[k]});ls.set('s2',o)}
+function cats(){var o=[];ITEMS.forEach(function(x){if(o.indexOf(x.c)<0)o.push(x.c)});return o}
+function byName(n){return ITEMS.filter(function(x){return x.n===n})[0]}
+function layOf(){return LAY.filter(function(x){return x.k===S.lay})[0]||LAY[0]}
+function chosen(){var L=S.sel.map(byName).filter(Boolean);if(!L.length)L=[ITEMS[0]];
+ if(layOf().m>1&&L.length<3){var pool=ITEMS.filter(function(x){return x.c===L[0].c&&L.indexOf(x)<0}).concat(ITEMS.filter(function(x){return x.c!==L[0].c&&L.indexOf(x)<0}));while(L.length<3&&pool.length)L.push(pool.shift())}
+ if(layOf().m===1)L=L.slice(0,1);return L}
 function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},2800)}
+function seg(sel,v){var b=document.querySelectorAll(sel+' button');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].dataset.v===v)}
+function promptNow(){var it=chosen(),s=Object.assign({},S);
+ if(s.write==='me'){if(!String(s.h).trim())s.write='ai';else if(!s.k.every(function(v){return String(v).trim()}))s.k=s.k.map(function(v){return String(v).trim()||'(write a fitting short point)'})}
+ return buildPrompt(C,s,it)}
 
 /* ---------------- render ---------------- */
 function render(){
- var L=offers(),lib=S.mode==='hm'?HM:CD;if(!lib.some(function(x){return x.k===S.cat}))S.cat=lib[0].k;var cat=lib.filter(function(x){return x.k===S.cat})[0],o=cur();
- $('#offs').innerHTML=L.map(function(x,i){return '<button class="off'+(i===S.oi?' on':'')+'" data-o="'+i+'">'+(x.tag?'<i>'+esc(x.tag)+'</i>':'')+esc(x.t)+'</button>'}).join('');
- $('#hl').value=o.h;['k0','k1','k2'].forEach(function(id,i){$('#'+id).value=o.k[i]||''});
- seg('#sAl',S.align);seg('#sMode',S.mode);seg('#sLang',S.lang);
- $('#cats').innerHTML=lib.map(function(x){return '<button class="cat'+(x.k===S.cat?' on':'')+'" data-c="'+x.k+'"><b>'+esc(x.n)+'</b><small>'+esc(x.s||'')+'</small></button>'}).join('');
- $('#dirN').textContent=cat.o[S.dir%cat.o.length];
- $('#prm').value=buildPrompt(C,{offer:o,mode:S.mode,cat:S.cat,dir:S.dir,align:S.align,lang:S.lang});
- renderEdit()}
-function seg(sel,v){var b=document.querySelectorAll(sel+' button');for(var i=0;i<b.length;i++)b[i].classList.toggle('on',b[i].dataset.v===v)}
+ var cs=cats();if(cs.indexOf(S.cat)<0)S.cat=cs[0];
+ $('#ctab').innerHTML=cs.map(function(c){var n=ITEMS.filter(function(x){return x.c===c&&S.sel.indexOf(x.n)>=0}).length;return '<button class="ct'+(c===S.cat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+(n?' <i>'+n+'</i>':'')+'</button>'}).join('');
+ $('#items').innerHTML=ITEMS.filter(function(x){return x.c===S.cat}).map(function(x){var on=S.sel.indexOf(x.n)>=0;return '<button class="it'+(on?' on':'')+'" data-n="'+esc(x.n)+'">'+(on?'✓ ':'')+esc(x.n)+'</button>'}).join('');
+ var ac=document.querySelector('#ctab .ct.on');if(ac)ac.parentNode.scrollLeft=ac.offsetLeft-ac.parentNode.offsetLeft-20;
+ var it=chosen();$('#picked').innerHTML='<b>Post mein:</b> '+it.map(function(x){return esc(x.n)}).join(' · ')+(layOf().m>1&&S.sel.length<3?' <small>(baaki items apne aap jud gaye)</small>':'');
+ seg('#sWrite',S.write);$('#meBox').hidden=S.write!=='me';$('#hl').value=S.h;['k0','k1','k2'].forEach(function(id,i){$('#'+id).value=S.k[i]||''});$('#kRow').hidden=it.length>1;$('#pr').value=S.price;
+ $('#angs').innerHTML=ANG.map(function(a){return '<button class="ag'+(a.k===S.ang?' on':'')+'" data-a="'+a.k+'"><b>'+esc(a.n)+'</b><small>'+esc(a.s)+'</small></button>'}).join('');
+ $('#lays').innerHTML=LAY.map(function(l){return '<button class="ly'+(l.k===S.lay?' on':'')+'" data-l="'+l.k+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">'+l.ic+'</svg><b>'+esc(l.n)+'</b>'+(l.m>1?'<small>3–4 items</small>':'')+'</button>'}).join('');
+ seg('#sVis',S.vis);seg('#sAl',S.align);seg('#sLang',S.lang);
+ $('#prm').value=promptNow();renderEdit()}
 function renderEdit(){
  var has=!!IMG;$('#edit').hidden=!has;$('#drop').classList.toggle('has',has);if(!has)return;
  seg('#sPos',S.align);seg('#sLogo',S.logoMode);seg('#sFoot',S.foot);seg('#sCont',S.content);
@@ -159,26 +188,35 @@ function draw(){if(busy){again=true;return}busy=true;requestAnimationFrame(funct
 function compose(ctx){ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);if(!IMG)return;drawPhoto(ctx,IMG,S.size,S.y);drawLogo(ctx,LOGO,S.align,S.logoK/100,S.logoMode);drawFooter(ctx,C,S.foot,S.content,S.footK/100)}
 function statusCanvas(){var post=$('#cv'),c=document.createElement('canvas');c.width=1080;c.height=1920;var x=c.getContext('2d');x.save();x.filter='blur(40px)';x.drawImage(post,0,-300,1080,2520);x.restore();x.fillStyle='rgba(0,0,0,.08)';x.fillRect(0,0,1080,1920);
  var o=document.createElement('canvas');o.width=1080;o.height=1350;var ox=o.getContext('2d');ox.drawImage(post,0,0);ox.globalCompositeOperation='destination-in';var g=ox.createLinearGradient(0,0,0,1350);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.06,'#000');g.addColorStop(.94,'#000');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,1080,1350);x.drawImage(o,0,285);return c}
-function cap(){var o=cur(),city=(String(C.addr).match(/Navsari|Surat|Vapi|Valsad|Bilimora|Bardoli/g)||['Navsari']).filter(function(v,i,a){return a.indexOf(v)===i});
- var tags=['#'+C.biz.replace(/[^A-Za-z0-9]/g,'')].concat(city.map(function(c){return '#'+c})).concat(o.t.split(/[^A-Za-z]+/).filter(function(w){return w.length>4}).slice(0,3).map(function(w){return '#'+w[0].toUpperCase()+w.slice(1).toLowerCase()}));
- $('#cap').value=o.h+' ✨\n\n✅ '+o.k[0]+'\n✅ '+o.k[1]+'\n✅ '+o.k[2]+'\n\n'+o.t+' — '+C.biz+'\n📞 '+fmtPh(C.phone)+(C.wa&&C.wa!==C.phone?'\n💬 WhatsApp '+fmtPh(C.wa):'')+'\n📍 '+C.addr+'\n\n'+tags.join(' ')}
+function cap(){var it=chosen(),city=(String(C.addr).match(/Navsari|Surat|Vapi|Valsad|Bilimora|Bardoli/g)||['Navsari']).filter(function(v,i,a){return a.indexOf(v)===i});
+ var tag=function(w){return '#'+w.replace(/[^A-Za-z0-9]/g,'')};
+ var tags=[tag(C.biz)].concat(city.map(tag)).concat(it.map(function(x){return tag(x.n.split(/[,(&]/)[0].trim().split(' ').slice(0,3).join(''))})).concat([tag(it[0].c)]);
+ var head=S.write==='me'&&S.h?S.h:it.length>1?it[0].c+' — sab ek jagah':it[0].n;
+ $('#cap').value=head+' ✨\n\n'+(it.length>1?it.map(function(x){return '✅ '+x.n}).join('\n'):(S.write==='me'&&S.k[0]?S.k.filter(Boolean).map(function(k){return '✅ '+k}).join('\n'):'✅ '+it[0].n))+(S.price?'\n🔥 '+S.price:'')+'\n\n'+C.biz+'\n📞 '+fmtPh(C.phone)+(C.wa&&C.wa!==C.phone?'\n💬 WhatsApp '+fmtPh(C.wa):'')+'\n📍 '+C.addr+'\n\n'+tags.filter(function(v,i,a){return a.indexOf(v)===i}).join(' ')}
 
 function jpg(cv,name){return new Promise(function(ok){cv.toBlob(function(b){ok(new File([b],name,{type:'image/jpeg'}))},'image/jpeg',.93)})}
-function fname(t){return (C.biz+'-'+cur().t).replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').slice(0,60)+'-'+t+'.jpg'}
+function fname(t){return (C.biz+'-'+chosen()[0].n).replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').slice(0,60)+'-'+t+'.jpg'}
 function giveFile(f,share){var can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}
  if(share||IOS){if(can){navigator.share({files:[f]}).catch(function(){});if(!share)toast('Neeche "Save Image" dabaiye');return}}
  var a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);toast('Phone mein save ho gayi ✓')}
+function surprise(){var x=pick(ITEMS);S.cat=x.c;S.ang=pick(ANG).k;var multi=S.ang==='range'||Math.random()<.25;S.lay=pick(LAY.filter(function(l){return multi?l.m>1:l.m===1})).k;
+ S.sel=multi?ITEMS.filter(function(y){return y.c===x.c}).sort(function(){return Math.random()-.5}).slice(0,3).map(function(y){return y.n}):[x.n];
+ if(x.h){S.h=x.h;S.k=x.k.slice()}S.vis=S.lay==='life'?'human':pick(['product','product','both']);S.align=pick(['left','center','right'])}
 
 /* ---------------- events ---------------- */
 function bind(){
- $('#offs').addEventListener('click',function(e){var b=e.target.closest('[data-o]');if(!b)return;S.oi=+b.dataset.o;save();render()});
- function editPts(){var o=offers()[S.oi]||offers()[0];S.edits[o.t]={h:$('#hl').value,k:[$('#k0').value,$('#k1').value,$('#k2').value]};save();$('#prm').value=buildPrompt(C,{offer:cur(),mode:S.mode,cat:S.cat,dir:S.dir,align:S.align,lang:S.lang});if(IMG)cap()}
- ['hl','k0','k1','k2'].forEach(function(id){$('#'+id).addEventListener('input',editPts)});
- $('#reset').onclick=function(){var o=offers()[S.oi]||offers()[0];delete S.edits[o.t];save();render()};
- [['#sAl','align'],['#sMode','mode'],['#sLang','lang'],['#sPos','align'],['#sLogo','logoMode'],['#sFoot','foot'],['#sCont','content']].forEach(function(a){$(a[0]).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[a[1]]=b.dataset.v;if(a[1]==='mode')S.dir=0;save();render()})});
- $('#cats').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;S.cat=b.dataset.c;S.dir=Math.floor(Math.random()*6);save();render()});
- $('#dirNext').onclick=function(){S.dir++;save();render()};
- $('#surp').onclick=function(){var lib=S.mode==='hm'?HM:CD;S.cat=lib[Math.floor(Math.random()*lib.length)].k;S.dir=Math.floor(Math.random()*6);S.align=['left','center','right'][Math.floor(Math.random()*3)];save();render();toast('Naya style chuna ✨')};
+ $('#ctab').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;S.cat=b.dataset.c;save();render()});
+ $('#items').addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(!b)return;var n=b.dataset.n,i=S.sel.indexOf(n);
+  if(i>=0)S.sel.splice(i,1);else{if(S.sel.length>=4){toast('Ek post mein 4 tak');return}S.sel.push(n)}
+  if(S.sel.length>=2&&layOf().m===1)S.lay=Math.random()<.5?'grid':'menu';
+  if(S.sel.length===1&&layOf().m>1)S.lay='hero';
+  var x=byName(S.sel[0]);if(x&&x.h&&S.sel.length===1){S.h=x.h;S.k=x.k.slice()}
+  save();render()});
+ [['#sWrite','write'],['#sVis','vis'],['#sAl','align'],['#sLang','lang'],['#sPos','align'],['#sLogo','logoMode'],['#sFoot','foot'],['#sCont','content']].forEach(function(a){$(a[0]).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[a[1]]=b.dataset.v;save();render()})});
+ $('#angs').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;S.ang=b.dataset.a;if(S.ang==='range'&&layOf().m===1)S.lay='grid';save();render()});
+ $('#lays').addEventListener('click',function(e){var b=e.target.closest('[data-l]');if(!b)return;S.lay=b.dataset.l;if(layOf().m===1&&S.sel.length>1)S.sel=S.sel.slice(0,1);if(S.lay==='life')S.vis='human';save();render()});
+ ['hl','k0','k1','k2','pr'].forEach(function(id){$('#'+id).addEventListener('input',function(){S.h=$('#hl').value;S.k=[$('#k0').value,$('#k1').value,$('#k2').value];S.price=$('#pr').value;save();$('#prm').value=promptNow();if(IMG)cap()})});
+ $('#surp').onclick=function(){surprise();save();render();toast('Naya product, naya design ✨')};
  $('#copy').onclick=function(){var t=$('#prm').value;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Prompt copy ho gaya ✓ — ab ChatGPT mein paste karo')},function(){$('#prm').hidden=false;$('#prm').select();document.execCommand('copy');toast('Prompt copy ho gaya ✓')})};
  $('#showP').onclick=function(){$('#prm').hidden=!$('#prm').hidden};
  $('#fi').onchange=function(e){var f=e.target.files[0];if(!f)return;loadImg(URL.createObjectURL(f)).then(function(im){IMG=im;S.size=100;S.y=0;renderEdit();setTimeout(function(){$('#edit').scrollIntoView({behavior:'smooth',block:'start'})},60)})};
@@ -197,11 +235,15 @@ Promise.all([
  fetch(ROOT+app+'/offer.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})
 ]).then(function(r){
  C=r[0][app];if(!C){$('#main').innerHTML='<div class="empty">Post Studio jald hi aapke liye taiyar hoga.</div>';return}
+ ITEMS=(C.items&&C.items.length?C.items:(C.offers||[]).map(function(o){return {c:'Services',n:o.t,h:o.h,k:o.k}})).slice();
+ var of=r[2]&&r[2].offer;if(of&&of.name){var cl=function(t){return String(t||'').replace(/\*\*/g,'').trim()},pts=((of.after&&of.after.l)||[]).map(cl).filter(function(t){return t&&t.length<=44}).slice(0,3);
+  ITEMS.unshift({c:'⭐ Naya Offer',n:cl(of.name+(of.sub?' — '+of.sub:'')),h:cl((of.poster&&of.poster.t)||of.line||of.name).split('.')[0],k:pts.length===3?pts:['','','']})}
+ S.sel=(S.sel||[]).filter(byName);
+ if(!S.sel.length){surprise()}
  var a=(r[1]||[]).filter(function(x){return x.app===app})[0];
- var of=r[2]&&r[2].offer;if(of&&of.name){var cl=function(t){return String(t||'').replace(/\*\*/g,'').trim()},pts=((of.after&&of.after.l)||[]).map(cl).filter(function(t){return t&&t.length<=44}).slice(0,3);OFFER={t:(of.name+(of.sub?' — '+of.sub:'')).replace(/\*\*/g,''),h:cl((of.poster&&of.poster.t)||of.line||of.name).split('.')[0],k:pts.length===3?pts:['Ek hi order mein sab','Time par delivery','Bharosemand quality'],tag:'NAYA OFFER'}}
  $('#bn').textContent=C.biz;
  if(a&&a.logo)loadImg(ROOT+a.logo).then(function(im){LOGO=trimLogo(im);draw()}).catch(function(){});
  bind();render();
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(IMG)draw()});
-}).catch(function(){$('#main').innerHTML='<div class="empty">Internet check karke dobara kholiye.</div>'});
+}).catch(function(e){console.error(e);$('#main').innerHTML='<div class="empty">Internet check karke dobara kholiye.</div>'});
 })();

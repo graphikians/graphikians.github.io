@@ -1,59 +1,1212 @@
 {
- "mann-sports": {"biz":"Mann Sports","type":"Customised sportswear, uniforms, safety wear and custom printing","phone":"9574050550","wa":"9574050550","addr":"Eru Char Rasta, Navsari","A":"#D51213","B":"#141414",
-  "offers":[
-   {"t":"Customised team jerseys and sports kits","h":"Team ki pehchaan, aapke rang mein","k":["Naam aur number print","In-house printing","Bulk order on time"]},
-   {"t":"School uniforms","h":"Har bachche ka confident look","k":["Durable fabric","Exact school colours","50+ schools ka bharosa"]},
-   {"t":"Corporate and hospital staff uniforms","h":"Uniform jo brand bole","k":["Logo embroidery","Comfort fit fabric","Bulk order support"]},
-   {"t":"Industrial and fire safety wear","h":"Suraksha pehle, quality hamesha","k":["Safety standard fabric","Reflective options","Factory bulk supply"]},
-   {"t":"Festival T-shirts, mandal flags and custom printing","h":"Utsav ka rang, aapke naam ke saath","k":["Custom design","Fast printing","Any quantity"]},
-   {"t":"Customised corporate gifts and merchandise","h":"Gift jo yaad rahe","k":["Logo printing","Premium finish","Event-ready delivery"]}]},
- "ace-telecom": {"biz":"ACE Telecom","type":"CCTV, central monitoring, EPABX, fire alarm and security systems","phone":"9727222517","wa":"9727222517","addr":"520, The World, Jamalpore, Navsari","A":"#9AD625","B":"#525250",
-  "offers":[
-   {"t":"CCTV camera systems for home, shop and factory","h":"Har kone par nazar, 24x7","k":["HD night vision","Mobile par live view","Expert installation"]},
-   {"t":"Central monitoring for multiple branches","h":"Saari branches, ek screen par","k":["1000+ cameras ek jagah","Real-time alerts","Gujarat Police ka bharosa"]},
-   {"t":"Fire alarm systems","h":"Aag se pehle chetavni","k":["Smoke and heat sensors","Loud instant alarm","Compliance ready"]},
-   {"t":"Access control and time attendance","h":"Sahi log, sahi samay, sahi darwaza","k":["Face and card access","Auto attendance report","Matrix COSEC system"]},
-   {"t":"Intrusion alarm and home security","h":"Ghar surakshit, mann shaant","k":["Wireless Ajax sensors","Phone par alert","Easy to use"]},
-   {"t":"EPABX and office intercom","h":"Office ki har baat, ek line par","k":["Smart call routing","Intercom for every desk","Reliable service"]},
-   {"t":"Boom barriers and speed gates","h":"Entry smart, security strong","k":["Automatic gates","Society and factory use","Durable build"]}]},
- "ace-electronics": {"biz":"Ace Electronics","type":"Digital copiers and multifunction printers: sale, rental and service","phone":"9879112791","wa":"9879112791","addr":"Partapore Gate, Dantej, Navsari · Vapi","A":"#0A2090","B":"#D8107A",
-  "offers":[
-   {"t":"Office copier and printer on rent","h":"Printer khareedna nahi, rent par lo","k":["No capital investment","Service included","Flexible monthly plans"]},
-   {"t":"KYOCERA multifunction printers","h":"Print, scan, copy, ek machine mein","k":["Low cost per page","Japanese reliability","Authorized dealer"]},
-   {"t":"FUJIFILM colour copiers","h":"Har page par brilliant colour","k":["Sharp colour prints","High speed","Office-ready"]},
-   {"t":"MY-Q print management","h":"Har print par control","k":["Secure PIN printing","Usage tracking","Mobile and cloud printing"]},
-   {"t":"Copier service and AMC","h":"Machine kabhi rukni nahi chahiye","k":["Quick response service","Genuine spares","27+ years experience"]},
-   {"t":"Printers for schools and colleges","h":"Exam season, zero tension","k":["Bulk printing ready","Rental plans","Campus support"]}]},
- "inner-space-interio": {"biz":"inner space interio","type":"Interior design, consulting to turnkey","phone":"9909917291","wa":"9909917291","addr":"322, The World, Italiya–Gandhevi Road, Navsari","A":"#282D36","B":"#DCDCDA",
-  "offers":[
-   {"t":"Complete home interiors for flats and bungalows","h":"Ghar jo aapki kahani kahe","k":["3D design before work","Turnkey execution","Vastu included"]},
-   {"t":"Modular kitchens","h":"Kitchen jo kaam aasaan kare","k":["Smart storage","Premium finishes","Custom design"]},
-   {"t":"Office and commercial interiors","h":"Workspace jo productivity badhaye","k":["Brand-led design","On-time handover","Space planning"]},
-   {"t":"Hotel, restaurant and cafe interiors","h":"Space jo customer wapas laaye","k":["Experience design","Lighting and ambience","Turnkey delivery"]},
-   {"t":"Showroom and retail interiors","h":"Display jo bikri badhaye","k":["Product-first layout","Premium lighting","Fast execution"]},
-   {"t":"Clinic and hospital interiors","h":"Healing begins with space","k":["Hygienic materials","Calm design","Functional planning"]}]},
- "classic-curves": {"biz":"The Classic Curves","type":"Fashion designer: bridal and occasion wear, Re-Design service, fashion and design courses","phone":"9825979135","wa":"9825979135","addr":"142-145 Central Bazaar, Navsari","A":"#D93A1E","B":"#EE7A12",
-  "offers":[
-   {"t":"Custom bridal and wedding wear","h":"Aapki shaadi, aapka signature look","k":["Custom design","Perfect fit","Personal designer"]},
-   {"t":"Re-Design: old saree or dress into a new outfit","h":"Purani saree, naya andaaz","k":["Pay only if you like it","Unique one-off design","Memories preserved"]},
-   {"t":"Occasion and festive wear","h":"Har mauke par sabse alag","k":["Designer outfits","Made to measure","Trend-led styles"]},
-   {"t":"Fashion Designing course","h":"Shauk ko career banao","k":["Practical training","Portfolio building","Industry guidance"]},
-   {"t":"CAD Fashion Designing course","h":"Design ko digital banao","k":["Industry software","Job-ready skills","Live projects"]},
-   {"t":"Graphic Designing course","h":"Creativity jo kamaaye","k":["Practical projects","Freelance ready","Expert mentors"]}]},
- "sanx-graphikians": {"biz":"SANX","type":"AI education and AI training for students, businesses and professionals","phone":"9824503600","wa":"9824503600","addr":"142-145 Central Bazaar, Navsari","A":"#743ae8","B":"#9a6df5",
-  "offers":[
-   {"t":"AI course for school students","h":"Padhai smart, future bright","k":["Practical AI skills","Personal AI teacher","Exam ready"]},
-   {"t":"AI course for college students","h":"Degree ke saath AI skill","k":["Earn with AI","Job-ready prompting","Live projects"]},
-   {"t":"Customised AI training for your business","h":"Aapka business, AI ki speed par","k":["Made for your business","Ready AI system","Team training"]},
-   {"t":"AI training for professionals","h":"Kaam aadha, result double","k":["ChatGPT, Gemini, Claude","Pro-level prompting","Daily-use AI system"]},
-   {"t":"Scam Free India awareness program","h":"Parivaar ko scam se bachao","k":["Real scam examples","Family safety code","Free awareness session"]},
-   {"t":"Networking package for LVB and BNI members","h":"Networking ko AI ka power","k":["Ready networking tools","Referral system","Personal app"]}]},
- "tru-water-solutions": {"biz":"Tru Water Solutions","type":"Water treatment systems: RO plants, softeners, ETP, STP, service and AMC","phone":"9638310795","wa":"9638310795","addr":"Kumbharwad, Navsari · Althan, Surat","A":"#118241","B":"#135B2F",
-  "offers":[
-   {"t":"Industrial RO plants (3,000 to 25,000 LPH)","h":"Factory ke liye shuddh paani, non-stop","k":["Custom capacity","Low running cost","Installation and AMC"]},
-   {"t":"Domestic and commercial RO purifiers","h":"Har ghoont mein bharosa","k":["Free water test","Multi-stage purification","Doorstep service"]},
-   {"t":"Water softeners for home and industry","h":"Hard water ko kaho bye-bye","k":["No scaling","Longer appliance life","Soft skin and hair"]},
-   {"t":"ETP and STP plants","h":"Paani bachao, niyam nibhao","k":["Pollution norms ready","Reuse treated water","Turnkey setup"]},
-   {"t":"Iron removal and sand/carbon filters","h":"Saaf paani, saaf tanki","k":["Removes iron and smell","Long-life media","Expert sizing"]},
-   {"t":"RO service and AMC","h":"Purifier hamesha naya jaisa","k":["Genuine spares","Fast service","Yearly peace of mind"]}]}
+ "mann-sports": {
+  "biz": "Mann Sports",
+  "type": "Customised sportswear, uniforms, safety wear and custom printing",
+  "phone": "9574050550",
+  "wa": "9574050550",
+  "addr": "Eru Char Rasta, Navsari",
+  "A": "#D51213",
+  "B": "#141414",
+  "offers": [
+   {
+    "t": "Customised team jerseys and sports kits",
+    "h": "Team ki pehchaan, aapke rang mein",
+    "k": [
+     "Naam aur number print",
+     "In-house printing",
+     "Bulk order on time"
+    ]
+   },
+   {
+    "t": "School uniforms",
+    "h": "Har bachche ka confident look",
+    "k": [
+     "Durable fabric",
+     "Exact school colours",
+     "50+ schools ka bharosa"
+    ]
+   },
+   {
+    "t": "Corporate and hospital staff uniforms",
+    "h": "Uniform jo brand bole",
+    "k": [
+     "Logo embroidery",
+     "Comfort fit fabric",
+     "Bulk order support"
+    ]
+   },
+   {
+    "t": "Industrial and fire safety wear",
+    "h": "Suraksha pehle, quality hamesha",
+    "k": [
+     "Safety standard fabric",
+     "Reflective options",
+     "Factory bulk supply"
+    ]
+   },
+   {
+    "t": "Festival T-shirts, mandal flags and custom printing",
+    "h": "Utsav ka rang, aapke naam ke saath",
+    "k": [
+     "Custom design",
+     "Fast printing",
+     "Any quantity"
+    ]
+   },
+   {
+    "t": "Customised corporate gifts and merchandise",
+    "h": "Gift jo yaad rahe",
+    "k": [
+     "Logo printing",
+     "Premium finish",
+     "Event-ready delivery"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "c": "Sports kits",
+    "n": "Cricket jerseys with name & number"
+   },
+   {
+    "c": "Sports kits",
+    "n": "Football kits"
+   },
+   {
+    "c": "Sports kits",
+    "n": "Kabaddi & kho-kho kits"
+   },
+   {
+    "c": "Sports kits",
+    "n": "Volleyball & basketball jerseys"
+   },
+   {
+    "c": "Sports kits",
+    "n": "Tracksuits & warm-up jackets"
+   },
+   {
+    "c": "Sports kits",
+    "n": "Sublimation printed jerseys"
+   },
+   {
+    "c": "Sports kits",
+    "n": "Team caps & wristbands"
+   },
+   {
+    "c": "Sports kits",
+    "n": "Sports shorts & lowers"
+   },
+   {
+    "c": "Sports kits",
+    "n": "Marathon & event T-shirts"
+   },
+   {
+    "c": "School",
+    "n": "School uniforms (shirt, pant, skirt)"
+   },
+   {
+    "c": "School",
+    "n": "School sports day house T-shirts"
+   },
+   {
+    "c": "School",
+    "n": "School blazers & ties"
+   },
+   {
+    "c": "School",
+    "n": "PT uniforms"
+   },
+   {
+    "c": "School",
+    "n": "School tracksuits"
+   },
+   {
+    "c": "Corporate & medical",
+    "n": "Corporate polo T-shirts"
+   },
+   {
+    "c": "Corporate & medical",
+    "n": "Office formal uniforms"
+   },
+   {
+    "c": "Corporate & medical",
+    "n": "Hospital scrubs"
+   },
+   {
+    "c": "Corporate & medical",
+    "n": "Doctor aprons & lab coats"
+   },
+   {
+    "c": "Corporate & medical",
+    "n": "Hotel & restaurant staff uniforms"
+   },
+   {
+    "c": "Corporate & medical",
+    "n": "Housekeeping uniforms"
+   },
+   {
+    "c": "Safety wear",
+    "n": "Industrial coveralls & boiler suits"
+   },
+   {
+    "c": "Safety wear",
+    "n": "Fire safety suits"
+   },
+   {
+    "c": "Safety wear",
+    "n": "Reflective safety jackets"
+   },
+   {
+    "c": "Safety wear",
+    "n": "Safety helmets & shoes"
+   },
+   {
+    "c": "Printing & gifts",
+    "n": "Festival T-shirts for groups"
+   },
+   {
+    "c": "Printing & gifts",
+    "n": "Ganesh mandal & garba T-shirts"
+   },
+   {
+    "c": "Printing & gifts",
+    "n": "Mandal flags & banners"
+   },
+   {
+    "c": "Printing & gifts",
+    "n": "Custom printed hoodies"
+   },
+   {
+    "c": "Printing & gifts",
+    "n": "Corporate gift sets"
+   },
+   {
+    "c": "Printing & gifts",
+    "n": "Printed mugs, bottles & bags"
+   },
+   {
+    "c": "Printing & gifts",
+    "n": "Event volunteer T-shirts"
+   }
+  ]
+ },
+ "ace-telecom": {
+  "biz": "ACE Telecom",
+  "type": "CCTV, central monitoring, EPABX, fire alarm and security systems",
+  "phone": "9727222517",
+  "wa": "9727222517",
+  "addr": "520, The World, Jamalpore, Navsari",
+  "A": "#9AD625",
+  "B": "#525250",
+  "offers": [
+   {
+    "t": "CCTV camera systems for home, shop and factory",
+    "h": "Har kone par nazar, 24x7",
+    "k": [
+     "HD night vision",
+     "Mobile par live view",
+     "Expert installation"
+    ]
+   },
+   {
+    "t": "Central monitoring for multiple branches",
+    "h": "Saari branches, ek screen par",
+    "k": [
+     "1000+ cameras ek jagah",
+     "Real-time alerts",
+     "Gujarat Police ka bharosa"
+    ]
+   },
+   {
+    "t": "Fire alarm systems",
+    "h": "Aag se pehle chetavni",
+    "k": [
+     "Smoke and heat sensors",
+     "Loud instant alarm",
+     "Compliance ready"
+    ]
+   },
+   {
+    "t": "Access control and time attendance",
+    "h": "Sahi log, sahi samay, sahi darwaza",
+    "k": [
+     "Face and card access",
+     "Auto attendance report",
+     "Matrix COSEC system"
+    ]
+   },
+   {
+    "t": "Intrusion alarm and home security",
+    "h": "Ghar surakshit, mann shaant",
+    "k": [
+     "Wireless Ajax sensors",
+     "Phone par alert",
+     "Easy to use"
+    ]
+   },
+   {
+    "t": "EPABX and office intercom",
+    "h": "Office ki har baat, ek line par",
+    "k": [
+     "Smart call routing",
+     "Intercom for every desk",
+     "Reliable service"
+    ]
+   },
+   {
+    "t": "Boom barriers and speed gates",
+    "h": "Entry smart, security strong",
+    "k": [
+     "Automatic gates",
+     "Society and factory use",
+     "Durable build"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "c": "CCTV",
+    "n": "HD CCTV cameras for home"
+   },
+   {
+    "c": "CCTV",
+    "n": "Shop & showroom CCTV"
+   },
+   {
+    "c": "CCTV",
+    "n": "Factory & warehouse CCTV"
+   },
+   {
+    "c": "CCTV",
+    "n": "IP cameras with mobile view"
+   },
+   {
+    "c": "CCTV",
+    "n": "Wi-Fi & 4G cameras"
+   },
+   {
+    "c": "CCTV",
+    "n": "PTZ zoom cameras"
+   },
+   {
+    "c": "CCTV",
+    "n": "Night vision colour cameras"
+   },
+   {
+    "c": "CCTV",
+    "n": "School & college CCTV"
+   },
+   {
+    "c": "CCTV",
+    "n": "Society & apartment CCTV"
+   },
+   {
+    "c": "CCTV",
+    "n": "Solar CCTV for farms & sites"
+   },
+   {
+    "c": "Monitoring",
+    "n": "Central monitoring for branches"
+   },
+   {
+    "c": "Monitoring",
+    "n": "24×7 video monitoring room"
+   },
+   {
+    "c": "Monitoring",
+    "n": "Video wall for control rooms"
+   },
+   {
+    "c": "Alarms",
+    "n": "Fire alarm systems"
+   },
+   {
+    "c": "Alarms",
+    "n": "Smoke & heat detectors"
+   },
+   {
+    "c": "Alarms",
+    "n": "Intrusion & burglar alarm"
+   },
+   {
+    "c": "Alarms",
+    "n": "Smart home security kit"
+   },
+   {
+    "c": "Alarms",
+    "n": "Gas leak detectors"
+   },
+   {
+    "c": "Access",
+    "n": "Biometric attendance machine"
+   },
+   {
+    "c": "Access",
+    "n": "Face recognition attendance"
+   },
+   {
+    "c": "Access",
+    "n": "Door access control"
+   },
+   {
+    "c": "Access",
+    "n": "Video door phone"
+   },
+   {
+    "c": "Access",
+    "n": "Boom barriers for societies"
+   },
+   {
+    "c": "Access",
+    "n": "Speed gates & turnstiles"
+   },
+   {
+    "c": "Communication",
+    "n": "EPABX for offices"
+   },
+   {
+    "c": "Communication",
+    "n": "Office intercom"
+   },
+   {
+    "c": "Communication",
+    "n": "IP phones"
+   },
+   {
+    "c": "Communication",
+    "n": "Public address systems"
+   },
+   {
+    "c": "Communication",
+    "n": "Networking & Wi-Fi setup"
+   },
+   {
+    "c": "Service",
+    "n": "CCTV AMC & service"
+   },
+   {
+    "c": "Service",
+    "n": "Old CCTV upgrade to HD"
+   }
+  ]
+ },
+ "ace-electronics": {
+  "biz": "Ace Electronics",
+  "type": "Digital copiers and multifunction printers: sale, rental and service",
+  "phone": "9879112791",
+  "wa": "9879112791",
+  "addr": "Partapore Gate, Dantej, Navsari · Vapi",
+  "A": "#0A2090",
+  "B": "#D8107A",
+  "offers": [
+   {
+    "t": "Office copier and printer on rent",
+    "h": "Printer khareedna nahi, rent par lo",
+    "k": [
+     "No capital investment",
+     "Service included",
+     "Flexible monthly plans"
+    ]
+   },
+   {
+    "t": "KYOCERA multifunction printers",
+    "h": "Print, scan, copy, ek machine mein",
+    "k": [
+     "Low cost per page",
+     "Japanese reliability",
+     "Authorized dealer"
+    ]
+   },
+   {
+    "t": "FUJIFILM colour copiers",
+    "h": "Har page par brilliant colour",
+    "k": [
+     "Sharp colour prints",
+     "High speed",
+     "Office-ready"
+    ]
+   },
+   {
+    "t": "MY-Q print management",
+    "h": "Har print par control",
+    "k": [
+     "Secure PIN printing",
+     "Usage tracking",
+     "Mobile and cloud printing"
+    ]
+   },
+   {
+    "t": "Copier service and AMC",
+    "h": "Machine kabhi rukni nahi chahiye",
+    "k": [
+     "Quick response service",
+     "Genuine spares",
+     "27+ years experience"
+    ]
+   },
+   {
+    "t": "Printers for schools and colleges",
+    "h": "Exam season, zero tension",
+    "k": [
+     "Bulk printing ready",
+     "Rental plans",
+     "Campus support"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "c": "Copiers",
+    "n": "KYOCERA multifunction printers"
+   },
+   {
+    "c": "Copiers",
+    "n": "FUJIFILM colour copiers"
+   },
+   {
+    "c": "Copiers",
+    "n": "A3 high-speed copiers"
+   },
+   {
+    "c": "Copiers",
+    "n": "Colour laser printers"
+   },
+   {
+    "c": "Copiers",
+    "n": "Black & white office copiers"
+   },
+   {
+    "c": "Copiers",
+    "n": "Production printers for print shops"
+   },
+   {
+    "c": "Rental",
+    "n": "Copier on monthly rent"
+   },
+   {
+    "c": "Rental",
+    "n": "Printer rental for offices"
+   },
+   {
+    "c": "Rental",
+    "n": "Short-term rental for events & exams"
+   },
+   {
+    "c": "Rental",
+    "n": "Pay-per-copy plans"
+   },
+   {
+    "c": "Business",
+    "n": "MY-Q print management"
+   },
+   {
+    "c": "Business",
+    "n": "Scan to email & cloud"
+   },
+   {
+    "c": "Business",
+    "n": "Secure print with ID card"
+   },
+   {
+    "c": "Business",
+    "n": "Print cost tracking for offices"
+   },
+   {
+    "c": "Service",
+    "n": "Copier AMC"
+   },
+   {
+    "c": "Service",
+    "n": "Copier repair & service"
+   },
+   {
+    "c": "Service",
+    "n": "Genuine toner & spares"
+   },
+   {
+    "c": "Service",
+    "n": "Old copier exchange offer"
+   },
+   {
+    "c": "Sectors",
+    "n": "Printers for schools & colleges"
+   },
+   {
+    "c": "Sectors",
+    "n": "Printers for hospitals"
+   },
+   {
+    "c": "Sectors",
+    "n": "Printers for CA & law offices"
+   },
+   {
+    "c": "Sectors",
+    "n": "Printers for banks & offices"
+   },
+   {
+    "c": "Sectors",
+    "n": "Printers for xerox shops"
+   }
+  ]
+ },
+ "inner-space-interio": {
+  "biz": "inner space interio",
+  "type": "Interior design, consulting to turnkey",
+  "phone": "9909917291",
+  "wa": "9909917291",
+  "addr": "322, The World, Italiya–Gandhevi Road, Navsari",
+  "A": "#282D36",
+  "B": "#DCDCDA",
+  "offers": [
+   {
+    "t": "Complete home interiors for flats and bungalows",
+    "h": "Ghar jo aapki kahani kahe",
+    "k": [
+     "3D design before work",
+     "Turnkey execution",
+     "Vastu included"
+    ]
+   },
+   {
+    "t": "Modular kitchens",
+    "h": "Kitchen jo kaam aasaan kare",
+    "k": [
+     "Smart storage",
+     "Premium finishes",
+     "Custom design"
+    ]
+   },
+   {
+    "t": "Office and commercial interiors",
+    "h": "Workspace jo productivity badhaye",
+    "k": [
+     "Brand-led design",
+     "On-time handover",
+     "Space planning"
+    ]
+   },
+   {
+    "t": "Hotel, restaurant and cafe interiors",
+    "h": "Space jo customer wapas laaye",
+    "k": [
+     "Experience design",
+     "Lighting and ambience",
+     "Turnkey delivery"
+    ]
+   },
+   {
+    "t": "Showroom and retail interiors",
+    "h": "Display jo bikri badhaye",
+    "k": [
+     "Product-first layout",
+     "Premium lighting",
+     "Fast execution"
+    ]
+   },
+   {
+    "t": "Clinic and hospital interiors",
+    "h": "Healing begins with space",
+    "k": [
+     "Hygienic materials",
+     "Calm design",
+     "Functional planning"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "c": "Home",
+    "n": "Complete flat interiors"
+   },
+   {
+    "c": "Home",
+    "n": "Bungalow & villa interiors"
+   },
+   {
+    "c": "Home",
+    "n": "Living room design"
+   },
+   {
+    "c": "Home",
+    "n": "Master bedroom design"
+   },
+   {
+    "c": "Home",
+    "n": "Kids bedroom design"
+   },
+   {
+    "c": "Home",
+    "n": "Modular kitchens"
+   },
+   {
+    "c": "Home",
+    "n": "Wardrobes & walk-in closets"
+   },
+   {
+    "c": "Home",
+    "n": "TV unit & wall panelling"
+   },
+   {
+    "c": "Home",
+    "n": "False ceiling & lighting"
+   },
+   {
+    "c": "Home",
+    "n": "Pooja room design"
+   },
+   {
+    "c": "Home",
+    "n": "Dining area design"
+   },
+   {
+    "c": "Home",
+    "n": "Bathroom & vanity design"
+   },
+   {
+    "c": "Commercial",
+    "n": "Office interiors"
+   },
+   {
+    "c": "Commercial",
+    "n": "Reception & cabin design"
+   },
+   {
+    "c": "Commercial",
+    "n": "Co-working spaces"
+   },
+   {
+    "c": "Commercial",
+    "n": "Showroom & retail interiors"
+   },
+   {
+    "c": "Commercial",
+    "n": "Hotel & resort interiors"
+   },
+   {
+    "c": "Commercial",
+    "n": "Restaurant & cafe interiors"
+   },
+   {
+    "c": "Commercial",
+    "n": "Clinic & hospital interiors"
+   },
+   {
+    "c": "Commercial",
+    "n": "Salon & spa interiors"
+   },
+   {
+    "c": "Services",
+    "n": "3D design visualisation"
+   },
+   {
+    "c": "Services",
+    "n": "Turnkey interior execution"
+   },
+   {
+    "c": "Services",
+    "n": "Interior consultation"
+   },
+   {
+    "c": "Services",
+    "n": "Renovation & makeover"
+   },
+   {
+    "c": "Services",
+    "n": "Vastu-friendly planning"
+   },
+   {
+    "c": "Services",
+    "n": "Furniture design & making"
+   }
+  ]
+ },
+ "classic-curves": {
+  "biz": "The Classic Curves",
+  "type": "Fashion designer: bridal and occasion wear, Re-Design service, fashion and design courses",
+  "phone": "9825979135",
+  "wa": "9825979135",
+  "addr": "142-145 Central Bazaar, Navsari",
+  "A": "#D93A1E",
+  "B": "#EE7A12",
+  "offers": [
+   {
+    "t": "Custom bridal and wedding wear",
+    "h": "Aapki shaadi, aapka signature look",
+    "k": [
+     "Custom design",
+     "Perfect fit",
+     "Personal designer"
+    ]
+   },
+   {
+    "t": "Re-Design: old saree or dress into a new outfit",
+    "h": "Purani saree, naya andaaz",
+    "k": [
+     "Pay only if you like it",
+     "Unique one-off design",
+     "Memories preserved"
+    ]
+   },
+   {
+    "t": "Occasion and festive wear",
+    "h": "Har mauke par sabse alag",
+    "k": [
+     "Designer outfits",
+     "Made to measure",
+     "Trend-led styles"
+    ]
+   },
+   {
+    "t": "Fashion Designing course",
+    "h": "Shauk ko career banao",
+    "k": [
+     "Practical training",
+     "Portfolio building",
+     "Industry guidance"
+    ]
+   },
+   {
+    "t": "CAD Fashion Designing course",
+    "h": "Design ko digital banao",
+    "k": [
+     "Industry software",
+     "Job-ready skills",
+     "Live projects"
+    ]
+   },
+   {
+    "t": "Graphic Designing course",
+    "h": "Creativity jo kamaaye",
+    "k": [
+     "Practical projects",
+     "Freelance ready",
+     "Expert mentors"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "c": "Bridal",
+    "n": "Bridal lehenga"
+   },
+   {
+    "c": "Bridal",
+    "n": "Bridal gown"
+   },
+   {
+    "c": "Bridal",
+    "n": "Wedding saree draping & blouse"
+   },
+   {
+    "c": "Bridal",
+    "n": "Reception outfit"
+   },
+   {
+    "c": "Bridal",
+    "n": "Engagement outfit"
+   },
+   {
+    "c": "Bridal",
+    "n": "Haldi & mehendi outfits"
+   },
+   {
+    "c": "Bridal",
+    "n": "Bridesmaid outfits"
+   },
+   {
+    "c": "Occasion",
+    "n": "Designer blouses"
+   },
+   {
+    "c": "Occasion",
+    "n": "Festive kurtis & sets"
+   },
+   {
+    "c": "Occasion",
+    "n": "Navratri chaniya choli"
+   },
+   {
+    "c": "Occasion",
+    "n": "Indo-western outfits"
+   },
+   {
+    "c": "Occasion",
+    "n": "Party gowns"
+   },
+   {
+    "c": "Occasion",
+    "n": "Kids ethnic wear"
+   },
+   {
+    "c": "Occasion",
+    "n": "Mother-daughter twinning outfits"
+   },
+   {
+    "c": "Occasion",
+    "n": "Couple coordinated outfits"
+   },
+   {
+    "c": "Re-Design",
+    "n": "Old saree into a new dress"
+   },
+   {
+    "c": "Re-Design",
+    "n": "Mom's saree into a lehenga"
+   },
+   {
+    "c": "Re-Design",
+    "n": "Old lehenga makeover"
+   },
+   {
+    "c": "Re-Design",
+    "n": "Alteration & perfect fitting"
+   },
+   {
+    "c": "Courses",
+    "n": "Fashion Designing course"
+   },
+   {
+    "c": "Courses",
+    "n": "CAD Fashion Designing course"
+   },
+   {
+    "c": "Courses",
+    "n": "Graphic Designing course"
+   },
+   {
+    "c": "Courses",
+    "n": "Pattern making & stitching"
+   },
+   {
+    "c": "Courses",
+    "n": "Boutique business training"
+   }
+  ]
+ },
+ "sanx-graphikians": {
+  "biz": "SANX",
+  "type": "AI education and AI training for students, businesses and professionals",
+  "phone": "9824503600",
+  "wa": "9824503600",
+  "addr": "142-145 Central Bazaar, Navsari",
+  "A": "#743ae8",
+  "B": "#9a6df5",
+  "offers": [
+   {
+    "t": "AI course for school students",
+    "h": "Padhai smart, future bright",
+    "k": [
+     "Practical AI skills",
+     "Personal AI teacher",
+     "Exam ready"
+    ]
+   },
+   {
+    "t": "AI course for college students",
+    "h": "Degree ke saath AI skill",
+    "k": [
+     "Earn with AI",
+     "Job-ready prompting",
+     "Live projects"
+    ]
+   },
+   {
+    "t": "Customised AI training for your business",
+    "h": "Aapka business, AI ki speed par",
+    "k": [
+     "Made for your business",
+     "Ready AI system",
+     "Team training"
+    ]
+   },
+   {
+    "t": "AI training for professionals",
+    "h": "Kaam aadha, result double",
+    "k": [
+     "ChatGPT, Gemini, Claude",
+     "Pro-level prompting",
+     "Daily-use AI system"
+    ]
+   },
+   {
+    "t": "Scam Free India awareness program",
+    "h": "Parivaar ko scam se bachao",
+    "k": [
+     "Real scam examples",
+     "Family safety code",
+     "Free awareness session"
+    ]
+   },
+   {
+    "t": "Networking package for LVB and BNI members",
+    "h": "Networking ko AI ka power",
+    "k": [
+     "Ready networking tools",
+     "Referral system",
+     "Personal app"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "c": "Students",
+    "n": "AI course for school students"
+   },
+   {
+    "c": "Students",
+    "n": "Next Level Student course"
+   },
+   {
+    "c": "Students",
+    "n": "JEE & NEET with AI"
+   },
+   {
+    "c": "Students",
+    "n": "AI for college students"
+   },
+   {
+    "c": "Students",
+    "n": "Earn with AI course (INDIA EARNS)"
+   },
+   {
+    "c": "Students",
+    "n": "Spoken English with AI"
+   },
+   {
+    "c": "Students",
+    "n": "Public speaking course"
+   },
+   {
+    "c": "Business",
+    "n": "Customised AI training for your business"
+   },
+   {
+    "c": "Business",
+    "n": "AI for business owners"
+   },
+   {
+    "c": "Business",
+    "n": "AI for marketing & social media"
+   },
+   {
+    "c": "Business",
+    "n": "AI for sales & customer replies"
+   },
+   {
+    "c": "Business",
+    "n": "AI image & video creation"
+   },
+   {
+    "c": "Business",
+    "n": "AI for real estate"
+   },
+   {
+    "c": "Business",
+    "n": "AI for salons & boutiques"
+   },
+   {
+    "c": "Business",
+    "n": "AI for loan & finance businesses"
+   },
+   {
+    "c": "Professionals",
+    "n": "AI for teachers"
+   },
+   {
+    "c": "Professionals",
+    "n": "AI for CAs & lawyers"
+   },
+   {
+    "c": "Professionals",
+    "n": "AI for doctors & clinics"
+   },
+   {
+    "c": "Professionals",
+    "n": "Prompt engineering masterclass"
+   },
+   {
+    "c": "Society",
+    "n": "Scam Free India awareness program"
+   },
+   {
+    "c": "Society",
+    "n": "Cyber safety for parents & seniors"
+   },
+   {
+    "c": "Society",
+    "n": "AI awareness for villages"
+   },
+   {
+    "c": "Networking",
+    "n": "Networking package for LVB & BNI members"
+   },
+   {
+    "c": "Networking",
+    "n": "AI tools for networking"
+   },
+   {
+    "c": "Networking",
+    "n": "Live Zoom AI sessions"
+   }
+  ]
+ },
+ "tru-water-solutions": {
+  "biz": "Tru Water Solutions",
+  "type": "Water treatment systems: RO plants, softeners, ETP, STP, service and AMC",
+  "phone": "9638310795",
+  "wa": "9638310795",
+  "addr": "Kumbharwad, Navsari · Althan, Surat",
+  "A": "#118241",
+  "B": "#135B2F",
+  "offers": [
+   {
+    "t": "Industrial RO plants (3,000 to 25,000 LPH)",
+    "h": "Factory ke liye shuddh paani, non-stop",
+    "k": [
+     "Custom capacity",
+     "Low running cost",
+     "Installation and AMC"
+    ]
+   },
+   {
+    "t": "Domestic and commercial RO purifiers",
+    "h": "Har ghoont mein bharosa",
+    "k": [
+     "Free water test",
+     "Multi-stage purification",
+     "Doorstep service"
+    ]
+   },
+   {
+    "t": "Water softeners for home and industry",
+    "h": "Hard water ko kaho bye-bye",
+    "k": [
+     "No scaling",
+     "Longer appliance life",
+     "Soft skin and hair"
+    ]
+   },
+   {
+    "t": "ETP and STP plants",
+    "h": "Paani bachao, niyam nibhao",
+    "k": [
+     "Pollution norms ready",
+     "Reuse treated water",
+     "Turnkey setup"
+    ]
+   },
+   {
+    "t": "Iron removal and sand/carbon filters",
+    "h": "Saaf paani, saaf tanki",
+    "k": [
+     "Removes iron and smell",
+     "Long-life media",
+     "Expert sizing"
+    ]
+   },
+   {
+    "t": "RO service and AMC",
+    "h": "Purifier hamesha naya jaisa",
+    "k": [
+     "Genuine spares",
+     "Fast service",
+     "Yearly peace of mind"
+    ]
+   }
+  ],
+  "items": [
+   {
+    "c": "Industrial",
+    "n": "Industrial RO plants"
+   },
+   {
+    "c": "Industrial",
+    "n": "Commercial RO 500–2000 LPH"
+   },
+   {
+    "c": "Industrial",
+    "n": "Mineral water plants"
+   },
+   {
+    "c": "Industrial",
+    "n": "DM & demineralisation plants"
+   },
+   {
+    "c": "Industrial",
+    "n": "Ultrafiltration (UF) plants"
+   },
+   {
+    "c": "Industrial",
+    "n": "Water softeners for boilers"
+   },
+   {
+    "c": "Home & office",
+    "n": "Domestic RO purifiers"
+   },
+   {
+    "c": "Home & office",
+    "n": "Under-sink RO purifiers"
+   },
+   {
+    "c": "Home & office",
+    "n": "Office & school water coolers with RO"
+   },
+   {
+    "c": "Home & office",
+    "n": "Whole-house water softener"
+   },
+   {
+    "c": "Home & office",
+    "n": "Alkaline water purifiers"
+   },
+   {
+    "c": "Waste water",
+    "n": "ETP plants"
+   },
+   {
+    "c": "Waste water",
+    "n": "STP plants for societies"
+   },
+   {
+    "c": "Waste water",
+    "n": "Zero liquid discharge"
+   },
+   {
+    "c": "Waste water",
+    "n": "Grey water recycling"
+   },
+   {
+    "c": "Filters",
+    "n": "Iron removal filters"
+   },
+   {
+    "c": "Filters",
+    "n": "Sand & carbon filters"
+   },
+   {
+    "c": "Filters",
+    "n": "UV water sterilisers"
+   },
+   {
+    "c": "Filters",
+    "n": "Arsenic & fluoride removal"
+   },
+   {
+    "c": "Service",
+    "n": "RO service & AMC"
+   },
+   {
+    "c": "Service",
+    "n": "Water testing & report"
+   },
+   {
+    "c": "Service",
+    "n": "RO membrane & spares"
+   },
+   {
+    "c": "Service",
+    "n": "Plant operation & maintenance"
+   }
+  ]
+ }
 }
