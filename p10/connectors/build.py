@@ -72,7 +72,7 @@ APPS = {
            '@font-face{font-family:B;src:url(../app/fonts/Mulish-500.woff2) format("woff2");font-weight:400 500}'
            '@font-face{font-family:B;src:url(../app/fonts/Mulish-800.woff2) format("woff2");font-weight:600 800}',
   'helper': "<script>window.SGX={tool:'connectors'};</script>\n<script src=\"../app/sgx.js\"></script>",
-  'homeBtn': False, 'h1': '1', 'hero': '.88',
+  'homeBtn': False, 'h1': '1', 'h1hero': '.88',
  },
  'credit-aims': {
   'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
@@ -322,7 +322,7 @@ def main():
         html = (tpl.replace('%%FONTS%%', cfg['fonts']).replace('%%COLOR%%', cfg['color']).replace('%%INK%%', cfg['ink'])
                 .replace('%%PAPER%%', cfg['paper']).replace('%%HERO%%', cfg['hero']).replace('%%THEME%%', cfg['theme'])
                 .replace('%%HELPER%%', cfg['helper']).replace('%%UP%%', cfg['up']).replace('%%HOME%%', cfg['home'])
-                .replace('%%HOMEBTN%%', '1' if cfg['homeBtn'] else '').replace('%%CLIENT%%', app).replace('%%H1%%', cfg.get('hero', cfg.get('h1', '1'))).replace('%%TABS%%', cfg.get('tabs', '1')).replace('%%SCORE%%', score_url))
+                .replace('%%HOMEBTN%%', '1' if cfg['homeBtn'] else '').replace('%%CLIENT%%', app).replace('%%H1%%', cfg.get('h1hero', cfg.get('h1', '1'))).replace('%%TABS%%', cfg.get('tabs', '1')).replace('%%SCORE%%', score_url))
         page = os.path.join(ROOT, app, cfg['page'])
         os.makedirs(os.path.dirname(page), exist_ok=True)
         open(page, 'w', encoding='utf-8').write(html)
