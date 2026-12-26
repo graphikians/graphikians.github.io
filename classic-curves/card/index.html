@@ -3,7 +3,7 @@
 <title>Vibhuti Patel · The Classic Curves</title>
 <meta name="description" content="Vibhuti Patel — Fashion Designer & Teacher, Navsari. Bridal, groom, family theme and Re-Design. The Classic Curves · Graphikians Academy.">
 <meta property="og:title" content="Vibhuti Patel · Fashion Designer & Teacher"><meta property="og:description" content="Aapki shaadi, hamari zimmedaari. Bridal · Groom · Family theme · Re-Design · Navsari"><meta property="og:image" content="img/w04_bride_groom.webp">
-<meta name="theme-color" content="#14040b">
+<meta name="theme-color" content="#14040b"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="../icons/apple-180.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 @font-face{font-family:AB;src:url(../assets/fonts/archivo-black-latin-400-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:AR;font-weight:500;src:url(../assets/fonts/archivo-latin-500-normal.woff2) format('woff2');font-display:swap}
@@ -68,6 +68,28 @@ h2{font:34px/1.02 AB;margin-top:12px;letter-spacing:.5px}h2 em{font-style:normal
 .foot{text-align:center;margin-top:34px;font:500 11px AR;letter-spacing:2px;color:rgba(255,217,201,.6)}.foot a{color:var(--pe);text-decoration:none;font-weight:700}
 .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,80px);background:#fff;color:var(--wine);font:13px AB;letter-spacing:1px;padding:13px 20px;border-radius:14px;z-index:9;transition:.35s;opacity:0}.toast.on{transform:translate(-50%,0);opacity:1}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+
+.soc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.so{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,210,190,.16);color:#fff;text-decoration:none;font:700 9.5px AR;letter-spacing:1px;cursor:pointer}
+.so svg{width:22px;height:22px}.so.soon{opacity:.55}.so.soon:after{content:"JALD";position:absolute;top:-7px;right:-4px;font:700 8px AR;letter-spacing:1px;padding:3px 6px;border-radius:8px;background:var(--g);color:#fff}
+.offer{display:none;margin-top:22px;border-radius:18px;padding:14px 16px;background:var(--g);color:#fff;align-items:center;gap:12px;text-decoration:none}.offer.on{display:flex}
+.offer b{font:15px/1.15 AB;display:block}.offer small{font:italic 600 13px PF;display:block;margin-top:3px;opacity:.95}.offer .x{margin-left:auto;font:22px AB}
+.film{position:relative;margin-top:20px;border-radius:24px;overflow:hidden;aspect-ratio:9/16;background:#000;box-shadow:0 30px 70px rgba(194,24,91,.3)}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+.film .snd{position:absolute;right:14px;bottom:14px;font:700 11px AR;letter-spacing:2px;padding:10px 14px;border-radius:14px;background:rgba(20,4,11,.7);color:#fff;border:1px solid rgba(255,255,255,.3);cursor:pointer}
+.form{margin-top:20px;display:grid;gap:12px}
+.f label{display:block;font:700 10px AR;letter-spacing:2.5px;color:var(--pe);margin-bottom:7px}
+.f input,.f select{width:100%;height:52px;border-radius:14px;border:1px solid rgba(255,210,190,.25);background:rgba(255,255,255,.06);color:#fff;font:600 15px AR;padding:0 14px;outline:none;-webkit-appearance:none;appearance:none}
+.f select option{color:#3A0A1E}.f input:focus,.f select:focus{border-color:#EE7A12}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{font:700 12px AR;letter-spacing:1px;padding:10px 13px;border-radius:12px;border:1px solid rgba(255,210,190,.3);cursor:pointer;user-select:none}.chips span.on{background:var(--g);border-color:transparent}
+.form .btn{height:58px;background:var(--g);color:#fff;font-size:15px}
+.st{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:20px}
+.st div{position:relative;aspect-ratio:.7;border-radius:16px;overflow:hidden;background-size:cover;background-position:center}.st div:before{content:"";position:absolute;inset:0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(20,4,11,.45)}
+.st div span{position:absolute;inset:auto 0 10px;text-align:center;font:700 9px AR;letter-spacing:2px;z-index:2}
+.note{font:italic 600 14px PF;color:var(--pe);margin-top:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btn.soon{opacity:.6;position:relative}.btn.soon:after{content:"JALD";position:absolute;top:-8px;right:10px;font:700 8px AR;letter-spacing:1px;padding:3px 7px;border-radius:8px;background:#fff;color:#C2185B}
 </style></head><body>
 <canvas id="pt"></canvas>
 <div class="wrap">
@@ -90,6 +112,10 @@ h2{font:34px/1.02 AB;margin-top:12px;letter-spacing:.5px}h2 em{font-style:normal
   <a class="act" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Graphikians+Academy+Central+Bazaar+Opp+Vidyakunj+School+Navsari"><span class="c"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>MAP</a>
  </div>
  <div class="wide rv"><a class="btn" href="https://graphikians.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></svg>WEBSITE</a><button class="btn o" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>SHARE CARD</button></div>
+ <div class="soc rv"><a class="so" data-k="insta"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg>INSTAGRAM</a><a class="so" data-k="youtube"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="#fff"/></svg>YOUTUBE</a><a class="so" data-k="catalogue"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>CATALOGUE</a><a class="so" data-k="review"><svg viewBox="0 0 24 24" fill="#fff"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>REVIEW DO</a></div>
+ <div class="row2 rv"><button class="btn o" id="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 18h.01"/></svg>HOME SCREEN</button><a class="btn o" id="toForm" href="#book">APPOINTMENT</a></div>
+ <a class="offer rv" id="offer" href="#"><span><b id="ofT"></b><small id="ofS"></small></span><span class="x">›</span></a>
+
 
  <div class="sec"><div class="sk rv">MAIN KYA KARTI HOON</div><h2 class="rv">POORI SHAADI.<br><em>EK DESIGNER.</em></h2>
   <div class="svc">
@@ -100,10 +126,27 @@ h2{font:34px/1.02 AB;margin-top:12px;letter-spacing:.5px}h2 em{font-style:normal
    <a class="sv rv" href="#" data-wa="Fashion Designing course (Graphikians Academy)"><div class="im" style="background-image:url(img/c_fashion.webp)"></div><span class="n">05</span><div class="tx"><b>FASHION ACADEMY</b><small>Graphikians Academy — Fashion Designing.</small></div></a>
   </div></div>
 
+
+ <div class="sec"><div class="sk rv">BRAND FILM</div><h2 class="rv">EK FILM.<br><em>HAZAAR SAPNE.</em></h2>
+  <div class="film rv"><video id="vid" src="film.mp4" poster="img/film.webp" muted loop playsinline preload="metadata"></video><button class="snd" id="snd">🔊 AWAAZ ON</button></div></div>
  <div class="sec"><div class="sk rv">LOOKBOOK</div><h2 class="rv">HAR RASAM.<br><em>EK NAYA LOOK.</em></h2>
   <div class="gal rv"><img src="img/w04_bride_groom.webp" alt=""><img src="img/w05_haldi_look.webp" alt=""><img src="img/w07_sangeet_look.webp" alt=""><img src="img/w08_reception_gown.webp" alt=""><img src="img/w09_mom_daughter.webp" alt=""><img src="img/w02_hook_moment.webp" alt=""></div></div>
 
- <div class="cta rv"><div class="sk">WEDDING SEASON 2027</div><h2>DATES<br><em>LIMITED HAIN.</em></h2><p>Shaadi se 60 din pehle baat kar lijiye — design, fitting, sab aaram se.</p><a class="btn" id="book" href="#">AAJ HI BOOK KARO ›</a></div>
+
+ <div class="sec"><div class="sk rv">HAMARI DULHANEIN</div><h2 class="rv">ASLI SHAADIYAN.<br><em>ASLI KAHANIYAN.</em></h2>
+  <div class="st rv"><div style="background-image:url(img/w06_mehendi_look.webp)"><span>JALD</span></div><div style="background-image:url(img/w04_bride_groom.webp)"><span>JALD</span></div><div style="background-image:url(img/w09_mom_daughter.webp)"><span>JALD</span></div></div>
+  <div class="note rv">Hamare clients ki asli photos aur kahaniyan — jald yahan.</div></div>
+ <div class="cta rv"><div class="sk">WEDDING SEASON 2027</div><h2>DATES<br><em>LIMITED HAIN.</em></h2><p>Shaadi se 60 din pehle baat kar lijiye — design, fitting, sab aaram se.</p><a class="btn" href="#book">AAJ HI BOOK KARO ›</a><button class="btn soon" id="upi" style="background:transparent;border:1.5px solid rgba(255,210,190,.5);margin-top:10px;height:52px;font-size:13px">UPI SE ADVANCE BOOKING</button></div>
+ <div class="sec" id="book"><div class="sk rv">APPOINTMENT</div><h2 class="rv">APNI SHAADI KI<br><em>DETAIL BHEJIYE.</em></h2>
+  <form class="form rv" id="fm" onsubmit="return false">
+   <div class="f"><label>AAPKA NAAM</label><input id="fN" placeholder="Naam" autocomplete="name"></div>
+   <div class="f2"><div class="f"><label>DATE</label><input id="fD" type="date"></div><div class="f"><label>CITY</label><input id="fC" placeholder="Navsari"></div></div>
+   <div class="f"><label>KAUNSA FUNCTION</label><select id="fF"><option>Shaadi (poori)</option><option>Engagement</option><option>Haldi / Mehendi</option><option>Sangeet</option><option>Reception</option><option>Re-Design (purani saree)</option><option>Navratri / Festival</option><option>Academy admission</option></select></div>
+   <div class="f"><label>KISKE LIYE</label><div class="chips" id="fW"><span>Dulhan</span><span>Dulha</span><span>Dulhan family</span><span>Dulha family</span><span>Main khud</span></div></div>
+   <div class="f2"><div class="f"><label>KITNE LOG</label><select id="fP"><option>1</option><option>2–5</option><option>6–10</option><option>10–20</option><option>20+</option></select></div><div class="f"><label>BUDGET</label><select id="fB"><option>Abhi decide nahi</option><option>₹25,000 tak</option><option>₹25,000 – 75,000</option><option>₹75,000 – 1.5 lakh</option><option>₹1.5 lakh+</option></select></div></div>
+   <button class="btn" id="fS">WHATSAPP PAR BHEJO ›</button>
+  </form></div>
+
 
  <div class="sec"><div class="sk rv">CONTACT</div>
   <div class="info">
@@ -121,9 +164,24 @@ const PH='919825979135',URL='https://app.sanx.club/classic-curves/card/';
 const wa=t=>'https://wa.me/'+PH+'?text='+encodeURIComponent(t);
 const toast=m=>{const e=document.getElementById('toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)};
 document.getElementById('wa').href=wa('Namaste Vibhuti ji 🙏 Aapka digital card dekha. Mujhe baat karni hai.');
-document.getElementById('book').href=wa('Namaste Vibhuti ji 🙏 Hamare ghar shaadi hai. Wedding outfits ke liye appointment chahiye.\nShaadi ki date: ');
+
 document.querySelectorAll('.sv').forEach(a=>a.href=wa('Namaste Vibhuti ji 🙏 Mujhe '+a.dataset.wa+' ke baare mein jaankari chahiye.'));
 document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+
+const CFG={insta:'',youtube:'',catalogue:'',review:'',upi:''}; // links aate hi yahan daalo
+document.querySelectorAll('.so').forEach(a=>{const u=CFG[a.dataset.k];if(u){a.href=u;a.target='_blank';a.rel='noopener'}else{a.classList.add('soon');a.onclick=e=>{e.preventDefault();toast('Jald aa raha hai ✨')}}});
+const up=document.getElementById('upi');if(CFG.upi){up.classList.remove('soon');up.onclick=()=>location.href='upi://pay?pa='+CFG.upi+'&pn='+encodeURIComponent('Vibhuti Patel')+'&cu=INR&tn='+encodeURIComponent('Wedding booking advance')}else up.onclick=()=>toast('UPI booking jald aa raha hai ✨');
+fetch('offer.json?'+Date.now()).then(r=>r.json()).then(o=>{if(!o.active)return;document.getElementById('ofT').textContent=o.title;document.getElementById('ofS').textContent=o.sub||'';const e=document.getElementById('offer');e.href=wa(o.wa||('Namaste Vibhuti ji 🙏 '+o.title+' ke baare mein batayiye.'));e.classList.add('on')}).catch(()=>{});
+const v=document.getElementById('vid'),sb=document.getElementById('snd');new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?v.play().catch(()=>{}):v.pause()),{threshold:.4}).observe(v);
+sb.onclick=()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}sb.textContent=v.muted?'🔊 AWAAZ ON':'🔇 AWAAZ OFF'};
+document.querySelectorAll('#fW span').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
+document.getElementById('fS').onclick=()=>{const g=i=>document.getElementById(i).value.trim();const who=[...document.querySelectorAll('#fW span.on')].map(c=>c.textContent).join(', ');
+ if(!g('fN')){toast('Pehle apna naam likhiye');return}
+ let d=g('fD');if(d){const x=new Date(d);d=x.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}
+ const t='Namaste Vibhuti ji 🙏 Mujhe appointment chahiye.\n\n👤 Naam: '+g('fN')+'\n📅 Date: '+(d||'Abhi fix nahi')+'\n📍 City: '+(g('fC')||'-')+'\n🎉 Function: '+g('fF')+'\n👗 Kiske liye: '+(who||'-')+'\n👥 Kitne log: '+g('fP')+'\n💰 Budget: '+g('fB')+'\n\n(Digital card se)';
+ location.href=wa(t)};
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+document.getElementById('home').onclick=async()=>{if(dp){dp.prompt();dp=null;return}if(/iPhone|iPad/.test(navigator.userAgent))toast('Neeche Share ⬆️ › "Add to Home Screen" dabaiye');else toast('Browser menu ⋮ › "Add to Home screen" dabaiye')};
 // arch photos
 const BG=['w04_bride_groom','w06_mehendi_look','w03_wedding_family','w08_reception_gown','w16_groom_men','w05_haldi_look'],ar=document.getElementById('arch');
 BG.forEach((b,i)=>{const d=document.createElement('div');d.className='bg'+(i?'':' on');d.style.backgroundImage='url(img/'+b+'.webp)';ar.insertBefore(d,ar.firstChild)});
