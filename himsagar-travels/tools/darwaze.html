@@ -9,7 +9,7 @@
 <link rel="icon" href="../icons/icon-192.png">
 <!-- Built by p10/darwaze/build.py from template.html — edit there, never this copy -->
 <style>
-@font-face{font-family:H;src:url(../app/fonts/Poppins-800.woff2) format("woff2");font-display:block}@font-face{font-family:L;src:url(../app/fonts/Mulish-800.woff2) format("woff2");font-weight:600}@font-face{font-family:B;src:url(../app/fonts/Mulish-500.woff2) format("woff2");font-weight:400 500}@font-face{font-family:B;src:url(../app/fonts/Mulish-800.woff2) format("woff2");font-weight:600 800}
+@font-face{font-family:H;src:url(../app/fonts/SairaXC-900.woff2) format("woff2");font-display:block;size-adjust:122%}@font-face{font-family:H;src:url(../app/fonts/Rupee-900.woff2) format("woff2");font-display:block;size-adjust:122%;unicode-range:U+20B9}@font-face{font-family:L;src:url(../app/fonts/Mulish-800.woff2) format("woff2");font-weight:600}@font-face{font-family:B;src:url(../app/fonts/Mulish-500.woff2) format("woff2");font-weight:400 500}@font-face{font-family:B;src:url(../app/fonts/Mulish-800.woff2) format("woff2");font-weight:600 800}
 :root{--c:#3A3085;--cd:color-mix(in srgb,var(--c) 62%,#000);--c2:color-mix(in srgb,var(--c) 72%,#fff);--cl:color-mix(in srgb,var(--c) 7%,#fff);--ln:color-mix(in srgb,var(--c) 14%,#ece7e1);--ink:#16133A;--mut:#6b6b6b;
 --tex:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
@@ -24,7 +24,7 @@ body{background:var(--tex);color:var(--ink);font:500 15.5px/1.5 B,system-ui,sans
 .soon{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--c);border-radius:10px;padding:5px 11px;font:600 12px L,B;letter-spacing:1.6px}
 .soon i{width:8px;height:8px;border-radius:50%;background:var(--c);animation:bl 1.2s infinite}
 @keyframes bl{50%{opacity:.2}}
-.hero h1{font-size:calc(clamp(44px,13vw,70px) * .66);margin:12px 0 4px}
+.hero h1{font-size:calc(clamp(44px,13vw,70px) * 1);margin:12px 0 4px}
 .hero h1 em{font-style:normal;display:inline-flex;background:#fff;color:var(--c);border-radius:12px;padding:.08em .26em .04em;line-height:1;font-size:.62em;margin-top:6px}
 .hero p{margin:0;opacity:.95}
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
@@ -39,7 +39,7 @@ body{background:var(--tex);color:var(--ink);font:500 15.5px/1.5 B,system-ui,sans
 .cat{position:relative;border-radius:18px;overflow:hidden;color:#fff;padding:10px 12px 12px;min-height:142px;background:linear-gradient(140deg,var(--cd),var(--c));display:flex;flex-direction:column;justify-content:flex-end}
 .cat .scene{position:absolute;right:6px;top:6px;width:76px;height:62px;opacity:.95}
 .cat .scene svg{width:100%;height:100%;overflow:visible}
-.cat b{font:400 calc(17px * .66 + 3px * (1 - .66))/1.05 H;position:relative}.cat small{font:600 10.5px L,B;letter-spacing:1px;opacity:.85;position:relative}
+.cat b{font:400 calc(17px * 1 + 3px * (1 - 1))/1.05 H;position:relative}.cat small{font:600 10.5px L,B;letter-spacing:1px;opacity:.85;position:relative}
 .scene .w{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .scene .f{fill:#fff}.scene .f2{fill:#ffffff40}
 @keyframes bob{50%{transform:translateY(-5px)}}@keyframes blk{0%,100%{opacity:.25}50%{opacity:1}}@keyframes drop{0%{transform:translateY(-30px);opacity:0}60%{opacity:1}75%{transform:translateY(3px)}100%{transform:none}}

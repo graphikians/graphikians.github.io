@@ -1,6 +1,6 @@
 /* Himsagar Travels & Tours app service worker */
-const SHELL='sg-shell-v1.0.3pn', CONTENT='hst-content-v1';
-const CORE=["./", "index.html", "manifest.webmanifest", "app/sgx.js", "app/img/owner.webp", "app/img/logo.webp", "app/fonts/Poppins-800.woff2", "app/fonts/Mulish-500.woff2", "app/fonts/Mulish-800.woff2", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
+const SHELL='sg-shell-v1.0.4pn', CONTENT='hst-content-v1';
+const CORE=["./", "index.html", "manifest.webmanifest", "app/sgx.js", "app/img/owner.webp", "app/img/logo.webp", "app/fonts/SairaXC-900.woff2", "app/fonts/Rupee-900.woff2", "app/fonts/Mulish-500.woff2", "app/fonts/Mulish-800.woff2", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>(k.startsWith('hst-shell-')&&k!==SHELL)||(k.startsWith('hst-content-')&&k!==CONTENT)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
