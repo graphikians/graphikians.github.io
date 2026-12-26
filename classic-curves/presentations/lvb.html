@@ -946,7 +946,24 @@ addEventListener('keydown',e=>{if(on){e.preventDefault();e.stopImmediatePropagat
  if((e.key=='o'||e.key=='O')&&typeof S!=='undefined'&&S[cur]&&S[cur].dataset.name=='close'&&!e.target.isContentEditable){e.preventDefault();e.stopImmediatePropagation();clearTimeout(timer);run()}},true);
 })();
 </script>
-<script>window.__MEDIA=[MP+"622144bb2d.webp", MP+"ba2c35fc55.webp", MP+"6b2648fc8c.webp", MP+"b9c18477d0.webp", MP+"d6b9f1f914.webp", MP+"3139034e72.webp", MP+"3262eb2966.webp", MP+"5b2c3df758.webp", MP+"18084dba72.webp", MP+"f4e3f946aa.webp", MP+"1ca2f3fb30.webp", MP+"fc4be7a080.webp", MP+"d5c6d5151f.webp", MP+"80858aff98.webp", MP+"47e51a4251.webp", MP+"178a8b21e5.webp", MP+"36572ac24e.webp", MP+"9a17d8a127.webp", MP+"77f6789257.webp", "m/lvb/b622dff808.mp3", "m/lvb/e79ba5f1d4.mp3"];(function(){
+<script id="petalsJS">/* ===== Falling petals — whole presentation (intro → slides → outro), same theme as Wedding deck ===== */
+(function(){
+const PC=['#C2185B','#E9677A','#8E1240','#EE7A12','#D9301F','#F4A3B4'];
+const cv=document.createElement('canvas');cv.id='petalsBG';cv.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2147482000';
+let cx,W=0,H=0,dpr=1,P=[];
+function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+let z=31;const r=()=>{z=(z*16807)%2147483647;return(z-1)/2147483646};
+for(let i=0;i<18;i++)P.push({x0:r(),y0:r(),sp:40+r()*70,sw:.6+r()*1.2,ph:r()*7,s:9+r()*15,rs:(r()-.5)*2,c:PC[i%6],al:.45+r()*.5});
+function petal(x,y,s,rt,f,col,a){cx.save();cx.globalAlpha=a;cx.translate(x,y);cx.rotate(rt);cx.scale(1,f);cx.fillStyle=col;cx.beginPath();cx.moveTo(0,-s);cx.bezierCurveTo(s*.9,-s*.6,s*.8,s*.7,0,s);cx.bezierCurveTo(-s*.8,s*.7,-s*.9,-s*.6,0,-s);cx.fill();cx.restore()}
+function loop(ts){requestAnimationFrame(loop);if(document.hidden)return;
+ const ov=document.getElementById('outroX');if(ov&&ov.style.display==='block'){cx.clearRect(0,0,cv.width,cv.height);return}
+ const t=ts/1000,k=Math.min(W,H)/1080*1.15;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+ const sp=.6*Math.max(.6,H/1080),hh=H+120;
+ P.forEach(p=>{const y=((p.y0*hh+p.sp*sp*t)%hh)-60,x=p.x0*W+Math.sin(t*p.sw+p.ph)*40*k;petal(x,y,p.s*k,p.ph+t*p.rs,.55+.45*Math.sin(t*2.2+p.ph),p.c,p.al*.42)})}
+function start(){document.body.appendChild(cv);cx=cv.getContext('2d');size();addEventListener('resize',size);requestAnimationFrame(loop)}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);else start();
+})();
+</script><script>window.__MEDIA=[MP+"622144bb2d.webp", MP+"ba2c35fc55.webp", MP+"6b2648fc8c.webp", MP+"b9c18477d0.webp", MP+"d6b9f1f914.webp", MP+"3139034e72.webp", MP+"3262eb2966.webp", MP+"5b2c3df758.webp", MP+"18084dba72.webp", MP+"f4e3f946aa.webp", MP+"1ca2f3fb30.webp", MP+"fc4be7a080.webp", MP+"d5c6d5151f.webp", MP+"80858aff98.webp", MP+"47e51a4251.webp", MP+"178a8b21e5.webp", MP+"36572ac24e.webp", MP+"9a17d8a127.webp", MP+"77f6789257.webp", "m/lvb/b622dff808.mp3", "m/lvb/e79ba5f1d4.mp3"];(function(){
 /* phone in portrait: ask to rotate; back-to-app button */
 const st=document.createElement('style');st.textContent='#rot{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 40%,#6A0C28,#14020a);color:#FFF3EC;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;font-family:AR,system-ui,sans-serif;padding:30px}#rot .ph{width:70px;height:120px;border:4px solid #FFC9B0;border-radius:14px;animation:rr 2s ease-in-out infinite}@keyframes rr{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}#rot b{font:400 26px/1.1 AB,system-ui;letter-spacing:.02em}#rot p{font-size:15px;opacity:.85;max-width:280px;line-height:1.5}#rot a{color:#fff;border:1.5px solid rgba(255,201,176,.6);padding:10px 18px;border-radius:24px;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.1em}#bk{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));z-index:99998;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font:400 26px/1 system-ui;padding-bottom:3px;opacity:.55}#bk:hover{opacity:1}';
 document.head.appendChild(st);
