@@ -362,13 +362,22 @@ body.edit #ebar{display:flex}
 .web small{display:block;font:700 13px AR!important;letter-spacing:.3em!important;color:rgba(255,255,255,.85)!important;margin-bottom:4px}
 .web .wa{font:700 30px AR;margin-left:6px;animation:weba 1.6s ease-in-out infinite}
 .web::after{content:'';position:absolute;top:0;bottom:0;width:38%;left:-45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:webh 3.4s ease-in-out 1.2s infinite}
-@keyframes webg{to{background-position:100% 0}}@keyframes webh{0%{left:-45%}55%,100%{left:120%}}@keyframes weba{50%{transform:translateX(6px)}}@keyframes webs{to{transform:rotate(360deg)}}</style><style id="coverFix">.s-cover.act .ring{opacity:1;animation:proIn 1.05s cubic-bezier(.2,.8,.2,1) .3s both}.s-cover.act .ring .rg{animation:spin 14s linear infinite}</style><style>html,body{overflow:hidden!important;width:100%;height:100%;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style></head>
+@keyframes webg{to{background-position:100% 0}}@keyframes webh{0%{left:-45%}55%,100%{left:120%}}@keyframes weba{50%{transform:translateX(6px)}}@keyframes webs{to{transform:rotate(360deg)}}</style><style id="coverFix">.s-cover.act .ring{opacity:1;animation:proIn 1.05s cubic-bezier(.2,.8,.2,1) .3s both}.s-cover.act .ring .rg{animation:spin 14s linear infinite}</style><style id="lvbArcCover">
+.s-cover .lca{position:absolute;left:1060px;width:800px;top:150px;bottom:calc(-1*var(--bar));border-radius:400px 400px 0 0;overflow:hidden;z-index:2;box-shadow:0 40px 90px -40px rgba(120,10,50,.5),0 0 0 10px #fff}
+.s-cover .lca-ring{position:absolute;left:1036px;width:848px;top:126px;bottom:calc(-1*var(--bar));border-radius:424px 424px 0 0;border:2px solid rgba(194,24,91,.35);border-bottom:0;z-index:1}
+.s-cover .lca-ring::before{content:'';position:absolute;left:50%;top:-12px;width:22px;height:22px;margin-left:-11px;background:linear-gradient(135deg,#EE7A12,#C2185B);transform:rotate(45deg);border-radius:3px}
+.s-cover .lca-ph{position:absolute;inset:0;background:#F6EDEF}
+.s-cover .lca-ph .cv{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;opacity:0;transform:scale(1.14);transition:opacity .35s ease,transform 1.4s cubic-bezier(.2,.7,.2,1);z-index:1}
+.s-cover .lca-ph .cv.on{opacity:1;transform:scale(1.02);z-index:2}.s-cover .lca-ph .cv.was{opacity:1;z-index:1}
+.s-cover .lca-ph::after{content:'';position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(255,255,255,0) 55%,rgba(40,6,18,.35))}
+.s-cover .lca-pp{left:1140px;width:640px;height:920px;z-index:4}
+</style><style>html,body{overflow:hidden!important;width:100%;height:100%;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style></head>
 <body class="tx">
 <div id="stage" class="tx">
 <div id="amb"></div>
 <section class="slide s-cover" data-name="cover" data-steps="0" data-sec="" >
-<div class="ring entS" style="--d:.1"><div class="rg"></div></div>
-<img class="pp circ" data-img="P" style="right:120px;height:1010px;width:880px" alt="">
+<div class="lca-ring entS" style="--d:.05"></div><div class="lca entS" style="--d:.1"><div class="lca-ph"></div></div>
+<img class="pp lca-pp" data-img="P" alt="">
 <div class="cvt"><div class="kk ent" style="--d:.1">LVB Royal Presentation · 2027</div><div class="A split entL" style="--d:.2">Vibhuti</div><div class="A split entL" style="--d:.35"><span class="lb">Patel</span></div>
 <div class="it ent" style="--d:.6;font-size:64px;margin-top:30px">Fashion Designer <span class="gt">&amp;</span> Teacher</div>
 <div class="ent rl" style="--d:.75">Founder · The Classic Curves &nbsp;|&nbsp; Graphikians Academy, Navsari</div></div>
@@ -966,7 +975,11 @@ addEventListener('keydown',e=>{if(on){e.preventDefault();e.stopImmediatePropagat
  if((e.key=='o'||e.key=='O')&&typeof S!=='undefined'&&S[cur]&&S[cur].dataset.name=='close'&&!e.target.isContentEditable){e.preventDefault();e.stopImmediatePropagation();clearTimeout(timer);run()}},true);
 })();
 </script>
-<script id="petalsJS">/* ===== Falling petals — whole presentation (intro → slides → outro), same theme as Wedding deck ===== */
+<script id="lvbArcJS">(function(){function init(){const ph=document.querySelector('.s-cover .lca-ph');if(!ph||typeof IMG==='undefined')return;
+const L=[['w06_mehendi_look','50% 25%'],['w04_bride_groom','50% 25%'],['cc1','50% 25%'],['w07_sangeet_look','50% 25%'],['w09_mom_daughter','50% 25%'],['cc2','50% 25%'],['w08_reception_gown','50% 25%'],['w10_mom_daughter_dad','50% 25%'],['cc5','50% 25%'],['w16_groom_men','50% 25%'],['hero_cc','50% 30%']].filter(q=>IMG[q[0]]);
+L.forEach((q,k)=>ph.insertAdjacentHTML('beforeend','<div class="cv'+(k?'':' on')+'" style="background-image:url('+IMG[q[0]]+');background-position:'+q[1]+'"></div>'));
+const cs=[...ph.querySelectorAll('.cv')];let ci=0;setInterval(()=>{try{if(!S[cur]||S[cur].dataset.name!='cover'||cs.length<2)return}catch(e){return}cs.forEach(c=>c.classList.remove('was'));cs[ci].classList.remove('on');cs[ci].classList.add('was');ci=(ci+1)%cs.length;cs[ci].classList.add('on')},1100)}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',init);else init()})();</script><script id="petalsJS">/* ===== Falling petals — whole presentation (intro → slides → outro), same theme as Wedding deck ===== */
 (function(){
 const PC=['#C2185B','#E9677A','#8E1240','#EE7A12','#D9301F','#F4A3B4'];
 const cv=document.createElement('canvas');cv.id='petalsBG';cv.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2147482000';
