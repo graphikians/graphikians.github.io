@@ -34,6 +34,7 @@ subprocess.run([sys.executable, os.path.join(HERE, 'shubh', 'build.py')], check=
 subprocess.run([sys.executable, os.path.join(HERE, 'poststudio', 'build.py')], check=True, env=env)
 subprocess.run([sys.executable, os.path.join(HERE, 'darwaze', 'build.py')], check=True, env=env)
 subprocess.run([sys.executable, os.path.join(HERE, 'bazaar', 'build.py')], check=True, env=env)
+subprocess.run([sys.executable, os.path.join(HERE, 'maidan', 'build.py')], check=True, env=env)
 
 
 import random
@@ -253,4 +254,23 @@ for app in APPS:
         x['cx'] = keep
     dump({'client': F['client'], 'owner': F['owner'], 'phone': F.get('phone', ''), 'launch': F['start'],
           'opened': k, 'total': len(items), 'next': nxt.isoformat(), 'people': people, 'items': opened, 'released': TODAY.isoformat()}, out_f)
+# --- SANX Khaali Maidan: 1 district drop every 15 days from 14 Feb 2027 (live drops synced from the Factory) ---
+for app in APPS:
+    src = os.path.join(SRC, 'khaali', app + '.json')
+    out_f = os.path.join(ROOT, app, 'maidan.json')
+    if app == 'credit-aims' or not os.path.exists(src):
+        if os.path.exists(out_f): os.remove(out_f)
+        continue
+    F = json.load(open(src, encoding='utf-8')); start = d0(F.get('start', '2027-02-14')); step = int(F.get('step', 15))
+    pf = os.path.join(SRC, 'power10', app + '.json'); M = {}
+    if os.path.exists(pf): M = json.load(open(pf, encoding='utf-8')).get('member', {})
+    opened = []
+    for x in F.get('items', []):
+        dt = start + datetime.timedelta(days=step * x['i'])
+        if dt > TODAY: continue
+        x = dict(x); x['no'] = x['i'] + 1; x['date'] = dt.isoformat(); opened.append(x)
+    k = (TODAY - start).days // step + 1 if TODAY >= start else 0
+    nxt = start + datetime.timedelta(days=step * k)
+    dump({'client': M.get('company', ''), 'owner': M.get('name', ''), 'launch': start.isoformat(), 'total': F.get('total') or len(F.get('items', [])),
+          'next': nxt.isoformat(), 'items': opened, 'released': TODAY.isoformat()}, out_f)
 print('released for', TODAY.isoformat())
