@@ -32,6 +32,7 @@ subprocess.run([sys.executable, os.path.join(HERE, 'khel', 'build.py')], check=T
 subprocess.run([sys.executable, os.path.join(HERE, 'yaad', 'build.py')], check=True, env=env)
 subprocess.run([sys.executable, os.path.join(HERE, 'shubh', 'build.py')], check=True, env=env)
 subprocess.run([sys.executable, os.path.join(HERE, 'poststudio', 'build.py')], check=True, env=env)
+subprocess.run([sys.executable, os.path.join(HERE, 'darwaze', 'build.py')], check=True, env=env)
 
 
 import random
@@ -178,4 +179,40 @@ for app in APPS:
     nxt = [{'fest': f['fest'], 'date': f['date'], 'gold': f.get('gold', False)} for f in fests if d0(f['opens']) > TODAY][:6]
     dump({'client': F['client'], 'owner': F['owner'], 'phone': F['phone'], 'logo': 'offer-logo.webp', 'people': people, 'offer': withcx(O),
           'all': allc, 'next': nxt, 'released': TODAY.isoformat()}, os.path.join(ROOT, app, 'fest.json'))
+# --- SANX 100 Darwaze: 2 doors a week (Tue + Fri) from 26 Jan 2027; after 100, a fresh mix ---
+for app in APPS:
+    src = os.path.join(SRC, 'darwaze', app + '.json')
+    out_f = os.path.join(ROOT, app, 'darwaze.json')
+    if not os.path.exists(src):
+        if os.path.exists(out_f): os.remove(out_f)
+        continue
+    F = json.load(open(src, encoding='utf-8')); items = F.get('items', []); days = F.get('days', [1, 4]); start = d0(F['start'])
+    slots, d = [], start
+    while d <= TODAY:
+        if d.weekday() in days: slots.append(d)
+        d += datetime.timedelta(days=1)
+    nxt = TODAY + datetime.timedelta(days=1)
+    while nxt.weekday() not in days or nxt < start: nxt += datetime.timedelta(days=1)
+    k = len(slots)
+    seq = items if k <= len(items) else fresh_rounds(items, k, f"{app}-darwaze", key=lambda x: x.get('n'), per=1)
+    opened = []
+    for i in range(k):
+        x = dict(seq[i]); x['no'] = i + 1; x['date'] = slots[i].isoformat()
+        if i >= len(items): x['rr_round'] = 1 + i // len(items)
+        opened.append(x)
+    opened = opened[-100:]                                   # a year's worth on the page, newest last
+    grp = F.get('group', 'LVB'); people = {}
+    for x in opened:
+        keep = {}
+        for pid, why in x.get('cx', {}).items():
+            pr = BYID.get(pid)
+            if not pr or pr.get('founder') or pr.get('app') == app: continue
+            m = next((mm for mm in pr.get('members', []) if mm.get('group') == grp), None)
+            if not m: continue
+            if pid not in people:
+                people[pid] = {'name': m['name'], 'call': m.get('call', m['name'].split()[0]), 'co': pr.get('company', ''), 'cat': pr.get('cat', ''), 'ph': m.get('phone', ''), 'face': face(pid)}
+            keep[pid] = why
+        x['cx'] = keep
+    dump({'client': F['client'], 'owner': F['owner'], 'phone': F.get('phone', ''), 'cats': F.get('cats', []), 'launch': F['start'],
+          'opened': k, 'total': len(items), 'next': nxt.isoformat(), 'people': people, 'items': opened, 'released': TODAY.isoformat()}, out_f)
 print('released for', TODAY.isoformat())
