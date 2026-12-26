@@ -788,160 +788,104 @@ const q=new URLSearchParams(location.search);
 if(q.has('slide')){started=true;$('#start').classList.add('gone');show(+q.get('slide'),+(q.get('step')||0))}
 else if(q.has('intro')){started=true;$('#start').classList.add('gone');introOn=true;CON.introReset();I.classList.add('run');const T=+q.get('intro');CON.cues().sort((a,b)=>a[0]-b[0]).filter(c=>c[0]<=T&&c[0]<CON.end-.01).forEach(c=>{try{c[1]()}catch(e){}});if(CON.frame)CON.frame(T,false)}
 else show(0,0);
-</script><script id="outroData">window.OUT_K="m/lvb/3026cd95bc.mp3";</script><script id="outroJS">/* ===== OUTRO v3 · "THE ROYAL KANKOTRI" — Vibhuti Patel only =====
+</script><script id="outroData">window.OUT_K="m/lvb/3026cd95bc.mp3";</script><script id="outroJS">/* ===== OUTRO v4 · "MUMMY KI SAREE" — Vibhuti Patel only =====
    Auto 5 s after the Thank-You. Real music (Rule Without Mercy): heartbeat hits → silence → mega drop.
-   A sealed royal wedding invitation in a spotlight; on every hit a line of a wedding story appears;
-   the envelope trembles, the ribbon slides off in silence, the seal glows — DROP: the flap flies open,
-   gold light + petals, the kankotri rises: "AGLI KANKOTRI… AAPKE GHAR KI" · "____ weds ____ — Naam aapka. Look humara."
-   → signature card → back to Thank-You on the music hit. Any key/click = back. On the close slide: O = replay. */
+   A sepia memory: mother's wedding saree in the almirah. "Pehen nahi sakte. Phenk bhi nahi sakte… aur ghar mein shaadi hai. TOH?"
+   Silence. DROP — a golden seam sweeps over the photo and the SAME saree becomes a bridal lehenga in full colour:
+   "BETI KI SHAADI KA LEHENGA. Wahi saree. Naya avatar." → Re-Design card → back to Thank-You on the beat. */
 (function(){
 const OW=1920,OH=1080,END=16.11;
 let ov,cv,cx,raf=0,on=false,src=null,gn=null,aT0=0,t0=0,timer=0,done=false,dpr=1,sc=1,ox=0,oy=0,BUF=null;
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),pr=(t,a,b)=>cl((t-a)/(b-a)),eo=p=>1-Math.pow(1-p,3),eo5=p=>1-Math.pow(1-p,5),eio=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 const bk=p=>{const c=1.7,c3=c+1;return 1+c3*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
-const C={O:'#EE7A12',R:'#D9301F',M:'#C2185B',W:'#4A0A1C',I:'#FFF9F4',G1:'#F6D9A6',G2:'#C8913F',G3:'#8C5A1E'};
+const C={O:'#EE7A12',R:'#D9301F',M:'#C2185B',W:'#4A0A1C',I:'#FFF9F4',G:'#F2C98A'};
 function im(k){try{const i=IM[k];return i&&i.naturalWidth?i:null}catch(e){return null}}
 function size(){const w=innerWidth,h=innerHeight;dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cv.style.width=w+'px';cv.style.height=h+'px';sc=Math.min(w/OW,h/OH);ox=(w-OW*sc)/2;oy=(h-OH*sc)/2}
 function D(){cx.setTransform(dpr*sc,0,0,dpr*sc,dpr*ox,dpr*oy)}
 function F(){cx.setTransform(dpr,0,0,dpr,0,0)}
 const FW=()=>cv.width/dpr,FH=()=>cv.height/dpr;
-function fill(col,a=1){cx.save();F();cx.globalAlpha=a;cx.fillStyle=col;cx.fillRect(0,0,FW(),FH());cx.restore()}
-function gold(x0,y0,x1,y1){const g=cx.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,C.G3);g.addColorStop(.3,C.G1);g.addColorStop(.55,C.G2);g.addColorStop(.8,'#FFF1D0');g.addColorStop(1,C.G3);return g}
+function fill(col,a=1){if(a<=0)return;cx.save();F();cx.globalAlpha=a;cx.fillStyle=col;cx.fillRect(0,0,FW(),FH());cx.restore()}
 function brand(x0,x1){const g=cx.createLinearGradient(x0,0,x1,0);g.addColorStop(0,C.O);g.addColorStop(.5,C.R);g.addColorStop(1,C.M);return g}
-function T(s,x,y,sz,f,col,al='center',ls=0,a=1){if(a<=0)return;cx.save();cx.globalAlpha*=a;cx.font=`${sz}px ${f}`;cx.letterSpacing=ls+'px';cx.textAlign=al;cx.textBaseline='middle';cx.fillStyle=col;cx.fillText(s,x,y);cx.restore()}
-function coverAt(k,x,y,w,h,z=1,fx=.5,fy=.3,a=1){const i=im(k);if(!i||a<=0)return;const s=Math.max(w/i.naturalWidth,h/i.naturalHeight)*z,iw=i.naturalWidth*s,ih=i.naturalHeight*s;cx.save();cx.globalAlpha*=a;cx.beginPath();cx.rect(x,y,w,h);cx.clip();cx.drawImage(i,x+(w-iw)*fx,y+(h-ih)*fy,iw,ih);cx.restore()}
-let GRN=null,PAPER=null;
-function noiseCanvas(n,a,warm){const c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),d=g.createImageData(n,n);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=v;d.data[i+1]=warm?v*.92:v;d.data[i+2]=warm?v*.8:v;d.data[i+3]=a}g.putImageData(d,0,0);return c}
-function grain(t,a){if(!GRN)GRN=noiseCanvas(220,255);cx.save();F();cx.globalAlpha=a;cx.globalCompositeOperation='overlay';cx.fillStyle=cx.createPattern(GRN,'repeat');cx.translate((t*997)%220,(t*613)%220);cx.fillRect(-220,-220,FW()+440,FH()+440);cx.restore()}
-function vign(a,col='8,1,4'){cx.save();F();const W=FW(),H=FH(),g=cx.createRadialGradient(W/2,H*.45,Math.min(W,H)*.25,W/2,H/2,Math.max(W,H)*.72);g.addColorStop(0,`rgba(${col},0)`);g.addColorStop(1,`rgba(${col},${a})`);cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.restore()}
-/* ---------- the room: dark wine velvet, one spotlight, floating gold dust ---------- */
-const DUST=Array.from({length:70},(_,i)=>({x:(i*733)%1920,y:(i*397)%1080,r:2+(i%7)*1.6,s:.15+(i%5)*.08,p:i*1.7}));
-function room(t,light){
- cx.save();F();const W=FW(),H=FH();cx.fillStyle='#12030a';cx.fillRect(0,0,W,H);
- const g=cx.createRadialGradient(W/2,H*.42,20,W/2,H*.5,Math.max(W,H)*.62);g.addColorStop(0,`rgba(120,18,48,${.95*light})`);g.addColorStop(.45,`rgba(60,8,24,${.9*light})`);g.addColorStop(1,'rgba(18,3,10,1)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
- // soft spotlight cone
- cx.globalCompositeOperation='lighter';const sg=cx.createRadialGradient(W/2,H*.05,10,W/2,H*.5,H*.75);sg.addColorStop(0,`rgba(255,214,160,${.16*light})`);sg.addColorStop(1,'rgba(255,214,160,0)');cx.fillStyle=sg;cx.beginPath();cx.moveTo(W/2-60,0);cx.lineTo(W/2+60,0);cx.lineTo(W/2+W*.42,H);cx.lineTo(W/2-W*.42,H);cx.closePath();cx.fill();cx.restore();
- D();cx.save();cx.globalCompositeOperation='lighter';DUST.forEach(d=>{const y=(d.y-t*30*d.s+1080)%1080,x=d.x+Math.sin(t*.6+d.p)*24,a=(.25+.25*Math.sin(t*1.3+d.p))*light;const rg=cx.createRadialGradient(x,y,0,x,y,d.r*4);rg.addColorStop(0,`rgba(255,220,160,${a})`);rg.addColorStop(1,'rgba(255,220,160,0)');cx.fillStyle=rg;cx.beginPath();cx.arc(x,y,d.r*4,0,7);cx.fill()});cx.restore();
-}
-/* ---------- royal envelope ---------- */
-const EW=980,EH=600;
-function mandala(x,y,r,rot,a){cx.save();cx.translate(x,y);cx.rotate(rot);cx.globalAlpha*=a;cx.strokeStyle=gold(-r,-r,r,r);cx.lineWidth=2;for(let k=0;k<12;k++){cx.rotate(Math.PI/6);cx.beginPath();cx.ellipse(r*.52,0,r*.42,r*.14,0,0,7);cx.stroke()}cx.beginPath();cx.arc(0,0,r*.22,0,7);cx.stroke();cx.beginPath();cx.arc(0,0,r,0,7);cx.stroke();cx.restore()}
-function paper(x,y,w,h,base){if(!PAPER)PAPER=noiseCanvas(256,26,true);cx.fillStyle=base;cx.fillRect(x,y,w,h);cx.save();cx.globalCompositeOperation='multiply';cx.fillStyle=cx.createPattern(PAPER,'repeat');cx.fillRect(x,y,w,h);cx.restore()}
-function envelope(t,o){ // o: {shake, ribbon (0..1 slid off), seal glow, flap (0 closed .. 1 open), cardUp}
- cx.save();cx.translate(960+o.sx,560+o.sy);cx.rotate(o.rot);cx.scale(o.z,o.z);
- // shadow
- cx.save();cx.fillStyle='rgba(0,0,0,.55)';cx.filter&&(cx.shadowColor='rgba(0,0,0,.6)');cx.shadowBlur=80;cx.shadowOffsetY=40;cx.beginPath();cx.roundRect(-EW/2,-EH/2,EW,EH,18);cx.fill();cx.restore();
- // back + inside
- cx.save();cx.beginPath();cx.roundRect(-EW/2,-EH/2,EW,EH,18);cx.clip();
- const ig=cx.createLinearGradient(0,-EH/2,0,EH/2);ig.addColorStop(0,'#7a0f2e');ig.addColorStop(1,'#3e0717');cx.fillStyle=ig;cx.fillRect(-EW/2,-EH/2,EW,EH);cx.restore();
- const fp=o.flap;
- const drawFlap=()=>{cx.save();cx.translate(0,-EH/2);const sy=Math.cos(fp*Math.PI);cx.scale(1,sy);
-  cx.beginPath();cx.moveTo(-EW/2,0);cx.lineTo(0,EH*.6);cx.lineTo(EW/2,0);cx.closePath();cx.save();cx.clip();
-  if(sy>0){paper(-EW/2,0,EW,EH*.6,'#F6E8CF');const sh=cx.createLinearGradient(0,0,0,EH*.6);sh.addColorStop(0,'rgba(0,0,0,0)');sh.addColorStop(1,`rgba(60,20,0,${.12+.3*fp})`);cx.fillStyle=sh;cx.fillRect(-EW/2,0,EW,EH*.6)}else{cx.fillStyle='#5a0b22';cx.fillRect(-EW/2,0,EW,EH*.6);mandala(0,EH*.25,110,t*.2,.5)}
-  cx.restore();cx.strokeStyle=gold(-EW/2,0,EW/2,EH*.6);cx.lineWidth=4;cx.stroke();cx.restore()};
- if(fp>=.5)drawFlap();
- // the card, rising out of the envelope (its lower part stays hidden behind the front pocket)
- if(o.cardUp>0){cx.save();cx.translate(0,-EH*.06-o.cardUp*EH*.75);invCard(t,.64,0,true);cx.restore()}
- // front pocket
- cx.save();cx.beginPath();cx.moveTo(-EW/2,-EH/2+EH*.18);cx.lineTo(0,EH*.1);cx.lineTo(EW/2,-EH/2+EH*.18);cx.lineTo(EW/2,EH/2-18);cx.quadraticCurveTo(EW/2,EH/2,EW/2-18,EH/2);cx.lineTo(-EW/2+18,EH/2);cx.quadraticCurveTo(-EW/2,EH/2,-EW/2,EH/2-18);cx.closePath();cx.clip();paper(-EW/2,-EH/2,EW,EH,'#F3E3C7');
- cx.strokeStyle=gold(-EW/2,-EH/2,EW/2,EH/2);cx.lineWidth=4;cx.strokeRect(-EW/2+26,-EH/2+26,EW-52,EH-52);cx.lineWidth=1.5;cx.strokeRect(-EW/2+40,-EH/2+40,EW-80,EH-80);
- mandala(-EW/2+110,EH/2-110,70,t*.1,.9);mandala(EW/2-110,EH/2-110,70,-t*.1,.9);
- T('THE CLASSIC CURVES',0,EH/2-74,22,'AR',C.G3,'center',10,1);
- cx.restore();
- // ribbon (crimson silk) across, slides off to the right
- if(o.ribbon<1){const rx=o.ribbon*EW*1.2;cx.save();cx.beginPath();cx.roundRect(-EW/2,-EH/2,EW,EH,18);cx.clip();const rg=cx.createLinearGradient(0,40,0,110);rg.addColorStop(0,'#9e1238');rg.addColorStop(.5,'#e0335f');rg.addColorStop(1,'#7c0b2b');cx.fillStyle=rg;cx.fillRect(-EW/2+rx,40,EW,70);cx.fillStyle='rgba(255,255,255,.18)';cx.fillRect(-EW/2+rx,52,EW,6);cx.restore()}
- if(fp<.5)drawFlap();
- // wax seal at flap tip (only while closed)
- if(fp<.15){const sx=0,sy2=-EH/2+EH*.6-6,gl=o.glow;cx.save();cx.translate(sx,sy2);
-  if(gl>0){cx.globalCompositeOperation='lighter';const hg=cx.createRadialGradient(0,0,10,0,0,220);hg.addColorStop(0,`rgba(255,160,90,${.55*gl})`);hg.addColorStop(1,'rgba(255,160,90,0)');cx.fillStyle=hg;cx.beginPath();cx.arc(0,0,220,0,7);cx.fill();cx.globalCompositeOperation='source-over'}
-  cx.beginPath();for(let k=0;k<=36;k++){const a=k/36*Math.PI*2,r=78+Math.sin(k*2.7)*5+Math.cos(k*1.3)*4;k?cx.lineTo(Math.cos(a)*r,Math.sin(a)*r):cx.moveTo(Math.cos(a)*r,Math.sin(a)*r)}cx.closePath();
-  const wg=cx.createRadialGradient(-20,-24,6,0,0,90);wg.addColorStop(0,'#e64a6c');wg.addColorStop(.6,'#a3102f');wg.addColorStop(1,'#5e061a');cx.fillStyle=wg;cx.shadowColor='rgba(0,0,0,.5)';cx.shadowBlur=20;cx.shadowOffsetY=8;cx.fill();cx.shadowBlur=0;
-  cx.strokeStyle='rgba(255,200,200,.35)';cx.lineWidth=3;cx.beginPath();cx.arc(0,0,56,0,7);cx.stroke();
-  T('VP',0,4,64,'PF','rgba(255,225,225,.9)','center',0,1);cx.restore()}
- cx.restore();
-}
-/* ---------- the invitation card (kankotri) ---------- */
-function invCard(t,z,k,inside){ // centred at 0,0 in current transform
- const w=1400,h=820;cx.save();cx.scale(z,z);
- cx.save();cx.shadowColor='rgba(0,0,0,.45)';cx.shadowBlur=60;cx.shadowOffsetY=30;cx.fillStyle='#FBF3E4';cx.beginPath();cx.roundRect(-w/2,-h/2,w,h,22);cx.fill();cx.restore();
- cx.save();cx.beginPath();cx.roundRect(-w/2,-h/2,w,h,22);cx.clip();paper(-w/2,-h/2,w,h,'#FBF3E4');
- // crimson top & bottom bands with gold scallop
- cx.fillStyle='#8f0f33';cx.fillRect(-w/2,-h/2,w,96);cx.fillRect(-w/2,h/2-70,w,70);
- cx.fillStyle=gold(-w/2,0,w/2,0);for(let x=-w/2;x<w/2;x+=40){cx.beginPath();cx.arc(x+20,-h/2+96,20,0,Math.PI);cx.fill();cx.beginPath();cx.arc(x+20,h/2-70,20,Math.PI,0);cx.fill()}
- cx.restore();
- cx.strokeStyle=gold(-w/2,-h/2,w/2,h/2);cx.lineWidth=3;cx.strokeRect(-w/2+30,-h/2+130,w-60,h-230);
- mandala(-w/2+120,-h/2+230,62,t*.15,.8);mandala(w/2-120,-h/2+230,62,-t*.15,.8);
- T('SHUBH VIVAH  ·  2027',0,-h/2+48,34,'AR','#FFE7B8','center',12,1);
- if(inside){T('AGLI KANKOTRI…',0,-60,96,'AB',C.W,'center',3,1);cx.restore();return}
- const a1=eo(pr(k,0,.35)),a2=eo(pr(k,.37,.75)),a3=eo(pr(k,.9,1.4)),a4=eo(pr(k,1.3,1.9));
- cx.save();cx.translate(0,-170);cx.scale(1.6-.6*bk(pr(k,0,.35)),1.6-.6*bk(pr(k,0,.35)));T('AGLI KANKOTRI…',0,0,104,'AB',C.W,'center',3,a1);cx.restore();
- cx.save();cx.translate(0,-40);const s2=1.6-.6*bk(pr(k,.37,.75));cx.scale(s2,s2);cx.globalAlpha=a2;cx.font='112px AB';cx.letterSpacing='3px';const tw=cx.measureText('AAPKE GHAR KI.').width+90;cx.fillStyle=brand(-tw/2,tw/2);cx.shadowColor='rgba(194,24,91,.5)';cx.shadowBlur=40;cx.beginPath();cx.roundRect(-tw/2,-76,tw,152,76);cx.fill();cx.shadowBlur=0;cx.restore();
- cx.save();cx.translate(0,-40);cx.scale(s2,s2);T('AAPKE GHAR KI.',0,4,112,'AB','#fff','center',3,a2);cx.restore();
- // ____ weds ____
- cx.save();cx.globalAlpha=a3;cx.strokeStyle=C.G2;cx.lineWidth=3;cx.setLineDash([2,10]);cx.lineCap='round';cx.beginPath();cx.moveTo(-560,140);cx.lineTo(-170,140);cx.moveTo(170,140);cx.lineTo(560,140);cx.stroke();cx.restore();
- T('weds',0,128,64,'PF',C.M,'center',0,a3);
- T('NAAM AAPKE GHAR KA.  LOOK HUMARA.',0,226,36,'AB',C.W,'center',6,a4);
- cx.restore();
-}
-function sigCard(k){ // final signature — ivory, photo, logos, contact
- const up=eo5(pr(k,0,.55));
- cx.save();F();cx.fillStyle=C.I;cx.fillRect(0,FH()*(1-up),FW(),FH()*up+2);cx.restore();
- D();cx.save();cx.translate(0,(1-up)*OH*.6);
- const rg=cx.createRadialGradient(1420,560,40,1420,560,760);rg.addColorStop(0,'rgba(238,122,18,.26)');rg.addColorStop(1,'rgba(238,122,18,0)');cx.fillStyle=rg;cx.fillRect(-400,-200,OW+800,OH+400);
- // gold scallop band top
- cx.fillStyle='#8f0f33';cx.fillRect(-400,-200,OW+800,280);cx.fillStyle=gold(0,0,OW,0);for(let x=-400;x<OW+400;x+=40){cx.beginPath();cx.arc(x+20,80,20,0,Math.PI);cx.fill()}
- T('WEDDING SEASON 2027  ·  BOOKINGS OPEN',960,40,30,'AR','#FFE7B8','center',12,eo(pr(k,.2,.6)));
- const P=im('P');if(P){const h=900,w=P.naturalWidth*h/P.naturalHeight,a=eo(pr(k,.2,.8));cx.save();cx.globalAlpha=a;cx.drawImage(P,1440-w/2+(1-a)*80,OH-h,w,h);cx.restore()}
- const a1=eo(pr(k,.25,.7)),a2=eo(pr(k,.4,.9)),a3=eo(pr(k,.6,1.1));
- cx.save();cx.globalAlpha=a1;cx.fillStyle='#fff';cx.shadowColor='rgba(194,24,91,.22)';cx.shadowBlur=34;cx.beginPath();cx.roundRect(110,150,560,130,26);cx.fill();cx.restore();
- const CCi=im('CC'),Li=im('L');cx.save();cx.globalAlpha=a1;if(Li)cx.drawImage(Li,140,185,Li.naturalWidth*60/Li.naturalHeight,60);if(CCi)cx.drawImage(CCi,420,175,CCi.naturalWidth*80/CCi.naturalHeight,80);cx.restore();
- T('Dulhan ka look,',110,345,58,'PF',C.M,'left',0,a2);
- T('VIBHUTI',104,440,128,'AB',C.W,'left',2,a2);
- cx.save();cx.globalAlpha=a2;cx.font='128px AB';cx.letterSpacing='2px';const pw=cx.measureText('PATEL').width+64;cx.fillStyle=brand(100,100+pw);cx.beginPath();cx.roundRect(96,500,pw,148,74);cx.fill();cx.restore();
- T('PATEL',128,577,128,'AB','#fff','left',2,a2);
- T('Bridal · Family looks · Re-Design',110,700,38,'AR','#5a3a42','left',1,a3);
- const pp=bk(pr(k,.24,.6));cx.save();cx.font='34px AB';cx.letterSpacing='1px';const s='98259 79135  ·  graphikians.com',cw=cx.measureText(s).width+84;cx.translate(110+cw/2,820);cx.scale(pp,pp);cx.globalAlpha=cl(pp);cx.fillStyle=C.W;cx.beginPath();cx.roundRect(-cw/2,-47,cw,94,47);cx.fill();cx.fillStyle='#fff';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(s,0,2);cx.restore();
- // gold shimmer sweep on the beats
- const sw=pr(k,1.0,1.9);if(sw>0&&sw<1){cx.save();cx.globalCompositeOperation='lighter';const gx=-300+sw*2500;const sg=cx.createLinearGradient(gx-200,0,gx+200,0);sg.addColorStop(0,'rgba(255,230,180,0)');sg.addColorStop(.5,'rgba(255,230,180,.25)');sg.addColorStop(1,'rgba(255,230,180,0)');cx.fillStyle=sg;cx.fillRect(-400,0,OW+800,OH);cx.restore()}
- cx.restore();
-}
-/* ---------- story lines on the hits ---------- */
-const LINES=[[0.12,'Ek kankotri aayi hai…','PF'],[1.74,'Navsari mein, ek shaadi.','PF'],[4.12,'500 MEHMAAN.','AB'],[5.75,'30 DIN BAAKI.','AB'],[7.12,'Sab tay ho gaya…','PF'],[8.12,'…bas ek cheez baaki hai.','PF'],[9.74,'DULHAN KA LOOK.','AB']];
+function T(s,x,y,sz,f,col,al='left',ls=0,a=1){if(a<=0)return;cx.save();cx.globalAlpha*=a;cx.font=`${sz}px ${f}`;cx.letterSpacing=ls+'px';cx.textAlign=al;cx.textBaseline='middle';cx.fillStyle=col;cx.fillText(s,x,y);cx.restore()}
+function fit(s,sz,f,maxW,ls=0){cx.save();cx.font=`${sz}px ${f}`;cx.letterSpacing=ls+'px';const w=cx.measureText(s).width;cx.restore();return w>maxW?sz*maxW/w:sz}
+function pill(s,x,y,sz,a=1){if(a<=0)return 0;cx.save();cx.globalAlpha*=a;cx.font=`${sz}px AB`;cx.letterSpacing='2px';const w=cx.measureText(s).width+sz*.8,h=sz*1.3;cx.fillStyle=brand(x,x+w);cx.shadowColor='rgba(194,24,91,.55)';cx.shadowBlur=40;cx.beginPath();cx.roundRect(x,y-h/2,w,h,h/2);cx.fill();cx.shadowBlur=0;cx.textAlign='left';cx.textBaseline='middle';cx.fillStyle='#fff';cx.fillText(s,x+sz*.4,y+sz*.04);cx.restore();return w}
+let GRN=null;function grain(t,a){if(!GRN){GRN=document.createElement('canvas');GRN.width=GRN.height=220;const g=GRN.getContext('2d'),d=g.createImageData(220,220);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0)}cx.save();F();cx.globalAlpha=a;cx.globalCompositeOperation='overlay';cx.fillStyle=cx.createPattern(GRN,'repeat');cx.translate((t*997)%220,(t*613)%220);cx.fillRect(-220,-220,FW()+440,FH()+440);cx.restore()}
+function vign(a,col='10,2,5'){cx.save();F();const W=FW(),H=FH(),g=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.72);g.addColorStop(0,`rgba(${col},0)`);g.addColorStop(1,`rgba(${col},${a})`);cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.restore()}
+/* ---- prepared images: sepia memory of the saree, blurred backdrops ---- */
+let SEP=null,BLB=null,BLA=null;
+function prep(){if(SEP)return;const b=im('rd_before'),a=im('rd_after');if(!b||!a)return;
+ const W=561,H=701;SEP=document.createElement('canvas');SEP.width=W;SEP.height=H;const g=SEP.getContext('2d');g.drawImage(b,0,0,W,H);
+ try{const d=g.getImageData(0,0,W,H),p=d.data;for(let i=0;i<p.length;i+=4){const r=p[i],gg=p[i+1],bb=p[i+2],y=.3*r+.59*gg+.11*bb;p[i]=Math.min(255,y*1.07+28);p[i+1]=Math.min(255,y*.93+14);p[i+2]=Math.min(255,y*.72)}g.putImageData(d,0,0)}catch(e){g.globalCompositeOperation='color';g.fillStyle='#8a6a48';g.fillRect(0,0,W,H)}
+ const bl=(img)=>{const s=document.createElement('canvas');s.width=48;s.height=60;s.getContext('2d').drawImage(img,0,0,48,60);return s};BLB=bl(SEP);BLA=bl(a)}
+function backdrop(img,a,dark){if(!img||a<=0)return;cx.save();F();cx.globalAlpha=a;cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';const W=FW(),H=FH(),s=Math.max(W/img.width,H/img.height)*1.15;cx.drawImage(img,(W-img.width*s)/2,(H-img.height*s)/2,img.width*s,img.height*s);cx.fillStyle=`rgba(12,3,6,${dark})`;cx.fillRect(0,0,W,H);cx.restore()}
+/* photo frame (left) — x,y,w,h in design space */
+const PX=150,PY=150,PW=620,PH=775,TX=900,TW=920;
+function photo(img,a,z,flick){if(!img||a<=0)return;cx.save();cx.globalAlpha=a*(flick||1);const cx0=PX+PW/2,cy0=PY+PH/2;cx.translate(cx0,cy0);cx.scale(z,z);cx.translate(-cx0,-cy0);
+ cx.shadowColor='rgba(0,0,0,.6)';cx.shadowBlur=60;cx.shadowOffsetY=26;cx.fillStyle='#f4eadb';cx.fillRect(PX-18,PY-18,PW+36,PH+36);cx.shadowBlur=0;cx.shadowOffsetY=0;
+ cx.drawImage(img,PX,PY,PW,PH);cx.restore()}
+/* ---------- story lines on the music hits (right side) ---------- */
+const LINES=[[0.12,'Har ghar ki almari mein…','PF'],[1.74,'…ek saree hoti hai.','PF'],[4.12,'MUMMY KI|SHAADI KI SAREE.','AB'],[5.75,'Pehen nahi sakte.','PF'],[7.12,'Phenk bhi nahi sakte.','PF'],[8.12,'…aur ab ghar mein shaadi hai.','PF'],[9.74,'TOH?','AB']];
 const HITS=[0.12,0.37,1.74,2.12,4.12,4.37,5.75,6.13,7.12,8.12,8.37,9.74,10.12];
 let PET=null;
 function frame(t){
+ prep();const SA=SEP,AF=im('rd_after');
  if(t<11.61){
-  const light=t<0.12?0:eo(pr(t,.12,.9));
-  room(t,light);D();
-  let hp=0;HITS.forEach(h=>{if(t>=h)hp=Math.max(hp,1-pr(t,h,h+.35))});
-  const tension=pr(t,7,10.4),sh=(t>9.74&&t<10.45)?(Math.random()-.5)*10:hp*(Math.random()-.5)*4*(.3+tension);
-  const glow=pr(t,10.4,11.5);
-  const o={sx:sh,sy:sh*.6,rot:-.035+.012*Math.sin(t*.8),z:(.9+.16*eio(pr(t,0,11.6)))*(1+.012*hp),ribbon:eio(pr(t,10.45,11.4)),glow:glow+(t>9.74&&t<10.45?.4:0),flap:0,cardUp:0};
-  cx.save();cx.globalAlpha=light;cx.translate(0,40);envelope(t,o);cx.restore();
-  // the story line above the envelope
+  fill('#0c0306');
+  const light=eo(pr(t,.12,.8)),dim=1-.85*eio(pr(t,10.45,11.5));
+  let hp=0;HITS.forEach(h=>{if(t>=h)hp=Math.max(hp,1-pr(t,h,h+.4))});
+  backdrop(BLB,light*dim,.55);
+  D();
+  const flick=.92+.08*Math.sin(t*37)*Math.sin(t*13);
+  photo(SA,light*dim,(1.0+.05*eio(pr(t,0,11.6)))*(1+.018*hp),flick);
+  // memory film edge
+  cx.save();cx.globalAlpha=.5*light*dim;cx.strokeStyle='rgba(255,236,210,.35)';cx.lineWidth=1;for(let i=0;i<3;i++){const x=PX+((t*140+i*233)%PW);cx.beginPath();cx.moveTo(x,PY);cx.lineTo(x+3,PY+PH);cx.stroke()}cx.restore();
+  // story line
   let li=-1;for(let i=0;i<LINES.length;i++)if(t>=LINES[i][0])li=i;
-  if(li>=0&&t<10.4){const L=LINES[li],k=t-L[0],a=eo(pr(k,0,.25))*(li<LINES.length-1?1-pr(t,LINES[li+1][0]-.12,LINES[li+1][0]):1);
-   const big=L[2]=='AB';cx.save();cx.translate(960,128);const s=big?1.5-.5*bk(pr(k,0,.3)):1;cx.scale(s,s);T(L[1],0,0,big?84:70,L[2],big?'#fff':'#FFE3C2','center',big?6:0,a);cx.restore();
-   if(big&&li==LINES.length-1){cx.save();cx.globalAlpha=a;cx.fillStyle=brand(760,1160);cx.fillRect(960-220*eo(pr(k,0,.4)),186,440*eo(pr(k,0,.4)),8);cx.restore()}}
-  if(t>=10.45)T('…kiske haathon?',960,128,64,'PF','#FFE3C2','center',0,eo(pr(t,10.55,10.95))*(1-pr(t,11.4,11.6)));
-  HITS.forEach(h=>{const a=1-pr(t,h,h+.09);if(t>=h&&a>0)fill('#ffd9b0',a*.12)});
-  vign(.75);grain(t,.09);return}
+  if(li>=0&&t<10.45){const L=LINES[li],k=t-L[0],nx=li<LINES.length-1?LINES[li+1][0]:10.45,a=eo(pr(k,0,.22))*(1-pr(t,nx-.12,nx));
+   if(L[2]=='AB'){const parts=L[1].split('|'),s=1.35-.35*bk(pr(k,0,.3));const fs=parts.length>1?Math.min(...parts.map(p=>fit(p,110,'AB',TW/1.0,3))):200;cx.save();cx.translate(TX,540-(parts.length-1)*fs*.58);cx.scale(s,s);parts.forEach((p,i)=>T(p,0,i*fs*1.16,fs,'AB',i==parts.length-1&&parts.length>1?'#FFB38A':'#fff','left',3,a));cx.restore()}
+   else T(L[1],TX,540,fit(L[1],76,'PF',TW),'PF','#FBE7D3','left',0,a)}
+  if(t>=10.45)T('Ek kaam kijiye…',TX,540,70,'PF','#FBE7D3','left',0,eo(pr(t,10.55,10.9))*(1-pr(t,11.45,11.6)));
+  HITS.forEach(h=>{const a=1-pr(t,h,h+.08);if(t>=h&&a>0)fill('#ffe2c4',a*.1)});
+  vign(.7);grain(t,.11);return}
  if(t<14.12){
-  const k=t-11.61;room(t,1);D();
-  // flap opens, card rises out, camera pushes into the card
-  const fl=eo(pr(k,0,.35)),up=eio(pr(k,.2,.8)),zoom=eio(pr(k,.55,1.05));
-  if(zoom<1){cx.save();cx.globalAlpha=1-zoom;cx.translate(0,40);envelope(t,{sx:0,sy:0,rot:-.035*(1-fl),z:1.06+.3*zoom,ribbon:1,glow:0,flap:fl,cardUp:up});cx.restore()}
-  if(zoom>0){cx.save();cx.globalAlpha=zoom;cx.translate(960,540);invCard(t,.78+.22*zoom,k-.75,false);cx.restore()}
-  // gold light burst from the envelope
-  const bl=1-pr(k,0,.9);if(bl>0){cx.save();F();cx.globalCompositeOperation='lighter';const W=FW(),H=FH();const bg=cx.createRadialGradient(W/2,H*.48,10,W/2,H*.48,Math.max(W,H)*.8);bg.addColorStop(0,`rgba(255,226,170,${bl})`);bg.addColorStop(.35,`rgba(255,170,90,${.55*bl})`);bg.addColorStop(1,'rgba(255,170,90,0)');cx.fillStyle=bg;cx.fillRect(0,0,W,H);
-   // light rays
-   cx.translate(W/2,H*.48);cx.rotate(k*.4);for(let i=0;i<16;i++){cx.rotate(Math.PI/8);cx.fillStyle=`rgba(255,220,160,${.12*bl})`;cx.beginPath();cx.moveTo(0,0);cx.lineTo(Math.max(W,H),-40);cx.lineTo(Math.max(W,H),40);cx.closePath();cx.fill()}cx.restore()}
+  const k=t-11.61,wipe=eio(pr(k,.05,.6));
+  backdrop(BLB,1-wipe,.5);backdrop(BLA,wipe,.3);
+  D();const z=1.06+.04*eo(pr(k,0,2.5));
+  photo(SA,1,z);
+  // the SAME frame, re-designed: reveal the lehenga under a golden seam moving down
+  if(AF){cx.save();const cx0=PX+PW/2,cy0=PY+PH/2;cx.translate(cx0,cy0);cx.scale(z,z);cx.translate(-cx0,-cy0);cx.beginPath();cx.rect(PX,PY,PW,PH*wipe);cx.clip();cx.drawImage(AF,PX,PY,PW,PH);cx.restore();
+   if(wipe>0&&wipe<1){const yy=PY+PH*wipe;cx.save();const cx0=PX+PW/2,cy0=PY+PH/2;cx.translate(cx0,cy0);cx.scale(z,z);cx.translate(-cx0,-cy0);cx.globalCompositeOperation='lighter';const sg=cx.createLinearGradient(0,yy-40,0,yy+40);sg.addColorStop(0,'rgba(255,215,150,0)');sg.addColorStop(.5,'rgba(255,240,200,1)');sg.addColorStop(1,'rgba(255,215,150,0)');cx.fillStyle=sg;cx.fillRect(PX-30,yy-40,PW+60,80);
+    for(let i=0;i<26;i++){const x=PX+((i*97+k*900)%PW),r=2+(i%4)*2;cx.fillStyle='rgba(255,240,200,.9)';cx.beginPath();cx.arc(x,yy+Math.sin(i*3+k*20)*16,r,0,7);cx.fill()}cx.restore()}}
   // petals
-  D();if(!PET)PET=Array.from({length:90},(_,i)=>({a:i*2.399,v:500+((i*97)%700),s:9+(i%5)*4,c:i%3}));
-  PET.forEach(p=>{const r=eo(pr(k,0,2.2))*p.v,x=960+Math.cos(p.a)*r,y=520+Math.sin(p.a)*r*.65+k*k*60,al=.9*(1-pr(k,1.6,2.5));if(al<=0)return;cx.save();cx.globalAlpha=al;cx.fillStyle=p.c==0?C.O:p.c==1?C.M:'#F6D9A6';cx.translate(x,y);cx.rotate(p.a+k*4);cx.beginPath();cx.ellipse(0,0,p.s,p.s*.55,0,0,7);cx.fill();cx.restore()});
-  const f1=1-pr(k,0,.3);if(f1>0)fill('#fff3dc',f1*.95);const f2=1-pr(t,11.98,12.12);if(t>=11.98&&f2>0)fill('#fff',f2*.35);
-  vign(.55);grain(t,.06);return}
- sigCard(t-14.12);grain(t,.04);
+  if(!PET)PET=Array.from({length:80},(_,i)=>({a:i*2.399,v:400+((i*97)%700),s:9+(i%5)*4,c:i%3}));
+  PET.forEach(p=>{const r=eo(pr(k,.05,2.3))*p.v,x=PX+PW/2+Math.cos(p.a)*r,y=PY+PH/2+Math.sin(p.a)*r*.7+k*k*50,al=.9*(1-pr(k,1.5,2.4));if(al<=0)return;cx.save();cx.globalAlpha=al;cx.fillStyle=p.c==0?C.O:p.c==1?C.M:C.G;cx.translate(x,y);cx.rotate(p.a+k*4);cx.beginPath();cx.ellipse(0,0,p.s,p.s*.55,0,0,7);cx.fill();cx.restore()});
+  // headline
+  const s1=bk(pr(k,.05,.4)),s2=bk(pr(k,.37,.72));
+  cx.save();cx.translate(TX,400);cx.scale(1.5-.5*s1,1.5-.5*s1);T('BETI KI SHAADI KA',0,0,fit('BETI KI SHAADI KA',96,'AB',TW,3),'AB','#fff','left',3,pr(k,.05,.15));cx.restore();
+  cx.save();cx.translate(TX,550);cx.scale(1.5-.5*s2,1.5-.5*s2);pill('LEHENGA.',0,0,fit('LEHENGA.',150,'AB',TW-130,2),pr(k,.37,.47));cx.restore();
+  T('Wahi saree. Naya avatar.',TX+4,710,64,'PF','#FFE7D6','left',0,eo(pr(k,.75,1.15)));
+  T('PASAND AAYE TABHI PAYMENT',TX+4,805,30,'AR','rgba(255,255,255,.9)','left',8,eo(pr(k,1.4,1.8)));
+  const f1=1-pr(k,0,.28);fill('#fff6e8',f1*.95);const f2=1-pr(t,11.98,12.1);if(t>=11.98)fill('#fff',f2*.3);
+  vign(.45);grain(t,.06);return}
+ // final Re-Design card on ivory
+ const k=t-14.12,up=eo5(pr(k,0,.5));
+ backdrop(BLA,1,.3);cx.save();F();cx.fillStyle=C.I;cx.fillRect(0,FH()*(1-up),FW(),FH()*up+2);cx.restore();
+ D();cx.save();cx.translate(0,(1-up)*OH*.5);
+ const rg=cx.createRadialGradient(1360,540,40,1360,540,800);rg.addColorStop(0,'rgba(238,122,18,.22)');rg.addColorStop(1,'rgba(238,122,18,0)');cx.fillStyle=rg;cx.fillRect(-400,-200,OW+800,OH+400);
+ // before → after pair
+ const a0=eo(pr(k,.15,.6));const fr=(img,x,lab,sep)=>{cx.save();cx.globalAlpha=a0;cx.shadowColor='rgba(74,10,28,.25)';cx.shadowBlur=40;cx.shadowOffsetY=16;cx.fillStyle='#fff';cx.fillRect(x-12,190,404,505+70);cx.shadowBlur=0;cx.shadowOffsetY=0;if(img)cx.drawImage(img,x,202,380,475);cx.restore();T(lab,x+190,730,28,'AB',sep?'#8a6a48':C.M,'center',8,a0)};
+ fr(SA,1010,'MUMMY KI SAREE',true);fr(AF,1470,'BETI KA LEHENGA',false);
+ cx.save();cx.globalAlpha=a0;cx.fillStyle=brand(1400,1460);cx.beginPath();cx.arc(1430,440,34,0,7);cx.fill();T('→',1430,442,40,'AB','#fff','center',0,1);cx.restore();
+ const a1=eo(pr(k,.25,.7)),a2=eo(pr(k,.45,.95)),a3=eo(pr(k,.65,1.15));
+ cx.save();cx.globalAlpha=a1;cx.fillStyle='#fff';cx.shadowColor='rgba(194,24,91,.2)';cx.shadowBlur=30;cx.beginPath();cx.roundRect(110,150,520,120,24);cx.fill();cx.restore();
+ const CCi=im('CC'),Li=im('L');cx.save();cx.globalAlpha=a1;if(Li)cx.drawImage(Li,138,182,Li.naturalWidth*56/Li.naturalHeight,56);if(CCi)cx.drawImage(CCi,392,172,CCi.naturalWidth*76/CCi.naturalHeight,76);cx.restore();
+ T('RE-DESIGN STUDIO',112,350,30,'AR',C.M,'left',8,a2);
+ T('VIBHUTI',104,440,124,'AB',C.W,'left',2,a2);
+ cx.save();cx.globalAlpha=a2;cx.font='124px AB';cx.letterSpacing='2px';const pw=cx.measureText('PATEL').width+60;cx.fillStyle=brand(100,100+pw);cx.beginPath();cx.roundRect(96,500,pw,144,72);cx.fill();cx.restore();
+ T('PATEL',126,575,124,'AB','#fff','left',2,a2);
+ T('Wedding Season 2027 · Bookings open',112,700,34,'AR','#5a3a42','left',1,a3);
+ const pp=bk(pr(k,.24,.6));cx.save();cx.font='32px AB';cx.letterSpacing='1px';const s='98259 79135  ·  graphikians.com',cw=cx.measureText(s).width+80;cx.translate(110+cw/2,815);cx.scale(pp,pp);cx.globalAlpha=cl(pp);cx.fillStyle=C.W;cx.beginPath();cx.roundRect(-cw/2,-45,cw,90,45);cx.fill();cx.fillStyle='#fff';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(s,0,2);cx.restore();
+ cx.restore();grain(t,.04);
 }
 /* ---------- engine ---------- */
 function b64(s){const T_=new Uint8Array(128);'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'.split('').forEach((c,i)=>T_[c.charCodeAt(0)]=i);let n=s.length;while(s[n-1]=='=')n--;const out=new Uint8Array((n*3)>>2);let j=0;for(let i=0;i<n;i+=4){const a=T_[s.charCodeAt(i)],b=T_[s.charCodeAt(i+1)],c=T_[s.charCodeAt(i+2)],d=T_[s.charCodeAt(i+3)],v=(a<<18)|(b<<12)|(c<<6)|d;out[j++]=v>>16&255;if(j<out.length)out[j++]=v>>8&255;if(j<out.length)out[j++]=v&255}return out.buffer}
