@@ -12,6 +12,7 @@ P = load('pt', os.path.join(SRC, 'partners.py')).CLIENTS
 DEEP = load('dp', os.path.join(SRC, 'deep.py')).DEEP
 MQ = load('mq', os.path.join(SRC, 'mq.py')).MQ
 PROF = json.load(open(os.path.join(ROOT, 'p10', 'connectors', 'profiles.json'), encoding='utf-8'))
+HID = json.load(open(os.path.join(ROOT, 'p10', 'hidden.json'), encoding='utf-8'))
 import re
 MISSION_START = '2026-12-21'  # first Monday of SANX Partner Mission
 KIT = {
@@ -28,7 +29,7 @@ def connectors(app, r):
     secs = [k for k, v in PROF['sectors'].items() if re.search(v['re'], text)]
     out = []
     for p in PROF['people']:
-        if p is me or p.get('founder') or trade & set(p['trade']): continue
+        if p is me or p.get('founder') or trade & set(p['trade']) or p.get('id') in HID['ids'] or p.get('app') in HID['apps']: continue
         why = next((p['reach'][k] for k in secs if k in p.get('reach', {})), '')
         for m in p['members']:
             if m['group'] not in groups: continue

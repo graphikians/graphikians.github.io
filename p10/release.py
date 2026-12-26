@@ -118,7 +118,8 @@ for app in APPS:
 # --- SANX Naya Offer: 1 offer every 14 days, only the current one is public ---------
 import base64
 PROF = json.load(open(os.path.join(HERE, 'connectors', 'profiles.json'), encoding='utf-8'))
-BYID = {p['id']: p for p in PROF['people']}
+HID = json.load(open(os.path.join(HERE, 'hidden.json'), encoding='utf-8'))
+BYID = {p['id']: p for p in PROF['people'] if p['id'] not in HID['ids'] and p.get('app') not in HID['apps']}
 def face(pid):
     f = os.path.join(HERE, 'faces', pid + '.webp')
     return 'data:image/webp;base64,' + base64.b64encode(open(f, 'rb').read()).decode() if os.path.exists(f) else ''

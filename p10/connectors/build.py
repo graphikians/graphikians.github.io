@@ -134,7 +134,8 @@ def main():
     P = json.load(open(os.path.join(HERE, 'profiles.json'), encoding='utf-8'))
     SEC = P['sectors']
     SRE = [(k, re.compile(v['re'], re.I)) for k, v in SEC.items()]
-    people = P['people']
+    HID = __import__('json').load(open(__import__('os').path.join(os.path.join(HERE,'..'),'hidden.json'),encoding='utf-8'))
+    people = [p for p in P['people'] if p.get('id') not in HID['ids'] and p.get('app') not in HID['apps']]
     byid = {p['id']: p for p in people}
 
     def sector(it):
