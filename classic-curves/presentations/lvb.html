@@ -362,13 +362,13 @@ body.edit #ebar{display:flex}
 .web small{display:block;font:700 13px AR!important;letter-spacing:.3em!important;color:rgba(255,255,255,.85)!important;margin-bottom:4px}
 .web .wa{font:700 30px AR;margin-left:6px;animation:weba 1.6s ease-in-out infinite}
 .web::after{content:'';position:absolute;top:0;bottom:0;width:38%;left:-45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:webh 3.4s ease-in-out 1.2s infinite}
-@keyframes webg{to{background-position:100% 0}}@keyframes webh{0%{left:-45%}55%,100%{left:120%}}@keyframes weba{50%{transform:translateX(6px)}}@keyframes webs{to{transform:rotate(360deg)}}</style><style>html,body{overflow:hidden!important;width:100%;height:100%;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style></head>
+@keyframes webg{to{background-position:100% 0}}@keyframes webh{0%{left:-45%}55%,100%{left:120%}}@keyframes weba{50%{transform:translateX(6px)}}@keyframes webs{to{transform:rotate(360deg)}}</style><style id="coverFix">.s-cover.act .ring{opacity:1;animation:proIn 1.05s cubic-bezier(.2,.8,.2,1) .3s both}.s-cover.act .ring .rg{animation:spin 14s linear infinite}</style><style>html,body{overflow:hidden!important;width:100%;height:100%;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}</style></head>
 <body class="tx">
 <div id="stage" class="tx">
 <div id="amb"></div>
 <section class="slide s-cover" data-name="cover" data-steps="0" data-sec="" >
 <div class="ring entS" style="--d:.1"><div class="rg"></div></div>
-<img class="pp circ" data-img="P" style="right:180px;height:900px;width:780px" alt="">
+<img class="pp circ" data-img="P" style="right:120px;height:1010px;width:880px" alt="">
 <div class="cvt"><div class="kk ent" style="--d:.1">LVB Royal Presentation · 2027</div><div class="A split entL" style="--d:.2">Vibhuti</div><div class="A split entL" style="--d:.35"><span class="lb">Patel</span></div>
 <div class="it ent" style="--d:.6;font-size:64px;margin-top:30px">Fashion Designer <span class="gt">&amp;</span> Teacher</div>
 <div class="ent rl" style="--d:.75">Founder · The Classic Curves &nbsp;|&nbsp; Graphikians Academy, Navsari</div></div>
@@ -809,7 +809,7 @@ if(q.has('slide')){started=true;$('#start').classList.add('gone');show(+q.get('s
 else if(q.has('intro')){started=true;$('#start').classList.add('gone');introOn=true;CON.introReset();I.classList.add('run');const T=+q.get('intro');CON.cues().sort((a,b)=>a[0]-b[0]).filter(c=>c[0]<=T&&c[0]<CON.end-.01).forEach(c=>{try{c[1]()}catch(e){}});if(CON.frame)CON.frame(T,false)}
 else show(0,0);
 </script><script id="closeWData">window.CLOSE_W="m/lvb/7e82596ad5.mp3"</script><script id="closeWJS">(function(){let B=null;window.closeW=function(){try{if(muted)return;const c=ac();const go=b=>{stopSeg();const t=c.currentTime+.05;msrc=c.createBufferSource();mgn=c.createGain();msrc.buffer=b;msrc.connect(mgn);mgn.connect(OUT);msrc.start(t)};if(B){go(B);return}fetch(window.CLOSE_W).then(r=>r.arrayBuffer()).then(ab=>new Promise((res,rej)=>c.decodeAudioData(ab,res,rej))).then(b=>{B=b;go(b)}).catch(()=>{})}catch(e){}}})();</script><script id="outroData">window.OUT_W="m/lvb/e79ba5f1d4.mp3"</script><script id="outroJS">/* ===== OUTRO W · "60 DIN BAAKI" — Vibhuti Patel · Wedding Season deck =====
-   Auto 5 s after the Thank-You. Real music (The Watcher's Decree): slow pulse countdown → silence → drop.
+   Auto 8 s after the Thank-You. Real music (The Watcher's Decree): slow pulse countdown → silence → drop.
    Dark countdown 60 → 45 → 30 → 15 → 7 → 3 din, a wedding checklist stays PENDING (dulhan, dulha, dono families),
    tailor says "Agle mahine aana." … "AB?" — DROP: the whole wedding bursts in, in full colour:
    "POORI SHAADI. EK DESIGNER." → tagged photos → Vibhuti Patel Wedding Wardrobe card → back to Thank-You. */
@@ -961,7 +961,7 @@ function run(){if(on)return;if(typeof S==='undefined'||!S[cur]||S[cur].dataset.n
   if(b&&!muted){const c=ac();src=c.createBufferSource();src.buffer=b;gn=c.createGain();gn.gain.value=1;src.connect(gn);gn.connect(OUT);aT0=c.currentTime+.05;src.start(aT0)}else src=null;
   t0=performance.now();raf=requestAnimationFrame(loop)})}
 setTimeout(function w(){try{if(typeof started!=='undefined'&&started){getBuf();return}}catch(e){}setTimeout(w,1500)},1500);
-window.OUTRO={run,finish,sched(){clearTimeout(timer);if(done)return;timer=setTimeout(run,5000)},cancel(){clearTimeout(timer)},rearm(){done=false},get on(){return on},draw(t){if(!ov)return;ov.style.display='block';size();cx.setTransform(1,0,0,1,0,0);frame(t)}};
+window.OUTRO={run,finish,sched(){clearTimeout(timer);if(done)return;timer=setTimeout(run,8000)},cancel(){clearTimeout(timer)},rearm(){done=false},get on(){return on},draw(t){if(!ov)return;ov.style.display='block';size();cx.setTransform(1,0,0,1,0,0);frame(t)}};
 addEventListener('keydown',e=>{if(on){e.preventDefault();e.stopImmediatePropagation();finish();return}
  if((e.key=='o'||e.key=='O')&&typeof S!=='undefined'&&S[cur]&&S[cur].dataset.name=='close'&&!e.target.isContentEditable){e.preventDefault();e.stopImmediatePropagation();clearTimeout(timer);run()}},true);
 })();

@@ -752,7 +752,7 @@ if(q.has('slide')){started=true;$('#start').classList.add('gone');show(+q.get('s
 else if(q.has('intro')){started=true;$('#start').classList.add('gone');introOn=true;CON.introReset();I.classList.add('run');const T=+q.get('intro');CON.cues().sort((a,b)=>a[0]-b[0]).filter(c=>c[0]<=T&&c[0]<CON.end-.01).forEach(c=>{try{c[1]()}catch(e){}});if(CON.frame)CON.frame(T,false)}
 else show(0,0);
 </script><script id="outroData">window.OUT_W="m/wedding/e79ba5f1d4.mp3"</script><script id="outroJS">/* ===== OUTRO W · "60 DIN BAAKI" — Vibhuti Patel · Wedding Season deck =====
-   Auto 5 s after the Thank-You. Real music (The Watcher's Decree): slow pulse countdown → silence → drop.
+   Auto 8 s after the Thank-You. Real music (The Watcher's Decree): slow pulse countdown → silence → drop.
    Dark countdown 60 → 45 → 30 → 15 → 7 → 3 din, a wedding checklist stays PENDING (dulhan, dulha, dono families),
    tailor says "Agle mahine aana." … "AB?" — DROP: the whole wedding bursts in, in full colour:
    "POORI SHAADI. EK DESIGNER." → tagged photos → Vibhuti Patel Wedding Wardrobe card → back to Thank-You. */
@@ -904,7 +904,7 @@ function run(){if(on)return;if(typeof S==='undefined'||!S[cur]||S[cur].dataset.n
   if(b&&!muted){const c=ac();src=c.createBufferSource();src.buffer=b;gn=c.createGain();gn.gain.value=1;src.connect(gn);gn.connect(OUT);aT0=c.currentTime+.05;src.start(aT0)}else src=null;
   t0=performance.now();raf=requestAnimationFrame(loop)})}
 setTimeout(function w(){try{if(typeof started!=='undefined'&&started){getBuf();return}}catch(e){}setTimeout(w,1500)},1500);
-window.OUTRO={run,finish,sched(){clearTimeout(timer);if(done)return;timer=setTimeout(run,5000)},cancel(){clearTimeout(timer)},rearm(){done=false},get on(){return on},draw(t){if(!ov)return;ov.style.display='block';size();cx.setTransform(1,0,0,1,0,0);frame(t)}};
+window.OUTRO={run,finish,sched(){clearTimeout(timer);if(done)return;timer=setTimeout(run,8000)},cancel(){clearTimeout(timer)},rearm(){done=false},get on(){return on},draw(t){if(!ov)return;ov.style.display='block';size();cx.setTransform(1,0,0,1,0,0);frame(t)}};
 addEventListener('keydown',e=>{if(on){e.preventDefault();e.stopImmediatePropagation();finish();return}
  if((e.key=='o'||e.key=='O')&&typeof S!=='undefined'&&S[cur]&&S[cur].dataset.name=='close'&&!e.target.isContentEditable){e.preventDefault();e.stopImmediatePropagation();clearTimeout(timer);run()}},true);
 })();
