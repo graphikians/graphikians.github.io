@@ -33,6 +33,7 @@ subprocess.run([sys.executable, os.path.join(HERE, 'yaad', 'build.py')], check=T
 subprocess.run([sys.executable, os.path.join(HERE, 'shubh', 'build.py')], check=True, env=env)
 subprocess.run([sys.executable, os.path.join(HERE, 'poststudio', 'build.py')], check=True, env=env)
 subprocess.run([sys.executable, os.path.join(HERE, 'darwaze', 'build.py')], check=True, env=env)
+subprocess.run([sys.executable, os.path.join(HERE, 'bazaar', 'build.py')], check=True, env=env)
 
 
 import random
@@ -214,5 +215,42 @@ for app in APPS:
             keep[pid] = why
         x['cx'] = keep
     dump({'client': F['client'], 'owner': F['owner'], 'phone': F.get('phone', ''), 'cats': F.get('cats', []), 'launch': F['start'],
+          'opened': k, 'total': len(items), 'next': nxt.isoformat(), 'people': people, 'items': opened, 'released': TODAY.isoformat()}, out_f)
+# --- SANX Naye Bazaar: 1 market a week (Sunday) from 7 Mar 2027; after the set, a fresh mix ---
+for app in APPS:
+    src = os.path.join(SRC, 'bazaar', app + '.json')
+    out_f = os.path.join(ROOT, app, 'bazaar.json')
+    if not os.path.exists(src):
+        if os.path.exists(out_f): os.remove(out_f)
+        continue
+    F = json.load(open(src, encoding='utf-8')); items = F.get('items', []); days = F.get('days', [6]); start = d0(F['start'])
+    slots, d = [], start
+    while d <= TODAY:
+        if d.weekday() in days: slots.append(d)
+        d += datetime.timedelta(days=1)
+    nxt = max(start, TODAY + datetime.timedelta(days=1))
+    while nxt.weekday() not in days: nxt += datetime.timedelta(days=1)
+    k = len(slots)
+    if not items: continue
+    seq = items if k <= len(items) else fresh_rounds(items, k, f"{app}-bazaar", key=lambda x: x.get('n'), per=1)
+    opened = []
+    for i in range(k):
+        x = dict(seq[i]); x['no'] = i + 1; x['date'] = slots[i].isoformat()
+        if i >= len(items): x['rr_round'] = 1 + i // len(items)
+        opened.append(x)
+    opened = opened[-len(items):]
+    grp = F.get('group', 'LVB'); people = {}
+    for x in opened:
+        keep = {}
+        for pid, why in x.get('cx', {}).items():
+            pr = BYID.get(pid)
+            if not pr or pr.get('founder') or pr.get('app') == app: continue
+            m = next((mm for mm in pr.get('members', []) if mm.get('group') == grp), None)
+            if not m: continue
+            if pid not in people:
+                people[pid] = {'name': m['name'], 'call': m.get('call', m['name'].split()[0]), 'co': pr.get('company', ''), 'cat': pr.get('cat', ''), 'ph': m.get('phone', ''), 'face': face(pid)}
+            keep[pid] = why
+        x['cx'] = keep
+    dump({'client': F['client'], 'owner': F['owner'], 'phone': F.get('phone', ''), 'launch': F['start'],
           'opened': k, 'total': len(items), 'next': nxt.isoformat(), 'people': people, 'items': opened, 'released': TODAY.isoformat()}, out_f)
 print('released for', TODAY.isoformat())
