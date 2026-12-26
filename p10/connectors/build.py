@@ -66,7 +66,7 @@ APPS = {
  'himsagar-travels': {
   'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
   'color': '#3A3085', 'ink': '#16133A', 'paper': '#fff', 'hero': 'linear-gradient(135deg,#251d63,#3A3085 60%,#5a4fb0)', 'theme': '#ffffff',
-  'fonts': '@font-face{font-family:H;src:url(../app/fonts/AlfaSlab-400.woff2) format("woff2");font-display:block}'
+  'fonts': '@font-face{font-family:H;src:url(../app/fonts/Poppins-800.woff2) format("woff2");font-display:block}'
            '@font-face{font-family:L;src:url(../app/fonts/Mulish-800.woff2) format("woff2");font-weight:600}'
            '@font-face{font-family:B;src:url(../app/fonts/Mulish-500.woff2) format("woff2");font-weight:400 500}'
            '@font-face{font-family:B;src:url(../app/fonts/Mulish-800.woff2) format("woff2");font-weight:600 800}',
