@@ -181,7 +181,7 @@ let NET='LVB',ME=null,D=null,today=0,tab='today',done=new Set(LS.g('done',[])),c
 
 async function load(){
  try{const r=await fetch('../power10.json',{cache:'no-store'});if(!r.ok)throw 0;D=await r.json();LS.s('cache',D)}catch(_){D=LS.g('cache',null)}
- if(D){const MS=(D.members&&D.members.length)?D.members:[D.member||{}];let w=+LS.g('who',0)||0;if(w>=MS.length)w=0;ME=MS[w];NET=(ME.network||'LVB').toUpperCase();const wb=document.getElementById('who');if(wb&&MS.length>1){wb.hidden=false;wb.innerHTML=MS.map((m,i)=>`<button class="${i===w?'on':''}" data-w="${i}"><b>${(m.name||'').split(' ')[0]}</b><small>${(m.network||'').toUpperCase()}</small></button>`).join('');wb.onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;LS.s('who',+b.dataset.w);location.reload()}}}
+ if(D){const MS=(D.members&&D.members.length)?D.members:[D.member||{}];let w=+LS.g('who',0)||0;if(w>=MS.length)w=0;ME=MS[w];NET=(ME.network||'LVB').toUpperCase();const wb=document.getElementById('who');if(wb&&MS.length>1){wb.hidden=false;wb.innerHTML=MS.map((m,i)=>`<button class="${i===w?'on':''}" data-w="${i}"><b>${(m.name||'').split(' ')[0]}</b><small>${(m.label||m.network||'').toUpperCase()}</small></button>`).join('');wb.onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;LS.s('who',+b.dataset.w);location.reload()}}}
  if(!D||!Array.isArray(D.items)||!D.items.length){$('#main').innerHTML='<div class="empty"><div class="an">POWER 10 JALD AA RAHA HAI</div>Aapke Specific Asks taiyaar ho rahe hain. Jaise hi aayenge, yahan roz 10 milenge.</div>';$('#tabs').style.display='none';return}
  const per=D.per||10,days=Math.ceil((D.total||D.items.length)/per);
  const now=new Date();now.setHours(0,0,0,0);
