@@ -20,10 +20,17 @@ KIT = {
  'ace-telecom': ['Demo camera + mobile live view', 'Police / Blue Dart project photos', 'Partner rate card', 'Free audit form', 'Visiting card + brochure'],
  'classic-curves': ['Bridal lookbook', 'Fabric swatches', 'Re-Design before/after photos', 'Course teaser brochure', 'Visiting card'],
  'sanx-graphikians': ['Networth King demo (phone par)', 'Client app live demo', 'Mann Sports / ACE case study', 'Early bird offer card', 'Visiting card + brochure'],
+ 'inner-space-interio': ['3D designs ki photos (tablet par)', '5 completed projects ka album', 'Material sample board', 'Free 3D offer card', 'Visiting card + brochure'],
+ 'ace-electronics': ['Print Kharcha Report ka sample', 'KYOCERA / FUJIFILM brochure', 'Rental rate card', 'Free print audit form', 'Visiting card'],
+ 'tru-water-solutions': ['TDS meter (live test)', 'Plant installation photos', 'Free water test card', 'AMC plan sheet', 'Visiting card + brochure'],
+ 'gradsmart-international': ['Patang Profile Card ka sample', 'Visa success photos (permission ke saath)', 'Country-wise kharcha sheet', 'Free profile check card', 'Visiting card + leaflet'],
+ 'himsagar-travels': ['Package brochure (desh-videsh)', 'Group tour photos', 'Price lock card', 'Kids travel diary sample', 'Visiting card'],
+ 'credit-aims': ['4-Bureau Report Card ka sample (naam chhupa kar)', 'Score sudhaar ke 3 case (naam chhupa kar)', 'Free score check card', 'Privacy promise sheet', 'Visiting card'],
 }
-GIFT = {'mann-sports': 'Unke counter ke liye free standee', 'ace-telecom': 'Unke office ka free security audit', 'classic-curves': 'Unke clients ke liye free style consultation', 'sanx-graphikians': 'Unke clients ke liye free AI awareness session'}
+GIFT = {'mann-sports': 'Unke counter ke liye free standee', 'ace-telecom': 'Unke office ka free security audit', 'classic-curves': 'Unke clients ke liye free style consultation', 'sanx-graphikians': 'Unke clients ke liye free AI awareness session', 'inner-space-interio': 'Unke ek client ke liye free 3D design', 'ace-electronics': 'Unke office ka free print audit', 'tru-water-solutions': 'Unke ek client ka free water test', 'gradsmart-international': 'Unke clients ke bachchon ke liye free profile check', 'himsagar-travels': 'Unke parivaar ke liye free trip plan', 'credit-aims': 'Unke ek client ka free score check'}
 def connectors(app, r):
-    me = next(p for p in PROF['people'] if p.get('app') == app)
+    me = next((p for p in PROF['people'] if p.get('app') == app), None)
+    if not me: return []
     groups = {m['group'] for m in me['members']}; trade = set(me['trade'])
     text = (r['n'] + ' ' + r['who'] + ' ' + r['tr']).lower()
     secs = [k for k, v in PROF['sectors'].items() if re.search(v['re'], text)]
