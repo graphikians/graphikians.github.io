@@ -18,7 +18,7 @@ if(/\/(index\.html)?$|\/tools\/(power10|connectors|revenue|offer|darwaze|bazaar|
 }
 
 /* Anton is always CAPS on app screens */
-function caps(root){var els=(root||document).querySelectorAll('body *:not(script):not(style):not(input):not(textarea):not(svg):not(path)');for(var i=0;i<els.length;i++){var e=els[i];if(e.dataset.sxc)continue;var f=getComputedStyle(e).fontFamily.replace(/["']/g,'').split(',')[0].trim();if(f==='Anton'||f==='H'){e.style.setProperty('text-transform','uppercase','important')}e.dataset.sxc=1}}
+function caps(root){var els=(root||document).querySelectorAll('body *:not(script):not(style):not(input):not(textarea):not(svg):not(path)');for(var i=0;i<els.length;i++){var e=els[i];if(e.dataset.sxc)continue;var f=getComputedStyle(e).fontFamily.replace(/["']/g,'').split(',')[0].trim();if(f==='Anton'||f==='H'){var cs=getComputedStyle(e),fs=parseFloat(cs.fontSize)||16,ls=cs.letterSpacing==='normal'?0:(parseFloat(cs.letterSpacing)||0);e.style.setProperty('text-transform','uppercase','important');if(ls<fs*.035)e.style.setProperty('letter-spacing',(fs*.035).toFixed(2)+'px','important')}e.dataset.sxc=1}}
 if(document.querySelector('style[data-sxfont]')){var cn=0,civ=setInterval(function(){try{caps()}catch(e){}if(++cn>20)clearInterval(civ)},400);
  try{new MutationObserver(function(){clearTimeout(window.__sxct);window.__sxct=setTimeout(function(){try{caps()}catch(e){}},150)}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}}
 var HM=/Sanx is human and can make mistakes\.?/i,DD=/Designed\s*(&|&amp;)\s*Developed\s+by\s+SANX/i;
