@@ -299,13 +299,13 @@ S.push({k:'invite',t:'INVITE KIT',q:'Messages, registration aur post — sab rea
 S.push({k:'din',t:'EVENT KE DIN',q:'Host script, setup aur photos',ic:'mic',h:()=>`
  ${sec('mic','HOST SCRIPT · BOLNA YE HAI')}<div class="seq">${O.host.map((h,i)=>`<div class="sq"><div class="hd"><span class="n">${i+1}</span><b>${e(h[0])}</b></div><pre>${e(sb(h[1]))}</pre><button class="btn o" data-copy="${e(sb(h[1]))}">${I('copy')}Copy</button></div>`).join('')}</div>
  ${sec('layers','SETUP KAISA HO')}<div class="bad">${O.layout.map(b=>`<div class="bd" style="background:var(--cl);border-color:var(--ln)">${I('check')}<span>${hl(b)}</span></div>`).join('')}</div>
- ${sec('cam','YE PHOTOS ZAROOR LO')}<div class="bad">${O.photos.map(b=>`<div class="bd" style="background:#fff;border-color:var(--ln)">${I('cam')}<span>${hl(b)}</span></div>`).join('')}</div>`});
+ ${sec('image','YE PHOTOS ZAROOR LO')}<div class="bad">${O.photos.map(b=>`<div class="bd" style="background:#fff;border-color:var(--ln)">${I('image')}<span>${hl(b)}</span></div>`).join('')}</div>`});
 /* 9 — event ke baad */
 const scHTML=()=>{const s=ST.sc||{};const o=MV('o');return `<div class="sc"><label>MEHMAAN AAYE<input type="number" min="0" data-sc="g" value="${s.g??''}" placeholder="0"></label><label>LEADS MILE<input type="number" min="0" data-sc="l" value="${s.l??''}" placeholder="0"></label><label>ORDER HUE<input type="number" min="0" data-sc="o" value="${s.o??''}" placeholder="0"></label></div><div class="scb" data-scb><span class="lb">EVENT SE SALE (ANDAAZA)</span><b>${lakh((+s.o||0)*o)}</b></div>`};
 S.push({k:'baad',t:'EVENT KE BAAD',q:'Follow-up se hi asli order aate hain',ic:'trend',h:()=>`
  ${sec('wa','FOLLOW-UP MESSAGES')}<div class="seq">${O.after.map((q,i)=>`<div class="sq"><div class="hd"><span class="n">${i+1}</span><b>${e(q[0])}</b></div><pre>${e(sb(q[1]))}</pre><button class="btn o" data-copy="${e(sb(q[1]))}">${I('copy')}Copy</button></div>`).join('')}</div>
  ${sec('star','REVIEW MAANGO')}<div class="msg">${e(O.review)}</div><div class="btns"><button class="btn o" data-copy="${e(O.review)}">${I('copy')}Copy</button></div>
- ${sec('bar','AAPKA SCORECARD')}<div data-scw>${scHTML()}</div>`});
+ ${sec('trophy','AAPKA SCORECARD')}<div data-scw>${scHTML()}</div>`});
 /* 10 — online */
 S.push({k:'online',t:O.mode==='online'?'ONLINE EVENT KAISE CHALAYEIN':'ONLINE / ZOOM VERSION',q:O.mode==='online'?'Zoom / Live par poora event — step by step':'Wahi event online bhi — door wale customer ke liye',ic:'video',h:()=>`
  <div class="onl"><span class="lb">${e(O.online.tool)}</span><h4>${e(O.online.title||'Online bhi chalao')}</h4><ol>${O.online.how.map(h=>`<li><b>${e(h[0])}</b>${hl(h[1])}</li>`).join('')}</ol></div>
