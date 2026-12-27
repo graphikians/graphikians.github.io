@@ -305,7 +305,7 @@ button{font:inherit;cursor:pointer}
 
 <script>
 (function(){
-const VER='1.1.0';
+const VER='1.2.0';
 const $=s=>document.querySelector(s);
 const I={
  deck:'<path d="M3 4h18v12H3z"/><path d="M8 20h8M12 16v4"/><path d="m10 8 4 2-4 2z"/>',
@@ -330,7 +330,7 @@ const PFX="TruWater_";
 const WA='<svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 24 12c0-3.2-1.2-6.1-3.6-8.4z"/></svg>';
 const ico=(k,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="${w||2}" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
 
-const SECTIONS=[{"t": "ROZ KE POST AUR STATUS", "tools": [{"id": "status-studio", "n": "Daily Status Studio", "d": "12 design, photo ya video, Hinglish aur English", "i": "status", "tag": "ROZ", "w": 1}]}, {"t": "PRESENTATIONS", "tools": [{"id": "sach-ka-lens", "n": "Sach ka Lens", "d": "25 slides, 25 sec intro, surprise outro", "i": "deck", "tag": "LVB", "w": 1, "th": "p-lens"}, {"id": "the-machine", "n": "The Machine", "d": "3D plant, 20 slides, suspense outro", "i": "deck", "tag": "LVB", "w": 1, "th": "p-machine"}]}];
+const SECTIONS=[{"t": "ROZ KE POST AUR STATUS", "tools": [{"id": "status-studio", "n": "Daily Status Studio", "d": "12 design, photo ya video, Hinglish aur English", "i": "status", "tag": "ROZ", "w": 1}]}, {"t": "MEETING KA ASK", "tools": [{"id": "ask-studio", "n": "Ask Studio", "d": "3 design, 86 asks, speech, Hinglish aur English", "i": "ask", "tag": "NAYA", "w": 1}]}, {"t": "PRESENTATIONS", "tools": [{"id": "sach-ka-lens", "n": "Sach ka Lens", "d": "25 slides, 25 sec intro, surprise outro", "i": "deck", "tag": "LVB", "w": 1, "th": "p-lens"}, {"id": "the-machine", "n": "The Machine", "d": "3D plant, 20 slides, suspense outro", "i": "deck", "tag": "LVB", "w": 1, "th": "p-machine"}]}];
 const DOCS=[];
 const AUDIO=[];
 const VIDS=[{"f": "media/lens/introb.mp4", "n": "Sach ka Lens intro", "d": "25 sec film with music"}, {"f": "media/machine/introm.mp4", "n": "The Machine intro", "d": "25 sec 3D film with music"}];
