@@ -92,3 +92,7 @@ body,button,#home,#home p,#home span,#home em,#home small,#home a,.sheet{font-fa
 #sxkit .kt{flex:1 1 auto;min-width:0}#sxkit .kt b{overflow:hidden;text-overflow:ellipsis}
 #home .p10 b{white-space:normal!important}
 #home .p10 small i{top:10px!important;right:12px!important;padding:4px 7px!important;font-size:9px!important}
+
+/* Festive Gold card stays GOLD in every app, always (no brand colour on it) */
+#home .p10.fg:not(.soon){background:linear-gradient(135deg,#3d2a06,#8a6417 45%,#c99a3a 80%,#e8c977)!important;box-shadow:0 18px 32px -20px #8a6417,inset 0 0 0 1.5px #f3dfa255!important;border:0!important;color:#fff!important}
+#home .p10.fg:not(.soon) small{color:#f6e7b8!important}#home .p10.fg:not(.soon) small i{background:linear-gradient(120deg,#f3dfa2,#c99a3a)!important;color:#3d2a06!important}#home .p10.fg:not(.soon) .pz{background:linear-gradient(135deg,#fffaf0,#f3dfa2)!important;color:#8a6417!important}#home .p10.fg:not(.soon) .pz svg{stroke:#8a6417!important}#home .p10.fg:not(.soon) b,#home .p10.fg:not(.soon) .pt>span{color:#fff!important}
