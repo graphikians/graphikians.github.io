@@ -252,15 +252,17 @@ const O=ALL[FI];
 const KEY='sanx-show-'+DATA.client+'-'+O.no;
 let ST=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(_){return {}}})();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(_){}};
+const NMS=O.names&&O.names.length?O.names:[[O.name,O.sub,O.poster.h,'']];const NI=()=>Math.min(ST.n??0,NMS.length-1);const NM=()=>NMS[NI()];
 const S=[];
-const sb=s=>String(s??'').replace(/\{DATE\}/g,O.dates[ST.d??0][0]).replace(/\{TIME\}/g,O.dates[ST.d??0][1]).replace(/\{PLACE\}/g,O.venue[ST.v??0][0]);
+const sb=s=>String(s??'').replace(/\{EVENT\}/g,(NM()[0]||'').replace(/\b\w+/g,w=>w[0]+w.slice(1).toLowerCase())+(/20\d\d/.test(NM()[0])?'':' '+((O.month||'').match(/\d{4}/)||[''])[0])).replace(/\{DATE\}/g,O.dates[ST.d??0][0]).replace(/\{TIME\}/g,O.dates[ST.d??0][1]).replace(/\{PLACE\}/g,O.venue[ST.v??0][0]);
 const BUD=()=>O.budget.map((b,i)=>(ST.b&&ST.b[i]!=null)?ST.b[i]:(+b[1]||0));
 const MV=k=>ST[k]??({g:O.money.guests,o:O.money.order,c:O.money.close}[k]);
 const calc=()=>{const cost=BUD().reduce((a,b)=>a+b,0),g=MV('g'),o=MV('o'),c=MV('c');const orders=Math.round(g*c/100),rev=orders*o,be=o?Math.ceil(cost/o):0;return {cost,orders,rev,be,ret:cost?rev/cost:0}};
 const moneyRes=()=>{const r=calc();return `<div class="res"><div><small>KUL KHARCHA</small><b>${inr(r.cost)}</b></div><div><small>KITNE ORDER CHAHIYE (WASOOL)</small><b>${r.be}</b></div><div><small>ANDAAZA ORDER</small><b>${r.orders}</b></div><div class="hi"><small>ANDAAZA SALE</small><b>${lakh(r.rev)}</b></div></div><div class="ass">${I('bulb')} Har ₹1 kharche par lagbhag <b>${inr(r.ret).replace('₹','₹')}</b> ki sale${r.ret<1?' — kharcha kam karo ya co-host ke saath baanto':''}. Ye sirf andaaza hai — apne asli number daalo, hisaab khud badlega.</div>`};
 
 /* 1 — event ka idea */
-S.push({k:'idea',t:'EVENT KA IDEA',q:'Kya event hai, kyon abhi, kaun aayega',ic:'bulb',h:()=>`
+S.push({k:'idea',t:'EVENT KA IDEA',q:'Naam chuno · kya event hai, kyon abhi, kaun aayega',ic:'bulb',h:()=>`
+ ${NMS.length>1?`${sec('crown','EVENT KA NAAM CHUNO · '+NMS.length+' PREMIUM OPTIONS')}<div class="ev2">${NMS.map((n,i)=>`<button class="r ${NI()===i?'on':''}" data-nm="${i}" style="text-align:left;width:100%"><div class="k">${i===0?'★<br>BEST':i+1}</div><div><b class="an" style="font-size:21px;letter-spacing:.3px">${e(n[0])}</b><span style="display:block;font:600 11px L,B;letter-spacing:1px;color:var(--c)">${e(n[1])}</span><span>${hl(n[3]||'')}</span></div></button>`).join('')}</div><div class="ass">${I('bulb')} Jo naam chunoge wahi upar, post aur saare messages mein aa jayega.</div>`:''}
  <div class="why">${I('clock')}<span><b>Kyon abhi?</b> ${hl(O.why)}</span></div>
  ${sec('users','KISE BULANA HAI')}<div class="msg" style="background:#fff;border-color:var(--ln)">${hl(O.guests)}</div>
  ${O.take?`${sec('gift','MEHMAAN KO KYA MILEGA')}<div class="who">${O.take.map((f,i)=>`<div class="wh"><div class="k">${i+1}</div><div><b>${e(f[0])}</b><span>${hl(f[1])}</span></div></div>`).join('')}</div>`:''}
@@ -273,9 +275,14 @@ S.push({k:'kab',t:'TAREEKH AUR JAGAH',q:'3 tareekh options aur 3 jagah — ek ch
  <div class="ass">${I('bulb')} Tareekh se pehle apne area ke tyohaar, exam aur shaadi ke muhurat ek baar dekh lein.</div>`});
 /* 3 — program */
 S.push({k:'program',t:'EVENT KA PROGRAM',q:'Minute-by-minute — shuru se band tak',ic:'list',h:()=>`<div class="tline">${O.program.map(p=>`<div class="tp"><span class="lb">${e(p[0])}</span><b>${e(p[1])}</b><span>${hl(p[2]||'')}</span></div>`).join('')}</div>`});
+/* 3a — client stage segment */
+if(O.stage)S.push({k:'stage',t:'AAPKE '+O.stage.mins+' MINUTE · STAGE PAR',q:'Aapka segment — kahani se promotion, bina pitch ke',ic:'mic',h:()=>`
+ <div class="onl"><span class="lb">${e(O.stage.by)} · ${O.stage.mins} MINUTE</span><h4>${e(O.stage.title)}</h4><ol>${O.stage.flow.map(f=>`<li><b>${e(f[0])} · ${e(f[1])}</b>${hl(f[2])}</li>`).join('')}</ol></div>
+ <div class="bad" style="margin-top:10px">${(O.stage.tips||[]).map(b=>`<div class="bd" style="background:var(--cl);border-color:var(--ln)">${I('bulb')}<span>${hl(b)}</span></div>`).join('')}</div>`});
 /* 3b — wow + premium */
-if(O.wow||O.premium)S.push({k:'wow',t:'WOW MOMENTS · KAM BUDGET',q:'Bade brand jaisa event — chhote kharche mein · brand sirf 20%',ic:'spark',h:()=>`
- ${O.promo?`${sec('star','AAPKA BRAND KAHAN DIKHEGA · SIRF 20%')}<div class="ass">${I('bulb')} Event mehmaan ke liye hai — bechne ke liye nahi. Brand bina bole har jagah dikhega:</div><div class="ev2">${O.promo.map((p,i)=>`<div class="r"><div class="k">${i+1}</div><div><b>${e(p[0])}</b><span>${hl(p[1])}</span></div></div>`).join('')}</div>`:''}
+if(O.promo)S.push({k:'promo',t:'AAPKA PROMOTION · 20%',q:'Pehle, event mein, baad mein — bina bole brand har jagah',ic:'star',h:()=>`
+ ${O.promo?`${sec('star','AAPKA PROMOTION · PEHLE, EVENT MEIN, BAAD MEIN')}<div class="ass">${I('bulb')} Event 80% mehmaan ke liye, 20% aapke brand ke liye — ${O.stage?O.stage.mins+' minute stage par + ':''}bina bole har jagah:</div>${['PEHLE','EVENT MEIN','BAAD MEIN'].map(ph=>{const L=O.promo.filter(p=>p.length>2?p[0]===ph:ph==='EVENT MEIN');return L.length?`<div class="lb" style="color:var(--c);margin:12px 0 6px">${ph}</div><div class="ev2">${L.map((p,i)=>{const q=p.length>2?p.slice(1):p;return `<div class="r"><div class="k">${i+1}</div><div><b>${e(q[0])}</b><span>${hl(q[1])}</span></div></div>`}).join('')}</div>`:''}).join('')}`:''}`});
+if(O.wow||O.premium)S.push({k:'wow',t:'WOW MOMENTS · KAM BUDGET',q:'Bade brand jaisa event — chhote kharche mein',ic:'spark',h:()=>`
  ${O.wow?`${sec('spark','YE PAL SABKO YAAD RAHENGE')}<div class="ev2">${O.wow.map((w,i)=>`<div class="r"><div class="k">WOW<br>${i+1}</div><div><b>${e(w[0])}</b><span>${hl(w[1])}</span>${w[2]?`<br><span class="tg a" style="display:inline-block;margin-top:5px">${e(w[2])}</span>`:''}</div></div>`).join('')}</div>`:''}
  ${O.premium?`${sec('crown','PREMIUM DIKHNE KE SASTE TAREEKE')}<div class="bad">${O.premium.map(p=>`<div class="bd" style="background:var(--cl);border-color:var(--ln)">${I('crown')}<span><b>${e(p[0])}</b> — ${hl(p[1])}${p[2]?` <b style="color:var(--c)">(${e(p[2])})</b>`:''}</span></div>`).join('')}</div>`:''}`});
 /* 4 — taiyari */
@@ -324,13 +331,13 @@ S.push({k:'pro',t:'SANX PRO TRICK',q:'Jo is event ko 10 guna bada bana de · aur
 
 const nx=DATA.next?new Date(DATA.next+'T00:00:00+05:30'):null;
 $('#app').innerHTML=`
-<div class="top"><a class="lg" href="../index.html" aria-label="Home" style="text-decoration:none">${I('back')}</a><div><b>SANX SHOWTIME</b><small>${e(DATA.client.toUpperCase())} · ${e(O.month.toUpperCase())}</small></div></div>
+<div class="top"><a class="lg" href="../index.html" aria-label="Home" style="text-decoration:none">${I('back')}</a><div><b>SANX SHOWTIME</b><small data-top>${e(DATA.client.toUpperCase())} · ${e(O.month.toUpperCase())}</small></div></div>
 <div class="pvn">${I('mic')}<span>Har mahine 1 ready event · aapke business ke liye · aapko kuch nahi bharna</span></div>
 ${ALL.length>1||nx?`<div class="fsw"><span class="lb">AAPKE EVENTS</span><div class="fsr">${ALL.map((x,k)=>`<a class="fc ${k===FI?'on':''}" href="?e=${x.no}">${I(x.mode==='online'?'video':'mic')}<span><b>${e(x.name)}</b><small>${e(x.month)}</small></span></a>`).join('')}${nx?`<span class="fc lk">${I('lock')}<span><b>AGLA EVENT</b><small>${nx.getDate()} ${MN[nx.getMonth()]}</small></span></span>`:''}</div></div>`:''}
 <div class="hero">
  <svg class="box" viewBox="0 0 80 80" fill="none"><g class="sp"><path d="M14 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/></g><g class="sp" style="animation-delay:1.1s"><path d="M64 12l1.5 3.5 3.5 1.5-3.5 1.5L64 22l-1.5-3.5L59 17l3.5-1.5z" fill="#fff"/></g></svg>
  <span class="tag">${I(O.mode==='online'?'video':'mic')} EVENT #${O.no} · ${e(O.type)}</span>${O.mode==='online'?'<span class="mo">ONLINE</span>':''}
- <h1 class="an">${e(O.name)}<br><em>${e(O.sub)}</em></h1>
+ <h1 class="an" data-h1>${e(NM()[0])}<br><em>${e(NM()[1])}</em></h1>
  <p>${hl(O.line)}</p>
  <div class="cd" id="cd"></div><div class="one"><div class="ic">${I('cal')}</div><div><span class="lb">AAPKI TAREEKH</span><p data-when>${e(O.dates[ST.d??0][0])} · ${e(O.venue[ST.v??0][0])}</p></div></div>
 </div>
@@ -356,14 +363,14 @@ async function drawPost(){const cv=document.getElementById('pc');if(!cv)return;t
  x.textBaseline='alphabetic';if(LOGO&&LOGO.width){const ar=LOGO.width/LOGO.height,lh=ar>2.4?56:ar>1.4?76:92,lw=Math.min(300,LOGO.width*lh/LOGO.height);rr(x,62,74,lw+28,lh+20,16);x.fillStyle='#fff';x.fill();x.drawImage(LOGO,76,84,lw,lh)}else{x.fillStyle='#fff';x.font='64px H';x.fillText(DATA.client.toUpperCase(),70,124)}
  x.font='600 26px L, B';const tg=O.mode==='online'?'ONLINE EVENT':'YOU ARE INVITED';const tw=x.measureText(tg).width+44;rr(x,W-70-tw,80,tw,56,28);x.fillStyle=PIMG?C:'rgba(255,255,255,.18)';x.fill();x.fillStyle='#fff';x.fillText(tg,W-70-tw+22,118);
  let y=560;x.font='600 30px L, B';x.fillStyle='rgba(255,255,255,.88)';x.fillText(PO.kick,72,y);
- x.fillStyle='#fff';let fs=190;do{x.font=fs+'px H';fs-=4}while(x.measureText(PO.h).width>950&&fs>60);y+=fs*.86+26;x.fillText(PO.h,62,y);
+ x.fillStyle='#fff';const PH=NM()[2]||PO.h;let fs=190;do{x.font=fs+'px H';fs-=4}while(x.measureText(PH).width>950&&fs>60);y+=fs*.86+26;x.fillText(PH,62,y);
  x.font='38px B';x.fillStyle='rgba(255,255,255,.95)';const ls=wrap(x,PO.t,940).slice(0,2);ls.forEach((l,i)=>x.fillText(l,72,y+62+i*50));y+=62+ls.length*50+16;
  const cw=(W-140-3*18)/4;PO.items.forEach((it,i)=>{const cx=70+i*(cw+18);rr(x,cx,y,cw,140,26);x.fillStyle='rgba(255,255,255,.12)';x.fill();x.strokeStyle='rgba(255,255,255,.3)';x.lineWidth=2;x.stroke();icon(x,it[0],cx+cw/2,y+48,50,'#fff');x.fillStyle='#fff';x.font='600 24px L, B';x.textAlign='center';wrap(x,it[1],cw-20).slice(0,2).forEach((l,j)=>x.fillText(l,cx+cw/2,y+100+j*26));x.textAlign='left'});
  const by=H-200;rr(x,70,by,520,140,28);x.fillStyle='#fff';x.fill();const dt=O.dates[ST.d??0],vn=O.venue[ST.v??0];x.fillStyle=C;let df=64;do{x.font=df+'px H';df-=2}while(x.measureText(String(dt[0]).toUpperCase()).width>470&&df>30);x.fillText(String(dt[0]).toUpperCase(),96,by+70);x.fillStyle='#555';x.font='600 24px L, B';x.fillText(wrap(x,vn[0].toUpperCase(),470)[0],96,by+112);
  x.textAlign='right';x.fillStyle='rgba(255,255,255,.9)';x.font='30px B';x.fillText(PO.cta,W-70,by+50);x.fillStyle='#fff';x.font='62px H';x.fillText(DATA.phone,W-70,by+116);x.textAlign='left';
 }
 const postBlob=()=>new Promise(r=>{try{document.getElementById('pc').toBlob(b=>r(b),'image/png')}catch(_){r(null)}});
-const fname=()=>`${DATA.client}-${O.name}-invite.png`.replace(/[^A-Za-z0-9.\-]+/g,'-');
+const fname=()=>`${DATA.client}-${NM()[0]}-invite.png`.replace(/[^A-Za-z0-9.\-]+/g,'-');
 async function dl(){const b=await postBlob();if(!b)return toast('Post nahi bana');const u=URL.createObjectURL(b);try{const a=document.createElement('a');a.href=u;a.download=fname();document.body.appendChild(a);a.click();a.remove()}catch(_){}
  const o=document.createElement('div');o.className='ov';o.innerHTML=`<div><img src="${u}" alt=""><p>Download nahi hua to photo ko <b>daba ke rakho</b> aur "Save image" chuno. Bahar tap karke band karo.</p></div>`;o.onclick=()=>o.remove();setTimeout(()=>document.body.appendChild(o),400)}
 async function shr(){const b=await postBlob();const f=b&&new File([b],fname(),{type:'image/png'});const txt=sb(O.invite[0][2]);
@@ -375,6 +382,7 @@ document.addEventListener('input',ev=>{const b=ev.target.closest('[data-bud]');c
  if(b){ST.b=ST.b||[];ST.b[+b.dataset.bud]=Math.max(0,+b.value||0)}else if(m){ST[m.dataset.mv]=Math.max(0,+m.value||0)}else if(s){ST.sc=ST.sc||{};ST.sc[s.dataset.sc]=Math.max(0,+s.value||0);save();const x=document.querySelector('[data-scb] b');if(x)x.textContent=lakh((+ST.sc.o||0)*MV('o'));return}else return;
  save();const w=document.querySelector('[data-money]');if(w)w.innerHTML=moneyRes()});
 document.addEventListener('click',ev=>{
+ const nm=ev.target.closest('[data-nm]');if(nm){ST.n=+nm.dataset.nm;save();nm.parentElement.querySelectorAll('.r').forEach(x=>x.classList.toggle('on',x===nm));const h=document.querySelector('[data-h1]');if(h)h.innerHTML=`${e(NM()[0])}<br><em>${e(NM()[1])}</em>`;['saath','invite','din','baad'].forEach(k2=>{const b=document.querySelector(`[data-b="${k2}"]`);if(b&&b.innerHTML){b.innerHTML='';fill(k2)}});drawPost();toast('Naam badal gaya ✓');return}
  const pk=ev.target.closest('[data-pick]');if(pk){const [k,i]=pk.dataset.pick.split('-');ST[k]=+i;save();pk.parentElement.querySelectorAll('.r').forEach(x=>x.classList.toggle('on',x===pk));const w=document.querySelector('[data-when]');if(w)w.textContent=O.dates[ST.d??0][0]+' · '+O.venue[ST.v??0][0];const cd=document.getElementById('cd');if(cd&&cd._f)cd._f();['saath','invite','din','baad'].forEach(k2=>{const b=document.querySelector(`[data-b="${k2}"]`);if(b&&b.innerHTML){b.innerHTML='';fill(k2)}});drawPost();toast('Messages aur post mein nayi tareekh ✓');return}
  if(ev.target.closest('[data-prm]')){copy(O.poster.prompt);return}
  if(ev.target.closest('[data-dl]')){dl();return}
