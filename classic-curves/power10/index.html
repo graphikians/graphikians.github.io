@@ -155,7 +155,7 @@ function drawPost(g,cur,P,th,o){
  const ay=Math.max(dy+dh+70,H-foot-120);
  g.fillStyle='#8a83a0';g.font='600 26px AR';g.fillText('ASK BY',M,ay-8);
  g.fillStyle='#191427';g.font='400 42px AB';g.fillText(wrap(String(P.name||'').toUpperCase(),480,'400 42px AB')[0]||'',M,ay+46);
- g.fillStyle='#625b75';g.font='600 28px AR';g.fillText(wrap(`${P.company?P.company+'  ·  ':''}${P.category||''}${P.mobile?'  ·  '+P.mobile:''}`,W-2*M,'600 28px AR')[0]||'',M,ay+90);
+ g.fillStyle='#625b75';{const mob=P.mobile?'  ·  '+P.mobile:'';let base=`${P.company?P.company+'  ·  ':''}${P.category||''}`,fz=28,mw=W-2*M;g.font=`600 ${fz}px AR`;while(g.measureText(base+mob).width>mw&&fz>22){fz--;g.font=`600 ${fz}px AR`}if(g.measureText(base+mob).width>mw&&P.company){base=P.company}while(g.measureText(base+mob).width>mw&&base.length>4){base=base.slice(0,-2)}g.fillText(base+mob,M,ay+90)}
  g.textAlign='right';g.fillStyle=v1;g.font='400 30px AB';g.fillText('CAN YOU CONNECT ME?',W-M,ay+46);g.textAlign='left';
  if(sx){
   const fy=H-200,q=g.createLinearGradient(0,0,W,0);q.addColorStop(0,'#4c1fb0');q.addColorStop(.45,'#743ae8');q.addColorStop(1,'#9a6df5');g.fillStyle=q;g.fillRect(0,fy+60,W,140);
