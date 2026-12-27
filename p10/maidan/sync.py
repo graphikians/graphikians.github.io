@@ -4,7 +4,7 @@ Usage: python3 sync.py <kmdrop dump> <vault dir> [km plans dump]  (plans dump gi
 import sys, json, os
 MAP = {'mann-sports': 'mann-sports', 'ace-telecom': 'ace-telecom', 'vibhuti': 'classic-curves', 'classic-curves': 'classic-curves',
        'gradsmart-international': 'gradsmart-international', 'ace-electronics-lvb': 'ace-electronics', 'ace-electronics': 'ace-electronics',
-       'tru-water-lvb': 'tru-water-solutions', 'tru-water-solutions': 'tru-water-solutions', 'inner-space-interio': 'inner-space-interio',
+       'tru-water-lvb': 'tru-water-solutions', 'tru-water-bni': 'tru-water-solutions', 'ace-electronics-bni': 'ace-electronics', 'tru-water-solutions': 'tru-water-solutions', 'inner-space-interio': 'inner-space-interio',
        'himsagar-travels': 'himsagar-travels', 'himsagar-tours': 'himsagar-travels', 'sanx-graphikians': 'sanx-graphikians'}
 SKIP = {'credit-aims'}
 KEEP = ['dist','st','score','km','comp','pop','pop26','est','one','why','who','demand','pos','msg','angle','offers','steps','sprint','scripts','obj','mkt','season','kpi','budget','avoid','risk']
