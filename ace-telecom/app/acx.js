@@ -160,3 +160,6 @@
     handle(a.href, a.getAttribute('download'), function () { a.__acx = 1; origClick.call(a); a.__acx = 0; });
   }, true);
 })();
+
+/* SANX core footer on every screen */
+(function(){var s=document.createElement("script");s.src="../../p10/core/core.js?v=8";(document.head||document.documentElement).appendChild(s)})();

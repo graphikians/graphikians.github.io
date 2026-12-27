@@ -14,10 +14,10 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <style>
-@font-face{font-family:Anton;src:url(app/fonts/Anton-Regular.woff2) format("woff2");font-display:block}
-@font-face{font-family:BC;src:url(app/fonts/BarlowCondensed-SemiBold.woff2) format("woff2");font-display:block}
-@font-face{font-family:Bar;src:url(app/fonts/Barlow-Medium.woff2) format("woff2");font-weight:500}
-@font-face{font-family:Bar;src:url(app/fonts/Barlow-SemiBold.woff2) format("woff2");font-weight:600 800}
+@font-face{font-family:Anton;src:url(../p10/core/anton-caps.woff2) format("woff2");font-display:block}
+@font-face{font-family:BC;src:url(../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600;font-display:block}
+@font-face{font-family:Bar;src:url(../p10/core/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:block}
+@font-face{font-family:Bar;src:url(../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600 800;font-display:block}
 :root{--li:#9AD625;--li2:#B9EE5A;--lid:#5E8E12;--ch:#525250;--ink:#161715;--dk:#0b0d0a;--dk2:#161715;--mut:#6b6c66;--line:#e3e5dc;
 --paper:#f3f4ef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M32 0H0v32' fill='none' stroke='%23525250' stroke-opacity='.07'/%3E%3C/svg%3E");
 --grid:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M44 0H0v44' fill='none' stroke='%239AD625' stroke-opacity='.07'/%3E%3C/svg%3E")}
@@ -624,5 +624,6 @@ try{fetch('fest.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():
 <script src="../p10/yaad/alarm.js?v=3"></script>
 <script src="../p10/kit/kit.js?v=4" defer></script>
 <script src="../p10/shubh/card.js?v=2" defer></script>
+<!--CORE--><script src="../p10/core/core.js?v=8"></script><!--/CORE-->
 </body>
 </html>

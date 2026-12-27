@@ -36,22 +36,22 @@ APPS = {
  'ace-telecom': {
   'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
   'color': '#5f9416', 'ink': '#141414', 'paper': '#fff', 'hero': 'linear-gradient(135deg,var(--cd),var(--c) 55%,var(--c2))', 'theme': '#0e100c',
-  'fonts': '@font-face{font-family:H;src:url(../app/fonts/Anton-Regular.woff2) format("woff2");font-display:block}'
-           '@font-face{font-family:L;src:url(../app/fonts/BarlowCondensed-SemiBold.woff2) format("woff2");font-weight:600}'
-           '@font-face{font-family:B;src:url(../app/fonts/Barlow-Medium.woff2) format("woff2");font-weight:400 500}'
-           '@font-face{font-family:B;src:url(../app/fonts/Barlow-SemiBold.woff2) format("woff2");font-weight:600 800}',
+  'fonts': '@font-face{font-family:H;src:url(../../p10/core/anton-caps.woff2) format("woff2");font-display:block}'
+           '@font-face{font-family:L;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600}'
+           '@font-face{font-family:B;src:url(../../p10/core/inter-latin-500-normal.woff2) format("woff2");font-weight:400 500}'
+           '@font-face{font-family:B;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600 800}',
   'helper': "<script>window.ACX={tool:'connectors'};</script>\n<script src=\"../app/acx.js\"></script>",
   'homeBtn': False, 'h1': '1',
  },
  'classic-curves': {
   'page': 'connectors/index.html', 'up': '../', 'home': '../',
   'color': '#C2185B', 'ink': '#3A0A18', 'paper': '#FFF9F4', 'hero': 'linear-gradient(140deg,#2A0510,#4A0A1C 40%,#C2185B)', 'theme': '#4A0A1C',
-  'fonts': '@font-face{font-family:H;src:url(../assets/fonts/archivo-black-latin-400-normal.woff2) format("woff2");font-display:block}'
-           '@font-face{font-family:L;src:url(../assets/fonts/archivo-latin-700-normal.woff2) format("woff2");font-weight:600}'
-           '@font-face{font-family:B;src:url(../assets/fonts/archivo-latin-500-normal.woff2) format("woff2");font-weight:400 500}'
-           '@font-face{font-family:B;src:url(../assets/fonts/archivo-latin-700-normal.woff2) format("woff2");font-weight:600 800}',
+  'fonts': '@font-face{font-family:H;src:url(../../p10/core/anton-caps.woff2) format("woff2");font-display:block}'
+           '@font-face{font-family:L;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600}'
+           '@font-face{font-family:B;src:url(../../p10/core/inter-latin-500-normal.woff2) format("woff2");font-weight:400 500}'
+           '@font-face{font-family:B;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600 800}',
   'helper': '',
-  'homeBtn': True, 'h1': '.64', 'tabs': '.86',
+  'homeBtn': True, 'h1': '1', 'tabs': '1',
  },
  'gradsmart-international': {
   'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
@@ -66,63 +66,62 @@ APPS = {
  'himsagar-travels': {
   'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
   'color': '#3A3085', 'ink': '#16133A', 'paper': '#fff', 'hero': 'linear-gradient(135deg,#251d63,#3A3085 60%,#5a4fb0)', 'theme': '#ffffff',
-  'fonts': '@font-face{font-family:H;src:url(../app/fonts/SairaXC-900.woff2) format("woff2");font-display:block;size-adjust:122%}'
-           '@font-face{font-family:H;src:url(../app/fonts/Rupee-900.woff2) format("woff2");font-display:block;size-adjust:122%;unicode-range:U+20B9}'
-           '@font-face{font-family:L;src:url(../app/fonts/Mulish-800.woff2) format("woff2");font-weight:600}'
-           '@font-face{font-family:B;src:url(../app/fonts/Mulish-500.woff2) format("woff2");font-weight:400 500}'
-           '@font-face{font-family:B;src:url(../app/fonts/Mulish-800.woff2) format("woff2");font-weight:600 800}',
+  'fonts': '@font-face{font-family:H;src:url(../../p10/core/anton-caps.woff2) format("woff2");font-display:block}'
+           '@font-face{font-family:L;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600}'
+           '@font-face{font-family:B;src:url(../../p10/core/inter-latin-500-normal.woff2) format("woff2");font-weight:400 500}'
+           '@font-face{font-family:B;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600 800}',
   'helper': "<script>window.SGX={tool:'connectors'};</script>\n<script src=\"../app/sgx.js\"></script>",
-  'homeBtn': False, 'h1': '1', 'h1hero': '.88',
+  'homeBtn': False, 'h1': '1',
  },
  'credit-aims': {
   'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
   'color': '#004AAD', 'ink': '#0A1830', 'paper': '#fff', 'hero': 'linear-gradient(135deg,#00347d,#004AAD 60%,#3D7DD8)', 'theme': '#ffffff',
-  'fonts': '@font-face{font-family:H;src:url(../app/fonts/Spartan-800.woff2) format("woff2");font-display:block}'
-           '@font-face{font-family:L;src:url(../app/fonts/Albert-800.woff2) format("woff2");font-weight:600}'
-           '@font-face{font-family:B;src:url(../app/fonts/Albert-500.woff2) format("woff2");font-weight:400 500}'
-           '@font-face{font-family:B;src:url(../app/fonts/Albert-700.woff2) format("woff2");font-weight:600 800}',
+  'fonts': '@font-face{font-family:H;src:url(../../p10/core/anton-caps.woff2) format("woff2");font-display:block}'
+           '@font-face{font-family:L;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600}'
+           '@font-face{font-family:B;src:url(../../p10/core/inter-latin-500-normal.woff2) format("woff2");font-weight:400 500}'
+           '@font-face{font-family:B;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600 800}',
   'helper': "<script>window.SGX={tool:'connectors'};</script>\n<script src=\"../app/sgx.js\"></script>",
-  'homeBtn': False, 'h1': '.8', 'tabs': '.86',
+  'homeBtn': False, 'h1': '1', 'tabs': '1',
  },
  'sanx-graphikians': {
   'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
   'color': '#743ae8', 'ink': '#1d1430', 'paper': '#fff', 'hero': 'linear-gradient(135deg,#743ae8,#9a6df5)', 'theme': '#ffffff',
-  'fonts': '@font-face{font-family:H;src:url(../app/fonts/Anton.woff2) format("woff2");font-display:block}'
-           '@font-face{font-family:L;src:url(../app/fonts/PJS-800.woff2) format("woff2");font-weight:600}'
-           '@font-face{font-family:B;src:url(../app/fonts/PJS-500.woff2) format("woff2");font-weight:400 500}'
-           '@font-face{font-family:B;src:url(../app/fonts/PJS-600.woff2) format("woff2");font-weight:600 800}',
+  'fonts': '@font-face{font-family:H;src:url(../../p10/core/anton-caps.woff2) format("woff2");font-display:block}'
+           '@font-face{font-family:L;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600}'
+           '@font-face{font-family:B;src:url(../../p10/core/inter-latin-500-normal.woff2) format("woff2");font-weight:400 500}'
+           '@font-face{font-family:B;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600 800}',
   'helper': "<script>window.SGX={tool:'connectors'};</script>\n<script src=\"../app/sgx.js\"></script>",
   'homeBtn': False, 'h1': '1',
  },
  'inner-space-interio': {
   'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
   'color': '#282D36', 'ink': '#1E2229', 'paper': '#fff', 'hero': 'linear-gradient(135deg,#1E2229,#282D36 55%,#55606F)', 'theme': '#ffffff',
-  'fonts': '@font-face{font-family:H;src:url(../app/fonts/Sora-800.woff2) format("woff2");font-display:block}'
-           '@font-face{font-family:L;src:url(../app/fonts/Manrope-800.woff2) format("woff2");font-weight:600}'
-           '@font-face{font-family:B;src:url(../app/fonts/Manrope-500.woff2) format("woff2");font-weight:400 500}'
-           '@font-face{font-family:B;src:url(../app/fonts/Manrope-700.woff2) format("woff2");font-weight:600 800}',
+  'fonts': '@font-face{font-family:H;src:url(../../p10/core/anton-caps.woff2) format("woff2");font-display:block}'
+           '@font-face{font-family:L;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600}'
+           '@font-face{font-family:B;src:url(../../p10/core/inter-latin-500-normal.woff2) format("woff2");font-weight:400 500}'
+           '@font-face{font-family:B;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600 800}',
   'helper': "<script>window.SGX={tool:'connectors'};</script>\n<script src=\"../app/sgx.js\"></script>",
-  'homeBtn': False, 'h1': '.7', 'tabs': '.86',
+  'homeBtn': False, 'h1': '1', 'tabs': '1',
  },
  'ace-electronics': {
   'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
   'color': '#0A2090', 'ink': '#16161D', 'paper': '#fff', 'hero': 'linear-gradient(135deg,#0A2090,#2B2FA8 60%,#E5007E)', 'theme': '#ffffff',
-  'fonts': '@font-face{font-family:H;src:url(../app/fonts/Unbounded-700.woff2) format("woff2");font-display:block}'
-           '@font-face{font-family:L;src:url(../app/fonts/DMSans-800.woff2) format("woff2");font-weight:600}'
-           '@font-face{font-family:B;src:url(../app/fonts/DMSans-500.woff2) format("woff2");font-weight:400 500}'
-           '@font-face{font-family:B;src:url(../app/fonts/DMSans-700.woff2) format("woff2");font-weight:600 800}',
+  'fonts': '@font-face{font-family:H;src:url(../../p10/core/anton-caps.woff2) format("woff2");font-display:block}'
+           '@font-face{font-family:L;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600}'
+           '@font-face{font-family:B;src:url(../../p10/core/inter-latin-500-normal.woff2) format("woff2");font-weight:400 500}'
+           '@font-face{font-family:B;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600 800}',
   'helper': "<script>window.SGX={tool:'connectors'};</script>\n<script src=\"../app/sgx.js\"></script>",
-  'homeBtn': False, 'h1': '.6', 'tabs': '.86',
+  'homeBtn': False, 'h1': '1', 'tabs': '1',
  },
  'tru-water-solutions': {
   'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
   'color': '#118241', 'ink': '#0C0C0D', 'paper': '#fff', 'hero': 'linear-gradient(135deg,#0f4a28,#118241 60%,#1F9A50)', 'theme': '#ffffff',
-  'fonts': '@font-face{font-family:H;src:url(../app/fonts/Outfit-900.woff2) format("woff2");font-display:block}'
-           '@font-face{font-family:L;src:url(../app/fonts/Outfit-800.woff2) format("woff2");font-weight:600}'
-           '@font-face{font-family:B;src:url(../app/fonts/Figtree-500.woff2) format("woff2");font-weight:400 500}'
-           '@font-face{font-family:B;src:url(../app/fonts/Figtree-700.woff2) format("woff2");font-weight:600 800}',
+  'fonts': '@font-face{font-family:H;src:url(../../p10/core/anton-caps.woff2) format("woff2");font-display:block}'
+           '@font-face{font-family:L;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600}'
+           '@font-face{font-family:B;src:url(../../p10/core/inter-latin-500-normal.woff2) format("woff2");font-weight:400 500}'
+           '@font-face{font-family:B;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600 800}',
   'helper': "<script>window.SGX={tool:'connectors'};</script>\n<script src=\"../app/sgx.js\"></script>",
-  'homeBtn': False, 'h1': '.78', 'tabs': '.9',
+  'homeBtn': False, 'h1': '1', 'tabs': '1',
  },
 }
 

@@ -78,7 +78,7 @@ body,button,#home,#home p,#home span,#home em,#home small,#home a,.sheet{font-fa
 #sxkit .kc{margin-top:var(--s5)!important}
 /* v2 */
 .ufx{display:block!important}.ufmore{display:none!important}
-#sxkit .kt b{white-space:nowrap!important;font-size:21px!important;letter-spacing:.5px!important}
+#sxkit .kt b{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;font-size:min(21px,4.6vw)!important;letter-spacing:.3px!important}#sxkit .kt{min-width:0;flex:1}
 #sxkit .kt{min-width:0}
 .ft2{display:grid;gap:6px;color:#9a9a9a!important}
 .ft2 .hm{font:500 11.5px var(--ui);color:#b0b0b0}
