@@ -7,7 +7,7 @@ MAP = {'mann-sports': 'mann-sports', 'ace-telecom': 'ace-telecom', 'vibhuti': 'c
        'tru-water-lvb': 'tru-water-solutions', 'tru-water-bni': 'tru-water-solutions', 'ace-electronics-bni': 'ace-electronics', 'tru-water-solutions': 'tru-water-solutions', 'inner-space-interio': 'inner-space-interio',
        'himsagar-travels': 'himsagar-travels', 'himsagar-tours': 'himsagar-travels', 'sanx-graphikians': 'sanx-graphikians'}
 SKIP = {'credit-aims'}
-KEEP = ['dist','st','score','km','comp','pop','pop26','est','one','why','who','demand','pos','msg','angle','offers','steps','sprint','scripts','obj','mkt','season','kpi','budget','avoid','risk']
+KEEP = ['dist','st','score','km','comp','pop','pop26','est','one','why','who','demand','pos','msg','angle','offers','steps','sprint','scripts','obj','mkt','season','kpi','budget','avoid','risk','lines']
 src, vault = sys.argv[1], sys.argv[2]
 TOT = {}
 if len(sys.argv) > 3:

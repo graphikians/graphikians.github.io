@@ -9,7 +9,7 @@
 <link rel="icon" href="../icons/icon-192.png">
 <!-- Built by p10/maidan/build.py — edit template.html there, never this copy -->
 <style>
-@font-face{font-family:H;src:url(../../p10/core/anton-caps.woff2) format("woff2");font-display:block}@font-face{font-family:L;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600;font-display:block}@font-face{font-family:B;src:url(../../p10/core/inter-latin-500-normal.woff2) format("woff2");font-weight:400 500;font-display:block}@font-face{font-family:B;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600 800;font-display:block}
+@font-face{font-family:H;src:url(../../p10/core/anton-caps.woff2) format("woff2");font-display:block}@font-face{font-family:L;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600}@font-face{font-family:B;src:url(../../p10/core/inter-latin-500-normal.woff2) format("woff2");font-weight:400 500}@font-face{font-family:B;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600 800}
 :root{--c:#C2185B;--cd:color-mix(in srgb,var(--c) 62%,#000);--c2:color-mix(in srgb,var(--c) 72%,#fff);--cl:color-mix(in srgb,var(--c) 7%,#fff);--ln:color-mix(in srgb,var(--c) 14%,#ece7e1);--ink:#3A0A18;--mut:#6b6b6b;
 --tex:#FFF9F4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
@@ -24,7 +24,7 @@ body{background:var(--tex);color:var(--ink);font:500 15.5px/1.5 B,system-ui,sans
 .soon{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--c);border-radius:10px;padding:5px 11px;font:600 12px L,B;letter-spacing:1.6px}
 .soon i{width:8px;height:8px;border-radius:50%;background:var(--c);animation:bl 1.2s infinite}
 @keyframes bl{50%{opacity:.2}}
-.hero h1{font-size:calc(clamp(44px,13vw,70px) * .64);margin:12px 0 4px}
+.hero h1{font-size:calc(clamp(44px,13vw,70px) * 1);margin:12px 0 4px}
 .hero h1 em{font-style:normal;display:inline-flex;background:#fff;color:var(--c);border-radius:12px;padding:.08em .26em .04em;line-height:1;font-size:.62em;margin-top:6px}
 .hero p{margin:0;opacity:.95}
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
@@ -39,7 +39,7 @@ body{background:var(--tex);color:var(--ink);font:500 15.5px/1.5 B,system-ui,sans
 .cat{position:relative;border-radius:18px;overflow:hidden;color:#fff;padding:10px 12px 12px;min-height:142px;background:linear-gradient(140deg,var(--cd),var(--c));display:flex;flex-direction:column;justify-content:flex-end}
 .cat .scene{position:absolute;right:6px;top:6px;width:76px;height:62px;opacity:.95}
 .cat .scene svg{width:100%;height:100%;overflow:visible}
-.cat b{font:400 calc(17px * .64 + 3px * (1 - .64))/1.05 H;position:relative}.cat small{font:600 10.5px L,B;letter-spacing:1px;opacity:.85;position:relative}
+.cat b{font:400 calc(17px * 1 + 3px * (1 - 1))/1.05 H;position:relative}.cat small{font:600 10.5px L,B;letter-spacing:1px;opacity:.85;position:relative}
 .scene .w{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .scene .f{fill:#fff}.scene .f2{fill:#ffffff40}
 @keyframes bob{50%{transform:translateY(-5px)}}@keyframes blk{0%,100%{opacity:.25}50%{opacity:1}}@keyframes drop{0%{transform:translateY(-30px);opacity:0}60%{opacity:1}75%{transform:translateY(3px)}100%{transform:none}}
@@ -233,6 +233,7 @@ function open(no){const x=items.find(i=>i.no===no);if(!x)return;const C=2*Math.P
  <div class="facts2"><div><b>~${esc(x.km)} km</b><span>AAPSE DOORI</span></div><div><b>${L(x.pop26||x.pop)}</b><span>LOG · 2026 ANDAZA</span></div><div><b>${COMP[x.comp]||'—'}</b><span>COMPETITION</span></div></div>
  <div class="badges"><span>${esc(fmt(x.date))}</span><span>2011: ${L(x.pop)}${x.est?' (andaza)':''}</span></div>
  <div class="pts"><div class="pt"><div class="ic">${sv(I.why)}</div><div><small>Kyon yahan</small><p>${esc(x.why)}</p></div></div><div class="pt"><div class="ic">${sv(I.who)}</div><div><small>Kisse milna hai</small><p>${esc(x.who)}</p></div></div><div class="pt"><div class="ic">${sv(I.dem)}</div><div><small>Kya bikega</small><p>${esc(x.demand)}</p></div></div><div class="pt"><div class="ic">${sv(I.pos)}</div><div><small>Aapki pehchaan</small><p>${esc(x.pos)}</p></div></div></div>
+ ${(x.lines||[]).length?`<div class="blk2"><small>AAPKE SAARE PRODUCTS · YAHAN KAUN LEGA</small><div class="ol">${x.lines.map((s,j)=>`<div><i>${j+1}</i><div><b>${esc(s[0])}</b><p>${esc(s[1])}</p>${s[2]?`<em>🎯 ${esc(s[2])}</em>`:''}</div></div>`).join('')}</div></div>`:''}
  <div class="blk2"><small>20 ASLI NAAM · TRACKER</small><div class="tsum"><div><b id="s0">${sr[0]}</b><span>CALL</span></div><div><b id="s1">${sr[1]}</b><span>MILE</span></div><div><b id="s2">${sr[2]}</b><span>QUOTATION</span></div><div><b id="s3">${sr[3]}</b><span>ORDER</span></div></div><div class="tg">${tgt}</div>${more?`<button class="more" id="mb">AUR ${(x.more||[]).length} NAAM DEKHO</button><div class="tg" id="ml" hidden>${more}</div>`:''}</div>
  <div class="blk2"><small>PEHLA WHATSAPP MESSAGE · READY</small><div class="msg">${esc(x.msg)}</div><div class="btns"><a class="bt wa" href="${wa(x.msg)}" target="_blank" rel="noopener">${sv(I.wa)} WhatsApp</a><button class="bt cp" id="cpb">${sv(I.cp)} Copy</button></div></div>
  <div class="blk2"><small>15 DIN KA SPRINT</small><div class="days">${(x.sprint||[]).map((w,j)=>`<div class="dy${tk.s.includes(j)?' on':''}"><i><b>${j+1}</b></i><p><small>${esc(w[0]).toUpperCase()}</small>${esc(w[1])}</p><button class="tk${tk.s.includes(j)?' on':''}" data-d="${j}" aria-label="Ho gaya">${sv(I.ok)}</button></div>`).join('')}</div></div>
