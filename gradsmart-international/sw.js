@@ -10,7 +10,7 @@ self.addEventListener('fetch',e=>{
   /* p10net: shared SANX tools (Post Studio, Shubh…) always network first, so new pages never run with old scripts */
   if(/\/p10\//.test(path)){e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open('p10-net').then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||Response.error())));return}
   // app shell + helper: network first (gets updates), cache fallback
-  if(r.mode==='navigate'&&(!/\/tools\//.test(path)||/power10|connectors|revenue|darwaze|bazaar|offer|fest|sukoon|games|yaad|shubh|post|poststudio|promo|popup|ask-studio|elevator-studio/.test(path)) || /\/app\/sgx\.js$/.test(path) || /power10|connectors|revenue|darwaze|bazaar|offer|fest|sukoon|games|yaad|promo|\/p10\/faces\//.test(path)){
+  if(r.mode==='navigate'&&(!/\/tools\//.test(path)||/power10|connectors|revenue|darwaze|bazaar|offer|fest|sukoon|games|yaad|shubh|post|poststudio|promo|popup|ask-studio|elevator-studio|referral-studio/.test(path)) || /\/app\/sgx\.js$/.test(path) || /power10|connectors|revenue|darwaze|bazaar|offer|fest|sukoon|games|yaad|promo|\/p10\/faces\//.test(path)){
     e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(SHELL).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('index.html'))));return;
   }
   // tools, documents, images, fonts: cache first, then network (and keep a copy)
