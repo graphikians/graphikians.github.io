@@ -1,5 +1,5 @@
 /* Tru Water Solutions app service worker */
-const SHELL='tws-shell-v1.7.0core', CONTENT='tws-content-v1';
+const SHELL='tws-shell-v1.8.0core', CONTENT='tws-content-v1';
 const CORE=["./", "index.html", "manifest.webmanifest", "app/sgx.js", "app/img/art.webp", "app/img/owner.webp", "app/img/logo.webp", "app/img/mark.webp", "app/img/p-lens.webp", "app/img/p-machine.webp", "app/img/p-business.webp", "app/fonts/Outfit-900.woff2", "app/fonts/Outfit-800.woff2", "app/fonts/Figtree-500.woff2", "app/fonts/Figtree-700.woff2", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>(k.startsWith('tws-shell-')&&k!==SHELL)||(k.startsWith('tws-content-')&&k!==CONTENT)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
