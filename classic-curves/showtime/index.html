@@ -273,7 +273,8 @@ S.push({k:'kab',t:'TAREEKH AUR JAGAH',q:'3 tareekh options aur 3 jagah — ek ch
 /* 3 — program */
 S.push({k:'program',t:'EVENT KA PROGRAM',q:'Minute-by-minute — shuru se band tak',ic:'list',h:()=>`<div class="tline">${O.program.map(p=>`<div class="tp"><span class="lb">${e(p[0])}</span><b>${e(p[1])}</b><span>${hl(p[2]||'')}</span></div>`).join('')}</div>`});
 /* 3b — wow + premium */
-if(O.wow||O.premium)S.push({k:'wow',t:'WOW MOMENTS · KAM BUDGET',q:'Bade brand jaisa event — chhote kharche mein',ic:'spark',h:()=>`
+if(O.wow||O.premium)S.push({k:'wow',t:'WOW MOMENTS · KAM BUDGET',q:'Bade brand jaisa event — chhote kharche mein · brand sirf 20%',ic:'spark',h:()=>`
+ ${O.promo?`${sec('star','AAPKA BRAND KAHAN DIKHEGA · SIRF 20%')}<div class="ass">${I('bulb')} Event mehmaan ke liye hai — bechne ke liye nahi. Brand bina bole har jagah dikhega:</div><div class="ev2">${O.promo.map((p,i)=>`<div class="r"><div class="k">${i+1}</div><div><b>${e(p[0])}</b><span>${hl(p[1])}</span></div></div>`).join('')}</div>`:''}
  ${O.wow?`${sec('spark','YE PAL SABKO YAAD RAHENGE')}<div class="ev2">${O.wow.map((w,i)=>`<div class="r"><div class="k">WOW<br>${i+1}</div><div><b>${e(w[0])}</b><span>${hl(w[1])}</span>${w[2]?`<br><span class="tg a" style="display:inline-block;margin-top:5px">${e(w[2])}</span>`:''}</div></div>`).join('')}</div>`:''}
  ${O.premium?`${sec('crown','PREMIUM DIKHNE KE SASTE TAREEKE')}<div class="bad">${O.premium.map(p=>`<div class="bd" style="background:var(--cl);border-color:var(--ln)">${I('crown')}<span><b>${e(p[0])}</b> — ${hl(p[1])}${p[2]?` <b style="color:var(--c)">(${e(p[2])})</b>`:''}</span></div>`).join('')}</div>`:''}`});
 /* 4 — taiyari */
@@ -350,7 +351,7 @@ async function drawPost(){const cv=document.getElementById('pc');if(!cv)return;t
  const x=cv.getContext('2d'),W=1080,H=1350,C=cssv('--c')||'#743ae8',PO=O.poster;
  const g=x.createRadialGradient(W,0,50,W*.6,H*.4,H*1.1);g.addColorStop(0,cssv('--c2')||'#fff');g.addColorStop(.28,C);g.addColorStop(.72,cssv('--cd')||'#222');g.addColorStop(1,'#0e0e0e');x.fillStyle=g;x.fillRect(0,0,W,H);
  if(PIMG){const ih=780,s=Math.max(W/PIMG.width,ih/PIMG.height),iw=PIMG.width*s,hh=PIMG.height*s;x.drawImage(PIMG,(W-iw)/2,(ih-hh)/2,iw,hh);const f=x.createLinearGradient(0,240,0,800);f.addColorStop(0,'rgba(14,14,14,0)');f.addColorStop(1,'rgba(14,14,14,1)');x.fillStyle=f;x.fillRect(0,0,W,802);x.fillStyle='#0e0e0e';x.fillRect(0,800,W,H);const t2=x.createLinearGradient(0,0,0,220);t2.addColorStop(0,'rgba(0,0,0,.55)');t2.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=t2;x.fillRect(0,0,W,220)}
- else{x.globalAlpha=.13;icon(x,O.mode==='online'?'video':'mic',830,420,540,'#fff');x.globalAlpha=1}
+ else{x.globalAlpha=.13;icon(x,PO.bg||(O.mode==='online'?'video':'mic'),830,420,540,'#fff');x.globalAlpha=1}
  x.textBaseline='alphabetic';if(LOGO&&LOGO.width){const ar=LOGO.width/LOGO.height,lh=ar>2.4?56:ar>1.4?76:92,lw=Math.min(300,LOGO.width*lh/LOGO.height);rr(x,62,74,lw+28,lh+20,16);x.fillStyle='#fff';x.fill();x.drawImage(LOGO,76,84,lw,lh)}else{x.fillStyle='#fff';x.font='64px H';x.fillText(DATA.client.toUpperCase(),70,124)}
  x.font='600 26px L, B';const tg=O.mode==='online'?'ONLINE EVENT':'YOU ARE INVITED';const tw=x.measureText(tg).width+44;rr(x,W-70-tw,80,tw,56,28);x.fillStyle=PIMG?C:'rgba(255,255,255,.18)';x.fill();x.fillStyle='#fff';x.fillText(tg,W-70-tw+22,118);
  let y=560;x.font='600 30px L, B';x.fillStyle='rgba(255,255,255,.88)';x.fillText(PO.kick,72,y);
