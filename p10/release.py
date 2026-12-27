@@ -301,4 +301,6 @@ for app in APPS:
     nxt = start + datetime.timedelta(days=step * k)
     dump({'client': M.get('company', ''), 'owner': M.get('name', ''), 'launch': start.isoformat(), 'total': F.get('total') or len(F.get('items', [])),
           'next': nxt.isoformat(), 'items': opened, 'released': TODAY.isoformat()}, out_f)
+# Power 10 pages from the one design file (after power10.json is written, so new apps get their page the same day)
+subprocess.run([sys.executable, os.path.join(HERE, 'power10', 'build.py')], check=True, env=env)
 print('released for', TODAY.isoformat())

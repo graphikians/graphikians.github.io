@@ -7,11 +7,11 @@
 <meta name="theme-color" content="#0e100c">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="../icons/icon-192.png">
-<style>
-@font-face{font-family:Anton;src:url(../../p10/core/anton-caps.woff2) format("woff2");font-display:block}
-@font-face{font-family:"Barlow Condensed";src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600;font-display:block}
-@font-face{font-family:Barlow;src:url(../../p10/core/inter-latin-500-normal.woff2) format("woff2");font-weight:400 500;font-display:block}
-@font-face{font-family:Barlow;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600 800;font-display:block}
+<style>@font-face{font-family:Anton;src:url(../../p10/core/anton-caps.woff2) format("woff2");font-display:block}@font-face{font-family:"Barlow Condensed";src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600;font-display:block}@font-face{font-family:Barlow;src:url(../../p10/core/inter-latin-500-normal.woff2) format("woff2");font-weight:400 500;font-display:block}@font-face{font-family:Barlow;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600 800;font-display:block}
+
+
+
+
 :root{--c:#5f9416;--cd:color-mix(in srgb,var(--c) 62%,#000);--c2:color-mix(in srgb,var(--c) 72%,#fff);--cl:color-mix(in srgb,var(--c) 7%,#fff);--ln:color-mix(in srgb,var(--c) 14%,#ece7e1);--ink:#141414;--mut:#6b6b6b;--ok:#1f9d63;
 --tex:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -95,9 +95,9 @@ button{font:inherit;cursor:pointer}
 .t{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:30;pointer-events:none;white-space:nowrap}
 .t.on{opacity:1;transform:translate(-50%,0)}
 .cel{position:fixed;inset:0;pointer-events:none;z-index:25}
-
+.who{display:flex;gap:6px;margin:10px 0 2px}.who button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 8px;border-radius:12px;border:1.5px solid #ffffff40;background:#ffffff14;color:#fff;font:600 13px Barlow,sans-serif}.who button small{font-size:10px;letter-spacing:1px;opacity:.8}.who button.on{background:#fff;color:var(--cd);border-color:#fff}
 /* P10X — exclusive Power 10 look (Aaj ka Mission) */
-.who[hidden]{display:none!important}.hero h1 em{font-family:Anton,Impact,sans-serif!important;font-style:normal!important}
+.who[hidden],.bell[hidden]{display:none!important}.hero h1 em{font-family:Anton,Impact,sans-serif!important;font-style:normal!important}
 :root{--a:#6FA51A;--a2:color-mix(in srgb,var(--a) 78%,#fff);--rg:#B9EE5A;--hl:#B9EE5A;--hd:#1f3306;--bg:#f6f7fb;--line:color-mix(in srgb,var(--c) 10%,#e9ebf2)}
 body{background:var(--bg);padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .hero{border-radius:28px;padding:20px 20px 18px;background:radial-gradient(120% 90% at 100% 0,color-mix(in srgb,var(--c) 70%,#fff) 0,transparent 55%),linear-gradient(150deg,var(--hd) 0%,color-mix(in srgb,var(--hd) 50%,var(--c)) 55%,var(--c) 100%);box-shadow:0 24px 44px -24px var(--hd)}
@@ -274,10 +274,11 @@ const ICO={copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
 const fmt=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}).toUpperCase();
-let D=null,today=0,tab='today',done=new Set(LS.g('done',[])),cur=null,limit=30;
+let NET='LVB',ME=null,D=null,today=0,tab='today',done=new Set(LS.g('done',[])),cur=null,limit=30;
 
 async function load(){
  try{const r=await fetch('../power10.json',{cache:'no-store'});if(!r.ok)throw 0;D=await r.json();LS.s('cache',D)}catch(_){D=LS.g('cache',null)}
+ if(D){const MS=(D.members&&D.members.length)?D.members:[D.member||{}];let w=+LS.g('who',0)||0;if(w>=MS.length)w=0;ME=MS[w];NET=(ME.network||'LVB').toUpperCase();const wb=document.getElementById('who');if(wb&&MS.length>1){wb.hidden=false;wb.innerHTML=MS.map((m,i)=>`<button class="${i===w?'on':''}" data-w="${i}"><b>${(m.name||'').split(' ')[0]}</b><small>${(m.label||m.network||'').toUpperCase()}</small></button>`).join('');wb.onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;LS.s('who',+b.dataset.w);location.reload()}}}
  if(!D||!Array.isArray(D.items)||!D.items.length){$('#main').innerHTML='<div class="empty"><div class="an">POWER 10 JALD AA RAHA HAI</div>Aapke Specific Asks taiyaar ho rahe hain. Jaise hi aayenge, yahan roz 10 milenge.</div>';$('#tabs').style.display='none';return}
  const per=D.per||10,days=Math.ceil((D.total||D.items.length)/per);
  const now=new Date();now.setHours(0,0,0,0);
@@ -380,10 +381,10 @@ function mark(i,on){
 $('#main').addEventListener('click',async ev=>{
  if(ev.target.id==='more'){limit+=30;render();return}
  const b=ev.target.closest('[data-a]');if(!b)return;const i=+b.closest('.k').dataset.i,x=Object.assign({i},D.items[i]);
- if(b.dataset.a==='c'){await cp(txt(x));toast('Copy ho gaya — LVB app mein paste karo');if(navigator.vibrate)navigator.vibrate(10)}
+ if(b.dataset.a==='c'){await cp(txt(x));toast('Copy ho gaya — '+NET+' app mein paste karo');if(navigator.vibrate)navigator.vibrate(10)}
  if(b.dataset.a==='d'){const was=done.has(i);mark(i,!was);if(!was&&tab==='today'){xOpen=-1;render();if(navigator.vibrate)navigator.vibrate(15);const nx=slice(today).find(y=>!done.has(y.i)&&(!xCat||y.c===xCat));if(nx){const el=document.getElementById('k'+nx.i);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('hit')}}else scrollTo({top:0,behavior:'smooth'})}else render()}
  if(b.dataset.a==='p'){cur=x;$('#md').classList.add('on');await Promise.all(['400 80px Anton','600 30px Barlow','500 30px Barlow','600 30px "Barlow Condensed"'].map(f=>document.fonts.load(f).catch(()=>0)));
-  drawPost($('#cv').getContext('2d'),{category:x.c,person:x.p,designation:x.d,company:x.co,location:x.l,description:x.t},D.member||{},D.color||'#5f9416',{})}
+  drawPost($('#cv').getContext('2d'),{category:x.c,person:x.p,designation:x.d,company:x.co,location:x.l,description:x.t},ME||D.member||{},D.color||'#5f9416',{})}
 });
 $('#cls').onclick=()=>$('#md').classList.remove('on');
 $('#md').addEventListener('click',ev=>{if(ev.target.id==='md')$('#md').classList.remove('on')});
