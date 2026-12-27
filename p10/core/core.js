@@ -16,6 +16,11 @@ if(/\/(index\.html)?$|\/tools\/(power10|connectors|revenue|offer|darwaze|bazaar|
  ['BC','Barlow Condensed','L','Bar','Barlow','B'].forEach(function(f){W.forEach(function(w){var bold=/600|700/.test(w)||((f==='BC'||f==='L'||f==='Barlow Condensed')&&!w);css+='@font-face{font-family:"'+f+'";src:url('+base+'inter-latin-'+(bold?'700':'500')+'-normal.woff2) format("woff2");'+w+'}'})});
  var fs=document.createElement('style');fs.setAttribute('data-sxfont','1');fs.textContent=css;document.head.appendChild(fs);
 }
+
+/* Anton is always CAPS on app screens */
+function caps(root){var els=(root||document).querySelectorAll('body *:not(script):not(style):not(input):not(textarea):not(svg):not(path)');for(var i=0;i<els.length;i++){var e=els[i];if(e.dataset.sxc)continue;var f=getComputedStyle(e).fontFamily.replace(/["']/g,'').split(',')[0].trim();if(f==='Anton'||f==='H'){e.style.setProperty('text-transform','uppercase','important')}e.dataset.sxc=1}}
+if(document.querySelector('style[data-sxfont]')){var cn=0,civ=setInterval(function(){try{caps()}catch(e){}if(++cn>20)clearInterval(civ)},400);
+ try{new MutationObserver(function(){clearTimeout(window.__sxct);window.__sxct=setTimeout(function(){try{caps()}catch(e){}},150)}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}}
 var HM=/Sanx is human and can make mistakes\.?/i,DD=/Designed\s*(&|&amp;)\s*Developed\s+by\s+SANX/i;
 function fix(){var done=document.querySelector('.sx-foot');
  var els=document.querySelectorAll('p,div,small,footer,span');
