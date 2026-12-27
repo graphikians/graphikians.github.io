@@ -35,6 +35,7 @@ subprocess.run([sys.executable, os.path.join(HERE, 'poststudio', 'build.py')], c
 subprocess.run([sys.executable, os.path.join(HERE, 'darwaze', 'build.py')], check=True, env=env)
 subprocess.run([sys.executable, os.path.join(HERE, 'bazaar', 'build.py')], check=True, env=env)
 subprocess.run([sys.executable, os.path.join(HERE, 'maidan', 'build.py')], check=True, env=env)
+subprocess.run([sys.executable, os.path.join(HERE, 'showtime', 'build.py')], check=True, env=env)
 
 
 import random
@@ -254,6 +255,33 @@ for app in APPS:
         x['cx'] = keep
     dump({'client': F['client'], 'owner': F['owner'], 'phone': F.get('phone', ''), 'launch': F['start'],
           'opened': k, 'total': len(items), 'next': nxt.isoformat(), 'people': people, 'items': opened, 'released': TODAY.isoformat()}, out_f)
+# --- SANX Showtime: 1 promotion event a month, opens on the 1st (from 1 Feb 2027); co-host = same group, never a competitor ---
+def addm(d, n):
+    m = d.month - 1 + n; return datetime.date(d.year + m // 12, m % 12 + 1, 1)
+for app in APPS:
+    src = os.path.join(SRC, 'showtime', app + '.json')
+    out_f = os.path.join(ROOT, app, 'showtime.json')
+    if app == 'credit-aims' or not os.path.exists(src):
+        if os.path.exists(out_f): os.remove(out_f)
+        continue
+    F = json.load(open(src, encoding='utf-8')); start = d0(F.get('start', '2027-02-01')); grp = F.get('group', 'LVB')
+    me = next((p for p in PROF['people'] if p.get('app') == app), {}); mytrade = set(me.get('trade', []))
+    opened, people = [], {}
+    for x in sorted(F.get('items', []), key=lambda x: x['i']):
+        op = addm(start, x['i'])
+        if op > TODAY: continue
+        x = dict(x); x['no'] = x['i'] + 1; x['opens'] = op.isoformat()
+        c = x.get('cohost') or {}; pr = BYID.get(c.get('pid', ''))
+        m = pr and next((y for y in pr.get('members', []) if y.get('group') == grp), None)
+        if not pr or pr.get('founder') or pr.get('app') == app or not m or (set(pr.get('trade', [])) & mytrade):
+            x['cohost'] = None
+        else:
+            people[pr['id']] = {'name': m['name'], 'call': m.get('call', m['name'].split()[0]), 'co': pr.get('company', ''), 'cat': pr.get('cat', ''), 'ph': m.get('phone', ''), 'face': face(pr['id'])}
+        opened.append(x)
+    k = 0
+    while addm(start, k) <= TODAY: k += 1
+    dump({'client': F.get('client', ''), 'owner': F.get('owner', ''), 'phone': F.get('phone', ''), 'logo': 'offer-logo.webp', 'launch': start.isoformat(),
+          'next': addm(start, k).isoformat(), 'people': people, 'items': opened, 'released': TODAY.isoformat()}, out_f)
 # --- SANX Khaali Maidan: 1 district drop every 15 days from 14 Feb 2027 (live drops synced from the Factory) ---
 for app in APPS:
     src = os.path.join(SRC, 'khaali', app + '.json')
