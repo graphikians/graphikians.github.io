@@ -7,10 +7,10 @@ var st=document.createElement('style');st.textContent='@font-face{font-family:SX
 '.sx-foot{display:grid!important;gap:6px;justify-items:center;text-align:center;margin:30px auto 10px!important;padding:0!important;background:none!important;border:0!important;font:500 12px/1.4 SXUI,system-ui,sans-serif!important;color:#9a9a9a!important;letter-spacing:0!important;text-transform:none!important}'+
 '.sx-foot .sx-hm{font-size:11.5px;color:#b0b0b0}.sx-foot a{color:inherit!important;text-decoration:none!important}.sx-foot b{font:700 12px SXUI,system-ui,sans-serif!important;color:var(--red,#743ae8)!important;letter-spacing:0!important}';
 document.head.appendChild(st);
-if(document.getElementById('home')&&!document.querySelector('link[data-sxcore]')){var l=document.createElement('link');l.rel='stylesheet';l.href=base+'core.css?v=5';l.setAttribute('data-sxcore','1');document.head.appendChild(l)}
+if(document.getElementById('home')&&!document.querySelector('link[data-sxcore]')){var l=document.createElement('link');l.rel='stylesheet';l.href=base+'core.css?v=6';l.setAttribute('data-sxcore','1');document.head.appendChild(l)}
 
 /* one font set on app screens: Anton headings + Inter text (client kit products keep their own fonts) */
-if(/\/(index\.html)?$|\/tools\/(power10|connectors|revenue|offer|darwaze|bazaar|fest|sukoon|games|yaad|shubh|post|showtime|maidan)\.html$/.test(location.pathname)){
+if(/\/(index\.html)?$|\/tools\/(power10|connectors|revenue|offer|darwaze|bazaar|fest|sukoon|games|yaad|shubh|post|showtime|maidan)(\.html)?\/?$/.test(location.pathname)){
  var W=['','font-weight:400;','font-weight:500;','font-weight:600;','font-weight:700;','font-weight:400 500;','font-weight:600 800;'];var css='';
  ['Anton','H'].forEach(function(f){W.forEach(function(w){css+='@font-face{font-family:"'+f+'";src:url('+base+'anton.woff2) format("woff2");font-display:block;'+w+'}'})});
  ['BC','Barlow Condensed','L','Bar','Barlow','B'].forEach(function(f){W.forEach(function(w){var bold=/600|700/.test(w)||((f==='BC'||f==='L'||f==='Barlow Condensed')&&!w);css+='@font-face{font-family:"'+f+'";src:url('+base+'inter-latin-'+(bold?'700':'500')+'-normal.woff2) format("woff2");'+w+'}'})});
