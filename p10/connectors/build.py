@@ -26,7 +26,7 @@ APPS = {
  'mann-sports': {
   'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
   'color': '#d51213', 'ink': '#141414', 'paper': '#fff', 'hero': 'linear-gradient(135deg,var(--cd),var(--c) 55%,var(--c2))', 'theme': '#ffffff',
-  'fonts': '@font-face{font-family:H;src:url(../../p10/core/anton.woff2) format("woff2");font-display:block}'
+  'fonts': '@font-face{font-family:H;src:url(../../p10/core/anton-caps.woff2) format("woff2");font-display:block}'
            '@font-face{font-family:L;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600}'
            '@font-face{font-family:B;src:url(../../p10/core/inter-latin-500-normal.woff2) format("woff2");font-weight:400 500}'
            '@font-face{font-family:B;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600 800}',
@@ -56,7 +56,7 @@ APPS = {
  'gradsmart-international': {
   'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
   'color': '#005BB4', 'ink': '#0B0C2A', 'paper': '#fff', 'hero': 'linear-gradient(135deg,#010269,#06308f 60%,#005BB4)', 'theme': '#ffffff',
-  'fonts': '@font-face{font-family:H;src:url(../../p10/core/anton.woff2) format("woff2");font-display:block}'
+  'fonts': '@font-face{font-family:H;src:url(../../p10/core/anton-caps.woff2) format("woff2");font-display:block}'
            '@font-face{font-family:L;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600}'
            '@font-face{font-family:B;src:url(../../p10/core/inter-latin-500-normal.woff2) format("woff2");font-weight:400 500}'
            '@font-face{font-family:B;src:url(../../p10/core/inter-latin-700-normal.woff2) format("woff2");font-weight:600 800}',

@@ -1,7 +1,7 @@
 /* SANX core look v1 — shared by all client apps (home screen). App keeps its own colours (--red/--red2/--dark) and heading font (Anton family). */
 /* ONE font set for every client app: Anton headings + Inter text. Only colours change per client.
    Same family names the apps already use (Anton / BC / Bar) are redefined here, so every screen switches. */
-@font-face{font-family:Anton;src:url(anton.woff2) format("woff2");font-display:block}
+@font-face{font-family:Anton;src:url(anton-caps.woff2) format("woff2");font-display:block}
 @font-face{font-family:BC;src:url(inter-latin-700-normal.woff2) format("woff2");font-display:block}
 @font-face{font-family:Bar;src:url(inter-latin-500-normal.woff2) format("woff2");font-weight:500}
 @font-face{font-family:Bar;src:url(inter-latin-700-normal.woff2) format("woff2");font-weight:600 800}
