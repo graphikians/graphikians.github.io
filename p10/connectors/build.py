@@ -61,7 +61,7 @@ APPS = {
            '@font-face{font-family:B;src:url(../app/fonts/RHT-500.woff2) format("woff2");font-weight:400 500}'
            '@font-face{font-family:B;src:url(../app/fonts/RHT-700.woff2) format("woff2");font-weight:600 800}',
   'helper': "<script>window.SGX={tool:'connectors'};</script>\n<script src=\"../app/sgx.js\"></script>",
-  'homeBtn': False, 'h1': '.72', 'tabs': '.86',
+  'homeBtn': False, 'h1': '1', 'tabs': '1',
  },
  'himsagar-travels': {
   'page': 'tools/connectors.html', 'up': '../', 'home': '../index.html',
