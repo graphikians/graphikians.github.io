@@ -15,7 +15,7 @@ html body .doc b,html body .aud b{font-size:16px!important;letter-spacing:.3px!i
 html body .im b{font-size:14px!important;letter-spacing:.3px!important;font-weight:400!important}
 html body #view .vt b{font-size:17px!important;letter-spacing:.5px!important;font-weight:400!important}
 html body .sheet h4{font-size:24px!important;letter-spacing:.5px!important;font-weight:400!important}
-html body .kp button{font-size:30px!important;font-weight:400!important}
+html body .kp button{font-size:30px!important;font-weight:400!important;font-family:Anton,sans-serif!important}
 html body #inst b{font-size:16px!important;letter-spacing:.5px!important;font-weight:400!important}
 @font-face{font-family:UI;src:url(inter-latin-400-normal.woff2) format("woff2");font-weight:400}
 @font-face{font-family:UI;src:url(inter-latin-500-normal.woff2) format("woff2");font-weight:500}
