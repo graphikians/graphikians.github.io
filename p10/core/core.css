@@ -1,4 +1,22 @@
 /* SANX core look v1 — shared by all client apps (home screen). App keeps its own colours (--red/--red2/--dark) and heading font (Anton family). */
+/* ONE font set for every client app: Anton headings + Inter text. Only colours change per client.
+   Same family names the apps already use (Anton / BC / Bar) are redefined here, so every screen switches. */
+@font-face{font-family:Anton;src:url(anton.woff2) format("woff2");font-display:block}
+@font-face{font-family:BC;src:url(inter-latin-700-normal.woff2) format("woff2");font-display:block}
+@font-face{font-family:Bar;src:url(inter-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Bar;src:url(inter-latin-700-normal.woff2) format("woff2");font-weight:600 800}
+/* same heading sizes in every app (cancels old per-font size fixes) */
+html body #splash .nm{font-size:34px!important;letter-spacing:2px!important;font-weight:400!important}
+html body .hero h1{font-size:34px!important;letter-spacing:.5px!important;font-weight:400!important}
+html body #pin h2{font-size:30px!important;letter-spacing:1px!important;font-weight:400!important}
+html body .card b{font-size:17px!important;letter-spacing:.4px!important;line-height:1.08!important;font-weight:400!important}
+html body .sec h3{font-size:20px!important;letter-spacing:1px!important;font-weight:400!important}
+html body .doc b,html body .aud b{font-size:16px!important;letter-spacing:.3px!important;font-weight:400!important}
+html body .im b{font-size:14px!important;letter-spacing:.3px!important;font-weight:400!important}
+html body #view .vt b{font-size:17px!important;letter-spacing:.5px!important;font-weight:400!important}
+html body .sheet h4{font-size:24px!important;letter-spacing:.5px!important;font-weight:400!important}
+html body .kp button{font-size:30px!important;font-weight:400!important}
+html body #inst b{font-size:16px!important;letter-spacing:.5px!important;font-weight:400!important}
 @font-face{font-family:UI;src:url(inter-latin-400-normal.woff2) format("woff2");font-weight:400}
 @font-face{font-family:UI;src:url(inter-latin-500-normal.woff2) format("woff2");font-weight:500}
 @font-face{font-family:UI;src:url(inter-latin-600-normal.woff2) format("woff2");font-weight:600}
@@ -15,7 +33,7 @@ body,button,#home,#home p,#home span,#home em,#home small,#home a,.sheet{font-fa
 /* hero */
 .hero{border-radius:24px!important;padding:var(--s5) var(--s5) var(--s5)!important;margin:var(--s4) 0 var(--s3)!important}
 .hero small{font:600 11px/1 var(--ui)!important;letter-spacing:.16em!important}
-.hero h1{font-size:var(--hh,34px)!important;line-height:1!important;margin:var(--s2) 0!important}
+.hero h1{font-size:34px!important;line-height:1!important;margin:var(--s2) 0!important}
 .hero p{font:500 14px/1.45 var(--ui)!important;margin:0 0 var(--s4)!important}
 .chips span{font:600 11.5px/1 var(--ui)!important;letter-spacing:.04em!important;padding:7px 11px!important}
 .strip{font:700 10.5px/1.4 var(--ui)!important;letter-spacing:.14em!important;margin-top:var(--s2)!important}
@@ -31,7 +49,7 @@ body,button,#home,#home p,#home span,#home em,#home small,#home a,.sheet{font-fa
 #home .p10 .pt{gap:var(--s1)!important;padding-right:6px}
 #home .p10 small{white-space:nowrap;font:700 11px/1 var(--ui)!important;letter-spacing:.12em!important;gap:var(--s2)!important;text-transform:uppercase}
 #home .p10 small i{position:absolute!important;top:14px;right:14px;z-index:2;font:700 9.5px/1 var(--ui)!important;letter-spacing:.08em!important;padding:5px 8px!important;border-radius:7px!important;animation:none!important}
-#home .p10 b{font-size:var(--hs,19px)!important;line-height:1.1!important;letter-spacing:var(--hl,.3px)!important}
+#home .p10 b{font-size:19px!important;line-height:1.1!important;letter-spacing:.3px!important}
 #home .p10 .pt>span{font:500 13px/1.45 var(--ui)!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #home .p10 .pa{width:32px;height:32px;flex:none;margin-top:18px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:0!important}
 #home .p10[data-g=m]:not(.soon) .pa,#home .p10[data-g=s]:not(.soon) .pa{background:var(--bt)}
@@ -60,7 +78,7 @@ body,button,#home,#home p,#home span,#home em,#home small,#home a,.sheet{font-fa
 #sxkit .kc{margin-top:var(--s5)!important}
 /* v2 */
 .ufx{display:block!important}.ufmore{display:none!important}
-#sxkit .kt b{white-space:nowrap!important;font-size:var(--ks,21px)!important;letter-spacing:var(--hl,.5px)!important}
+#sxkit .kt b{white-space:nowrap!important;font-size:21px!important;letter-spacing:.5px!important}
 #sxkit .kt{min-width:0}
 .ft2{display:grid;gap:6px;color:#9a9a9a!important}
 .ft2 .hm{font:500 11.5px var(--ui);color:#b0b0b0}

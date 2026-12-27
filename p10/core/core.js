@@ -7,7 +7,7 @@ var st=document.createElement('style');st.textContent='@font-face{font-family:SX
 '.sx-foot{display:grid!important;gap:6px;justify-items:center;text-align:center;margin:30px auto 10px!important;padding:0!important;background:none!important;border:0!important;font:500 12px/1.4 SXUI,system-ui,sans-serif!important;color:#9a9a9a!important;letter-spacing:0!important;text-transform:none!important}'+
 '.sx-foot .sx-hm{font-size:11.5px;color:#b0b0b0}.sx-foot a{color:inherit!important;text-decoration:none!important}.sx-foot b{font:700 12px SXUI,system-ui,sans-serif!important;color:var(--red,#743ae8)!important;letter-spacing:0!important}';
 document.head.appendChild(st);
-if(document.getElementById('home')&&!document.querySelector('link[data-sxcore]')){var l=document.createElement('link');l.rel='stylesheet';l.href=base+'core.css?v=1';l.setAttribute('data-sxcore','1');document.head.appendChild(l)}
+if(document.getElementById('home')&&!document.querySelector('link[data-sxcore]')){var l=document.createElement('link');l.rel='stylesheet';l.href=base+'core.css?v=2';l.setAttribute('data-sxcore','1');document.head.appendChild(l)}
 var HM=/Sanx is human and can make mistakes\.?/i,DD=/Designed\s*(&|&amp;)\s*Developed\s+by\s+SANX/i;
 function fix(){var done=document.querySelector('.sx-foot');
  var els=document.querySelectorAll('p,div,small,footer,span');

@@ -162,4 +162,4 @@
 })();
 
 /* SANX core footer on every screen */
-(function(){var s=document.createElement("script");s.src="../../p10/core/core.js?v=1";(document.head||document.documentElement).appendChild(s)})();
+(function(){var s=document.createElement("script");s.src="../../p10/core/core.js?v=2";(document.head||document.documentElement).appendChild(s)})();
