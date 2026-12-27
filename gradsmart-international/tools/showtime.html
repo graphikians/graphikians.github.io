@@ -263,6 +263,7 @@ const moneyRes=()=>{const r=calc();return `<div class="res"><div><small>KUL KHAR
 S.push({k:'idea',t:'EVENT KA IDEA',q:'Kya event hai, kyon abhi, kaun aayega',ic:'bulb',h:()=>`
  <div class="why">${I('clock')}<span><b>Kyon abhi?</b> ${hl(O.why)}</span></div>
  ${sec('users','KISE BULANA HAI')}<div class="msg" style="background:#fff;border-color:var(--ln)">${hl(O.guests)}</div>
+ ${O.take?`${sec('gift','MEHMAAN KO KYA MILEGA')}<div class="who">${O.take.map((f,i)=>`<div class="wh"><div class="k">${i+1}</div><div><b>${e(f[0])}</b><span>${hl(f[1])}</span></div></div>`).join('')}</div>`:''}
  ${sec('target','LAKSHYA (ANDAAZA)')}<div class="goal">${O.goal.map(g=>`<div><b>${e(g[1])}</b><small>${e(g[0])}</small></div>`).join('')}</div>
  ${sec('gift','EVENT SPECIAL OFFER')}<div class="pro"><span class="lb">${e(O.offer[0])}</span><h4>${e(O.offer[1])}</h4><p>${hl(O.offer[2]||'')}</p></div>`});
 /* 2 — tareekh + jagah */
@@ -272,6 +273,10 @@ S.push({k:'kab',t:'TAREEKH AUR JAGAH',q:'3 tareekh options aur 3 jagah — ek ch
  <div class="ass">${I('bulb')} Tareekh se pehle apne area ke tyohaar, exam aur shaadi ke muhurat ek baar dekh lein.</div>`});
 /* 3 — program */
 S.push({k:'program',t:'EVENT KA PROGRAM',q:'Minute-by-minute — shuru se band tak',ic:'list',h:()=>`<div class="tline">${O.program.map(p=>`<div class="tp"><span class="lb">${e(p[0])}</span><b>${e(p[1])}</b><span>${hl(p[2]||'')}</span></div>`).join('')}</div>`});
+/* 3b — wow + premium */
+if(O.wow||O.premium)S.push({k:'wow',t:'WOW MOMENTS · KAM BUDGET',q:'Bade brand jaisa event — chhote kharche mein',ic:'spark',h:()=>`
+ ${O.wow?`${sec('spark','YE PAL SABKO YAAD RAHENGE')}<div class="ev2">${O.wow.map((w,i)=>`<div class="r"><div class="k">WOW<br>${i+1}</div><div><b>${e(w[0])}</b><span>${hl(w[1])}</span>${w[2]?`<br><span class="tg a" style="display:inline-block;margin-top:5px">${e(w[2])}</span>`:''}</div></div>`).join('')}</div>`:''}
+ ${O.premium?`${sec('crown','PREMIUM DIKHNE KE SASTE TAREEKE')}<div class="bad">${O.premium.map(p=>`<div class="bd" style="background:var(--cl);border-color:var(--ln)">${I('crown')}<span><b>${e(p[0])}</b> — ${hl(p[1])}${p[2]?` <b style="color:var(--c)">(${e(p[2])})</b>`:''}</span></div>`).join('')}</div>`:''}`});
 /* 4 — taiyari */
 const ckHTML=()=>{const d=ST.ck||{};const n=O.prep.filter((_,i)=>d[i]).length;return `<div class="lb" style="color:var(--c)">${n} / ${O.prep.length} HO GAYA</div><div class="ckp"><i style="width:${Math.round(100*n/O.prep.length)}%"></i></div><div class="ck">${O.prep.map((p,i)=>`<label class="${d[i]?'on':''}"><input type="checkbox" data-ck="${i}" ${d[i]?'checked':''}><span><small>${e(p[0])}</small>${hl(p[1])}</span></label>`).join('')}</div>`};
 S.push({k:'taiyari',t:'TAIYARI CHECKLIST',q:'Kab kya karna hai — tick karte jao',ic:'check',h:()=>`<div data-ckw>${ckHTML()}</div>`});
