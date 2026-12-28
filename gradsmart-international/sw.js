@@ -9,6 +9,10 @@ self.addEventListener('fetch',e=>{
   const path=u.pathname;
   /* p10net: shared SANX tools (Post Studio, Shubh…) always network first, so new pages never run with old scripts */
   if(/\/p10\//.test(path)){e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open('p10-net').then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||Response.error())));return}
+  // films and music: answer byte ranges from the saved copy (iPhone needs this offline); never store partial answers
+  const rg=r.headers.get('range');
+  if(rg){e.respondWith(caches.match(u.pathname).then(async m=>{if(!m)return fetch(r);const b=await m.arrayBuffer(),x=/bytes=(\d*)-(\d*)/.exec(rg)||[],n=b.byteLength;let s=x[1]?+x[1]:0,t=x[2]?+x[2]:n-1;if(!x[1]&&x[2]){s=n-+x[2];t=n-1}t=Math.min(t,n-1);if(s>t)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+n}});
+   return new Response(b.slice(s,t+1),{status:206,headers:{'Content-Type':m.headers.get('Content-Type')||'application/octet-stream','Content-Range':`bytes ${s}-${t}/${n}`,'Content-Length':t-s+1,'Accept-Ranges':'bytes'}})}));return}
   // app shell + helper: network first (gets updates), cache fallback
   if(r.mode==='navigate'&&(!/\/tools\//.test(path)||/power10|connectors|revenue|darwaze|bazaar|offer|fest|sukoon|games|yaad|shubh|post|poststudio|promo|popup|ask-studio|elevator-studio|referral-studio|thankyou-studio|signature-studio|status-studio|email-studio|business-presentations/.test(path)) || /\/app\/sgx\.js$/.test(path) || /power10|connectors|revenue|darwaze|bazaar|offer|fest|sukoon|games|yaad|promo|\/p10\/faces\//.test(path)){
     e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(SHELL).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('index.html'))));return;
