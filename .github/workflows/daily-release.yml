@@ -8,6 +8,7 @@ on:
     paths:
       - 'p10/vault.enc'
       - 'p10/release.py'
+      - 'p10/livelab/**'
       - 'p10/connectors/**'
       - 'p10/revenue/build.py'
       - 'p10/revenue/template.html'
@@ -43,7 +44,7 @@ jobs:
         run: |
           git config user.name "SANX release bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A '*/power10.json' '*/connectors.json' '*/revenue.json' '*/tools/*.html' '*/connectors/index.html' '*/revenue/index.html' p10/stats.json
+          git add -A p10/livelab/live.json '*/maidan.json' '*/showtime.json' '*/power10.json' '*/connectors.json' '*/revenue.json' '*/tools/*.html' '*/connectors/index.html' '*/revenue/index.html' p10/stats.json
           if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
           git commit -m "Daily release $(TZ=Asia/Kolkata date +%F)"
           git pull --rebase origin main --autostash

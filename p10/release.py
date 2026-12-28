@@ -301,6 +301,22 @@ for app in APPS:
     nxt = start + datetime.timedelta(days=step * k)
     dump({'client': M.get('company', ''), 'owner': M.get('name', ''), 'launch': start.isoformat(), 'total': F.get('total') or len(F.get('items', [])),
           'next': nxt.isoformat(), 'items': opened, 'released': TODAY.isoformat()}, out_f)
+# SANX Live Lab — top card in every client app. Sessions come from the vault (scheduled in Command Center);
+# the Zoom link is published only on the session day, sessions that are over are dropped.
+_ll = os.path.join(SRC, 'livelab')
+if os.path.isdir(_ll):
+    _S = json.load(open(os.path.join(_ll, 'sessions.json'), encoding='utf-8')) if os.path.exists(os.path.join(_ll, 'sessions.json')) else {}
+    _T = json.load(open(os.path.join(_ll, 'topics.json'), encoding='utf-8')) if os.path.exists(os.path.join(_ll, 'topics.json')) else []
+    _P = json.load(open(os.path.join(HERE, 'promo', 'promo.json'), encoding='utf-8')) if os.path.exists(os.path.join(HERE, 'promo', 'promo.json')) else {}
+    _out = []
+    for s in sorted(_S.get('sessions', []), key=lambda s: (s.get('date', ''), s.get('time', ''))):
+        if not s.get('date') or d0(s['date']) < TODAY: continue
+        s = dict(s)
+        if d0(s['date']) != TODAY: s.pop('zoom', None)
+        _out.append(s)
+    dump({'on': _S.get('on', True), 'wa': '919824503600', 'upi': 'graphikians@okicici', 'payee': 'Graphikians', 'hide': ['credit-aims'],
+          'who': {'classic-curves': 'Vibhuti (The Classic Curves)', **_P.get('who', {})}, 'topics': [{'n': t['n'], 't': t['t'], 'g': t.get('g', '')} for t in _T], 'sessions': _out,
+          'released': TODAY.isoformat()}, os.path.join(HERE, 'livelab', 'live.json'))
 # Power 10 pages from the one design file (after power10.json is written, so new apps get their page the same day)
 subprocess.run([sys.executable, os.path.join(HERE, 'power10', 'build.py')], check=True, env=env)
 print('released for', TODAY.isoformat())
