@@ -64,16 +64,6 @@
  },
  "launches": [
   {
-   "id": "l-yaad",
-   "key": "yaad",
-   "icon": "sun",
-   "title": "SANX YAAD",
-   "text": "Din ke kaam likho, time do. Time pe alarm ki awaaz aur bada pop-up aapko yaad dilayega. Ghanti wale icon mein.",
-   "btn": "PEHLA KAAM LIKHO",
-   "from": "2026-12-22",
-   "to": "2027-01-12"
-  },
-  {
    "id": "l-fest",
    "key": "fest",
    "icon": "gift",
@@ -81,26 +71,6 @@
    "text": "Har tyohaar ka personal campaign, sirf {biz} ke liye taiyaar. Offer, WhatsApp messages aur poora plan ek jagah.",
    "btn": "CAMPAIGN DEKHO",
    "from": "2026-12-20",
-   "to": "2027-01-10"
-  },
-  {
-   "id": "l-sukoon",
-   "key": "sukoon",
-   "icon": "leaf",
-   "title": "SANX SUKOON",
-   "text": "Business ka tension 2–4 minute mein kam. 10 science-backed exercises, settings ke paas wale patte ke icon mein.",
-   "btn": "SUKOON KHOLO",
-   "from": "2026-12-21",
-   "to": "2027-01-10"
-  },
-  {
-   "id": "l-games",
-   "key": "games",
-   "icon": "flag",
-   "title": "SANX BREAK GAMES",
-   "text": "Kaam ke beech chhota break: premium Green Putt, har ghante 10 minute. Gamepad icon mein.",
-   "btn": "KHELO",
-   "from": "2026-12-22",
    "to": "2027-01-10"
   }
  ],
