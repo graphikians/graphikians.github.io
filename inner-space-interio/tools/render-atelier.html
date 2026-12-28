@@ -105,6 +105,7 @@ button{cursor:pointer;border:0;background:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1.5px solid var(--line);background:#fff;padding:9px 13px;font:600 13px/1.1 Manrope;min-height:40px;transition:all .18s}
 .chip:hover{border-color:var(--ink)}
+.sdna{}#sdna{margin-top:14px;border:1.5px solid var(--line);background:#fff;padding:14px 16px}#sdna .dh{display:flex;align-items:center;gap:8px;margin-bottom:10px}#sdna .dh i{width:22px;height:22px;display:inline-block;border:1px solid var(--line)}#sdna .dh b{font:800 15px Sora;margin-left:4px}#sdna .dh span{font:600 11px Manrope;letter-spacing:.08em;text-transform:uppercase;color:var(--mid);margin-left:auto}#sdna dl{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;margin:0;font:500 13px/1.45 Manrope}#sdna dt{font:800 11px/1.9 Manrope;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}#sdna dd{margin:0}
 .chip.on{background:var(--ink);border-color:var(--ink);color:var(--s3)}
 .sw{display:inline-flex;width:14px;height:14px;margin-right:7px;vertical-align:-2px;border:1px solid rgba(0,0,0,.15)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -173,7 +174,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--ink);outline:none}
 
    <div class="card" id="c-look"><h3><em>03</em>Look &amp; feel</h3>
     <div class="preset"><button id="sig">★ Paresh Signature Look</button><button id="rst">Reset</button></div>
-    <span class="lbl" style="margin-top:16px">Style</span><div class="chips" id="styles"></div>
+    <span class="lbl" style="margin-top:16px">Style</span><div class="chips" id="styles"></div><div id="sdna"></div>
     <span class="lbl">Colour palette</span><div class="chips" id="pals"></div>
     <span class="lbl">Materials <small style="letter-spacing:0;text-transform:none">(multiple)</small></span><div class="chips" id="mats"></div>
     <span class="lbl">Ceiling &amp; lights <small style="letter-spacing:0;text-transform:none">(multiple)</small></span><div class="chips" id="lights"></div>
@@ -614,17 +615,86 @@ const ESS={
  'Gym & fitness studio':'equipment zones, mirror wall, rubber flooring',
  'Community hall':'flexible seating, stage, decorative ceiling'};
 const STYLES={
+ 'Modern':'modern — clean straight lines, flat handle-less surfaces, neutral palette with one bold accent, sleek metal and glass',
+ 'Contemporary':'contemporary — current trend-led design, soft curves, mixed textures, neutral base with statement lighting',
+ 'Minimalist':'minimalist — only essential furniture, hidden storage, monochrome palette, open uncluttered space',
+ 'Mid-Century Modern':'mid-century modern — 1950s–60s look, tapered wooden legs, teak and walnut, organic curves, warm retro accents, iconic lounge chairs',
+ 'Postmodern':'postmodern — playful bold shapes, arches and geometric forms, colour blocking, sculptural statement furniture',
+ 'Scandinavian':'Scandinavian — bright whites, pale wood, cosy textiles, functional design',
+ 'Japandi':'Japandi — light woods, low furniture, linen textures, organic shapes, serene simplicity',
+ 'Wabi-Sabi':'wabi-sabi — lime plaster walls, raw textures, handmade ceramics, soft imperfect forms, earthy calm palette',
+ 'Organic Modern':'organic modern — natural wood and stone, rounded furniture, boucle and linen, warm neutrals, plants',
+ 'Biophilic':'biophilic — indoor plants and green walls, natural light, wood and stone, water or garden views, nature-inspired textures',
+ 'Traditional':'traditional — classic wooden furniture, rich fabrics, symmetrical layout, warm colours, detailed carvings',
+ 'Neoclassical':'neoclassical — wall mouldings, columns, symmetry, elegant chandelier, marble and refined detailing',
+ 'French Country':'French country — soft cream and blue tones, distressed painted wood, toile and linen fabrics, rustic beams, vintage charm',
+ 'Victorian':'Victorian — ornate carved furniture, dark rich woods, velvet and damask, patterned wallpaper, crystal chandeliers',
+ 'Bohemian':'bohemian — layered rugs and textiles, rattan and macramé, many plants, global patterns, relaxed eclectic colours',
+ 'Eclectic':'eclectic — curated mix of styles and eras, bold art, contrasting textures, balanced colour story',
  'Modern Luxury':'modern luxury — clean lines, layered rich materials, warm concealed lighting, refined metal accents',
  'Quiet Luxury':'quiet luxury — muted tones, soft curves, tactile natural materials, no clutter',
  'Contemporary Minimal':'contemporary minimal — handle-less surfaces, calm neutral palette, generous negative space',
- 'Japandi':'Japandi — light woods, low furniture, linen textures, organic shapes, serene simplicity',
- 'Neo-Classical':'neo-classical — wall mouldings, symmetry, elegant chandelier, refined detailing',
  'Indian Contemporary':'Indian contemporary — jali patterns, brass details, handcrafted textures in a modern layout',
  'Industrial Chic':'industrial chic — exposed textures, black metal, concrete finishes, warm wood',
- 'Scandinavian':'Scandinavian — bright whites, pale wood, cosy textiles, functional design',
  'Art Deco Glam':'Art Deco glam — geometric patterns, fluted details, velvet, polished brass',
  'Tropical Resort':'tropical resort — natural wood, cane and rattan, greenery, breezy linen',
- 'Earthy Wabi-sabi':'earthy wabi-sabi — lime plaster walls, raw textures, handmade ceramics, soft imperfect forms'};
+ 'Transitional':'transitional — balance of classic and modern, simple mouldings, neutral palette, comfortable elegant furniture',
+ 'Coastal':'coastal — airy whites and sea blues, light wood, linen and jute, breezy beach-house feel',
+ 'Mediterranean':'Mediterranean — arches, textured white plaster, terracotta floors, wrought iron, blue and earthy accents',
+ 'Modern Farmhouse':'modern farmhouse — white shiplap walls, exposed wooden beams, black metal fixtures, cosy rustic comfort',
+ 'Rustic':'rustic — rough-hewn wood, exposed stone, natural fabrics, warm earthy cabin feel',
+ 'Hollywood Regency':'Hollywood Regency — high-gloss lacquer, mirrored surfaces, bold contrasts, velvet, gold accents, glamorous drama',
+ 'Moroccan':'Moroccan — arched doorways, zellige tiles, carved wood, lanterns, rich jewel-tone textiles',
+ 'British Colonial':'British colonial — dark wood and cane furniture, white walls, ceiling fans, palms, heritage travel accents',
+ 'Maximalist':'maximalist — bold colours and patterns, layered art and collections, rich textures, more-is-more drama',
+ 'Art Nouveau':'Art Nouveau — flowing organic lines, floral motifs, curved woodwork, stained glass, elegant metalwork',
+ 'Royal Rajasthani':'royal Rajasthani — palace-style arches, mirror and thikri work, carved wood, rich jewel colours, brass and block prints',
+ 'Mughal Heritage':'Mughal heritage — pointed arches, inlay marble work, jali screens, symmetry, rich silks and brass lanterns',
+ 'Kerala Traditional':'Kerala traditional — sloping wooden ceilings, teak and rosewood, red oxide floors, brass lamps, courtyard feel',
+ 'Futuristic':'futuristic — sleek curved forms, glossy white surfaces, integrated LED lighting, high-tech minimal look'};
+// STYLE DNA — f: signature furniture, m: materials, c: palette words, h: 2 swatches, l: lighting, x: decor accents, n: must NOT include
+const DNA={
+'Modern':{f:'low-profile sofa with clean straight arms, sleek handle-less storage, slim-leg tables, flat-panel media wall',m:'matt lacquer, large-format porcelain tiles, smoked glass, brushed steel',c:'white, warm grey and charcoal with one deep accent colour',h:['#e9e7e3','#3c3f44'],l:'recessed downlights, linear LED profiles, one sculptural pendant',x:'one large abstract artwork, minimal decor',n:'ornate carvings, heavy mouldings, busy patterns, antique furniture'},
+'Contemporary':{f:'curved sofa, rounded accent chairs, mixed-material tables, statement floor lamp',m:'textured plaster, natural stone, matte black metal, wood veneer, soft fabrics',c:'soft neutrals — greige, ivory, taupe — with charcoal contrast',h:['#d9d2c8','#45423f'],l:'sculptural statement pendant, cove lighting, layered warm lamps',x:'large art, organic vases, textured cushions, area rug',n:'dated traditional pieces, heavy ornament, clutter'},
+'Minimalist':{f:'only essential furniture with simple geometric forms, floor-to-ceiling flush storage, platform bed or low sofa',m:'white matt surfaces, pale wood, micro-cement, plain fabrics',c:'monochrome — white, off-white, light grey, one natural wood tone',h:['#f2f1ee','#c9c3b8'],l:'hidden indirect lighting, flush downlights, maximum natural light',x:'almost no decor — one plant or one object at most',n:'clutter, many decor items, patterns, visible handles, heavy curtains'},
+'Mid-Century Modern':{f:'tapered wooden legs, iconic lounge chair with ottoman, low teak credenza, sputnik or globe pendant, tufted sofa',m:'teak and walnut wood, moulded plywood, leather, wool fabrics, terrazzo',c:'warm walnut and teak with olive green, burnt orange and teal accents',h:['#8a5a3b','#3f6b64'],l:'globe and cone pendants, arc floor lamp, warm table lamps',x:'geometric patterns, sunburst mirror, abstract retro art, indoor plants',n:'heavy carved furniture, glossy modern lacquer, ornate gold details'},
+'Postmodern':{f:'sculptural statement furniture, arched shelving, chunky geometric tables, curvy sofa',m:'terrazzo, coloured lacquer, glass blocks, chrome, laminate in colour blocks',c:'bold colour blocking — terracotta, cobalt blue, pink-beige, black and white',h:['#c46a4a','#2f4f9e'],l:'playful geometric lamps, neon-style coloured strip accents, globe lights',x:'arches, columns as decor, bold graphic art, checkerboard elements',n:'dull beige-only scheme, rustic wood, traditional carvings'},
+'Scandinavian':{f:'light wood furniture with simple forms, cosy fabric sofa, wishbone chairs, open shelving',m:'pale oak and ash wood, white walls, wool, linen, sheepskin',c:'bright white, pale wood, soft grey with muted blue or sage',h:['#f4f2ee','#cdb48f'],l:'large windows, paper or white pendant lamps, warm candle-like lamps',x:'knitted throws, plants, simple framed prints, woven baskets',n:'dark heavy woods, gold glam, ornate details, dark walls'},
+'Japandi':{f:'low wooden furniture, platform bed, slatted wood panels, simple dining table with bench',m:'light and dark wood, rice paper, bamboo, linen, stone, matte ceramics',c:'warm beige, oat, charcoal and natural wood',h:['#d8ccb8','#3e3a35'],l:'paper lanterns, soft indirect lighting, diffused natural light',x:'ikebana, bonsai, ceramic pottery, minimal art',n:'glossy surfaces, bright colours, clutter, ornate details'},
+'Wabi-Sabi':{f:'organic irregular furniture, chunky raw wood tables, low linen sofa, stone benches',m:'lime plaster and clay walls, raw wood, rough stone, aged metal, handmade ceramics, linen',c:'earthy — clay, sand, stone grey, muted brown',h:['#cfc3b0','#7d6e5d'],l:'soft warm low lighting, natural daylight, handmade pendant lamps',x:'dried branches, handmade pottery, aged objects, imperfect textures',n:'glossy finishes, perfect symmetry, shiny metals, bright colours'},
+'Organic Modern':{f:'rounded boucle sofa, curved chairs, live-edge or stone tables, sculptural wooden pieces',m:'natural oak, travertine and limestone, boucle, linen, jute, clay plaster',c:'warm neutrals — cream, sand, mushroom, warm wood',h:['#e8dfd2','#a88b6a'],l:'warm diffused lighting, rattan or paper pendants, natural daylight',x:'large plants, stone objects, woven textures, neutral art',n:'cold chrome, harsh colours, ornate gold, clutter'},
+'Biophilic':{f:'natural wood furniture, built-in planters, window seat facing greenery, organic forms',m:'wood, stone, moss or green wall, rattan, cotton, natural fibres, water feature',c:'leaf greens, earthy browns, sky blue and natural wood',h:['#5f7f5a','#b99a73'],l:'maximum daylight, skylight feel, warm dimmable lighting',x:'many indoor plants, vertical garden, hanging plants, nature views',n:'artificial plastic look, cold sterile surfaces, few or fake plants'},
+'Traditional':{f:'classic wooden sofa set with carved details, rolled-arm seating, wingback chairs, wooden cabinets',m:'rich hardwood, damask and velvet fabrics, marble, brass hardware',c:'warm deep tones — burgundy, deep green, cream and dark wood',h:['#6e2f2f','#e7dcc6'],l:'classic chandelier, wall sconces, table lamps with fabric shades',x:'framed paintings, symmetric decor, patterned rugs, drapes with tie-backs',n:'ultra-modern minimal furniture, industrial metal, neon'},
+'Neoclassical':{f:'symmetric elegant furniture, straight tapered legs, Greek-key details, upholstered chairs',m:'white and grey marble, wall mouldings and panelling, columns, gilded accents, silk',c:'ivory, soft grey, pale blue with gold accents',h:['#eeeae3','#b6965c'],l:'crystal chandelier, symmetric wall sconces',x:'classical busts or urns, framed mirrors, symmetric arrangement',n:'rustic rough wood, bohemian clutter, industrial elements'},
+'French Country':{f:'distressed painted furniture, curved cabriole legs, farmhouse dining table, slipcovered sofa',m:'whitewashed wood, exposed beams, stone, toile and linen fabrics, wrought iron',c:'soft cream, French blue, lavender-grey and faded wood',h:['#ece6da','#7d93ad'],l:'wrought-iron or candle-style chandelier, lantern lights',x:'fresh flowers, rooster or floral motifs, vintage pottery, gingham',n:'glossy modern surfaces, chrome, stark minimalism'},
+'Victorian':{f:'ornate carved furniture, tufted chesterfield, claw-foot tables, four-poster bed',m:'dark mahogany and walnut, velvet, damask, patterned wallpaper, marble fireplace',c:'deep jewel tones — burgundy, emerald, plum, gold',h:['#5a1f2b','#a8874f'],l:'crystal chandeliers, gas-lamp style sconces, fringed table lamps',x:'gilded mirrors, framed portraits, heavy drapes, patterned rugs',n:'minimal modern furniture, plain white walls, industrial metal'},
+'Bohemian':{f:'low floor seating, rattan chairs, vintage mix-and-match furniture, daybed with cushions',m:'rattan, macramé, kilim and layered rugs, natural wood, patterned textiles',c:'warm terracotta, rust, deep teal, earthy brown, cream',h:['#b5643f','#2e5e5a'],l:'woven and moroccan lanterns, string lights, warm lamps',x:'many plants, layered cushions, wall hangings, global patterns',n:'strict minimalism, cold grey palette, matching furniture sets'},
+'Eclectic':{f:'curated mix of furniture from different eras, statement vintage piece with modern sofa',m:'mixed woods, velvet, metal, marble, patterned tiles',c:'bold but balanced — one strong colour repeated across the room',h:['#2f4858','#c27c5a'],l:'statement mismatched lighting, sculptural lamps',x:'gallery wall, collected objects, mixed patterns with a common colour thread',n:'everything matching, boring monotone look, chaos without a colour thread'},
+'Modern Luxury':{f:'tailored sofa, marble-top tables, panelled feature wall, statement bed back',m:'Italian marble, fluted panels, walnut veneer, bronze and champagne metal, velvet',c:'warm greige, walnut and champagne bronze',h:['#cfc6bb','#6b4b36'],l:'concealed cove lighting, profile lights, designer chandelier',x:'large art, metal sculptures, premium accessories',n:'cheap glossy laminates, clutter, rustic rough finishes'},
+'Quiet Luxury':{f:'soft curved upholstered furniture, bespoke joinery, low-key premium pieces',m:'limestone, oak, cashmere-like fabrics, suede, brushed metal',c:'muted ivory, taupe, stone and soft caramel',h:['#e3dbd0','#9b8773'],l:'soft warm indirect lighting, minimal fixtures',x:'very few high-quality objects, books, neutral art',n:'logos, shiny gold overload, bright colours, clutter'},
+'Contemporary Minimal':{f:'handle-less units, slim furniture, floating vanity and TV unit',m:'matt laminates, quartz, micro-cement, glass',c:'calm neutrals — white, grey, beige',h:['#ecebe7','#9d978e'],l:'linear profile lights, hidden cove lighting',x:'one art piece, one plant',n:'ornate details, heavy patterns, clutter'},
+'Indian Contemporary':{f:'modern seating with Indian craft details, carved wood console, jhula or diwan',m:'jali panels, brass inlay, teak and sheesham wood, handloom fabrics, kota or marble stone',c:'warm wood, ivory, brass with indigo or deep red accents',h:['#7a4b2e','#b08d57'],l:'brass pendants, jali-pattern lamps, warm cove lighting',x:'Indian art, brass urli, handcrafted textiles, pichwai art',n:'western farmhouse look, cold chrome, kitsch'},
+'Industrial Chic':{f:'leather sofa, metal-frame furniture, reclaimed wood tables, open metal shelving',m:'exposed brick, concrete, black metal, reclaimed wood, leather',c:'charcoal, rust brown, grey and warm wood',h:['#3b3b3b','#8a5a3c'],l:'Edison bulbs, metal cage pendants, track lights',x:'exposed pipes, vintage signs without text, metal accents',n:'ornate classical decor, pastel colours, glossy lacquer'},
+'Art Deco Glam':{f:'curved velvet sofa, fluted cabinets, geometric mirrors, lacquered tables',m:'velvet, polished brass, black and white marble, lacquer, fluted glass',c:'emerald or navy with black, ivory and gold',h:['#1f4b43','#b8964f'],l:'geometric chandelier, fan-shaped sconces',x:'sunburst and chevron patterns, mirrored accents',n:'rustic wood, boho textiles, plain minimalism'},
+'Tropical Resort':{f:'cane and rattan furniture, low lounge seating, teak daybed',m:'teak, cane, rattan, linen, natural stone, terrazzo',c:'natural cane, leaf green, sand and white',h:['#c8a46e','#5e7a52'],l:'woven pendant lights, warm daylight',x:'palms and large-leaf plants, natural textures',n:'heavy dark velvet, ornate gold, cold chrome'},
+'Transitional':{f:'classic silhouettes with clean modern lines, track-arm sofa, simple wainscoting',m:'wood, linen, marble, brushed nickel, simple mouldings',c:'greige, soft white, taupe and charcoal',h:['#d6d0c6','#56524c'],l:'simple modern chandelier, sconces, lamps',x:'balanced decor, neutral art, textured rugs',n:'heavy ornament, bold colour blocking, extreme minimalism'},
+'Coastal':{f:'slipcovered white sofa, light wood and rattan furniture, open shelving',m:'whitewashed wood, linen, jute, cotton, light stone',c:'white, sea blue, sand and driftwood',h:['#eef1f2','#5f86a3'],l:'airy daylight, rope or glass pendants',x:'shells, driftwood decor, striped textiles, light curtains',n:'dark heavy woods, red-black glam, clutter'},
+'Mediterranean':{f:'rustic wood furniture, built-in plaster seating, arched niches, wrought-iron details',m:'textured white plaster, terracotta tiles, wrought iron, patterned cement tiles, wood beams',c:'white, terracotta, olive and Mediterranean blue',h:['#f0ebe2','#b8673f'],l:'wrought-iron lanterns, warm sunny daylight',x:'arches, ceramic pots, olive trees, patterned tiles',n:'cold chrome, glossy lacquer, ultra-minimal look'},
+'Modern Farmhouse':{f:'farmhouse dining table, slipcovered sofa, open shelves, barn-style sliding door',m:'white shiplap, exposed wood beams, black metal, reclaimed wood',c:'white, warm wood and black accents',h:['#f1efe9','#2e2e2e'],l:'black metal pendants, lantern lights',x:'woven baskets, greenery, vintage-inspired decor',n:'glam gold, ornate classical details, neon'},
+'Rustic':{f:'chunky solid wood furniture, leather armchairs, log or timber tables',m:'rough-hewn wood, exposed stone, wrought iron, wool and leather',c:'warm browns, stone grey and cream',h:['#7a5c43','#b9b0a4'],l:'warm lantern lights, wrought-iron chandelier',x:'woven throws, natural textures, firewood niche',n:'glossy modern surfaces, chrome, neon'},
+'Hollywood Regency':{f:'tufted velvet sofa, mirrored furniture, lacquered cabinets, statement headboard',m:'high-gloss lacquer, mirror, velvet, polished brass, marble',c:'black and white with emerald accents and gold',h:['#151515','#c2a061'],l:'crystal chandeliers, glamorous sconces',x:'bold patterned wallpaper, mirrors, glam accessories',n:'rustic wood, muted earthy minimalism'},
+'Moroccan':{f:'low floor seating with cushions, carved wooden tables, arched cabinets',m:'zellige tiles, carved wood, tadelakt plaster, brass, rich textiles',c:'deep blue, terracotta, emerald and brass',h:['#1f4e79','#b8673f'],l:'pierced brass lanterns casting patterned light',x:'arches, kilim rugs, poufs, mosaic patterns',n:'cold minimalism, plain grey surfaces'},
+'British Colonial':{f:'dark wood and cane furniture, planter chairs, four-poster bed, campaign chests',m:'dark teak and mahogany, cane, white walls, linen',c:'white, dark wood, khaki and green',h:['#ece8df','#4a3426'],l:'ceiling fans, brass lamps, warm daylight',x:'palms, botanical prints, travel trunks, maps',n:'neon colours, glossy lacquer, plastic furniture'},
+'Maximalist':{f:'statement upholstered furniture in bold fabrics, collected vintage pieces',m:'velvet, patterned wallpaper, lacquer, brass, mixed prints',c:'rich bold colours — emerald, sapphire, burgundy, gold',h:['#1e5245','#7a2236'],l:'statement chandeliers, many layered lamps',x:'gallery walls, collections, layered patterns and books',n:'empty walls, plain beige-only scheme'},
+'Art Nouveau':{f:'curved organic furniture, whiplash-line carvings, elegant upholstered chairs',m:'curved wood, stained glass, wrought iron, mosaic, ceramics',c:'sage green, ivory, amber-brown and soft gold',h:['#7f9171','#a8874f'],l:'Tiffany-style stained-glass lamps, floral sconces',x:'floral and vine motifs, flowing lines, decorative tiles',n:'hard geometric minimalism, industrial metal'},
+'Royal Rajasthani':{f:'carved wooden thrones and diwans, low majlis seating, jharokha-style mirrors',m:'mirror and thikri work, carved wood, marble, block-printed fabrics, brass',c:'royal red, deep blue, ivory and gold',h:['#8b1e2d','#c09a52'],l:'brass lanterns and jharokha lights, ornate chandeliers',x:'jharokha arches, miniature paintings, bolsters, handcrafted rugs',n:'western farmhouse, industrial, plain minimal'},
+'Mughal Heritage':{f:'carved wooden seating, low takht, arched cabinets, inlaid tables',m:'white marble with pietra dura inlay, jali screens, silk, brass',c:'ivory marble, deep green, maroon and gold',h:['#efe9de','#1f4f3a'],l:'brass lanterns, soft symmetric lighting',x:'pointed arches, floral inlay patterns, symmetry, carpets',n:'modern industrial, neon, plastic'},
+'Kerala Traditional':{f:'teak and rosewood furniture, easy chairs, carved wooden swings',m:'teak and rosewood, red oxide floor, laterite stone, sloping wooden ceiling, brass',c:'deep wood brown, red oxide and white',h:['#5a3420','#9a3b2a'],l:'brass nilavilakku lamps, warm natural light from courtyard',x:'nadumuttam courtyard feel, brass urli, mural art',n:'glossy modern lacquer, glass-heavy design, chrome'},
+'Futuristic':{f:'sleek curved furniture, built-in seating pods, seamless surfaces',m:'glossy white solid surface, glass, chrome, corian, LED-integrated panels',c:'white, silver and cool grey with soft blue light',h:['#f3f4f6','#7f8a99'],l:'integrated LED strips, glowing ceiling panels, ambient cool-white lighting',x:'minimal tech accents, sculptural forms',n:'rustic wood, traditional carvings, vintage decor'}
+};
+const PAUTO='✦ Style ka apna palette';
+
+const OLDSTY={'Neo-Classical':'Neoclassical','Earthy Wabi-sabi':'Wabi-Sabi'};
 const PALS={
  'Warm greige & walnut':['#cfc6bb','#6b4b36'],'Ivory & light oak':['#f1ece2','#c9a97c'],'Charcoal & brass':['#3b3d40','#b08d57'],
  'Sage & natural oak':['#a3b09a','#c8a77e'],'Terracotta & cream':['#c0714f','#efe5d6'],'Navy & champagne':['#23324a','#d4bf95'],
@@ -632,7 +702,7 @@ const PALS={
 const MATS=['Fluted wall panels','Italian marble flooring','Statuario marble feature wall','Walnut wood veneer','Light oak veneer','Matt PU lacquer shutters','Upholstered fabric wall panels','Bronze tinted mirror','Brushed brass trims','Black metal profiles','Microcement / lime plaster texture','Textured wallpaper','Cane & rattan','Quartz countertops','Back-painted glass','Stone cladding','Herringbone wooden flooring','Large-format vitrified tiles'];
 const LIGHTS=['Cove lighting in false ceiling','Linear profile lights','Magnetic track spotlights','Statement chandelier','Pendant lights','Wall sconces & washers','Backlit panels & niches','Gypsum false ceiling with layers'];
 const CAMS={'Wide eye-level':'wide-angle eye-level view at about 1.4 m height, 24 mm lens, whole room visible','From the entrance':'view from the entrance door looking into the room, 20–24 mm, eye level','Main feature wall':'one-point symmetrical view straight at the main feature wall (bed wall / TV wall / counter), 24 mm','Opposite corner':'two-point perspective from the corner opposite the main feature, showing two walls and depth','Window side':'view from the window side looking back into the room, natural backlight from behind the camera','Seating / bed view':'view from the seating or bed position looking at the opposite wall','Detail close-up':'close-up detail shot of the key feature and materials, 50 mm, shallow depth of field','Top isometric':'high-angle isometric cut-away view from above showing the full layout','Night version':'same main view at night with all interior lights on'};
-const TIMES={'Bright daylight':'bright natural daylight through the windows, soft fill, balanced exposure','Golden hour':'warm golden-hour sunlight with long soft shadows','Warm evening':'evening mood with all interior lights on, warm 3000K glow, cove and profile lights visible','Night luxe':'night scene, dark outside the windows, dramatic layered artificial lighting'};
+const TIMES={'Bright daylight':'bright natural daylight through the windows, soft fill, balanced exposure','Golden hour':'warm golden-hour sunlight with long soft shadows','Warm evening':'evening mood with all interior lights on, warm 3000K glow, all designed lights visible','Night luxe':'night scene, dark outside the windows, dramatic layered artificial lighting'};
 const MOVES={'Slow dolly in':'a slow, smooth dolly forward into the room','Pan left → right':'a slow cinematic pan from left to right','Orbit':'a gentle partial orbit around the centre of the room','Crane up':'a slow rising crane move revealing the space'};
 const OPT={
  'Flooring':['Italian marble — white with subtle grey veins','Statuario marble — white with bold grey veins','Beige marble — warm premium look','Grey marble — luxury contemporary','Travertine — natural beige stone','Large-format porcelain tiles 4×4 ft, matte','Wooden flooring — natural oak planks','Herringbone wooden flooring','Wood-look vinyl planks','Terrazzo tiles','Kota stone, polished','Matt grey concrete-look tiles','Checkerboard marble — black & white','Wall-to-wall textured carpet'],
@@ -662,7 +732,7 @@ const VASTU={
 const SIG={style:'Modern Luxury',pal:'Warm greige & walnut',mats:['Fluted wall panels','Italian marble flooring','Walnut wood veneer','Bronze tinted mirror','Upholstered fabric wall panels'],lights:['Cove lighting in false ceiling','Linear profile lights','Pendant lights','Backlit panels & niches'],time:'Warm evening'};
 
 const DEF={targets:['Master bedroom','Living room'],carry:[...CARRY],useLast:true,lastChange:[],srcRoom:'Modular kitchen',els:['Flooring'],chg:{},borrow:[...BORROW],prodW:'Replace the existing similar item',wheres:['Wardrobe shutters'],mode:'site',seg:'Residential',room:'Living room',style:'Modern Luxury',pal:'Warm greige & walnut',mats:[...SIG.mats],lights:[...SIG.lights],cam:'Wide eye-level',camsMulti:['Wide eye-level','From the entrance','Main feature wall','Opposite corner','Detail close-up'],time:'Warm evening',move:'Slow dolly in',el:'Wall colour / finish',where:'Wardrobe shutters',eng:'Gemini (Nano Banana Pro)'};
-const S=Object.assign({},DEF,store.get('state2',{}));
+const S=Object.assign({},DEF,store.get('state2',{}));if(OLDSTY[S.style])S.style=OLDSTY[S.style];if(!STYLES[S.style])S.style='Modern Luxury';
 if(!MODES.some(m=>m.id===S.mode))S.mode='site';if(!Array.isArray(S.els))S.els=['Flooring'];S.els=S.els.filter(e=>ELS.includes(e));if(!S.chg)S.chg={};if(!Array.isArray(S.targets))S.targets=['Master bedroom'];if(!Array.isArray(S.carry))S.carry=[...CARRY];if(!Array.isArray(S.lastChange))S.lastChange=[];if(!Array.isArray(S.wheres))S.wheres=[S.where||'Wardrobe shutters'];
 let QI=0;
 
@@ -671,7 +741,10 @@ const chipRow=(el,list,key,multi,render)=>{
  $(el).onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const v=b.dataset.v;
   if(multi){S[key]=S[key].includes(v)?S[key].filter(x=>x!==v):[...S[key],v]}else S[key]=v;
   if(key==='seg'){S.room=SEG[v].r[0];drawRooms()}
+  if(key==='style'){S.pal=PAUTO;S.mats=[];S.lights=[];drawPals();chipRow('mats',MATS,'mats',true);chipRow('lights',LIGHTS,'lights',true);toast(v+' ka palette, materials, lights auto set')}
   QI=0;chipRow(el,list,key,multi,render);if(key==='els')drawChg();upd()}};
+const drawPals=()=>{chipRow('pals',[PAUTO,...Object.keys(PALS)],'pal',false,v=>{const c=v===PAUTO?DNA[S.style].h:PALS[v];return `<i class="sw" style="background:linear-gradient(90deg,${c[0]} 50%,${c[1]} 50%)"></i>${esc(v)}`});drawDna()};
+const drawDna=()=>{const d=DNA[S.style];if(!d||!$('sdna'))return;$('sdna').innerHTML=`<div class="dh"><i style="background:${d.h[0]}"></i><i style="background:${d.h[1]}"></i><b>${esc(S.style)}</b><span>Style DNA — prompt mein apne aap jaata hai</span></div><dl><dt>Furniture</dt><dd>${esc(d.f)}</dd><dt>Materials</dt><dd>${esc(d.m)}</dd><dt>Colours</dt><dd>${esc(d.c)}</dd><dt>Lighting</dt><dd>${esc(d.l)}</dd><dt>Décor</dt><dd>${esc(d.x)}</dd><dt>Nahi aayega</dt><dd>${esc(d.n)}</dd></dl>`};
 const drawRooms=()=>chipRow('rooms',SEG[S.seg].r,'room');
 function drawChg(){$('chgBox').innerHTML=S.els.length?S.els.map((el,i)=>{const c=S.chg[el]||{};return `<div class="cbx"><b><i>${i+1}</i>${esc(el)}</b>${OPT[el].length?`<div class="chips sm" data-el="${esc(el)}">${OPT[el].map(o=>`<button class="chip${c.opt===o?' on':''}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`:''}<input type="text" data-cu="${esc(el)}" value="${esc(c.custom||'')}" placeholder="${OPT[el].length?'Ya apna likho (Hinglish chalega)':'Kya badalna hai — likho (Hinglish chalega)'}"></div>`}).join(''):'<p class="tip" style="color:var(--mid)">Upar se jo-jo badalna hai tick karo.</p>'}
 $('chgBox').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;const el=b.closest('[data-el]').dataset.el;const c=S.chg[el]||(S.chg[el]={});c.opt=c.opt===b.dataset.o?'':b.dataset.o;drawChg();upd()});
@@ -680,7 +753,7 @@ const drawAll=()=>{
  $('modes').innerHTML=MODES.map(m=>`<button class="mode${S.mode===m.id?' on':''}" data-m="${m.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${I[m.i]}</svg><b>${m.t}</b><span>${m.d}</span></button>`).join('');
  chipRow('segs',Object.keys(SEG),'seg');drawRooms();
  chipRow('styles',Object.keys(STYLES),'style');
- chipRow('pals',Object.keys(PALS),'pal',false,v=>`<i class="sw" style="background:linear-gradient(90deg,${PALS[v][0]} 50%,${PALS[v][1]} 50%)"></i>${esc(v)}`);
+ drawPals();
  chipRow('mats',MATS,'mats',true);chipRow('lights',LIGHTS,'lights',true);
  if(S.mode==='views')chipRow('cams',Object.keys(CAMS),'camsMulti',true);else chipRow('cams',Object.keys(CAMS),'cam');
  chipRow('times',Object.keys(TIMES),'time');chipRow('moves',Object.keys(MOVES),'move');
@@ -703,18 +776,21 @@ function build(){
  const ess=ESS[room]?`Key elements: ${ESS[room]}.`:'';
  const size=$('size').value.trim()?`Approximate size: ${$('size').value.trim()}.`:'';
  const brief=$('brief').value.trim()?`Client requirements (may be written in Hinglish — follow them): "${$('brief').value.trim()}".`:'';
- const mats=S.mats.length?S.mats.join(', '):'materials that suit the style';
- const lights=S.lights.length?S.lights.join(', '):'well-designed layered lighting';
+ const D=DNA[S.style]||{f:'',m:'materials that suit the style',c:'',l:'well-designed layered lighting',x:'',n:''};
+ const mats=S.mats.length?S.mats.join(', ')+` (blend them into the ${S.style} style)`:D.m;
+ const lights=S.lights.length?S.lights.join(', '):D.l;
+ const palTxt=S.pal===PAUTO?D.c:S.pal.toLowerCase();
  const vastu=$('vastu').checked?`Vastu-friendly layout: ${VASTU[room]||'keep the north-east light and open, heavier elements towards south and west'}.`:'';
  const head=g?'':'Generate one image.\n';
  const sizeLine=g?`Aspect ratio: ${a[0]}.`:`Image size: ${a[2]} (${a[1]}).`;
- const design=`SPACE: ${room} in ${seg}. ${ess} ${size}\nSTYLE: ${STYLES[S.style]}. Colour palette: ${S.pal.toLowerCase()}.\nMATERIALS: ${mats}.\nCEILING & LIGHTING: ${lights}. ${cap(TIMES[S.time])}.\n${vastu?vastu+'\n':''}${brief?brief+'\n':''}`;
+ const design=`SPACE: ${room} in ${seg}. ${ess} ${size}\nSTYLE: ${STYLES[S.style]}.\nSIGNATURE FURNITURE: ${D.f} — adapted to this room type.\nCOLOUR PALETTE: ${palTxt}.\nMATERIALS: ${mats}.\nDÉCOR & STYLING: ${D.x}.\nSTYLE MUST NOT INCLUDE: ${D.n}.\nCEILING & LIGHTING: ${lights}. ${cap(TIMES[S.time])}.\n${vastu?vastu+'\n':''}${brief?brief+'\n':''}`;
  const cam=`CAMERA: ${CAMS[S.cam]}.`;
- const q=`QUALITY: ${QUALITY}. ${sizeLine}\nAVOID: ${AVOID}.`;
+ const CHECK=`FINAL CHECK BEFORE OUTPUT: the result must read instantly as ${S.style} style; furniture is true to real-world scale (door about 2.1 m high, sofa seat about 45 cm, counter about 90 cm); all vertical lines are perfectly vertical; every window and door from the input is still there; nothing is cut off, floating or melted.`;
+ const q=`QUALITY: ${QUALITY}. ${sizeLine}\nAVOID: ${AVOID}.\n${CHECK}`;
  const keepOnly=`KEEP EVERYTHING ELSE IDENTICAL: same camera angle and framing, architecture, layout, furniture, all other materials, colours and lighting. The edit must look native — matching perspective, light direction, shadows and reflections.\nQUALITY: ${QUALITY}. Keep the original image size and aspect ratio.\nAVOID: changing anything that was not asked, ${AVOID}.`;
  const out=[];const NOQ=S.mode==='video'?'Generate the video directly — do not ask any questions.':'Generate the image directly — do not ask any questions; wherever something is not specified, make the best professional design choice yourself.';const push=(t,p)=>out.push({t,p:tidy(p+'\n'+NOQ)});
  switch(S.mode){
-  case 'site':push(`${room} · ${S.style}`,`${head}Act as a senior interior visualiser. Use the attached photo of a bare / under-construction ${room.toLowerCase()} as the exact base and render the finished interior in the same space.\nPRESERVE EXACTLY: wall positions, window and door openings, columns and beams, ceiling height, floor level, and the camera position and perspective of the photo. Do not add, remove or move any window or door.\n${design}${q}`);break;
+  case 'site':push(`${room} · ${S.style}`,`${head}Act as a senior interior visualiser. Use the attached photo of a bare / under-construction ${room.toLowerCase()} as the exact base and render the finished interior in the same space.\nPRESERVE EXACTLY: wall positions, window and door openings (same count, size and position), columns and beams, ceiling height, floor level, and the camera position, lens and perspective of the photo — the new render must overlay the photo line for line. Do not add, remove or move any window or door. Existing electrical points and AC positions may stay hidden behind finishes but the room shape must not change.\n${design}${q}`);break;
   case 'plan':push(`${room} from plan`,`${head}Act as a senior interior visualiser. Use the attached 2D floor plan as the exact layout and create a photorealistic 3D interior view of the ${room.toLowerCase()} only.\nFOLLOW THE PLAN: wall lengths, room proportions, door positions and swings, window positions and the furniture placement drawn on the plan. Read room labels and dimensions from the plan. Do not invent extra rooms, doors or windows.\n${design}${cam}\n${q}\nDASHED LINES STAY AS FLAT 2D NOTATION (DO NOT EXTRUDE)\nDASHED LINES STAY AS FLAT 2D NOTATION (DO NOT EXTRUDE)`);break;
   case 'sketch':push(`${room} · sketch → real`,`${head}Act as a senior interior visualiser. Convert the attached sketch / basic 3D model into a photorealistic render.\nKEEP EXACTLY: the geometry, proportions, furniture shapes and positions, openings and the camera angle of the attached image. Only add realistic materials, lighting, styling and décor.\n${design}${q}`);break;
   case 'fresh':push(`${room} · ${S.style}`,`${head}Act as a senior interior designer and visualiser. Create a photorealistic interior render of a ${room.toLowerCase()} in ${seg}, designed for an upscale Indian client.\n${design}${cam}\n${q}`);break;
@@ -912,14 +988,14 @@ const THEMES=[
  {n:'Ivory Quiet Luxury',s:'Quiet Luxury',p:['ivory, sand and soft taupe','#efe8dc','#b9ab98'],w:'bleached oak',m:'champagne',f:'soft velvet'},
  {n:'Teak Heritage',s:'Indian Contemporary',p:['teak, off-white and deep maroon accents','#9a6a3c','#6e2a2a'],w:'teak',m:'antique brass',f:'handloom cotton'},
  {n:'Charcoal Moderne',s:'Contemporary Minimal',p:['charcoal grey, smoked oak and white','#3b3d40','#8a7560'],w:'smoked oak',m:'gunmetal',f:'wool blend'},
- {n:'Terracotta Earth',s:'Earthy Wabi-sabi',p:['terracotta, clay beige and cream','#c0714f','#e6d5bf'],w:'ash wood',m:'bronze',f:'raw linen'},
+ {n:'Terracotta Earth',s:'Wabi-Sabi',p:['terracotta, clay beige and cream','#c0714f','#e6d5bf'],w:'ash wood',m:'bronze',f:'raw linen'},
  {n:'Navy Deco',s:'Art Deco Glam',p:['navy blue, champagne gold and ivory','#23324a','#d4bf95'],w:'dark walnut',m:'polished brass',f:'velvet'},
  {n:'Blush Soft Modern',s:'Modern Luxury',p:['blush pink, taupe and warm white','#e3c6bf','#8f8178'],w:'light oak',m:'rose gold',f:'velvet'},
  {n:'Oak Scandi',s:'Scandinavian',p:['white, pale oak and soft grey','#f2f1ee','#cdb48e'],w:'pale oak',m:'white metal',f:'cotton knit'},
  {n:'Cane Tropical',s:'Tropical Resort',p:['natural cane, leaf green and sand','#c8a46e','#5e7a52'],w:'teak',m:'black iron',f:'linen'},
  {n:'Monochrome Gallery',s:'Contemporary Minimal',p:['black, white and warm grey','#1d1d1d','#d9d6d1'],w:'ebony-stained oak',m:'black',f:'leather'},
  {n:'Olive Botanical',s:'Japandi',p:['olive green, walnut and stone','#6f7445','#a28a6b'],w:'walnut',m:'antique bronze',f:'linen'},
- {n:'Stone Wabi',s:'Earthy Wabi-sabi',p:['stone grey, lime-plaster white and clay','#b8b2a7','#e9e4da'],w:'weathered oak',m:'blackened steel',f:'boucle'},
+ {n:'Stone Wabi',s:'Wabi-Sabi',p:['stone grey, lime-plaster white and clay','#b8b2a7','#e9e4da'],w:'weathered oak',m:'blackened steel',f:'boucle'},
  {n:'Champagne Glam',s:'Art Deco Glam',p:['champagne, pearl white and mocha','#d9c7a6','#6d5444'],w:'mocha veneer',m:'champagne gold',f:'satin velvet'},
  {n:'Rust Industrial',s:'Industrial Chic',p:['rust, concrete grey and leather brown','#9c4f2e','#9a9a96'],w:'reclaimed wood',m:'black metal',f:'leather'},
  {n:'Pearl Coastal',s:'Scandinavian',p:['pearl white, sea blue and driftwood','#eef0ef','#7c9cb0'],w:'driftwood oak',m:'brushed nickel',f:'cotton'}];
@@ -997,7 +1073,7 @@ function vPrompt(v){const t=theme(v.t),n=V.vars.length,spec=specOf(v),fixedEls=V
 This is ROOM ${v.no} — one of ${n} rooms that share the SAME structure, but every room gets its own distinct interior design.
 STRUCTURE LOCKED — DO NOT CHANGE: walls, windows, doors, columns, beams, ceiling height, room size and proportions, and the camera angle of Image 1.${V.furnLock?' Keep every furniture item in the same position and size.':''}
 REDESIGN ONLY THESE FINISHES FOR ROOM ${v.no}:
-- Design theme: ${t.n} — ${STYLES[t.s]}.
+- Design theme: ${t.n} — ${STYLES[t.s]}. Signature pieces: ${DNA[t.s].f}. Must not include: ${DNA[t.s].n}.
 ${spec.map(r=>`- ${r[0]}: ${r[1]}.`).join('\n')}
 ${fixedEls.length?`KEEP EXACTLY AS IN THE BASE RENDER: ${fixedEls.join(', ')}.\n`:''}${V.fixed?`APPLIES TO EVERY ROOM (may be Hinglish): "${V.fixed}".\n`:''}MATERIAL LEVEL: ${BUD[V.budget]}.
 QUALITY: ${QUALITY}. Same framing and aspect ratio as Image 1.
