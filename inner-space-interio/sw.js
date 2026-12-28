@@ -1,5 +1,5 @@
 /* inner space interio app service worker */
-const SHELL='isi-shell-v1.0.0ncore', CONTENT='isi-content-v2';
+const SHELL='isi-shell-v1.0.0ncore', CONTENT='isi-content-v3';
 const CORE=["./", "index.html", "manifest.webmanifest", "app/sgx.js", "app/img/owner.webp", "app/img/logo.webp", "app/fonts/Sora-800.woff2", "app/fonts/Manrope-500.woff2", "app/fonts/Manrope-700.woff2", "app/fonts/Manrope-800.woff2", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>(k.startsWith('isi-shell-')&&k!==SHELL)||(k.startsWith('isi-content-')&&k!==CONTENT)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
